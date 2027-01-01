@@ -1,15 +1,14 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. eab9c01128fb6828
 from marshmallow import Schema
-from marshmallow import fields as fields
+from marshmallow.fields import Float, Integer, Nested
 
 class PartialStatsSchema(Schema):
-    views: fields.Integer
-    unique_views: fields.Integer
-    downloads: fields.Integer
-    unique_downloads: fields.Integer
-    data_volume: fields.Integer
+    views: Integer
+    unique_views: Integer
+    downloads: Integer
+    unique_downloads: Integer
+    data_volume: Float
 
 class StatsSchema(Schema):
-    this_version: fields.Nested
-    all_versions: fields.Nested
+    this_version: Nested
+    all_versions: Nested

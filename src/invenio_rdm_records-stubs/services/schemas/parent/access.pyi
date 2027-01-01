@@ -1,51 +1,55 @@
-from typing import ClassVar
-
-from marshmallow import Schema, fields
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1e30749c8f618104
+from marshmallow import Schema
+from marshmallow.fields import Boolean, Constant, Email, Integer, List, Nested, String
+from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
 from marshmallow_utils.permissions import FieldPermissionsMixin
 
+from ..fields import SanitizedHTML
+
 class GrantSubject(Schema):
-    id: fields.String
-    type: fields.String
+    id: String
+    type: String
 
 class Grant(Schema):
-    permission: fields.String
-    subject: fields.Nested
-    origin: fields.String
-    message: fields.Field
-    notify: fields.Bool
+    permission: String
+    subject: Nested
+    origin: String
+    message: _SanitizedUnicode
+    notify: Boolean
 
 class Grants(Schema):
-    grants: fields.List
+    grants: List
 
 class SecretLink(Schema):
-    id: fields.String
-    created_at: fields.Field
-    expires_at: fields.Field
-    permission: fields.String
-    description: fields.Field
-    origin: fields.String
-    token: fields.Field
+    id: String
+    created_at: _TZDateTime
+    expires_at: _ISODateString
+    permission: String
+    description: _SanitizedUnicode
+    origin: String
+    token: _SanitizedUnicode
 
 class Agent(Schema):
-    user: fields.String
+    user: String
 
 class AccessSettingsSchema(Schema):
-    allow_user_requests: fields.Boolean
-    allow_guest_requests: fields.Boolean
-    accept_conditions_text: fields.Field
-    secret_link_expiration: fields.Integer
+    allow_user_requests: Boolean
+    allow_guest_requests: Boolean
+    accept_conditions_text: SanitizedHTML
+    secret_link_expiration: Integer
 
 class ParentAccessSchema(Schema, FieldPermissionsMixin):
-    field_dump_permissions: ClassVar[dict[str, str]]
-
-    grants: fields.List
-    owned_by: fields.Nested
-    links: fields.List
-    settings: fields.Nested
+    field_dump_permissions: dict[str, str]
+    grants: List
+    owned_by: Nested
+    links: List
+    settings: Nested
 
 class RequestAccessSchema(Schema):
-    permission: fields.Constant
-    email: fields.Email
-    full_name: fields.Field
-    message: fields.Field
-    consent_to_share_personal_data: fields.String
+    permission: Constant
+    email: Email
+    full_name: _SanitizedUnicode
+    message: _SanitizedUnicode
+    consent_to_share_personal_data: String

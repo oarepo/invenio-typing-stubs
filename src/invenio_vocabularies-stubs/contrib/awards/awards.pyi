@@ -1,22 +1,6 @@
-from invenio_records.systemfields import MultiRelationsField as MultiRelationsField
-from invenio_records_resources.factories.factory import (
-    RecordTypeFactory as RecordTypeFactory,
-)
-from invenio_vocabularies.contrib.awards.config import (
-    AwardsSearchOptions as AwardsSearchOptions,
-)
-from invenio_vocabularies.contrib.awards.config import (
-    service_components as service_components,
-)
-from invenio_vocabularies.contrib.awards.schema import AwardSchema as AwardSchema
-from invenio_vocabularies.contrib.awards.serializer import (
-    AwardL10NItemSchema as AwardL10NItemSchema,
-)
-from invenio_vocabularies.contrib.funders.api import Funder as Funder
-from invenio_vocabularies.contrib.subjects.api import Subject as Subject
-from invenio_vocabularies.services.permissions import (
-    PermissionPolicy as PermissionPolicy,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bda9a33306f77fb0
+from invenio_records.systemfields import MultiRelationsField
+from invenio_records_resources.factories.factory import RecordTypeFactory
 
 award_relations: MultiRelationsField
 record_type: RecordTypeFactory

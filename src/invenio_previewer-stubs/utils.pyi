@@ -1,0 +1,6 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 00c2556df67aaf80
+from _io import BufferedReader
+from io import RawIOBase
+
+def detect_encoding(fp: BufferedReader | RawIOBase, default: str | None = None) -> str: ...
+def dotted_exts(file_extensions: list[str]) -> list[str]: ...

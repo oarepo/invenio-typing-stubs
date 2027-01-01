@@ -1,28 +1,20 @@
-"""Internal resolver for persistent identifiers.
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 40478eec905333d3
+from collections.abc import Callable
+from uuid import UUID
 
-Type stubs for invenio_pidstore.resolver.
-"""
-
-import uuid
-from typing import Any, Callable, Optional, Tuple, Union
-
-from invenio_pidstore.models import PersistentIdentifier
+from .models import PersistentIdentifier
 
 class Resolver:
-    """Persistent identifier resolver."""
-
-    pid_type: Optional[str]
-    object_type: Optional[str]
-    object_getter: Optional[Callable[[uuid.UUID], Any]]
+    pid_type: str
+    object_type: str
+    object_getter: Callable[[UUID], dict]
     registered_only: bool
 
     def __init__(
         self,
-        pid_type: Optional[str] = None,
-        object_type: Optional[str] = None,
-        getter: Optional[Callable[[uuid.UUID], Any]] = None,
+        pid_type: str | None = None,
+        object_type: str | None = None,
+        getter: Callable[[UUID], dict] | None = None,
         registered_only: bool = True,
     ) -> None: ...
-    def resolve(
-        self, pid_value: Union[str, int]
-    ) -> Tuple[PersistentIdentifier, Any]: ...
+    def resolve(self, pid_value: str) -> tuple[PersistentIdentifier, dict]: ...

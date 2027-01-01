@@ -1,32 +1,39 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. df56d6ce62c84dec
 from functools import partial
-from typing import Any
+from typing import Any, Self
+
+from flask_principal import Identity
+from invenio_records_resources.services.records.queryparser.transformer import (
+    FieldValueMapper,
+    RestrictedTerm,
+    RestrictedTermValue,
+    SearchFieldTransformer,
+)
+from opensearch_dsl.query import QueryString
+from werkzeug.utils import cached_property
 
 class QueryParser:
-    """Parse a query string into a search engine DSL Q object."""
-
-    identity: Any | None
-    tree_transformer_cls: type[Any] | None
+    identity: Identity
+    tree_transformer_cls: type[SearchFieldTransformer] | None
     extra_params: dict[str, Any]
-    mapping: dict[str, str]
+    mapping: dict[str, RestrictedTerm | RestrictedTermValue | str]
     _allow_list: list[str] | None
     _fields: list[str]
 
     def __init__(
         self,
-        identity: Any | None = None,
+        identity: Identity | None = None,
         extra_params: dict[str, Any] | None = None,
-        tree_transformer_cls: type[Any] | None = None,
+        tree_transformer_cls: type[SearchFieldTransformer] | None = None,
     ) -> None: ...
     @property
-    def allow_list(self) -> set[str]: ...
-    @property
+    def allow_list(self) -> set[FieldValueMapper | str]: ...
+    @cached_property
     def fields(self) -> list[str]: ...
     @classmethod
     def factory(
         cls,
-        tree_transformer_cls: type[Any] | None = None,
-        **extra_params: Any,
-    ) -> partial[QueryParser]: ...
-    def parse(self, query_str: str) -> Any: ...
+        tree_transformer_cls: type[SearchFieldTransformer] | None = None,
+        **extra_params: dict[str, FieldValueMapper | RestrictedTerm | RestrictedTermValue | str] | list[str],
+    ) -> partial[Self]: ...
+    def parse(self, query_str: str) -> QueryString: ...

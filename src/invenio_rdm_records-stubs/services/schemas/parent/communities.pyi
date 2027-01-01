@@ -1,12 +1,13 @@
-from typing import Any, Mapping
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8b1e5c79970f5f98
+from typing import Any
 
-from marshmallow import Schema, fields
-from invenio_communities.communities.schema import CommunitySchema
-
+from marshmallow import Schema, post_dump
+from marshmallow.fields import List, String
 
 class CommunitiesSchema(Schema):
-    ids: fields.List
-    default: fields.String
-    entries: fields.List
+    ids: List
+    default: String
+    entries: List
 
-    def clear_none_values(self, data: Mapping[str, Any], **kwargs: Any) -> Mapping[str, Any]: ...
+    @post_dump
+    def clear_none_values(self, data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...

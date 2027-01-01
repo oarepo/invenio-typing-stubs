@@ -1,76 +1,68 @@
-from invenio_pidstore.providers.base import BaseProvider
-from typing import Any, Optional, Self, Type, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 193174be16c4e2bf
+from typing import overload
 
-# type: ignore[import-untyped]
 from invenio_pidstore.models import PersistentIdentifier
-
-# type: ignore[import-untyped]
-from invenio_pidstore.providers.recordid_v2 import RecordIdProviderV2
+from invenio_pidstore.providers.base import BaseProvider
 from invenio_pidstore.resolver import Resolver
-from invenio_records.systemfields import (
-    ModelField,
-    RelatedModelField,
-    RelatedModelFieldContext,
-)
-from invenio_records_resources.records.api import PersistentIdentifierWrapper, Record
-from invenio_records_resources.records.providers import ModelPIDProvider
-from invenio_records_resources.records.resolver import ModelResolver
+from invenio_records.api import Record as _Record
+from invenio_records.systemfields import ModelField, RelatedModelField, RelatedModelFieldContext
+from invenio_records_resources.records.api import Record
 
-class PIDFieldContext[R: Record = Record](RelatedModelFieldContext[R]):
-    def resolve(
-        self,
-        pid_value: str,
-        registered_only: bool = ...,
-        with_deleted: bool = ...,
-    ) -> R: ...
+from ..api import PersistentIdentifierWrapper
+from ..providers import ModelPIDProvider
+from ..resolver import ModelResolver
 
-class PIDField(RelatedModelField):  # type: ignore[type-var]
+class PIDFieldContext(RelatedModelFieldContext):
+    def resolve(self, pid_value: str, registered_only: bool = True, with_deleted: bool = False) -> Record: ...
+
+class PIDField(RelatedModelField):
+    _provider: type[BaseProvider]
+    _pid_type: str | None
+    _object_type: str
+    _resolver_cls: type[Resolver]
+
     def __init__(
         self,
-        key: str = ...,
-        provider: Optional[Type[BaseProvider]] = ...,
-        pid_type: Optional[str] = ...,
-        object_type: str = ...,
-        resolver_cls: Optional[Type[Resolver]] = ...,
-        delete: bool = ...,
-        create: bool = ...,
-        context_cls:  Optional[Type[PIDFieldContext[Any]]] = ...,
-    ): ...
+        key: str = "id",
+        provider: type[BaseProvider] | None = None,
+        pid_type: str | None = None,
+        object_type: str = "rec",
+        resolver_cls: type[Resolver] | None = None,
+        delete: bool = True,
+        create: bool = True,
+        context_cls: type[PIDFieldContext] = ...,
+    ) -> None: ...
     def create(self, record: Record) -> PersistentIdentifier: ...
     def delete(self, record: Record) -> None: ...
+    def post_create(self, record: Record) -> None: ...
+    def post_delete(self, record: Record, force: bool = False) -> None: ...
     @staticmethod
-    def dump_obj(field: Any, record: Any, pid: PersistentIdentifier): ...
+    def load_obj(field: PIDField, record: Record) -> PersistentIdentifier | None: ...
     @staticmethod
-    def load_obj(field: Any, record: Any) -> Optional[PersistentIdentifier]: ...
-    def post_create(self, record: Record): ...
-    def post_delete(self, record: Record, force: bool = ...): ...
-    @overload  # type: ignore[override] # not consistent with systemfield
-    def __get__(  # type: ignore[override] # not consistent with systemfield
-        self, instance: None, owner: type[Record]
-    ) -> PIDFieldContext: ...
+    def dump_obj(field: PIDField, record: Record, pid: PersistentIdentifier) -> None: ...
     @overload
-    def __get__(self, instance: Record, owner: type[Record]) -> PersistentIdentifier: ...  # type: ignore[override] # not consistent with systemfield
-    def __set__(self, instance: Record, value: PersistentIdentifier) -> None: ...  # type: ignore[override]
+    def __get__(self, record: None, owner: type | None = None) -> PIDFieldContext: ...
+    @overload
+    def __get__(self, record: object, owner: type | None = None) -> PersistentIdentifier: ...  # type: ignore
 
-class ModelPIDFieldContext[R: Record = Record](PIDFieldContext[R]):
-    def resolve(
-        self, pid_value: str, registered_only: bool = True, with_deleted: bool = ...
-    ) -> R: ...
-    def create(self, record: R) -> None: ...
-    def session_merge(self, record: R) -> None: ...
+class ModelPIDFieldContext(PIDFieldContext):
+    def resolve(self, pid_value: str, registered_only: bool = True) -> Record: ...
+    def create(self, record: Record) -> None: ...
+    def session_merge(self, record: _Record) -> None: ...
 
 class ModelPIDField(ModelField):
+    _provider: type[ModelPIDProvider]
+    _resolver_cls: type[ModelResolver]
+    _context_cls: type[ModelPIDFieldContext]
+
     def __init__(
         self,
-        model_field_name: str = ...,
-        provider: Type[ModelPIDProvider] = ...,
-        resolver_cls: Type[ModelResolver] = ...,
-        context_cls: Type[ModelPIDFieldContext] = ...,
-    ): ...
-    @overload  # type: ignore[override]
-    def __get__(self, instance: None, owner: type[Record]) -> Self: ...  # type: ignore # keep typing tighter
+        model_field_name: str = "pid",
+        provider: type[ModelPIDProvider] = ...,
+        resolver_cls: type[ModelResolver] = ...,
+        context_cls: type[ModelPIDFieldContext] = ...,
+    ) -> None: ...
     @overload
-    def __get__(  # type: ignore # keep typing tighter
-        self, instance: Record, owner: type[Record]
-    ) -> Optional[PersistentIdentifierWrapper]: ...
-    def __set__(self, instance: Record, value: Optional[PersistentIdentifierWrapper]) -> None: ...  # type: ignore[override]
+    def __get__(self, record: None, owner: type | None = None) -> ModelPIDFieldContext: ...
+    @overload
+    def __get__(self, record: object, owner: type | None = None) -> PersistentIdentifierWrapper: ...

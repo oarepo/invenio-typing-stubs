@@ -1,25 +1,27 @@
-import builtins
-from typing import ClassVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f0d127057919dfab
+from builtins import type as _type
+from typing import overload
 
-from invenio_records.dumpers import Dumper
-from invenio_records.models import RecordMetadata
-from invenio_records.systemfields import ConstantField, DictField, RelatedModelField
+from invenio_pidstore.models import PersistentIdentifier
+from invenio_records.dumpers import SearchDumper
+from invenio_records.systemfields import ConstantField, RelatedModelField
 from invenio_records_resources.records.api import Record
-from invenio_records_resources.records.systemfields import IndexField
-from invenio_vocabularies.records.models import VocabularyMetadata as VocabularyMetadata
-from invenio_vocabularies.records.models import VocabularyType as VocabularyType
-from invenio_vocabularies.records.pidprovider import (
-    VocabularyIdProvider as VocabularyIdProvider,
-)
-from invenio_vocabularies.records.systemfields import (
-    VocabularyPIDFieldContext as VocabularyPIDFieldContext,
-)
+from invenio_records_resources.records.systemfields import IndexField, PIDField
+
+from .models import VocabularyMetadata
+from .systemfields import VocabularyPIDFieldContext
+
+class _VocabularyPIDField(PIDField):
+    @overload
+    def __get__(self, record: None, owner: _type | None = None) -> VocabularyPIDFieldContext: ...
+    @overload
+    def __get__(self, record: object, owner: _type | None = None) -> PersistentIdentifier: ...
 
 class Vocabulary(Record):
-    model_cls: ClassVar[builtins.type[RecordMetadata]]
-    schema: ClassVar[ConstantField]
-    index: ClassVar[IndexField]
-    metadata: ClassVar[DictField]
-    type: ClassVar[RelatedModelField]
-    pid: ClassVar[VocabularyPIDFieldContext]
-    dumper: ClassVar[Dumper]
+    model_cls: _type[VocabularyMetadata]
+    schema: ConstantField
+    index: IndexField
+    metadata: None
+    type: RelatedModelField
+    pid: _VocabularyPIDField
+    dumper: SearchDumper

@@ -1,11 +1,5 @@
-from invenio_vocabularies.services.custom_fields.subject import (
-    SUBJECT_FIELDS as SUBJECT_FIELDS,
-)
-from invenio_vocabularies.services.custom_fields.subject import (
-    SUBJECT_FIELDS_UI as SUBJECT_FIELDS_UI,
-)
-from invenio_vocabularies.services.custom_fields.vocabulary import (
-    VocabularyCF as VocabularyCF,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 02aeb5267bc424c6
+from .subject import SUBJECT_FIELDS, SUBJECT_FIELDS_UI
+from .vocabulary import VocabularyCF
 
 __all__ = ["VocabularyCF", "SUBJECT_FIELDS_UI", "SUBJECT_FIELDS"]

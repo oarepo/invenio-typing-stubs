@@ -1,107 +1,105 @@
-from typing import Any, List
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bfdeb27734ccf1a8
+from collections.abc import Sequence
 
-from invenio_communities.notifications.generators import (
-    CommunityMembersRecipient as CommunityMembersRecipient,
-)
+from flask_principal import Identity
 from invenio_notifications.models import Notification
 from invenio_notifications.services.builders import NotificationBuilder
-from invenio_notifications.services.generators import EntityResolve
+from invenio_notifications.services.filters import RecipientFilter
+from invenio_notifications.services.generators.backends import RecipientBackendGenerator
+from invenio_notifications.services.generators.context import ContextGenerator
+from invenio_notifications.services.generators.recipients import RecipientGenerator
+from invenio_requests.records.api import Request, RequestEvent
 
 class BaseNotificationBuilder(NotificationBuilder):
-    context: List[EntityResolve]
-    recipient_filters: List[Any]  # List of filter objects
-    recipient_backends: List[Any]  # List of backend objects
+    context: Sequence[ContextGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class CommunityInvitationNotificationBuilder(BaseNotificationBuilder): ...
 
-class CommunityInvitationSubmittedNotificationBuilder(
-    CommunityInvitationNotificationBuilder
-):
+class CommunityInvitationSubmittedNotificationBuilder(CommunityInvitationNotificationBuilder):
     type: str
-    @classmethod
-    def build(cls, **kwargs: Any) -> Notification: ...  # request, role, message
-    recipients: List[Any]  # List of UserRecipient objects
 
-class CommunityInvitationAcceptNotificationBuilder(
-    CommunityInvitationNotificationBuilder
-):
-    type: str
     @classmethod
-    def build(cls, **kwargs: Any) -> Notification: ...  # request
-    recipients: List[CommunityMembersRecipient]
+    def build(cls, request: Request, role: str, message: str | None = None) -> Notification: ...
 
-class CommunityInvitationCancelNotificationBuilder(
-    CommunityInvitationNotificationBuilder
-):
-    type: str
-    @classmethod
-    def build(cls, **kwargs: Any) -> Notification: ...  # request
-    recipients: List[Any]  # List of UserRecipient objects
+    recipients: Sequence[RecipientGenerator]
 
-class CommunityInvitationDeclineNotificationBuilder(
-    CommunityInvitationNotificationBuilder
-):
+class CommunityInvitationAcceptNotificationBuilder(CommunityInvitationNotificationBuilder):
     type: str
-    @classmethod
-    def build(cls, **kwargs: Any) -> Notification: ...  # request
-    recipients: List[CommunityMembersRecipient]
 
-class CommunityInvitationExpireNotificationBuilder(
-    CommunityInvitationNotificationBuilder
-):
-    type: str
     @classmethod
-    def build(cls, **kwargs: Any) -> Notification: ...  # request
-    recipients: List[Any]  # includes both community members and user recipient
+    def build(cls, request: Request) -> Notification: ...
+
+    recipients: Sequence[RecipientGenerator]
+
+class CommunityInvitationCancelNotificationBuilder(CommunityInvitationNotificationBuilder):
+    type: str
+
+    @classmethod
+    def build(cls, request: Request) -> Notification: ...
+
+    recipients: Sequence[RecipientGenerator]
+
+class CommunityInvitationDeclineNotificationBuilder(CommunityInvitationNotificationBuilder):
+    type: str
+
+    @classmethod
+    def build(cls, request: Request) -> Notification: ...
+
+    recipients: Sequence[RecipientGenerator]
+
+class CommunityInvitationExpireNotificationBuilder(CommunityInvitationNotificationBuilder):
+    type: str
+
+    @classmethod
+    def build(cls, request: Request) -> Notification: ...
+
+    recipients: Sequence[RecipientGenerator]
 
 class CommunityMembershipRequestNotificationBuilder(BaseNotificationBuilder):
     type: str
+
     @classmethod
-    def build(cls, **kwargs: Any) -> Notification: ...  # request, message
+    def build(cls, request: Request, message: str | None = None) -> Notification: ...
 
-class CommunityMembershipRequestSubmittedNotificationBuilder(
-    CommunityMembershipRequestNotificationBuilder
-):
+class CommunityMembershipRequestSubmittedNotificationBuilder(CommunityMembershipRequestNotificationBuilder):
     type: str
+
     @classmethod
-    def build(cls, **kwargs: Any) -> Notification: ...  # request, role, message
-    recipients: List[CommunityMembersRecipient]
+    def build(cls, request: Request, role: str, message: str | None = None) -> Notification: ...
 
-class CommunityMembershipRequestCancelledNotificationBuilder(
-    CommunityMembershipRequestNotificationBuilder
-):
-    type: str
-    recipients: List[CommunityMembersRecipient]
+    recipients: Sequence[RecipientGenerator]
 
-class CommunityMembershipRequestAcceptedNotificationBuilder(
-    CommunityMembershipRequestNotificationBuilder
-):
+class CommunityMembershipRequestCancelledNotificationBuilder(CommunityMembershipRequestNotificationBuilder):
     type: str
-    recipients: List[Any]  # List of UserRecipient objects
+    recipients: Sequence[RecipientGenerator]
 
-class CommunityMembershipRequestDeclinedNotificationBuilder(
-    CommunityMembershipRequestNotificationBuilder
-):
+class CommunityMembershipRequestAcceptedNotificationBuilder(CommunityMembershipRequestNotificationBuilder):
     type: str
-    recipients: List[Any]  # List of UserRecipient objects
+    recipients: Sequence[RecipientGenerator]
 
-class CommunityMembershipRequestExpiredNotificationBuilder(
-    CommunityMembershipRequestNotificationBuilder
-):
+class CommunityMembershipRequestDeclinedNotificationBuilder(CommunityMembershipRequestNotificationBuilder):
     type: str
-    recipients: List[Any]  # includes both community members and user recipient
+    recipients: Sequence[RecipientGenerator]
+
+class CommunityMembershipRequestExpiredNotificationBuilder(CommunityMembershipRequestNotificationBuilder):
+    type: str
+    recipients: Sequence[RecipientGenerator]
 
 class SubCommunityBuilderBase(BaseNotificationBuilder):
     type: str
-    context: List[EntityResolve]
+    context: Sequence[ContextGenerator]
+
     @classmethod
-    def build(cls, **kwargs: Any) -> Notification: ...  # identity, request
-    recipients: List[Any]  # List of recipient objects
-    recipient_filters: List[Any]  # List of filter objects
+    def build(cls, identity: Identity, request: Request) -> Notification: ...
+
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
 
 class SubCommunityCreate(SubCommunityBuilderBase):
     type: str
-    recipient_filters: List[Any]  # List of filter objects
+    recipient_filters: Sequence[RecipientFilter]
 
 class SubCommunityAccept(SubCommunityBuilderBase):
     type: str
@@ -111,31 +109,33 @@ class SubCommunityDecline(SubCommunityBuilderBase):
 
 class SubComInvitationBuilderBase(SubCommunityBuilderBase):
     type: str
-    context: List[EntityResolve]
+    context: Sequence[ContextGenerator]
 
 class SubComInvitationCreate(SubComInvitationBuilderBase):
     type: str
-    context: List[EntityResolve]
-    recipients: List[Any]  # List of recipient objects
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
 
 class SubComInvitationAccept(SubComInvitationBuilderBase):
     type: str
-    recipient_filters: List[Any]  # List of filter objects
+    recipient_filters: Sequence[RecipientFilter]
 
 class SubComInvitationDecline(SubComInvitationBuilderBase):
     type: str
-    recipient_filters: List[Any]  # List of filter objects
+    recipient_filters: Sequence[RecipientFilter]
 
 class SubComInvitationExpire(SubComInvitationBuilderBase):
     type: str
-    context: List[EntityResolve]
-    recipients: List[Any]  # List of recipient objects
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
 
 class SubComCommentNotificationBuilderBase(SubCommunityBuilderBase):
-    context: List[EntityResolve]
+    context: Sequence[ContextGenerator]
+
     @classmethod
-    def build(cls, **kwargs: Any) -> Notification: ...  # request, request_event
-    recipient_filters: List[Any]  # List of filter objects
+    def build(cls, request: Request, request_event: RequestEvent) -> Notification: ...
+
+    recipient_filters: Sequence[RecipientFilter]
 
 class SubComReqCommentNotificationBuilder(SubComCommentNotificationBuilderBase):
     type: str

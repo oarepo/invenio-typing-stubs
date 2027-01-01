@@ -1,30 +1,15 @@
-# -*- coding: utf-8 -*-
-#
-# Copyright (C) 2021 CERN.
-# Copyright (C) 2023 Northwestern University.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
-
-"""Facets."""
-
-from invenio_records_resources.services.records.facets.facets import (
-    CFTermsFacet,
-    CombinedTermsFacet,
-    NestedTermsFacet,
-    TermsFacet,
-)
-from invenio_records_resources.services.records.facets.labels import (
-    RecordRelationLabels,
-)
-from invenio_records_resources.services.records.facets.response import FacetsResponse
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0ab50b2fed137b45
+from .facets import CFTermsFacet, CombinedTermsFacet, DateFacet, Facet, NestedTermsFacet, TermsFacet
+from .labels import RecordRelationLabels
+from .response import FacetsResponse
 
 __all__ = (
     "CFTermsFacet",
+    "Facet",
     "FacetsResponse",
     "NestedTermsFacet",
     "RecordRelationLabels",
     "CombinedTermsFacet",
     "TermsFacet",
+    "DateFacet",
 )

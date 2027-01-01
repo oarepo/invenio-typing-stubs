@@ -1,9 +1,12 @@
-from typing import Any, Mapping, Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9fe76770bd1f45d2
+from typing import Any
 
 from marshmallow import fields
 
-class UIAccessStatus:
-    """Access status properties to display in the UI."""
+from ....records.systemfields.access.field.record import AccessStatusEnum
+
+class UIAccessStatus(object):
+    access_status: AccessStatusEnum
 
     def __init__(self, access_status: str) -> None: ...
     @property
@@ -14,21 +17,16 @@ class UIAccessStatus:
     def icon(self) -> str: ...
 
 class UIObjectAccessStatus(UIAccessStatus):
-    """Record or draft access status UI properties."""
+    record_access_dict: dict[str, Any]
+    has_files: bool
 
-    def __init__(
-        self, record_access_dict: Mapping[str, Any], has_files: bool
-    ) -> None: ...
+    def __init__(self, record_access_dict: dict[str, Any], has_files: bool) -> None: ...
     @property
     def description(self) -> str: ...
     @property
-    def embargo_date(self) -> Optional[str]: ...
+    def embargo_date(self) -> str | None: ...
     @property
     def message_class(self) -> str: ...
 
-class AccessStatusField(fields.Field):
-    """Record access status."""
-
-    def _serialize(
-        self, value: Any, attr: Optional[str], obj: Any, **kwargs: Any
-    ) -> Optional[Mapping[str, Any]]: ...
+class AccessStatusField(fields.Raw):
+    def _serialize(self, value: Any, attr: str | None, obj: Any, **kwargs: Any) -> dict[str, str | None]: ...

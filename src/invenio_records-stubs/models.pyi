@@ -1,42 +1,38 @@
-from datetime import datetime
-from typing import Any, Dict, Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7585567860da2fb0
+from typing import Any
 from uuid import UUID
 
-from sqlalchemy.engine.base import Connection
-from sqlalchemy.orm import Mapped
-from sqlalchemy.orm.mapper import Mapper
+from _typeshed import Incomplete
+from invenio_db import db
+from sqlalchemy.ext.hybrid import hybrid_property
+from sqlalchemy.orm.attributes import InstrumentedAttribute
+from sqlalchemy.sql.elements import BinaryExpression
 
-class Timestamp:
-    created: Mapped[datetime]
-    updated: Mapped[datetime]
+type _JSON = dict[str, Any]
 
-def timestamp_before_update(
-    mapper: Mapper, connection: Connection, target: Any
-) -> None: ...
+class RecordMetadataBase(db.Timestamp):
+    encoder: Incomplete | None
+    id: InstrumentedAttribute[str | UUID | None]
+    json: InstrumentedAttribute[dict[str, Any] | None]
+    version_id: InstrumentedAttribute[int]
+    __mapper_args__: dict[str, InstrumentedAttribute[int]]
 
-class _Model: ...
-
-class RecordMetadataBase(_Model, Timestamp):
-    encoder: Optional[Any]
-    id: Mapped[UUID]
-    json: Mapped[Optional[Dict[str, Any]]]
-    version_id: Mapped[int]
-    __mapper_args__: Dict[str, Any]
-
-    def __init__(self, data: Optional[Dict[str, Any]] = ..., **kwargs: Any) -> None: ...
-    @property
-    def is_deleted(self) -> Any: ...
+    def __init__(self, data: dict[str, Any] | None = None, **kwargs: Any) -> None: ...
+    @hybrid_property
+    def is_deleted(self) -> bool | BinaryExpression: ...
     @is_deleted.setter
     def is_deleted(self, value: bool) -> None: ...
     @property
-    def data(self) -> Dict[str, Any]: ...
+    def data(self) -> dict[str, Any] | None: ...
     @data.setter
-    def data(self, value: Dict[str, Any]) -> None: ...
+    def data(self, value: dict[str, Any]) -> None: ...
     @classmethod
-    def encode(cls, value: Dict[str, Any]) -> Dict[str, Any]: ...
+    def encode(cls, value: _JSON | None) -> _JSON | None: ...
     @classmethod
-    def decode(cls, json: Any) -> Any: ...
+    def decode(cls, json: _JSON | None) -> _JSON | None: ...
 
-class RecordMetadata(RecordMetadataBase):
+class RecordMetadata(db.Model, RecordMetadataBase):
     __tablename__: str
-    __versioned__: Dict[str, Any]
+    __versioned__: dict[str, Incomplete]
+
+__all__ = ("RecordMetadata", "RecordMetadataBase")

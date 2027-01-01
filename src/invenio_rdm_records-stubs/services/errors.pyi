@@ -1,81 +1,105 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f27406ad1efcd969
 from typing import Any
+from uuid import UUID
 
+from flask_babel.speaklater import LazyString
 from flask_principal import PermissionDenied
+from invenio_rdm_records.records.api import RDMRecord
+from invenio_rdm_records.records.systemfields.deletion_status import RecordDeletionStatusEnum
+from invenio_records_resources.services.records.results import RecordItem
 
 class RDMRecordsException(Exception): ...
 
 class GrantExistsError(RDMRecordsException):
-    description: str
+    description: LazyString
 
 class RecordDeletedException(RDMRecordsException):
-    record: Any
-    result_item: Any | None
-    def __init__(self, record, result_item: Any | None = None) -> None: ...
+    record: RDMRecord
+    result_item: RecordItem
+
+    def __init__(self, record: RDMRecord, result_item: RecordItem | None = None) -> None: ...
 
 class DeletionStatusException(RDMRecordsException):
-    expected_status: Any
-    record: Any
-    def __init__(self, record, expected_status) -> None: ...
+    expected_status: RDMRecord | RecordDeletionStatusEnum
+    record: RDMRecord | RecordDeletionStatusEnum
+
+    def __init__(
+        self, record: RDMRecord | RecordDeletionStatusEnum, expected_status: RDMRecord | RecordDeletionStatusEnum
+    ) -> None: ...
 
 class EmbargoNotLiftedError(RDMRecordsException):
-    record_id: Any
-    def __init__(self, record_id) -> None: ...
+    record_id: str
+
+    def __init__(self, record_id: str) -> None: ...
     @property
-    def description(self) -> str: ...
+    def description(self) -> LazyString: ...
 
 class ReviewException(RDMRecordsException): ...
 
 class ReviewNotFoundError(ReviewException):
-    description: str
+    description: LazyString
 
 class ReviewStateError(ReviewException): ...
 class ReviewExistsError(ReviewException): ...
 class CommunitySubmissionException(Exception): ...
 
 class CommunityAlreadyExists(CommunitySubmissionException):
-    description: str
+    description: LazyString
 
 class CommunityInclusionException(Exception): ...
 
 class InvalidAccessRestrictions(CommunityInclusionException):
-    description: str
+    description: LazyString
 
 class OpenRequestAlreadyExists(CommunitySubmissionException):
-    request_id: Any
-    def __init__(self, request_id) -> None: ...
+    request_id: str
+
+    def __init__(self, request_id: str) -> None: ...
     @property
-    def description(self) -> str: ...
+    def description(self) -> LazyString: ...
 
 class ValidationErrorWithMessageAsList(Exception):
-    messages: list[dict[str, list[str]]]
-    def __init__(self, message: list[dict[str, list[str]]]) -> None: ...
+    messages: list[dict[str, Any]]
+
+    def __init__(self, message: list[dict[str, Any]]) -> None: ...
 
 class RecordCommunityMissing(Exception):
-    record_id: Any
-    community_id: Any
-    def __init__(self, record_id, community_id) -> None: ...
+    record_id: UUID
+    community_id: str
+
+    def __init__(self, record_id: UUID, community_id: str) -> None: ...
     @property
-    def description(self) -> str: ...
+    def description(self) -> LazyString: ...
 
 class InvalidCommunityVisibility(Exception):
-    reason: Any
-    def __init__(self, reason) -> None: ...
+    reason: LazyString
+
+    def __init__(self, reason: LazyString) -> None: ...
     @property
-    def description(self) -> str: ...
+    def description(self) -> LazyString: ...
 
 class AccessRequestException(RDMRecordsException): ...
 
 class AccessRequestExistsError(AccessRequestException):
-    request_id: Any
-    def __init__(self, request_id) -> None: ...
+    request_id: str
+
+    def __init__(self, request_id: str) -> None: ...
     @property
-    def description(self) -> str: ...
+    def description(self) -> LazyString: ...
 
 class RecordSubmissionClosedCommunityError(PermissionDenied):
-    description: str
+    description: LazyString
 
 class CommunityRequiredError(Exception):
-    description: str
+    description: LazyString
 
 class CannotRemoveCommunityError(Exception):
-    description: str
+    description: LazyString
+
+class IdentifierShapeException(ValueError):
+    identifier: str
+    expected_shape: str
+
+    def __init__(self, identifier: str, expected_shape: str) -> None: ...
+    @property
+    def description(self) -> LazyString: ...

@@ -1,87 +1,99 @@
-from typing import Any, Iterable, Iterator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 169c85a70271f154
+from collections.abc import Generator, Iterator
+from typing import Any
 
+from _typeshed import Incomplete
 from flask_principal import Identity
-from invenio_records_resources.services.base.results import (
-    ServiceItemResult,
-    ServiceListResult,
-)
+from invenio_rdm_records.records.systemfields.access.grants import Grant, Grants
+from invenio_rdm_records.secret_links.models import SecretLink
+from invenio_rdm_records.services.access.service import RecordAccessService
+from invenio_rdm_records.services.results import GrantSubjectExpandableField
+from invenio_records_resources.services.base.results import ServiceItemResult, ServiceListResult
+from invenio_records_resources.services.records.results import FieldsResolver
+from marshmallow.schema import Schema
+
+type _JSON = dict[str, Any]
+
+def _current_host() -> str | None: ...
 
 class SecretLinkItem(ServiceItemResult):
-    _errors: list[dict[str, Any]] | None
+    _errors: Incomplete | None
     _identity: Identity
-    _links_config: Any
-    _link: Any
-    _service: Any
+    _links_config: dict[str, type[Schema]] | None
+    _link: SecretLink
+    _service: RecordAccessService
     _data: dict[str, Any] | None
+
     def __init__(
         self,
-        service: Any,
+        service: RecordAccessService,
         identity: Identity,
-        link: Any,
-        errors: list[dict[str, Any]] | None = None,
-        links_config: Any | None = None,
+        link: SecretLink,
+        errors: Incomplete | None = None,
+        links_config: dict[str, type[Schema]] | None = None,
     ) -> None: ...
     @property
     def id(self) -> str: ...
     @property
-    def data(self) -> dict[str, Any]: ...
-    def to_dict(self) -> dict[str, Any]: ...
+    def data(self) -> _JSON: ...
+    def to_dict(self) -> _JSON: ...
 
 class SecretLinkList(ServiceListResult):
-    _service: Any
+    _service: RecordAccessService
     _identity: Identity
-    _results: Iterable[dict[str, Any]]
-    _links_config: Any
+    _links_config: dict[str, type[Schema]] | None
+
     def __init__(
         self,
-        service: Any,
+        service: RecordAccessService,
         identity: Identity,
-        results: Iterable[dict[str, Any]],
-        links_config: Any | None = None,
+        results: list[SecretLink],
+        links_config: dict[str, type[Schema]] | None = None,
     ) -> None: ...
     def __len__(self) -> int: ...
-    def __iter__(self) -> Iterator[dict[str, Any]]: ...
+    def __iter__(self) -> Iterator[dict[str, str]]: ...
     @property
-    def results(self) -> Iterator[dict[str, Any]]: ...
-    def to_dict(self) -> dict[str, Any]: ...
+    def results(self) -> Generator[dict[str, str], None, None]: ...
+    def to_dict(self) -> _JSON: ...
 
 class GrantItem(ServiceItemResult):
     _errors: list[dict[str, Any]] | None
     _identity: Identity
-    _grant: Any
-    _service: Any
+    _grant: Grant
+    _service: RecordAccessService
     _expand: bool
-    _fields_resolver: Any
+    _fields_resolver: FieldsResolver
     _data: dict[str, Any] | None
+
     def __init__(
         self,
-        service: Any,
+        service: RecordAccessService,
         identity: Identity,
-        grant: Any,
+        grant: Grant,
         errors: list[dict[str, Any]] | None = None,
-        expandable_fields: Any | None = None,
+        expandable_fields: list[GrantSubjectExpandableField] | None = None,
         expand: bool = False,
     ) -> None: ...
     @property
-    def data(self) -> dict[str, Any]: ...
-    def to_dict(self) -> dict[str, Any]: ...
+    def data(self) -> _JSON: ...
+    def to_dict(self) -> _JSON: ...
 
 class GrantList(ServiceListResult):
-    _service: Any
+    _service: RecordAccessService
     _identity: Identity
-    _results: Iterable[dict[str, Any]]
-    _fields_resolver: Any
+    _fields_resolver: FieldsResolver
     _expand: bool
+
     def __init__(
         self,
-        service: Any,
+        service: RecordAccessService,
         identity: Identity,
-        results: Iterable[dict[str, Any]],
-        expandable_fields: Any | None = None,
+        results: Grants | list[Grant],
+        expandable_fields: list[GrantSubjectExpandableField] | None = None,
         expand: bool = False,
     ) -> None: ...
     def __len__(self) -> int: ...
     def __iter__(self) -> Iterator[dict[str, Any]]: ...
     @property
-    def results(self) -> Iterator[dict[str, Any]]: ...
-    def to_dict(self) -> dict[str, Any]: ...
+    def results(self) -> Generator[dict[str, Any], None, None]: ...
+    def to_dict(self) -> _JSON: ...

@@ -1,14 +1,17 @@
-from typing import Any, Dict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2b1571dc357d669f
+from typing import Any
 
-from invenio_records_resources.services.records.schema import BaseRecordSchema
-from invenio_vocabularies.contrib.affiliations.schema import (
-    AffiliationRelationSchema as BaseAffiliationRelationSchema,
-)
-from invenio_vocabularies.services.schema import (
-    VocabularyRelationSchema as VocabularySchema,
-)
-from marshmallow import EXCLUDE, Schema, fields, post_dump, post_load, pre_load
+from invenio_records_resources.services.records.schema import BaseGhostSchema, BaseRecordSchema
+from invenio_vocabularies.contrib.affiliations.schema import AffiliationRelationSchema as BaseAffiliationRelationSchema
+from invenio_vocabularies.services.schema import VocabularyRelationSchema as VocabularySchema
+from marshmallow import Schema, post_load, pre_load
+from marshmallow.fields import Boolean, Constant, DateTime, Dict, Integer, List, Nested, String
 from marshmallow.validate import Length
+from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
+from marshmallow_utils.fields.nestedattr import NestedAttribute as _NestedAttribute
+from marshmallow_utils.fields.sanitizedhtml import SanitizedHTML as _SanitizedHTML
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields.url import URL as _URL
 from marshmallow_utils.permissions import FieldPermissionsMixin
 
 def _not_blank(**kwargs: Any) -> Length: ...
@@ -16,105 +19,100 @@ def no_longer_than(max: int, **kwargs: Any) -> Length: ...
 def is_not_uuid(value: str) -> None: ...
 
 class CommunityAccessSchema(Schema):
-    visibility: fields.Str
-    members_visibility: fields.Str
-    member_policy: fields.Str
-    record_policy: fields.Str
-    record_submission_policy: fields.Str
-    review_policy: fields.Str
+    visibility: String
+    members_visibility: String
+    member_policy: String
+    record_policy: String
+    record_submission_policy: String
+    review_policy: String
 
 class AffiliationRelationSchema(BaseAffiliationRelationSchema):
     class Meta:
-        unknown = EXCLUDE
+        unknown: str
 
 class CommunityMetadataSchema(Schema):
-    title: fields.Str
-    description: fields.Str
-    curation_policy: fields.Str
-    page: fields.Str
-    type: fields.Nested
-    website: fields.Url
-    funding: fields.List
-    organizations: fields.List
+    title: _SanitizedUnicode
+    description: _SanitizedUnicode
+    curation_policy: _SanitizedHTML
+    page: _SanitizedHTML
+    type: Nested
+    website: _URL
+    funding: List
+    organizations: List
 
 class AgentSchema(Schema):
-    user: fields.Str
+    user: String
 
 class RemovalReasonSchema(VocabularySchema):
-    id: fields.Str
+    id: String
 
 class TombstoneSchema(Schema):
-    removal_reason: fields.Nested
-    note: fields.Str
-    removed_by: fields.Nested
-    removal_date: fields.Str
-    citation_text: fields.Str
-    is_visible: fields.Bool
+    removal_reason: Nested
+    note: _SanitizedUnicode
+    removed_by: Nested
+    removal_date: _ISODateString
+    citation_text: _SanitizedUnicode
+    is_visible: Boolean
 
 class DeletionStatusSchema(Schema):
-    is_deleted: fields.Bool
-    status: fields.Str
+    is_deleted: Boolean
+    status: String
 
 class CommunityThemeStyleSchema(Schema):
-    font: fields.Dict
-    primaryColor: fields.Str
-    secondaryColor: fields.Str
-    tertiaryColor: fields.Str
-    primaryTextColor: fields.Str
-    secondaryTextColor: fields.Str
-    tertiaryTextColor: fields.Str
-    mainHeaderBackgroundColor: fields.Str
+    font: Dict
+    primaryColor: String
+    secondaryColor: String
+    tertiaryColor: String
+    primaryTextColor: String
+    secondaryTextColor: String
+    tertiaryTextColor: String
+    mainHeaderBackgroundColor: String
 
 class CommunityThemeSchema(Schema):
-    style: fields.Nested
-    brand: fields.Str
-    enabled: fields.Bool
+    style: Nested
+    brand: String
+    enabled: Boolean
 
 class ChildrenSchema(Schema):
-    allow: fields.Bool
+    allow: Boolean
 
 class BaseCommunitySchema(BaseRecordSchema, FieldPermissionsMixin):
     class Meta:
-        unknown = EXCLUDE
+        unknown: str
 
-    field_dump_permissions: Dict[str, str]
-    id: fields.Str
-    slug: fields.Str
-    metadata: fields.Nested
-    access: fields.Nested
-    custom_fields: fields.Nested
-    is_verified: fields.Bool
-    theme: fields.Nested
-    tombstone: fields.Nested
-    deletion_status: fields.Nested
-    children: fields.Nested
-    @post_dump
-    def post_dump(
-        self, data: Dict[str, Any], many: bool, **kwargs: Any
-    ) -> Dict[str, Any]: ...
+    field_dump_permissions: dict[str, str]
+    id: String
+    slug: _SanitizedUnicode
+    metadata: _NestedAttribute
+    access: _NestedAttribute
+    custom_fields: _NestedAttribute
+    is_verified: Boolean
+    theme: Nested
+    tombstone: Nested
+    deletion_status: Nested
+    children: _NestedAttribute
+
+    def post_dump(self, data: dict[str, Any], many: bool, **kwargs: Any) -> dict[str, Any]: ...
 
 class CommunityParentSchema(BaseCommunitySchema): ...
 
 class CommunitySchema(BaseCommunitySchema):
-    parent: fields.Nested
-    @post_dump
-    def post_dump(
-        self, data: Dict[str, Any], many: bool, **kwargs: Any
-    ) -> Dict[str, Any]: ...
+    parent: _NestedAttribute
+
+    def post_dump(self, data: dict[str, Any], many: bool, **kwargs: Any) -> dict[str, Any]: ...
+    @post_load(pass_original=True)
     def filter_parent_id(
-        self, in_data: Dict[str, Any], original_data: Dict[str, Any], **kwargs: Any
-    ) -> Dict[str, Any]: ...
+        self, in_data: dict[str, Any], original_data: dict[str, Any], **kwargs: Any
+    ) -> dict[str, Any]: ...
     @pre_load
-    def initialize_custom_fields(
-        self, data: Dict[str, Any], **kwargs: Any
-    ) -> Dict[str, Any]: ...
+    def initialize_custom_fields(self, data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...
     @post_load
-    def lowercase(self, in_data: Dict[str, Any], **kwargs: Any) -> Dict[str, Any]: ...
+    def lowercase(self, in_data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...
 
 class CommunityFeaturedSchema(Schema):
-    id: fields.Int
-    start_date: fields.DateTime
+    id: Integer
+    start_date: DateTime
 
-class CommunityGhostSchema(Schema):
-    id: fields.Str
-    metadata: fields.Constant
+class CommunityGhostSchema(BaseGhostSchema):
+    id: _SanitizedUnicode
+    metadata: Constant

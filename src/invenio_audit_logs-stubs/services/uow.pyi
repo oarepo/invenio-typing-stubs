@@ -1,21 +1,18 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ac7373d5f9df9507
 from typing import Any
 
 from flask_principal import Identity
-from invenio_access.permissions import system_identity
-from invenio_audit_logs.proxies import (
-    current_audit_logs_service as current_audit_logs_service,
-)
-from invenio_db.uow import Operation, UnitOfWork
-from invenio_records_resources.services.uow import RecordCommitOp
+from invenio_audit_logs.services.results import AuditLogItem
+from invenio_db.uow import UnitOfWork
+from invenio_records_resources.services.uow import Operation, RecordCommitOp
 
 class AuditLogOp(Operation):
-    data: dict[str, Any]
+    data: dict[str, Any] | None
     identity: Identity
-    result: Any
-    def __init__(
-        self, data: dict[str, Any], identity: Identity = system_identity
-    ) -> None: ...
+    result: AuditLogItem | None
+
+    def __init__(self, data: dict[str, Any] | None, identity: Identity = ...) -> None: ...
     def on_register(self, uow: UnitOfWork) -> None: ...
 
 class AuditRecordCommitOp(RecordCommitOp):
-    def on_commit(self, uow: UnitOfWork) -> Any: ...
+    def on_commit(self, uow: UnitOfWork) -> dict[str, Any]: ...

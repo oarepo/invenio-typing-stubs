@@ -1,16 +1,5 @@
-# -*- coding: utf-8 -*-
-#
-# Copyright (C) 2020 CERN.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
-
-"""Files request body parser."""
-
-from typing import IO
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d0d81e7d2b0478f7
+from werkzeug.wsgi import LimitedStream
 
 class RequestStreamParser:
-    """Parse the request body."""
-
-    def parse(self) -> dict[str, int | IO[bytes] | None]: ...
+    def parse(self) -> dict[str, int | LimitedStream]: ...

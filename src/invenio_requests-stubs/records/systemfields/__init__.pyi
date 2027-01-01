@@ -1,31 +1,21 @@
-from invenio_requests.records.systemfields.entity_reference import (
-    EntityReferenceField as EntityReferenceField,
-)
-from invenio_requests.records.systemfields.event_type import (
-    EventTypeField as EventTypeField,
-)
-from invenio_requests.records.systemfields.expired_state import (
-    ExpiredStateCalculatedField as ExpiredStateCalculatedField,
-)
-from invenio_requests.records.systemfields.identity import (
-    IdentityField as IdentityField,
-)
-from invenio_requests.records.systemfields.request_state import (
-    RequestStateCalculatedField as RequestStateCalculatedField,
-)
-from invenio_requests.records.systemfields.request_type import (
-    RequestTypeField as RequestTypeField,
-)
-from invenio_requests.records.systemfields.status import (
-    RequestStatusField as RequestStatusField,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ac97da11ec568c37
+from .computed import LastActivity, LastReply
+from .entity_reference import EntityReferenceField
+from .event_type import EventTypeField
+from .expired_state import ExpiredStateCalculatedField
+from .identity import IdentityField
+from .request_state import RequestStateCalculatedField
+from .request_type import RequestTypeField
+from .status import RequestStatusField
 
-__all__ = [
+__all__ = (
     "EntityReferenceField",
     "EventTypeField",
     "ExpiredStateCalculatedField",
     "IdentityField",
+    "LastReply",
+    "LastActivity",
     "RequestStateCalculatedField",
     "RequestStatusField",
     "RequestTypeField",
-]
+)

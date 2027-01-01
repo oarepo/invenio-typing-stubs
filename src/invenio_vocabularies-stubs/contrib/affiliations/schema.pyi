@@ -1,32 +1,27 @@
-from invenio_vocabularies.contrib.affiliations.config import (
-    affiliation_schemes as affiliation_schemes,
-)
-from invenio_vocabularies.services.schema import (
-    BaseVocabularySchema as BaseVocabularySchema,
-)
-from invenio_vocabularies.services.schema import (
-    ContribVocabularyRelationSchema as ContribVocabularyRelationSchema,
-)
-from invenio_vocabularies.services.schema import (
-    ModePIDFieldVocabularyMixin as ModePIDFieldVocabularyMixin,
-)
-from marshmallow import fields
-from marshmallow_utils.fields import IdentifierSet, SanitizedUnicode
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a2dca048aed9aa3c
+from marshmallow.fields import List
+from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields.url import URL as _URL
+
+from ...services.schema import BaseVocabularySchema, ContribVocabularyRelationSchema, ModePIDFieldVocabularyMixin
 
 class AffiliationSchema(BaseVocabularySchema, ModePIDFieldVocabularyMixin):
-    acronym: SanitizedUnicode
-    identifiers: IdentifierSet
-    name: SanitizedUnicode
-    country: SanitizedUnicode
-    country_name: SanitizedUnicode
-    location_name: SanitizedUnicode
-    id: SanitizedUnicode
-    aliases: fields.List
-    status: SanitizedUnicode
-    types: fields.List
+    acronym: _SanitizedUnicode
+    identifiers: _IdentifierSet
+    name: _SanitizedUnicode
+    country: _SanitizedUnicode
+    country_name: _SanitizedUnicode
+    location_name: _SanitizedUnicode
+    website: _URL
+    domains: List
+    id: _SanitizedUnicode
+    aliases: List
+    status: _SanitizedUnicode
+    types: List
 
 class AffiliationRelationSchema(ContribVocabularyRelationSchema):
-    ftf_name: str | None
-    parent_field_name: str | None
-    name: SanitizedUnicode
-    identifiers: IdentifierSet
+    ftf_name: str
+    parent_field_name: str
+    name: _SanitizedUnicode
+    identifiers: _IdentifierSet

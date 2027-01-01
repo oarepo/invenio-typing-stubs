@@ -1,17 +1,18 @@
-from typing import Any, Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f60f88bbe06172aa
+from functools import partial
 
-from flask_resources import BaseListSchema as BaseListSchema
 from flask_resources import BaseObjectSchema
-from marshmallow import fields
+from marshmallow.fields import Dict, List, String
+from marshmallow_utils.fields.babel import BabelGettextDictField as _BabelGettextDictField
 
 def current_default_locale() -> str: ...
 
-L10NString: Callable[..., Any]
+L10NString: partial[_BabelGettextDictField]
 
 class VocabularyL10NItemSchema(BaseObjectSchema):
-    id: fields.String
-    title: Any
-    description: Any
-    props: fields.Dict
-    icon: fields.String
-    tags: fields.List
+    id: String
+    title: _BabelGettextDictField
+    description: _BabelGettextDictField
+    props: Dict
+    icon: String
+    tags: List

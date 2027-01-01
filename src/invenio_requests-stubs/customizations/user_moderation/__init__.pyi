@@ -1,11 +1,4 @@
-from invenio_requests.customizations.user_moderation.user_moderation import (
-    AcceptUserAction as AcceptUserAction,
-)
-from invenio_requests.customizations.user_moderation.user_moderation import (
-    DeclineUserAction as DeclineUserAction,
-)
-from invenio_requests.customizations.user_moderation.user_moderation import (
-    UserModerationRequest as UserModerationRequest,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 97965593d09221f0
+from .user_moderation import AcceptUserAction, DeclineUserAction, UserModerationRequest
 
-__all__ = ["UserModerationRequest", "AcceptUserAction", "DeclineUserAction"]
+__all__ = ("UserModerationRequest", "AcceptUserAction", "DeclineUserAction")

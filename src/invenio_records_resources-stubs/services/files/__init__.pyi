@@ -1,22 +1,7 @@
-# -*- coding: utf-8 -*-
-#
-# Copyright (C) 2020 CERN.
-# Copyright (C) 2020 Northwestern University.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7e81a5f20ca40892
+from .components import FileServiceComponent
+from .config import FileServiceConfig
+from .links import FileEndpointLink, FileLink
+from .service import FileService
 
-"""Files Service API."""
-
-from invenio_records_resources.services.files.components import FileServiceComponent
-from invenio_records_resources.services.files.config import FileServiceConfig
-from invenio_records_resources.services.files.links import FileLink
-from invenio_records_resources.services.files.service import FileService
-
-__all__ = (
-    "FileLink",
-    "FileService",
-    "FileServiceComponent",
-    "FileServiceConfig",
-)
+__all__ = ("FileEndpointLink", "FileLink", "FileService", "FileServiceComponent", "FileServiceConfig")

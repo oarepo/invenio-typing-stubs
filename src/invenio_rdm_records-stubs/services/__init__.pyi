@@ -1,38 +1,19 @@
-from invenio_rdm_records.services.access import (
-    RecordAccessService as RecordAccessService,
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 70a59af21d556560
+from .access import RecordAccessService
+from .community_records import CommunityRecordsService
+from .config import (
+    RDMCommunityRecordsConfig,
+    RDMFileDraftServiceConfig,
+    RDMFileRecordServiceConfig,
+    RDMRecordCommunitiesConfig,
+    RDMRecordMediaFilesServiceConfig,
+    RDMRecordRequestsConfig,
+    RDMRecordServiceConfig,
 )
-from invenio_rdm_records.services.community_records import (
-    CommunityRecordsService as CommunityRecordsService,
-)
-from invenio_rdm_records.services.config import (
-    RDMCommunityRecordsConfig as RDMCommunityRecordsConfig,
-)
-from invenio_rdm_records.services.config import (
-    RDMFileDraftServiceConfig as RDMFileDraftServiceConfig,
-)
-from invenio_rdm_records.services.config import (
-    RDMFileRecordServiceConfig as RDMFileRecordServiceConfig,
-)
-from invenio_rdm_records.services.config import (
-    RDMRecordCommunitiesConfig as RDMRecordCommunitiesConfig,
-)
-from invenio_rdm_records.services.config import (
-    RDMRecordMediaFilesServiceConfig as RDMRecordMediaFilesServiceConfig,
-)
-from invenio_rdm_records.services.config import (
-    RDMRecordRequestsConfig as RDMRecordRequestsConfig,
-)
-from invenio_rdm_records.services.config import (
-    RDMRecordServiceConfig as RDMRecordServiceConfig,
-)
-from invenio_rdm_records.services.iiif import IIIFService as IIIFService
-from invenio_rdm_records.services.permissions import (
-    RDMRecordPermissionPolicy as RDMRecordPermissionPolicy,
-)
-from invenio_rdm_records.services.requests import (
-    RecordRequestsService as RecordRequestsService,
-)
-from invenio_rdm_records.services.services import RDMRecordService as RDMRecordService
+from .iiif import IIIFService
+from .permissions import RDMRecordPermissionPolicy
+from .requests import RecordRequestsService
+from .services import RDMRecordService
 
 __all__ = (
     "IIIFService",

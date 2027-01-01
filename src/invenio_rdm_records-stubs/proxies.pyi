@@ -1,14 +1,17 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d0c6071fcf32269a
+from invenio_collections.services.service import CollectionsService
+from invenio_rdm_records.ext import InvenioRDMRecords
+from invenio_rdm_records.oaiserver.services.services import OAIPMHServerService
+from invenio_rdm_records.services.communities.service import RecordCommunitiesService
+from invenio_rdm_records.services.community_records.service import CommunityRecordsService
+from invenio_rdm_records.services.services import RDMRecordService
+from invenio_rdm_records.services.storage.service import StorageService
 
-from .ext import InvenioRDMRecords
-from .oaiserver.services.services import OAIPMHServerService
-from .services import RDMRecordService
-from .services.communities.service import RecordCommunitiesService
-from .services.community_records.service import CommunityRecordsService
-
-current_rdm_records: InvenioRDMRecords  # intentionally not using a LocalProxy[InvenioRDMRecords] here as mypy does not understand it
-current_rdm_records_service: RDMRecordService  # intentionally not using a LocalProxy[RDMRecordService] here as mypy does not understand it
-current_rdm_records_media_files_service: RDMRecordService  # intentionally not using a LocalProxy[RDMRecordService] here as mypy does not understand it
-current_oaipmh_server_service: OAIPMHServerService  # intentionally not using a LocalProxy[OAIPMHServerService] here as mypy does not understand it
-current_record_communities_service: RecordCommunitiesService  # intentionally not using a LocalProxy[RecordCommunitiesService] here as mypy does not understand it
-current_community_records_service: CommunityRecordsService  # intentionally not using a LocalProxy[CommunityRecordsService] here as mypy does not understand it
+current_rdm_records: InvenioRDMRecords
+current_rdm_records_service: RDMRecordService
+current_rdm_records_media_files_service: RDMRecordService
+current_oaipmh_server_service: OAIPMHServerService
+current_record_communities_service: RecordCommunitiesService
+current_community_records_service: CommunityRecordsService
+current_community_collections_service: CollectionsService
+current_rdm_records_storage_service: StorageService

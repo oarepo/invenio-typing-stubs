@@ -1,18 +1,18 @@
-from typing import Any
-
-from invenio_vocabularies.resources import L10NString as L10NString
-from marshmallow import Schema, fields
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 574c02c8115f228e
+from marshmallow import Schema
+from marshmallow.fields import Dict, List, String
+from marshmallow_utils.fields.babel import BabelGettextDictField
 
 class IdentifierSchema(Schema):
-    identifier: fields.String
-    scheme: fields.String
+    identifier: String
+    scheme: String
 
 class FunderL10NItemSchema(Schema):
-    id: fields.String
-    title: Any
-    description: Any
-    props: fields.Dict
-    name: fields.String
-    country: fields.String
-    country_name: fields.String
-    identifiers: fields.List
+    id: String
+    title: BabelGettextDictField
+    description: BabelGettextDictField
+    props: Dict
+    name: String
+    country: String
+    country_name: String
+    identifiers: List

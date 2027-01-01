@@ -12,3 +12,6 @@ wheels/
 .mypy_cache
 uv.lock
 .DS_Store
+
+# generator
+.temp

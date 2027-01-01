@@ -1,10 +1,5 @@
-from invenio_vocabularies.contrib.names.resources import NamesResource as NamesResource
-from invenio_vocabularies.contrib.names.resources import (
-    NamesResourceConfig as NamesResourceConfig,
-)
-from invenio_vocabularies.contrib.names.services import NamesService as NamesService
-from invenio_vocabularies.contrib.names.services import (
-    NamesServiceConfig as NamesServiceConfig,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 454bd11a7ef9f7b4
+from .resources import NamesResource, NamesResourceConfig
+from .services import NamesService, NamesServiceConfig
 
-__all__ = ["NamesResource", "NamesResourceConfig", "NamesService", "NamesServiceConfig"]
+__all__ = ("NamesResource", "NamesResourceConfig", "NamesService", "NamesServiceConfig")

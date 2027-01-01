@@ -1,22 +1,30 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1d3275b5200aba53
+from invenio_vocabularies.services.schema import VocabularyRelationSchema
 from marshmallow import Schema
-from marshmallow import fields as fields
+from marshmallow.fields import Boolean, Nested, String
+from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 
-class AgentSchema(Schema):
-    user: fields.Dict
+from .parent.access import Agent as BaseAgentSchema
 
-class RemovalReasonSchema(Schema):
-    id: fields.Str
+class AgentSchema(BaseAgentSchema):
+    user: String
+
+class RemovalReasonSchema(VocabularyRelationSchema):
+    id: String
+
+class DeletionPolicySchema(VocabularyRelationSchema):
+    id: String
 
 class TombstoneSchema(Schema):
-    removal_reason: fields.Nested
-    note: fields.Str
-    removed_by: fields.Nested
-    removal_date: fields.DateTime
-    citation_text: fields.Str
-    is_visible: fields.Boolean
+    removal_reason: Nested
+    note: _SanitizedUnicode
+    removed_by: Nested
+    removal_date: _ISODateString
+    citation_text: _SanitizedUnicode
+    is_visible: Boolean
+    deletion_policy: Nested
 
 class DeletionStatusSchema(Schema):
-    is_deleted: fields.Boolean
-    status: fields.Str
+    is_deleted: Boolean
+    status: String

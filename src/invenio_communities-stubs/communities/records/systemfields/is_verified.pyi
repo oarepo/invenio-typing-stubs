@@ -1,17 +1,13 @@
-from typing import Any, Optional, Self, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6527d7567dbdd3c6
+from typing import Any, Self, overload
 
 from invenio_communities.communities.records.api import Community
-from invenio_records_resources.records.systemfields.calculated import (
-    CalculatedIndexedField,
-)
+from invenio_records_resources.records.systemfields.calculated import CalculatedIndexedField
 
 class IsVerifiedField(CalculatedIndexedField):
-    def __init__(self, key: Optional[str] = None, **kwargs: Any) -> None: ...
-    def calculate(self, record: Community) -> bool: ...  # type: ignore[override]
-    @overload  # type: ignore[override]
-    def __get__(self, instance: None, owner: type[Community]) -> Self: ...  # type: ignore # keep typing tighter
+    def __init__(self, key: str | None = None, **kwargs: Any) -> None: ...
+    def calculate(self, record: Community) -> bool: ...
     @overload
-    def __get__(  # type: ignore # keep typing tighter
-        self, instance: Community, owner: type[Community]
-    ) -> bool: ...
-    def __set__(self, instance: Community, value: bool) -> None: ...  # type: ignore[override]
+    def __get__(self, record: None, owner: type | None = None) -> Self: ...
+    @overload
+    def __get__(self, record: object, owner: type | None = None) -> bool: ...

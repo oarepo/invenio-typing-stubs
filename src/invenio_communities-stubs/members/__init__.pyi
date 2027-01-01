@@ -1,5 +1,6 @@
-from .records import Member as Member, MemberModel as MemberModel
-from .resources import MemberResource as MemberResource, MemberResourceConfig as MemberResourceConfig
-from .services import MemberService as MemberService, MemberServiceConfig as MemberServiceConfig
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2aca74a191134a5f
+from .records import Member, MemberModel
+from .resources import MemberResource, MemberResourceConfig
+from .services import MemberService, MemberServiceConfig
 
-__all__ = ['Member', 'MemberModel', 'MemberService', 'MemberServiceConfig', 'MemberResource', 'MemberResourceConfig']
+__all__ = ("Member", "MemberModel", "MemberService", "MemberServiceConfig", "MemberResource", "MemberResourceConfig")

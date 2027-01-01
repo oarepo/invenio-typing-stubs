@@ -1,15 +1,14 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ce872de735e1037a
 from collections.abc import Callable
 from typing import Any
 
-from flask_resources.serializers.base import BaseSerializer
+from _typeshed import Incomplete
+
+from .base import BaseSerializer
 
 class SimpleSerializer(BaseSerializer):
-    _encoder: Callable[[Any], str]
+    _encoder: Callable[..., Incomplete]
 
-    def __init__(self, encoder: Callable[[Any], str]) -> None: ...
-    def serialize_object(self, obj: Any, **kwargs: Any) -> str: ...
-    def serialize_object_list(self, obj_list: Any, **kwargs: Any) -> str: ...
-
-__all__ = ("SimpleSerializer",)
+    def __init__(self, encoder: Callable[..., Incomplete]) -> None: ...
+    def serialize_object(self, obj: dict[str, Any] | str, **kwargs: Incomplete) -> str: ...
+    def serialize_object_list(self, obj_list: dict[str, Any], **kwargs: Incomplete) -> str: ...

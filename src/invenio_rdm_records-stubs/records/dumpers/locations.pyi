@@ -1,7 +1,11 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d21f4d15cd338426
 from typing import Any
 
+from invenio_records.api import Record
 from invenio_records.dumpers import SearchDumperExt
 
+type _JSON = dict[str, Any]
+
 class LocationsDumper(SearchDumperExt):
-    def dump(self, record: Any, data: dict[str, Any]) -> None: ...
-    def load(self, data: dict[str, Any], record_cls: type) -> None: ...
+    def dump(self, record: Record, data: _JSON) -> dict[str, Any] | None: ...
+    def load(self, data: _JSON, record_cls: type[Record]) -> None: ...

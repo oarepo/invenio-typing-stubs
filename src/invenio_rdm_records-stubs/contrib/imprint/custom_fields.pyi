@@ -1,15 +1,15 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a04b8edde02232b7
 from typing import Any
 
 from invenio_records_resources.services.custom_fields import BaseCF
+from marshmallow.fields import Nested
 
 class ImprintCF(BaseCF):
     @property
-    def field(self): ...
+    def field(self) -> Nested: ...
     @property
-    def mapping(self) -> dict[str, Any]: ...
+    def mapping(self) -> dict[str, dict[str, dict[str, dict[str, dict[str, str]] | str]] | str]: ...
 
-IMPRINT_NAMESPACE: dict[str, str | None]
-
+IMPRINT_NAMESPACE: dict[str, None]
 IMPRINT_CUSTOM_FIELDS: list[ImprintCF]
-
 IMPRINT_CUSTOM_FIELDS_UI: dict[str, Any]

@@ -1,29 +1,7 @@
-# -*- coding: utf-8 -*-
-#
-# Copyright (C) 2020-2024 CERN.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
-
-"""High-level API for wokring with records, files, pids and search."""
-
-from invenio_records_resources.services.base import (
-    ConditionalLink,
-    EndpointLink,
-    ExternalLink,
-    Link,
-    LinksTemplate,
-    NestedLinks,
-    Service,
-    ServiceConfig,
-)
-from invenio_records_resources.services.files import (
-    FileLink,
-    FileService,
-    FileServiceConfig,
-)
-from invenio_records_resources.services.records import (
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d058d5b6035d5624
+from .base import ConditionalLink, EndpointLink, ExternalLink, Link, LinksTemplate, NestedLinks, Service, ServiceConfig
+from .files import FileEndpointLink, FileLink, FileService, FileServiceConfig
+from .records import (
     RecordEndpointLink,
     RecordIndexerMixin,
     RecordLink,
@@ -39,6 +17,7 @@ __all__ = (
     "ConditionalLink",
     "EndpointLink",
     "ExternalLink",
+    "FileEndpointLink",
     "FileLink",
     "FileService",
     "FileServiceConfig",

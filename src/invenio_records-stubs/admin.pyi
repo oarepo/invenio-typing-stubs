@@ -1,25 +1,28 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 009198902179a60c
+from typing import Any
 
-from typing import Any, Callable, Tuple
+from _typeshed import Incomplete
+from flask_admin.contrib.sqla import ModelView
+from flask_babel.speaklater import LazyString
 
-from flask_admin.contrib.sqla import ModelView  # type: ignore[reportMissingTypeStubs,import-not-found]
-from invenio_admin.filters import FilterConverter  # type: ignore[reportMissingTypeStubs,import-not-found]
-from invenio_records.models import RecordMetadata
+from .models import RecordMetadata
+
+type _JSON = dict[str, Any]
 
 class RecordMetadataModelView(ModelView):
-    filter_converter: FilterConverter
+    filter_converter: Incomplete
     can_create: bool
     can_edit: bool
     can_delete: bool
     can_view_details: bool
-    column_list: Tuple[str, ...]
-    column_details_list: Tuple[str, ...]
-    column_labels: dict[str, Any]
-    column_formatters: dict[str, Callable[..., Any]]
-    column_filters: Tuple[str, ...]
-    column_default_sort: Tuple[str, bool]
+    column_list: tuple[str, str, str, str]
+    column_details_list: tuple[str, str, str, str, str]
+    column_labels: _JSON
+    column_formatters: _JSON
+    column_filters: tuple[str, str]
+    column_default_sort: tuple[str, bool]
     page_size: int
 
     def delete_model(self, model: RecordMetadata) -> bool: ...
 
-record_adminview: dict[str, Any]
+record_adminview: dict[str, LazyString | type[RecordMetadataModelView | RecordMetadata]]

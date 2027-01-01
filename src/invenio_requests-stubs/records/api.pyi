@@ -1,77 +1,80 @@
-import builtins
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 48ed3cd1723fcc61
+from builtins import type as _type
+from collections.abc import Generator
 from enum import Enum
-from typing import Any, Callable, ClassVar
+from functools import partial
+from uuid import UUID
 
-from invenio_records.dumpers import Dumper
-from invenio_records.models import RecordMetadata
+from invenio_records.dumpers import SearchDumper
 from invenio_records.systemfields import ConstantField, DictField, ModelField
-from invenio_records_resources.records.api import Record
+from invenio_records_resources.records.api import FileRecord, Record
 from invenio_records_resources.records.systemfields import IndexField
 from invenio_records_resources.records.systemfields.entity_reference import (
-    MultiReferenceEntityField as MultiReferenceEntityField,
+    MultiReferenceEntityField,
+    ReferencedEntityField,
 )
-from invenio_records_resources.records.systemfields.entity_reference import (
-    ReferencedEntityField as ReferencedEntityField,
-)
-from invenio_requests.records.dumpers import (
-    CalculatedFieldDumperExt as CalculatedFieldDumperExt,
-)
-from invenio_requests.records.dumpers import (
-    GrantTokensDumperExt as GrantTokensDumperExt,
-)
-from invenio_requests.records.models import RequestEventModel as RequestEventModel
-from invenio_requests.records.models import RequestMetadata as RequestMetadata
-from invenio_requests.records.systemfields import EventTypeField as EventTypeField
-from invenio_requests.records.systemfields import (
-    ExpiredStateCalculatedField as ExpiredStateCalculatedField,
-)
-from invenio_requests.records.systemfields import IdentityField as IdentityField
-from invenio_requests.records.systemfields import (
-    RequestStateCalculatedField as RequestStateCalculatedField,
-)
-from invenio_requests.records.systemfields import (
-    RequestStatusField as RequestStatusField,
-)
-from invenio_requests.records.systemfields import RequestTypeField as RequestTypeField
-from invenio_requests.records.systemfields.entity_reference import (
-    check_allowed_creators as check_allowed_creators,
-)
-from invenio_requests.records.systemfields.entity_reference import (
-    check_allowed_receivers as check_allowed_receivers,
-)
-from invenio_requests.records.systemfields.entity_reference import (
-    check_allowed_reviewers as check_allowed_reviewers,
-)
-from invenio_requests.records.systemfields.entity_reference import (
-    check_allowed_topics as check_allowed_topics,
-)
+from invenio_requests.records.systemfields.files import RequestFilesField
 
-class Request(Record):
-    model_cls: ClassVar[builtins.type[RecordMetadata]]
-    dumper: ClassVar[Dumper]
-    number: ClassVar[IdentityField]
-    index: ClassVar[IndexField]
-    schema: ClassVar[ConstantField]
-    type: ClassVar[RequestTypeField]
-    topic: ClassVar[ReferencedEntityField]
-    created_by: ClassVar[ReferencedEntityField]
-    receiver: ClassVar[ReferencedEntityField]
-    reviewers: ClassVar[MultiReferenceEntityField]
-    status: ClassVar[RequestStatusField]
-    is_closed: ClassVar[RequestStateCalculatedField]
-    is_open: ClassVar[RequestStateCalculatedField]
-    expires_at: ClassVar[ModelField]
-    is_expired: ClassVar[ExpiredStateCalculatedField]
+from .models import RequestEventModel, RequestFileMetadata, RequestMetadata
+from .systemfields import (
+    EventTypeField,
+    ExpiredStateCalculatedField,
+    IdentityField,
+    LastActivity,
+    LastReply,
+    RequestStateCalculatedField,
+    RequestStatusField,
+    RequestTypeField,
+)
 
 class RequestEventFormat(Enum):
     HTML = "html"
 
 class RequestEvent(Record):
-    model_cls: ClassVar[builtins.type[RecordMetadata]]
-    schema: ClassVar[ConstantField]
-    request: ClassVar[ModelField]
-    request_id: ClassVar[DictField]
-    type: ClassVar[EventTypeField]
-    index: ClassVar[IndexField]
-    check_referenced: ClassVar[Callable[..., Any]]
-    created_by: ClassVar[ReferencedEntityField]
+    model_cls: _type[RequestEventModel]
+    dumper: SearchDumper
+    metadata: DictField | None
+    schema: ConstantField
+    request: ModelField
+    request_id: DictField
+    type: EventTypeField
+    index: IndexField
+    id: ModelField
+    check_referenced: partial[bool]
+    created_by: ReferencedEntityField
+    parent_id: DictField
+
+    def pre_commit(self) -> None: ...
+
+def get_files_quota(record: Request | None = None) -> dict[str, int]: ...
+
+class RequestFile(FileRecord):
+    model_cls: _type[RequestFileMetadata]
+
+    @classmethod
+    def list_by_file_ids(cls, record_id: str, file_ids: list[UUID]) -> Generator[RequestFile, None, None]: ...
+
+class Request(Record):
+    event_cls: _type[RequestEvent]
+    model_cls: _type[RequestMetadata]
+    dumper: SearchDumper
+    number: IdentityField
+    metadata: None
+    index: IndexField
+    schema: ConstantField
+    type: RequestTypeField
+    topic: ReferencedEntityField
+    created_by: ReferencedEntityField
+    receiver: ReferencedEntityField
+    reviewers: MultiReferenceEntityField
+    status: RequestStatusField
+    is_closed: RequestStateCalculatedField
+    is_open: RequestStateCalculatedField
+    expires_at: ModelField
+    is_expired: ExpiredStateCalculatedField
+    last_reply: LastReply
+    last_activity_at: LastActivity
+    is_locked: DictField
+    bucket_id: ModelField
+    bucket: ModelField
+    files: RequestFilesField

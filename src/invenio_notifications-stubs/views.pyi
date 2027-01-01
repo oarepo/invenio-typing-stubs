@@ -1,0 +1,6 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2a1e8bf367fbb289
+from flask.app import Flask
+from flask.blueprints import Blueprint as _Blueprint
+
+def create_blueprint(app: Flask) -> _Blueprint: ...
+def create_blueprint_settings(app: Flask) -> _Blueprint: ...

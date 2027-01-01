@@ -1,22 +1,25 @@
-from typing import Any, Dict, Mapping, Type
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7491c6e7324902bd
+from collections.abc import Callable, Mapping
+from functools import partial
+from re import Match
+from typing import Any
 
+from flask_babel.speaklater import LazyString
 from invenio_records_resources.services import SearchOptions
-from invenio_records_resources.services.records.components import ServiceComponent
-from invenio_records_resources.services.records.queryparser import QueryParser
-from invenio_vocabularies.contrib.names.components import (
-    InternalIDComponent as InternalIDComponent,
-)
-from invenio_vocabularies.services.components import PIDComponent as PIDComponent
+from invenio_records_resources.services.records.components import DataComponent, RelationsComponent
+from invenio_records_resources.services.records.queryparser.query import QueryParser
 
-names_schemes: Dict[
-    str, Dict[str, Any]
-]  # intentionally not using a LocalProxy[Dict[str, Dict[str, Any]]] here as mypy does not understand it
+from ...services.components import PIDComponent
+from .components import InternalIDComponent
+
+type _QueryParser = type[QueryParser] | partial[Any]
+
+names_schemes: dict[str, dict[str, Callable[[str], bool | Match[str] | None] | LazyString | str]]
 
 class NamesSearchOptions(SearchOptions):
-    # NOTE: expose immutable defaults so overrides replace rather than mutate.
-    suggest_parser_cls: type[QueryParser] | None
+    suggest_parser_cls: _QueryParser | None
     sort_default: str
     sort_default_no_query: str
     sort_options: Mapping[str, Mapping[str, Any]]
 
-service_components: tuple[Type[ServiceComponent], ...]
+service_components: list[type[DataComponent | RelationsComponent | InternalIDComponent | PIDComponent]]

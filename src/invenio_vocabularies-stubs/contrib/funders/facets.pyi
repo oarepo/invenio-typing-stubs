@@ -1,15 +1,12 @@
-from typing import List
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1175f80bb39e0f11
+from typing import Any
 
-from invenio_vocabularies.services.facets import VocabularyLabels as VocabularyLabels
-from invenio_vocabularies.services.facets import lazy_get_label as lazy_get_label
+from ...services.facets import VocabularyLabels
 
 class FundersLabels(VocabularyLabels):
-    fields: List[str]
+    fields: tuple[str, ...]
+
     def __init__(
-        self,
-        vocabulary: str,
-        cache: bool = True,
-        cache_ttl: int = 3600,
-        service_id: str | None = None,
+        self, vocabulary: str, cache: bool = True, cache_ttl: int = 3600, service_id: str | None = None
     ) -> None: ...
-    def _vocab_to_label(self, vocab) -> str: ...
+    def _vocab_to_label(self, vocab: dict[str, Any]) -> str: ...

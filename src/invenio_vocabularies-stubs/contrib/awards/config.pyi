@@ -1,26 +1,24 @@
-from typing import Any, Dict, Mapping, Type
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e35ead973633d33a
+from collections.abc import Callable, Mapping
+from functools import partial
+from typing import Any
 
+from flask_babel.speaklater import LazyString
 from invenio_records_resources.services import SearchOptions
-from invenio_records_resources.services.records.components import (
-    ServiceComponent as ServiceComponent,
-)
-from invenio_records_resources.services.records.facets import TermsFacet
-from invenio_records_resources.services.records.params import QueryParser
-from invenio_vocabularies.contrib.funders.facets import FundersLabels as FundersLabels
+from invenio_records_resources.services.records.components import DataComponent, RelationsComponent
+from invenio_records_resources.services.records.facets.facets import Facet
+from invenio_records_resources.services.records.queryparser.query import QueryParser
 
-award_schemes: Dict[
-    str, Dict[str, Any]
-]  # intentionally not using a LocalProxy[Dict[str, Dict[str, Any]]] here as mypy does not understand it
-awards_openaire_funders_mapping: Dict[
-    str, str
-]  # intentionally not using a LocalProxy[Dict[str, str]] here as mypy does not understand it
-awards_ec_ror_id: (
-    str  # intentionally not using a LocalProxy[str] here as mypy does not understand it
-)
+from ...services.components import ModelPIDComponent
+
+type _QueryParser = type[QueryParser] | partial[Any]
+
+award_schemes: dict[str, dict[str, Callable[[str], bool] | LazyString]]
+awards_openaire_funders_mapping: dict[str, str]
+awards_ec_ror_id: str
 
 class AwardsSearchOptions(SearchOptions):
-    # NOTE: immutable annotations prevent shared mutable defaults.
-    suggest_parser_cls: type[QueryParser] | None
-    facets: Mapping[str, TermsFacet]
+    suggest_parser_cls: _QueryParser | None
+    facets: Mapping[str, Facet]
 
-service_components: tuple[Type[ServiceComponent], ...]
+service_components: list[type[DataComponent | RelationsComponent | ModelPIDComponent]]

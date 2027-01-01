@@ -1,3 +1,4 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 531ca18fa9aba881
 from .access import ParentRecordAccessField, RecordAccessField
 from .deletion_status import RecordDeletionStatusField
 from .draft_status import DraftStatus

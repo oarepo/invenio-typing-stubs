@@ -1,19 +1,5 @@
-from invenio_communities.subcommunities.resources import (
-    SubCommunityResource as SubCommunityResource,
-)
-from invenio_communities.subcommunities.resources import (
-    SubCommunityResourceConfig as SubCommunityResourceConfig,
-)
-from invenio_communities.subcommunities.services import (
-    SubCommunityService as SubCommunityService,
-)
-from invenio_communities.subcommunities.services import (
-    SubCommunityServiceConfig as SubCommunityServiceConfig,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6331c6067fbfd1a4
+from .resources import SubCommunityResource, SubCommunityResourceConfig
+from .services import SubCommunityService, SubCommunityServiceConfig
 
-__all__ = (
-    "SubCommunityResource",
-    "SubCommunityResourceConfig",
-    "SubCommunityService",
-    "SubCommunityServiceConfig",
-)
+__all__ = ("SubCommunityResource", "SubCommunityResourceConfig", "SubCommunityService", "SubCommunityServiceConfig")

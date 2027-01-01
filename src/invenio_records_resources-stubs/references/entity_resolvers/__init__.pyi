@@ -1,24 +1,7 @@
-from invenio_records_resources.references.entity_resolvers.base import (
-    EntityProxy as EntityProxy,
-)
-from invenio_records_resources.references.entity_resolvers.base import (
-    EntityResolver as EntityResolver,
-)
-from invenio_records_resources.references.entity_resolvers.records import (
-    RecordPKProxy as RecordPKProxy,
-)
-from invenio_records_resources.references.entity_resolvers.records import (
-    RecordProxy as RecordProxy,
-)
-from invenio_records_resources.references.entity_resolvers.records import (
-    RecordResolver as RecordResolver,
-)
-from invenio_records_resources.references.entity_resolvers.results import (
-    ServiceResultProxy as ServiceResultProxy,
-)
-from invenio_records_resources.references.entity_resolvers.results import (
-    ServiceResultResolver as ServiceResultResolver,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 88eff2ba13f5f350
+from .base import EntityProxy, EntityResolver
+from .records import RecordPKProxy, RecordProxy, RecordResolver
+from .results import ServiceResultProxy, ServiceResultResolver
 
 __all__ = (
     "EntityProxy",

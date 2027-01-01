@@ -1,15 +1,15 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c4ea1e875b914d68
 from functools import partial
-from typing import Any, Callable
 
 from invenio_records_resources.records.systemfields.entity_reference import (
     MultiReferenceEntityField,
     ReferencedEntityField,
+    check_allowed_references as check_allowed_references,
 )
-from invenio_requests.resolvers.registry import ResolverRegistry as ResolverRegistry
 
 EntityReferenceField: partial[ReferencedEntityField]
-check_allowed_creators: partial[Callable[..., Any]]
-check_allowed_receivers: partial[Callable[..., Any]]
-check_allowed_topics: partial[Callable[..., Any]]
-check_allowed_reviewers: partial[Callable[..., Any]]
+check_allowed_creators: partial[bool]
+check_allowed_receivers: partial[bool]
+check_allowed_topics: partial[bool]
+check_allowed_reviewers: partial[bool]
 MultiEntityReferenceField: partial[MultiReferenceEntityField]

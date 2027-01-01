@@ -1,0 +1,19 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 63ad4fe33e42677d
+from typing import Any
+
+LOGGING_CONSOLE: bool
+LOGGING_CONSOLE_PYWARNINGS: bool | None
+LOGGING_CONSOLE_LEVEL: str | int | None
+LOGGING_FS_LOGFILE: str | None
+LOGGING_FS_PYWARNINGS: bool
+LOGGING_FS_BACKUPCOUNT: int
+LOGGING_FS_MAXBYTES: int
+LOGGING_FS_LEVEL: str | int | None
+LOGGING_SENTRY_LEVEL: str
+LOGGING_SENTRY_PYWARNINGS: bool
+LOGGING_SENTRY_CELERY: bool
+LOGGING_SENTRY_SQLALCHEMY: bool
+LOGGING_SENTRY_REDIS: bool
+LOGGING_SENTRY_CLASS: str | None
+LOGGING_SENTRY_INIT_KWARGS: dict[str, Any] | None
+SENTRY_DSN: str | None

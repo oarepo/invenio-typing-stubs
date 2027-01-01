@@ -1,15 +1,8 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6c2d99bf5a7046df
 from typing import Any
 
 from invenio_db.uow import UnitOfWork
 
-def on_block(
-    user_id: str | int, uow: UnitOfWork | None = ..., **kwargs: Any
-) -> None: ...
-def on_restore(
-    user_id: str | int, uow: UnitOfWork | None = ..., **kwargs: Any
-) -> None: ...
-def on_approve(
-    user_id: str | int, uow: UnitOfWork | None = ..., **kwargs: Any
-) -> None: ...
+def on_block(user_id: int, uow: UnitOfWork | None = None, **kwargs: Any) -> None: ...
+def on_restore(user_id: int, uow: UnitOfWork | None = None, **kwargs: Any) -> None: ...
+def on_approve(user_id: int, uow: UnitOfWork | None = None, **kwargs: Any) -> None: ...

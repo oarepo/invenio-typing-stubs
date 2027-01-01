@@ -1,18 +1,7 @@
-from invenio_records_permissions.ext import (
-    InvenioRecordsPermissions as InvenioRecordsPermissions,
-)
-from invenio_records_permissions.policies import (
-    BasePermissionPolicy as BasePermissionPolicy,
-)
-from invenio_records_permissions.policies import (
-    RecordPermissionPolicy as RecordPermissionPolicy,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 483d4ea080544754
+from .ext import InvenioRecordsPermissions
+from .policies import BasePermissionPolicy, RecordPermissionPolicy
 
 __version__: str
 
-__all__: tuple[str, ...] = (
-    "__version__",
-    "BasePermissionPolicy",
-    "InvenioRecordsPermissions",
-    "RecordPermissionPolicy",
-)
+__all__ = ("__version__", "BasePermissionPolicy", "InvenioRecordsPermissions", "RecordPermissionPolicy")

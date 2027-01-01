@@ -1,14 +1,13 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 185df1e494e103f3
+from typing import Any
 
-from typing import Mapping
+from flask_principal import Identity
+from invenio_search.api import RecordsSearchV2
 
-from _typeshed import Incomplete
-from invenio_records_resources.services.records.params.base import ParamInterpreter
+from ..queryparser import QueryParser as QueryParser, SuggestQueryParser as SuggestQueryParser
+from .base import ParamInterpreter
+
+type _JSON = dict[str, Any]
 
 class QueryStrParam(ParamInterpreter):
-    def apply(
-        self,
-        identity: Incomplete,
-        search: Incomplete,
-        params: Mapping[str, Incomplete],
-    ) -> Incomplete: ...
+    def apply(self, identity: Identity, search: RecordsSearchV2, params: _JSON) -> RecordsSearchV2: ...

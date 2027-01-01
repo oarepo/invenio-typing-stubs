@@ -1,79 +1,55 @@
-from typing import Optional, TypedDict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4a13e46dd21c4886
+from types import SimpleNamespace
+from typing import Any
 
-from flask_principal import Identity
+from invenio_administration.generators import Administration
 from invenio_communities.communities.records.api import Community
-from invenio_communities.generators import AllowedMemberTypes as AllowedMemberTypes
-from invenio_communities.generators import (
-    AuthenticatedUserButNotCommunityMember as AuthenticatedUserButNotCommunityMember,
-)
-from invenio_communities.generators import CommunityCurators as CommunityCurators
-from invenio_communities.generators import CommunityManagers as CommunityManagers
-from invenio_communities.generators import (
-    CommunityManagersForRole as CommunityManagersForRole,
-)
-from invenio_communities.generators import CommunityMembers as CommunityMembers
-from invenio_communities.generators import CommunityOwners as CommunityOwners
-from invenio_communities.generators import CommunitySelfMember as CommunitySelfMember
-from invenio_communities.generators import (
-    IfCommunityAllowsMembershipRequests as IfCommunityAllowsMembershipRequests,
-)
-from invenio_communities.generators import IfCommunityDeleted as IfCommunityDeleted
-from invenio_communities.generators import (
-    IfRecordSubmissionPolicyClosed as IfRecordSubmissionPolicyClosed,
-)
-from invenio_communities.generators import IfRestricted as IfRestricted
-from invenio_communities.generators import ReviewPolicy as ReviewPolicy
-from invenio_records_permissions.generators import Generator
+from invenio_records_permissions.generators import Generator, SameAs, SystemProcess
 from invenio_records_permissions.policies import BasePermissionPolicy
+from invenio_records_resources.services.base.links import _LinkKeys
+
+type _LinkContext = _LinkKeys | dict[str, Any]
+type _Permission = list[Generator] | SameAs
 
 class CommunityPermissionPolicy(BasePermissionPolicy):
-    """Permissions for Community CRUD operations."""
+    can_create: _Permission
+    can_read: _Permission
+    can_read_deleted: _Permission
+    can_update: _Permission
+    can_delete: _Permission
+    can_purge: _Permission
+    can_manage_collections: _Permission
+    can_rename: _Permission
+    can_manage_access: _Permission
+    can_create_restricted: _Permission
+    can_search: _Permission
+    can_search_user_communities: _Permission
+    can_search_requests: _Permission
+    can_submit_record: _Permission
+    can_include_directly: _Permission
+    can_members_add: _Permission
+    can_members_manage: _Permission
+    can_members_update: _Permission
+    can_members_bulk_update: _Permission
+    can_members_delete: _Permission
+    can_members_bulk_delete: _Permission
+    can_members_search: _Permission
+    can_members_search_public: _Permission
+    can_members_invite: _Permission
+    can_invite_owners: _Permission
+    can_search_invites: _Permission
+    can_request_membership: _Permission
+    can_search_membership_requests: _Permission
+    can_featured_search: _Permission
+    featured_managers: list[Administration | SystemProcess]
+    can_featured_list: _Permission
+    can_featured_create: _Permission
+    can_featured_update: _Permission
+    can_featured_delete: _Permission
+    can_moderate: _Permission
+    can_set_theme: _Permission
+    can_delete_theme: _Permission
+    can_manage_children: _Permission
+    can_manage_parent: _Permission
 
-    # NOTE: tuples keep the default generator sequences immutable here while
-    # still letting subclasses provide their own overrides.
-    can_create: tuple[Generator, ...]
-    can_read: tuple[Generator, ...]
-    can_read_deleted: tuple[Generator, ...]
-    can_update: tuple[Generator, ...]
-    can_delete: tuple[Generator, ...]
-    can_purge: tuple[Generator, ...]
-    can_manage_collections: tuple[Generator, ...]
-    can_manage_access: tuple[Generator, ...]
-    can_create_restricted: tuple[Generator, ...]
-    can_search: tuple[Generator, ...]
-    can_search_user_communities: tuple[Generator, ...]
-    can_search_invites: tuple[Generator, ...]
-    can_search_requests: tuple[Generator, ...]
-    can_search_membership_requests: tuple[Generator, ...]
-    can_rename: tuple[Generator, ...]
-    can_submit_record: tuple[Generator, ...]
-    can_include_directly: tuple[Generator, ...]
-    can_members_add: tuple[Generator, ...]
-    can_members_invite: tuple[Generator, ...]
-    can_members_manage: tuple[Generator, ...]
-    can_members_search: tuple[Generator, ...]
-    can_members_search_public: tuple[Generator, ...]
-    can_members_bulk_update: tuple[Generator, ...]
-    can_members_bulk_delete = can_members_bulk_update
-    can_members_update: tuple[Generator, ...]
-    can_members_delete = can_members_update
-    can_invite_owners: tuple[Generator, ...]
-    can_featured_search: tuple[Generator, ...]
-    featured_managers: tuple[Generator, ...]
-    can_featured_list: tuple[Generator, ...]
-    can_featured_create: tuple[Generator, ...]
-    can_featured_update: tuple[Generator, ...]
-    can_featured_delete: tuple[Generator, ...]
-    can_moderate: tuple[Generator, ...]
-    can_set_theme: tuple[Generator, ...]
-    can_delete_theme = can_set_theme
-    can_manage_children: tuple[Generator, ...]
-    can_manage_parent: tuple[Generator, ...]
-    can_request_membership: tuple[Generator, ...]
-
-class PermissionContext(TypedDict, total=False):
-    action: str
-    identity: Optional[Identity]
-    permission_policy_cls: type[BasePermissionPolicy]
-
-def can_perform_action(community: Community, context: PermissionContext) -> bool: ...
+def can_perform_action(community: Community | SimpleNamespace, context: _LinkContext) -> bool: ...

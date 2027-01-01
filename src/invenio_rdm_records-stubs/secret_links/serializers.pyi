@@ -1,20 +1,19 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ada8b5b946b5b2f7
+from datetime import datetime
 from typing import Any
+from uuid import UUID
 
-from itsdangerous import Serializer
+from itsdangerous import JSONWebSignatureSerializer, Serializer, TimedJSONWebSignatureSerializer
 
 class TokenSerializerMixin(Serializer):
-    def create_token(self, obj_id: Any, extra_data: dict[str, Any] = ...) -> str: ...
+    def create_token(self, obj_id: UUID, extra_data: dict[str, str] = ...) -> str: ...
     def validate_token(
-        self,
-        token: str,
-        expected_data: dict[str, Any] | None = ...,
-        *,
-        force: bool = ...,
+        self, token: str, expected_data: dict[str, str] | None = None, force: bool = False
     ) -> dict[str, Any] | None: ...
-    def load_token(self, token: str, *, force: bool = ...) -> dict[str, Any]: ...
+    def load_token(self, token: str, force: bool = False) -> dict[str, Any]: ...
 
-class TimedSecretLinkSerializer(TokenSerializerMixin):
-    def __init__(self, expires_at: Any | None = ..., **kwargs: Any) -> None: ...
+class TimedSecretLinkSerializer(TimedJSONWebSignatureSerializer, TokenSerializerMixin):
+    def __init__(self, expires_at: datetime | None = None, **kwargs: Any) -> None: ...
 
-class SecretLinkSerializer(TokenSerializerMixin):
+class SecretLinkSerializer(JSONWebSignatureSerializer, TokenSerializerMixin):
     def __init__(self, **kwargs: Any) -> None: ...

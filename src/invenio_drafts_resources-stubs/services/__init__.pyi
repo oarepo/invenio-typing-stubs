@@ -1,9 +1,4 @@
-from invenio_drafts_resources.services.records import RecordService as RecordService
-from invenio_drafts_resources.services.records import (
-    RecordServiceConfig as RecordServiceConfig,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f91e75f00c0c54e5
+from .records import RecordService, RecordServiceConfig
 
-__all__ = (
-    "RecordService",
-    "RecordServiceConfig",
-)
+__all__ = ("RecordService", "RecordServiceConfig")

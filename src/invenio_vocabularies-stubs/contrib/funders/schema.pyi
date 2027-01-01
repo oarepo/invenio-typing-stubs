@@ -1,31 +1,23 @@
-from typing import Any, Dict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a3d541521d6c987d
+from marshmallow.fields import List
+from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 
-from invenio_vocabularies.contrib.funders.config import funder_schemes as funder_schemes
-from invenio_vocabularies.services.schema import (
-    BaseVocabularySchema as BaseVocabularySchema,
-)
-from invenio_vocabularies.services.schema import (
-    ContribVocabularyRelationSchema as ContribVocabularyRelationSchema,
-)
-from marshmallow import fields, validates_schema
+from ...services.schema import BaseVocabularySchema, ContribVocabularyRelationSchema, ModePIDFieldVocabularyMixin
 
 class FunderRelationSchema(ContribVocabularyRelationSchema):
     ftf_name: str
     parent_field_name: str
-    name: Any
+    name: _SanitizedUnicode
 
-class FunderSchema(BaseVocabularySchema):
-    name: Any
-    country: Any
-    country_name: Any
-    location_name: Any
-    identifiers: Any
-    id: Any
-    acronym: Any
-    aliases: fields.List
-    status: Any
-    types: fields.List
-    @validates_schema
-    def validate_id(self, data: Dict[str, Any], **kwargs) -> None: ...
-    def move_id(self, data: Dict[str, Any], **kwargs): ...
-    def extract_pid_value(self, data: Dict[str, Any], **kwargs): ...
+class FunderSchema(BaseVocabularySchema, ModePIDFieldVocabularyMixin):
+    name: _SanitizedUnicode
+    country: _SanitizedUnicode
+    country_name: _SanitizedUnicode
+    location_name: _SanitizedUnicode
+    identifiers: _IdentifierSet
+    id: _SanitizedUnicode
+    acronym: _SanitizedUnicode
+    aliases: List
+    status: _SanitizedUnicode
+    types: List

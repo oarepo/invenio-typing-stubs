@@ -1,27 +1,21 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 45b73fc119d6ff2b
 from typing import Any
 
-from flask_principal import ItemNeed, Need
+from flask_principal import Identity, Need
 from invenio_records_resources.records.api import Record
-from invenio_records_resources.references.entity_resolvers.base import (
-    EntityProxy as EntityProxy,
-)
-from invenio_records_resources.references.entity_resolvers.base import (
-    EntityResolver as EntityResolver,
-)
+from invenio_records_resources.references.entity_resolvers.base import _NeedsKeys
+
+from .base import EntityProxy, EntityResolver
+
+type _NeedsContext = _NeedsKeys | dict[str, Any]
 
 class RecordProxy(EntityProxy):
     record_cls: type[Record]
-    def __init__(
-        self,
-        resolver: EntityResolver,
-        ref_dict: dict[str, Any],
-        record_cls: type[Record],
-    ) -> None: ...
+
+    def __init__(self, resolver: RecordResolver, ref_dict: dict[str, str], record_cls: type[Record]) -> None: ...
     def _resolve(self) -> Record: ...
-    def get_needs(self, ctx: Any = None) -> list[Need | ItemNeed]: ...
-    def pick_resolved_fields(
-        self, identity: Any, resolved_dict: dict[str, Any]
-    ) -> dict[str, Any]: ...
+    def get_needs(self, ctx: _NeedsContext | None = None) -> list[Need]: ...
+    def pick_resolved_fields(self, identity: Identity, resolved_dict: dict[str, Any]) -> dict[str, str]: ...
 
 class RecordPKProxy(RecordProxy):
     def _resolve(self) -> Record: ...
@@ -30,14 +24,11 @@ class RecordResolver(EntityResolver):
     record_cls: type[Record]
     type_key: str
     proxy_cls: type[RecordProxy]
+
     def __init__(
-        self,
-        record_cls: type[Record],
-        service_id: str,
-        type_key: str = "record",
-        proxy_cls: type[RecordProxy] = ...,
+        self, record_cls: type[Record], service_id: str, type_key: str = "record", proxy_cls: type[RecordProxy] = ...
     ) -> None: ...
-    def matches_entity(self, entity: Any) -> bool: ...
-    def _reference_entity(self, entity: Record) -> dict[str, Any]: ...
-    def matches_reference_dict(self, ref_dict: dict[str, Any]) -> bool: ...
-    def _get_entity_proxy(self, ref_dict: dict[str, Any]) -> RecordProxy: ...
+    def matches_entity(self, entity: dict[str, str] | int | Record | str) -> bool: ...
+    def _reference_entity(self, entity: Record) -> dict[str, str]: ...
+    def matches_reference_dict(self, ref_dict: dict[str, str] | Record) -> bool: ...
+    def _get_entity_proxy(self, ref_dict: dict[str, str]) -> RecordProxy: ...

@@ -1,0 +1,8 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d0ddea64f38069da
+from .custom_fields import (
+    IMPRINT_CUSTOM_FIELDS as IMPRINT_CUSTOM_FIELDS,
+    IMPRINT_CUSTOM_FIELDS_UI as IMPRINT_CUSTOM_FIELDS_UI,
+    IMPRINT_NAMESPACE as IMPRINT_NAMESPACE,
+)
+
+__all__ = (IMPRINT_CUSTOM_FIELDS, IMPRINT_CUSTOM_FIELDS_UI, IMPRINT_NAMESPACE)

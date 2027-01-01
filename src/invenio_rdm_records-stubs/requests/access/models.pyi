@@ -1,31 +1,34 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 17cc2d27536fc676
+from datetime import date, datetime, timedelta
+from typing import Any
+from uuid import UUID
 
-from datetime import datetime
-from typing import Any, ClassVar
+from flask_principal import Need
+from invenio_db import db
+from sqlalchemy.orm.attributes import InstrumentedAttribute
 
-class _Model: ...  # keep typing base for SQLAlchemy models
+type _JSON = dict[str, Any]
 
-class AccessRequestToken(_Model):
-    __tablename__: ClassVar[str]
-
-    id: Any  # UUIDType column
-    token: str
-    created: datetime
-    expires_at: datetime
-    email: str
-    full_name: str
-    message: str
-    record_pid: str
-    consent_to_share_personal_data: Any
+class AccessRequestToken(db.Model):
+    __tablename__: str
+    id: InstrumentedAttribute[UUID]
+    token: InstrumentedAttribute[str]
+    created: InstrumentedAttribute[datetime]
+    expires_at: InstrumentedAttribute[datetime]
+    email: InstrumentedAttribute[str]
+    full_name: InstrumentedAttribute[str]
+    message: InstrumentedAttribute[str]
+    record_pid: InstrumentedAttribute[str]
+    consent_to_share_personal_data: InstrumentedAttribute[str]
 
     def delete(self) -> None: ...
-    def to_dict(self) -> dict[str, Any]: ...
+    def to_dict(self) -> _JSON: ...
     @property
-    def need(self) -> Any: ...
+    def need(self) -> Need: ...
     @property
     def is_expired(self) -> bool: ...
     @classmethod
-    def get_by_token(cls, token: str) -> AccessRequestToken | None: ...
+    def get_by_token(cls, token: str) -> AccessRequestToken: ...
     @classmethod
     def create(
         cls,
@@ -33,7 +36,7 @@ class AccessRequestToken(_Model):
         full_name: str,
         message: str,
         record_pid: str,
-        shelf_life: Any | None = ...,
-        expires_at: datetime | None = ...,
-        consent: bool = ...,
+        shelf_life: timedelta | None = None,
+        expires_at: date | datetime | None = None,
+        consent: bool | str = False,
     ) -> AccessRequestToken: ...

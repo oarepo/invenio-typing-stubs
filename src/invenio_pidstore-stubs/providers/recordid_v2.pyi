@@ -1,20 +1,23 @@
-"""Record identifier provider V2.
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7955d8527c3ae408
+from typing import Any, Self
+from uuid import UUID
 
-Type stubs for invenio_pidstore.providers.recordid_v2.
-"""
-
-from typing import Any, ClassVar, Dict, Optional
-
-from invenio_pidstore.models import PIDStatus
-from invenio_pidstore.providers.base import BaseProvider
+from ..models import PIDStatus
+from .base import BaseProvider
 
 class RecordIdProviderV2(BaseProvider):
-    """Record identifier provider V2."""
-
-    pid_type: ClassVar[str]  # type: ignore[assignment]
-    pid_provider: ClassVar[None]  # type: ignore[assignment]
-    default_status_with_obj: ClassVar[PIDStatus]
-    default_status: ClassVar[PIDStatus]
+    pid_type: str
+    pid_provider: str | None
+    default_status_with_obj: PIDStatus
+    default_status: PIDStatus
 
     @classmethod
-    def generate_id(cls, options: Optional[Dict[str, Any]] = None) -> str: ...
+    def generate_id(cls, options: dict[str, bool | int] | None = None) -> str: ...
+    @classmethod
+    def create(
+        cls,
+        object_type: str | None = None,
+        object_uuid: UUID | None = None,
+        options: dict[str, bool | int] | None = None,
+        **kwargs: Any,
+    ) -> Self: ...

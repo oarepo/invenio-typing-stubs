@@ -1,19 +1,5 @@
-from invenio_vocabularies.services.config import (
-    VocabulariesServiceConfig as VocabulariesServiceConfig,
-)
-from invenio_vocabularies.services.config import (
-    VocabularyTypesServiceConfig as VocabularyTypesServiceConfig,
-)
-from invenio_vocabularies.services.service import (
-    VocabulariesService as VocabulariesService,
-)
-from invenio_vocabularies.services.service import (
-    VocabularyTypeService as VocabularyTypeService,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 95aab019ef631da2
+from .config import VocabulariesServiceConfig, VocabularyTypesServiceConfig
+from .service import VocabulariesService, VocabularyTypeService
 
-__all__ = [
-    "VocabulariesService",
-    "VocabularyTypeService",
-    "VocabulariesServiceConfig",
-    "VocabularyTypesServiceConfig",
-]
+__all__ = ("VocabulariesService", "VocabularyTypeService", "VocabulariesServiceConfig", "VocabularyTypesServiceConfig")

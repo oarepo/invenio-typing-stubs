@@ -1,15 +1,6 @@
-"""Files processing API."""
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 59312f726caafaed
+from .base import FileProcessor, ProcessorRunner
+from .image import ImageMetadataExtractor
+from .zip import ZipProcessor
 
-from invenio_records_resources.services.files.processors.base import (
-    FileProcessor,
-    ProcessorRunner,
-)
-from invenio_records_resources.services.files.processors.image import (
-    ImageMetadataExtractor,
-)
-
-__all__ = (
-    "FileProcessor",
-    "ImageMetadataExtractor",
-    "ProcessorRunner",
-)
+__all__ = ("FileProcessor", "ImageMetadataExtractor", "ProcessorRunner", "ZipProcessor")

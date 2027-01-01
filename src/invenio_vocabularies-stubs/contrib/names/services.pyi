@@ -1,12 +1,11 @@
-from typing import Generic, TypeVar
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d906070bd445571a
+from flask_principal import Identity
 from invenio_records_resources.services.records.config import RecordServiceConfig
-from invenio_records_resources.services.records.service import RecordService
-from invenio_vocabularies.contrib.names.names import record_type as record_type
+from invenio_records_resources.services.records.results import RecordItem
+
+from .names import record_type
 
 NamesServiceConfig: type[RecordServiceConfig]
 
-C = TypeVar("C", bound=RecordServiceConfig)
-
-class NamesService(RecordService[C], Generic[C]):
-    def resolve(self, identity, id_, id_type, many: bool = False): ...
+class NamesService(record_type.service_cls):
+    def resolve(self, identity: Identity, id_: str, id_type: str, many: bool = False) -> RecordItem: ...

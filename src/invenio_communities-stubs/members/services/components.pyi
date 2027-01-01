@@ -1,48 +1,42 @@
-from typing import Optional, Union
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9677fe4d979cb969
+from typing import Any
 
 from flask_principal import Identity
 from invenio_communities.communities.records.api import Community
-from invenio_communities.members.records.api import MemberMixin as MemberMixin
+from invenio_communities.members.records.api import Member
+from invenio_communities.members.services.service import MemberService
 from invenio_records_resources.services.records.components import ServiceComponent
 
-from ...proxies import current_identities_cache as current_identities_cache
-from ...utils import on_group_membership_change as on_group_membership_change
-from ...utils import on_user_membership_change as on_user_membership_change
+type _JSON = dict[str, Any]
 
 class CommunityMemberCachingComponent(ServiceComponent):
-    def _member_changed(
-        self,
-        member: Union[MemberMixin, dict[str, str]],
-        community: Optional[Community] = ...,
-    ) -> None: ...
+    service: MemberService  # type: ignore
+
+    def _member_changed(self, member: dict[str, str] | Member, community: Community | None = None) -> None: ...
     def accept_member_request(
-        self,
-        identity: Identity,
-        record: Optional[MemberMixin] = ...,
-        data: None = ...,
-        **kwargs,
+        self, identity: Identity, record: Member | None = None, data: _JSON | None = None, **kwargs: Any
     ) -> None: ...
     def members_add(
         self,
         identity: Identity,
-        record: Optional[dict[str, str]] = ...,
-        community: Optional[Community] = ...,
-        data: None = ...,
-        **kwargs,
+        record: dict[str, str] | None = None,
+        community: Community | None = None,
+        data: _JSON | None = None,
+        **kwargs: Any,
     ) -> None: ...
     def members_delete(
         self,
         identity: Identity,
-        record: Optional[Union[MemberMixin, dict[str, str]]] = ...,
-        community: Optional[Community] = ...,
-        data: None = ...,
-        **kwargs,
+        record: Member | None = None,
+        community: Community | None = None,
+        data: _JSON | None = None,
+        **kwargs: Any,
     ) -> None: ...
     def members_update(
         self,
         identity: Identity,
-        record: Optional[Union[MemberMixin, dict[str, str]]] = ...,
-        community: Optional[Community] = ...,
-        data: None = ...,
-        **kwargs,
+        record: Member | None = None,
+        community: Community | None = None,
+        data: _JSON | None = None,
+        **kwargs: Any,
     ) -> None: ...

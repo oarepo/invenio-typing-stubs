@@ -1,36 +1,34 @@
-from typing import Any, Dict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 821a921452639742
+from typing import Any
 
-from invenio_vocabularies.contrib.affiliations.schema import (
-    AffiliationRelationSchema as BaseAffiliationRelationSchema,
-)
-from invenio_vocabularies.contrib.names.config import names_schemes as names_schemes
-from invenio_vocabularies.services.schema import (
-    BaseVocabularySchema as BaseVocabularySchema,
-)
-from invenio_vocabularies.services.schema import (
-    ModePIDFieldVocabularyMixin as ModePIDFieldVocabularyMixin,
-)
-from marshmallow import EXCLUDE, fields, post_dump, post_load, validates_schema
+from marshmallow import post_dump, post_load, validates_schema
+from marshmallow.fields import Dict, List, String
+from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+
+from ...services.schema import BaseVocabularySchema, ModePIDFieldVocabularyMixin
+from ..affiliations.schema import AffiliationRelationSchema as BaseAffiliationRelationSchema
 
 class AffiliationRelationSchema(BaseAffiliationRelationSchema):
-    acronym: Any
+    acronym: _SanitizedUnicode
 
     class Meta:
-        unknown = EXCLUDE
+        unknown: str
 
 class NameSchema(BaseVocabularySchema, ModePIDFieldVocabularyMixin):
-    internal_id: Any
-    name: Any
-    given_name: Any
-    family_name: Any
-    identifiers: Any
-    affiliations: fields.List
-    props: fields.Dict
+    internal_id: String
+    name: _SanitizedUnicode
+    given_name: _SanitizedUnicode
+    family_name: _SanitizedUnicode
+    identifiers: _IdentifierSet
+    affiliations: List
+    props: Dict
+
     @validates_schema
-    def validate_names(self, data: Dict[str, Any], **kwargs) -> None: ...
+    def validate_names(self, data: dict[str, Any], **kwargs: Any) -> None: ...
     @validates_schema
-    def validate_affiliations(self, data: Dict[str, Any], **kwargs) -> None: ...
+    def validate_affiliations(self, data: dict[str, Any], **kwargs: Any) -> None: ...
     @post_load
-    def update_name(self, data: Dict[str, Any], **kwargs) -> Dict[str, Any]: ...
+    def update_name(self, data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...
     @post_dump
-    def dump_name(self, data: Dict[str, Any], **kwargs) -> Dict[str, Any]: ...
+    def dump_name(self, data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...

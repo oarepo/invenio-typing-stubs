@@ -1,3 +1,4 @@
-from .actions import on_block as on_block, on_restore as on_restore
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 330ab21f05874434
+from .actions import on_block, on_restore
 
-__all__ = ['on_block', 'on_restore']
+__all__ = ("on_block", "on_restore")

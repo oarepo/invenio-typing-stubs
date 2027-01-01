@@ -1,38 +1,45 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1b66464624528106
+from builtins import type as _type
 from datetime import datetime
-from typing import Optional
 from uuid import UUID
 
-from invenio_records.models import RecordMetadata
-from sqlalchemy import Column
+from invenio_db import db
+from invenio_files_rest.models import Bucket
+from invenio_records.models import RecordMetadataBase
+from invenio_records_resources.records import FileRecordModelMixin
 from sqlalchemy.ext.declarative import declared_attr
-from sqlalchemy.orm import Mapped
+from sqlalchemy.orm.attributes import InstrumentedAttribute
+from sqlalchemy.sql.schema import Column
 
-# Note: db.Model base comes from invenio_db; use a local placeholder to avoid dependency typing issues.
-class _Model: ...
-
-class RequestMetadata(_Model, RecordMetadata):
+class RequestMetadata(db.Model, RecordMetadataBase):
     __tablename__: str
-    id: Mapped[UUID]
-    number: Optional[str]
-    expires_at: Optional[datetime]
+    id: InstrumentedAttribute[UUID]
+    number: InstrumentedAttribute[str]
+    expires_at: InstrumentedAttribute[datetime | None]
+    bucket_id: InstrumentedAttribute[UUID | None]
+    bucket: InstrumentedAttribute[Bucket | None]
 
-class RequestEventModel(_Model, RecordMetadata):
+class RequestFileMetadata(db.Model, RecordMetadataBase, FileRecordModelMixin):
+    __record_model_cls__: _type[RequestMetadata]
     __tablename__: str
-    type: str
-    request_id: UUID
-    request: RequestMetadata
+
+class RequestEventModel(db.Model, RecordMetadataBase):
+    __tablename__: str
+    type: InstrumentedAttribute[str]
+    request_id: InstrumentedAttribute[UUID]
+    request: InstrumentedAttribute[RequestMetadata]
 
 class SequenceMixin:
     @declared_attr
-    def value(cls) -> Column[int]: ...
+    def value(cls) -> Column: ...
+    @classmethod
+    def next(cls) -> int: ...
+    @classmethod
+    def max(cls) -> int: ...
     @classmethod
     def _set_sequence(cls, val: int) -> None: ...
     @classmethod
     def insert(cls, val: int) -> None: ...
-    @classmethod
-    def max(cls) -> int: ...
-    @classmethod
-    def next(cls) -> int: ...
 
-class RequestNumber(_Model, SequenceMixin):
+class RequestNumber(db.Model, SequenceMixin):
     __tablename__: str

@@ -1,36 +1,27 @@
-# -*- coding: utf-8 -*-
-#
-# Copyright (C) 2020-2022 CERN.
-# Copyright (C) 2021 Northwestern University.
-# Copyright (C) 2023 Graz University of Technology.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
-
-"""Records service component base classes."""
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 18a92613ae69ea5a
 from typing import Any
 
 from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
 from invenio_records_resources.records.api import Record
-from invenio_records_resources.services.records.components.base import ServiceComponent
+from invenio_records_resources.services.records.service import RecordService
+
+from .base import ServiceComponent
+
+type _JSON = dict[str, Any]
 
 class RelationsComponent(ServiceComponent):
-    """Relations service component."""
+    service: RecordService  # type: ignore
 
-    def read(
-        self, identity: Identity, record: Record | None = None, **kwargs: Any
-    ) -> None: ...
+    def read(self, identity: Identity, record: Record | None = None, **kwargs: Any) -> None: ...
 
 class ChangeNotificationsComponent(ServiceComponent):
-    """Back Relations service component."""
+    service: RecordService  # type: ignore
 
     def update(
         self,
         identity: Identity,
-        data: dict[str, Any] | None = None,
+        data: _JSON | None = None,
         record: Record | None = None,
         uow: UnitOfWork | None = None,
         **kwargs: Any,

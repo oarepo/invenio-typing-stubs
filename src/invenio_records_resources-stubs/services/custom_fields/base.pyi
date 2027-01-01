@@ -1,40 +1,34 @@
-from abc import ABC, ABCMeta, abstractmethod
-from typing import (
-    Any,
-    Callable,
-    Dict,
-    Optional,
-    Type,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8a1833e8a14b1379
+from abc import ABC, abstractproperty
+from collections.abc import Callable
+from typing import Any
 
+from invenio_records_resources.records.api import Record
 from marshmallow.fields import Field
-
-def ensure_no_field_cls(func: Callable[..., Any]) -> Callable[..., Any]: ...
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode
 
 class BaseCF(ABC):
     name: str
-    _field_args: Dict[str, Any]
+    _field_args: dict[str, Any]
 
-    def __init__(
-        self, name: str, field_args: Optional[Dict[str, Any]] = ...
-    ) -> None: ...
+    def __init__(self, name: str, field_args: dict[str, Any] | None = None) -> None: ...
     @property
-    @abstractmethod
-    def mapping(self) -> Any: ...
+    @abstractproperty
+    def mapping(self) -> dict[str, Any]: ...
     @property
-    @abstractmethod
+    @abstractproperty
     def field(self) -> Field: ...
     @property
-    def ui_field(self) -> Field: ...
-    def dump(self, record: Any, cf_key: str = ...) -> None: ...
-    def load(self, record: Any, cf_key: str = ...) -> None: ...
+    def ui_field(self) -> SanitizedUnicode: ...
+    def dump(self, record: dict[str, Any] | Record, cf_key: str = "custom_fields") -> None: ...
+    def load(self, record: dict[str, Any] | Record, cf_key: str = "custom_fields") -> None: ...
 
-class BaseListCF(BaseCF, metaclass=ABCMeta):
+class BaseListCF(BaseCF):
     _multiple: bool
-    _field_cls: Type[Field]
+    _field_cls: type[SanitizedUnicode]
 
-    def __init__(
-        self, name: str, field_cls: Type[Field], multiple: bool = ..., **kwargs: Any
-    ) -> None: ...
+    def __init__(self, name: str, field_cls: type[SanitizedUnicode], multiple: bool = False, **kwargs: Any) -> None: ...
     @property
     def field(self) -> Field: ...
+
+def ensure_no_field_cls(func: Callable[..., None]) -> Callable[..., None]: ...

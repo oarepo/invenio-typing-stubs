@@ -1,21 +1,5 @@
-from invenio_drafts_resources.records.api import Draft as Draft
-from invenio_drafts_resources.records.api import ParentRecord as ParentRecord
-from invenio_drafts_resources.records.api import Record as Record
-from invenio_drafts_resources.records.models import (
-    DraftMetadataBase as DraftMetadataBase,
-)
-from invenio_drafts_resources.records.models import (
-    ParentRecordMixin as ParentRecordMixin,
-)
-from invenio_drafts_resources.records.models import (
-    ParentRecordStateMixin as ParentRecordStateMixin,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. df78452196de2223
+from .api import Draft, ParentRecord, Record
+from .models import DraftMetadataBase, ParentRecordMixin, ParentRecordStateMixin
 
-__all__ = [
-    "Draft",
-    "DraftMetadataBase",
-    "ParentRecord",
-    "ParentRecordMixin",
-    "ParentRecordStateMixin",
-    "Record",
-]
+__all__ = ("Draft", "DraftMetadataBase", "ParentRecord", "ParentRecordMixin", "ParentRecordStateMixin", "Record")

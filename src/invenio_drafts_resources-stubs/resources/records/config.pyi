@@ -1,18 +1,9 @@
-from collections.abc import Mapping
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8500f97a2f2f700a
+from invenio_records_resources.resources import RecordResourceConfig as RecordResourceConfigBase
 
-from invenio_drafts_resources.resources.records.args import (
-    SearchRequestArgsSchema as SearchRequestArgsSchema,
-)
-from invenio_records_resources.resources import (
-    RecordResourceConfig as RecordResourceConfigBase,
-)
-from invenio_records_resources.resources.records.args import (
-    SearchRequestArgsSchema as BaseSearchRequestArgsSchema,
-)
+from .args import SearchRequestArgsSchema
 
 class RecordResourceConfig(RecordResourceConfigBase):
-    # NOTE: configs expose immutable defaults so subclass overrides don't
-    # mutate shared state.
-    url_prefix: str | None
-    routes: Mapping[str, str]
-    request_search_args: type[BaseSearchRequestArgsSchema]
+    url_prefix: str
+    routes: dict[str, str]
+    request_search_args: type[SearchRequestArgsSchema]

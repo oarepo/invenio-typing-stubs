@@ -1,4 +1,19 @@
-from .resources import CommunityResource as CommunityResource, CommunityResourceConfig as CommunityResourceConfig
-from .services import CommunityFileServiceConfig as CommunityFileServiceConfig, CommunityService as CommunityService, CommunityServiceConfig as CommunityServiceConfig, DefaultCommunityComponents as DefaultCommunityComponents, SearchOptions as SearchOptions
+# Written by rpte-stubs. Put changes into stubs.toml, not here. eb946d61c6252f11
+from .resources import CommunityResource, CommunityResourceConfig
+from .services import (
+    CommunityFileServiceConfig,
+    CommunityService,
+    CommunityServiceConfig,
+    DefaultCommunityComponents,
+    SearchOptions,
+)
 
-__all__ = ['CommunityService', 'CommunityServiceConfig', 'CommunityFileServiceConfig', 'CommunityResource', 'CommunityResourceConfig', 'SearchOptions', 'DefaultCommunityComponents']
+__all__ = (
+    "CommunityService",
+    "CommunityServiceConfig",
+    "CommunityFileServiceConfig",
+    "CommunityResource",
+    "CommunityResourceConfig",
+    "SearchOptions",
+    "DefaultCommunityComponents",
+)

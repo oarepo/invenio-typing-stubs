@@ -1,35 +1,26 @@
-from typing import ClassVar
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cc07fd640e549268
 from invenio_rest.errors import RESTException
 
-
 class ResourceAccessTokenError(RESTException):
-    code: ClassVar[int]
-
+    code: int
 
 class MissingTokenIDError(ResourceAccessTokenError):
-    description: ClassVar[str]
-
+    description: str
 
 class InvalidTokenIDError(ResourceAccessTokenError):
-    description: ClassVar[str]
-
+    description: str
 
 class TokenDecodeError(ResourceAccessTokenError):
-    description: ClassVar[str]
-
+    description: str
 
 class InvalidTokenError(ResourceAccessTokenError):
-    description: ClassVar[str]
-
+    description: str
 
 class InvalidTokenSubjectError(ResourceAccessTokenError):
-    description: ClassVar[str]
-
+    description: str
 
 class ExpiredTokenError(InvalidTokenError):
-    description: ClassVar[str]
-
+    description: str
 
 class RATFeatureDisabledError(ResourceAccessTokenError):
-    description: ClassVar[str]
+    description: str

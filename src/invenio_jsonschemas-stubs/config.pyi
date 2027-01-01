@@ -1,13 +1,12 @@
-from __future__ import annotations
-
-from typing import Any, Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b9146c48f5d5b47d
+from jsonresolver.contrib.jsonref import _JsonLoader
 
 JSONSCHEMAS_HOST: str
 JSONSCHEMAS_ENDPOINT: str
 JSONSCHEMAS_URL_SCHEME: str
 JSONSCHEMAS_REPLACE_REFS: bool
 JSONSCHEMAS_RESOLVE_SCHEMA: bool
-JSONSCHEMAS_LOADER_CLS: Callable[[], Any] | type[Any] | str | None
+JSONSCHEMAS_LOADER_CLS: str | type[_JsonLoader] | None
 JSONSCHEMAS_RESOLVER_CLS: str
 JSONSCHEMAS_REGISTER_ENDPOINTS_API: bool
 JSONSCHEMAS_REGISTER_ENDPOINTS_UI: bool

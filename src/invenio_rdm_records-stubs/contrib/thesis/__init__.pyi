@@ -1,0 +1,8 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ab54d2e75480ae4
+from .custom_fields import (
+    THESIS_CUSTOM_FIELDS as THESIS_CUSTOM_FIELDS,
+    THESIS_CUSTOM_FIELDS_UI as THESIS_CUSTOM_FIELDS_UI,
+    THESIS_NAMESPACE as THESIS_NAMESPACE,
+)
+
+__all__ = (THESIS_CUSTOM_FIELDS, THESIS_CUSTOM_FIELDS_UI, THESIS_NAMESPACE)

@@ -1,17 +1,5 @@
-from invenio_vocabularies.contrib.awards.resources import (
-    AwardsResource as AwardsResource,
-)
-from invenio_vocabularies.contrib.awards.resources import (
-    AwardsResourceConfig as AwardsResourceConfig,
-)
-from invenio_vocabularies.contrib.awards.services import AwardsService as AwardsService
-from invenio_vocabularies.contrib.awards.services import (
-    AwardsServiceConfig as AwardsServiceConfig,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 341eaf9a9a51b156
+from .resources import AwardsResource, AwardsResourceConfig
+from .services import AwardsService, AwardsServiceConfig
 
-__all__ = [
-    "AwardsResource",
-    "AwardsResourceConfig",
-    "AwardsService",
-    "AwardsServiceConfig",
-]
+__all__ = ["AwardsResource", "AwardsResourceConfig", "AwardsService", "AwardsServiceConfig"]

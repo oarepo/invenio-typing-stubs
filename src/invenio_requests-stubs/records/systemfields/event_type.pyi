@@ -1,39 +1,26 @@
-from typing import TYPE_CHECKING, Any, Dict, Optional, Self, Type, Union, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cb67aedc9e2fef58
+from typing import Any, Self, overload
 
-from invenio_records.systemfields import SystemField
-from invenio_requests.customizations import EventType as EventType
-from invenio_requests.proxies import (
-    current_event_type_registry as current_event_type_registry,
-)
+from invenio_records.systemfields import ModelField
+from invenio_requests.customizations.event_types import CommentEventType, LogEventType
+from invenio_requests.records.api import RequestEvent
+from invenio_requests.records.models import RequestEventModel
 
-if TYPE_CHECKING:
-    from invenio_records.models import RecordMetadataBase
-    from invenio_requests.customizations.event_types import EventType
-    from invenio_requests.records.api import RequestEvent
-
-class EventTypeField(SystemField):  # type: ignore[misc]
-    def _set(
-        self,
-        model: "RecordMetadataBase",
-        value: Union[str, "EventType", Type["EventType"]],
-    ): ...
+class EventTypeField(ModelField):
     @staticmethod
     def get_instance(
-        value: Union[str, "EventType", Type["EventType"]],
-    ) -> "EventType": ...
-    def obj(self, instance: "RequestEvent") -> "EventType": ...
-    def pre_init(
-        self,
-        record: "RequestEvent",
-        data: Dict[str, Any],
-        model: Optional["RecordMetadataBase"] = None,
-        **kwargs: Any,
-    ) -> None: ...
-    def set_obj(self, instance: "RequestEvent", obj: "EventType") -> None: ...
-    @overload  # type: ignore[override]
-    def __get__(self, instance: None, owner: type[RequestEvent]) -> Self: ...  # type: ignore # keep typing tighter
+        value: LogEventType | str | type[CommentEventType | LogEventType],
+    ) -> CommentEventType | LogEventType: ...
+    def _set(self, model: RequestEventModel, value: LogEventType | type[CommentEventType]) -> None: ...
+    def set_obj(self, instance: RequestEvent, obj: LogEventType) -> None: ...
+    def __set__(self, record: RequestEvent, value: type[LogEventType]) -> None: ...
+    def obj(self, instance: RequestEvent) -> CommentEventType | LogEventType: ...
     @overload
-    def __get__(  # type: ignore # keep typing tighter
-        self, instance: RequestEvent, owner: type[RequestEvent]
-    ) -> EventType: ...
-    def __set__(self, instance: RequestEvent, value: EventType) -> None: ...  # type: ignore[override]
+    def __get__(self, record: None, owner: type[RequestEvent] | None = ...) -> Self: ...
+    @overload
+    def __get__(
+        self, record: RequestEvent, owner: type[RequestEvent] | None = ...
+    ) -> CommentEventType | LogEventType: ...
+    def pre_init(
+        self, record: RequestEvent, data: Any, model: RequestEventModel | None = None, **kwargs: Any
+    ) -> None: ...

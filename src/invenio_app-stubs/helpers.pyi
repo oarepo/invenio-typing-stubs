@@ -1,0 +1,29 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1f97978546f3dee1
+from collections import ChainMap
+from collections.abc import Callable
+from typing import Any
+
+from flask.app import Flask
+from flask.templating import DispatchingJinjaLoader, Environment as _Environment
+from jinja2 import BaseLoader
+from jinja2.environment import Environment, Template
+from werkzeug.utils import cached_property
+
+def get_safe_redirect_target(arg: str = "next", _target: str | None = None) -> str: ...
+def safe_redirect(target: str | None) -> str | None: ...
+
+class ThemeJinjaLoader(BaseLoader):
+    app: Flask
+    loader: DispatchingJinjaLoader
+
+    def __init__(self, app: Flask, loader: DispatchingJinjaLoader) -> None: ...
+    @cached_property
+    def prefixes(self) -> list[str]: ...
+    def _prefixed_templates(self, name: str) -> list[str]: ...
+    def get_source(
+        self, environment: Environment, template: str
+    ) -> tuple[str, str | None, Callable[[], bool] | None]: ...
+    def load(self, environment: _Environment, name: str, globals: ChainMap | None = None) -> Template: ...
+    def list_templates(self) -> list[str]: ...
+
+def obj_or_import_string(value: Any, default: Any | None = None) -> Any: ...

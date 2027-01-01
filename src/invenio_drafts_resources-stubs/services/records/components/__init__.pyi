@@ -1,27 +1,16 @@
-from invenio_drafts_resources.services.records.components.base import (
-    ServiceComponent as ServiceComponent,
-)
-from invenio_drafts_resources.services.records.components.files import (
-    DraftFilesComponent as DraftFilesComponent,
-)
-from invenio_drafts_resources.services.records.components.media_files import (
-    DraftMediaFilesComponent as DraftMediaFilesComponent,
-)
-from invenio_drafts_resources.services.records.components.metadata import (
-    DraftMetadataComponent as DraftMetadataComponent,
-)
-from invenio_drafts_resources.services.records.components.pid import (
-    PIDComponent as PIDComponent,
-)
-from invenio_drafts_resources.services.records.components.relations import (
-    RelationsComponent as RelationsComponent,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9bd717536bad5ee9
+from .base import ServiceComponent
+from .files import DraftFilesComponent
+from .media_files import DraftMediaFilesComponent
+from .metadata import DraftMetadataComponent
+from .pid import PIDComponent
+from .relations import RelationsComponent
 
-__all__ = [
+__all__ = (
     "ServiceComponent",
     "DraftFilesComponent",
     "DraftMetadataComponent",
     "PIDComponent",
     "RelationsComponent",
     "DraftMediaFilesComponent",
-]
+)

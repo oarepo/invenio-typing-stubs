@@ -1,21 +1,9 @@
-from io import (
-    BufferedReader,
-    BytesIO,
-)
-from typing import (
-    ClassVar,
-    Optional,
-    Union,
-)
-
-from invenio_records_resources.services.files.transfer.base import Transfer
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c92848a846d805d8
 from werkzeug.wsgi import LimitedStream
 
-class LocalTransfer(Transfer):
-    transfer_type: ClassVar[str]
+from ..base import Transfer
 
-    def set_file_content(
-        self,
-        stream: Union[BytesIO, BufferedReader, LimitedStream],
-        content_length: Optional[int],
-    ) -> None: ...
+class LocalTransfer(Transfer):
+    transfer_type: str
+
+    def set_file_content(self, stream: LimitedStream, content_length: int) -> None: ...

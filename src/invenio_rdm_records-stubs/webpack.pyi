@@ -1,7 +1,4 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d460189f719e7dc9
 from invenio_assets.webpack import WebpackThemeBundle
-
-# theme bundle instance provided by runtime module
 
 theme: WebpackThemeBundle

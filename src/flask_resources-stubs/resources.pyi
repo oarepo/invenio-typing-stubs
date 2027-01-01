@@ -1,61 +1,38 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0733f06c3ab46007
+from collections.abc import Callable, ItemsView, Mapping
+from typing import Any
 
-from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, ClassVar, Generic, TypeVar
+from _typeshed import Incomplete
+from flask.blueprints import Blueprint as _Blueprint
 
-from flask import Blueprint, Response
-from flask_resources.config import ConfigAttrValue
-from flask_resources.parsers import RequestBodyParser
-from flask_resources.responses import ResponseHandler, ResponseTuple
-from werkzeug.exceptions import HTTPException
-
-ViewCallable = Callable[..., Response | ResponseTuple]
-Decorator = Callable[[ViewCallable], ViewCallable]
+from .parsers import RequestBodyParser
+from .responses import ResponseHandler
 
 def route(
     method: str,
-    rule: str | ConfigAttrValue[Any],
-    view_meth: ViewCallable,
-    endpoint: str | None = ...,
-    rule_options: Mapping[str, Any] | None = ...,
-    apply_decorators: bool = ...,
+    rule: str,
+    view_meth: Callable[..., Incomplete],
+    endpoint: str | None = None,
+    rule_options: Incomplete | None = None,
+    apply_decorators: bool = True,
 ) -> dict[str, Any]: ...
 
 class ResourceConfig:
-    # NOTE: configs now expose immutable-friendly defaults so they can be
-    # overridden per-instance without mutating shared class state.
     blueprint_name: str | None
     url_prefix: str | None
-    error_handlers: Mapping[
-        int | type[HTTPException] | type[BaseException],
-        Callable[[Exception], Response],
-    ]
+    error_handlers: dict[Incomplete, Incomplete]
     request_body_parsers: Mapping[str, RequestBodyParser]
-    default_content_type: str | None
-    response_handlers: Mapping[str, ResponseHandler]
-    default_accept_mimetype: str | None
+    default_content_type: str
+    response_handlers: dict[str, ResponseHandler]
+    default_accept_mimetype: str
 
-C = TypeVar("C", bound=ResourceConfig)
+class Resource:
+    decorators: list[Callable[..., Incomplete]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
+    config: ResourceConfig | type[ResourceConfig]
 
-class Resource(Generic[C]):
-    config: C
-    decorators: ClassVar[Sequence[Decorator]]
-    error_handlers: ClassVar[
-        dict[
-            int | type[HTTPException] | type[BaseException],
-            Callable[[Exception], Response],
-        ]
-    ]
-
-    def __init__(self, config: ResourceConfig) -> None: ...
-    def as_blueprint(self, **options: Any) -> Blueprint: ...
-    def create_blueprint(self, **options: Any) -> Blueprint: ...
-    def create_url_rules(self) -> Sequence[dict[str, Any]]: ...
-    def create_error_handlers(
-        self,
-    ) -> Iterable[
-        tuple[
-            int | type[HTTPException] | type[BaseException],
-            Callable[[Exception], Response],
-        ]
-    ]: ...
+    def __init__(self, config: ResourceConfig | type[ResourceConfig]) -> None: ...
+    def as_blueprint(self, **options: Incomplete) -> _Blueprint: ...
+    def create_blueprint(self, **options: str) -> _Blueprint: ...
+    def create_url_rules(self) -> list[Incomplete]: ...
+    def create_error_handlers(self) -> ItemsView[Incomplete, Incomplete]: ...

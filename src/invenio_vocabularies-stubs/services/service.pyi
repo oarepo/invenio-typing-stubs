@@ -1,69 +1,51 @@
-from typing import Any, Dict, Generic, List, Optional, TypeVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4bfde6ed3184b67a
+from typing import Any, Never
 
 from flask_principal import Identity
-from invenio_db.uow import UnitOfWork, dummy_uow
+from invenio_db.uow import UnitOfWork
 from invenio_records_resources.services import RecordService
 from invenio_records_resources.services.records.results import RecordList
-from invenio_search.engine import dsl
-from invenio_vocabularies.records.models import VocabularyType as VocabularyType
-from invenio_vocabularies.services.config import (
-    VocabulariesServiceConfig,
-    VocabularyTypesServiceConfig,
-)
-from invenio_vocabularies.services.tasks import process_datastream as process_datastream
-from invenio_records_resources.services.records.results import RecordItem
+from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
+from invenio_vocabularies.services.config import VocabulariesServiceConfig, VocabularyTypesServiceConfig
+from invenio_vocabularies.services.results import VocabularyTypeList
+from opensearch_dsl.query import Term
 
+from ..records.models import VocabularyType
 
-CTypeConfig = TypeVar("CTypeConfig", bound=VocabularyTypesServiceConfig)
+type _JSON = dict[str, Any]
 
-class VocabularyTypeService(RecordService[CTypeConfig], Generic[CTypeConfig]):
-    def rebuild_index(
-        self, identity: Identity, uow: UnitOfWork = dummy_uow
-    ) -> bool: ...
+class VocabularyTypeService(RecordService):
+    config: type[VocabularyTypesServiceConfig]  # type: ignore
+
+    def rebuild_index(self, identity: Identity, uow: UnitOfWork | None = None) -> Never: ...
+    def search(self, identity: Identity, params: _JSON | None = None) -> VocabularyTypeList: ...
+
+class VocabulariesService(RecordService):
+    config: type[VocabulariesServiceConfig]  # type: ignore
+
+    @property
+    def task_schema(self) -> ServiceSchemaWrapper: ...
+    def create_type(
+        self, identity: Identity, id: str, pid_type: str, uow: UnitOfWork | None = None
+    ) -> VocabularyType: ...
     def search(
         self,
         identity: Identity,
-        params: Optional[Dict[str, Any]] = ...,
-        search_preference: Optional[str] = ...,
-        expand: bool = ...,
-        **kwargs,
+        params: _JSON | None = None,
+        search_preference: str | None = None,
+        type: str | None = None,
+        **kwargs: Any,
     ) -> RecordList: ...
-
-CVocabConfig = TypeVar("CVocabConfig", bound=VocabulariesServiceConfig)
-
-class VocabulariesService(RecordService[CVocabConfig], Generic[CVocabConfig]):
-    @property
-    def task_schema(self): ...
-    def create_type(
+    def read_all(
         self,
         identity: Identity,
-        id: str,
-        pid_type: str,
-        uow: UnitOfWork = dummy_uow,
-    ) -> VocabularyType: ...
-    def read(self, identity: Identity, id: tuple[str,str], **kwargs: Any) -> RecordItem: ...
-    def read_all(  # type: ignore[override]
-        self,
-        identity: Identity,
-        fields: List[str],
+        fields: list[str],
         type: str,
         cache: bool = True,
-        extra_filter: dsl.query.Query | str = "",
-        **kwargs,
+        extra_filter: Term | str | None = "",
+        **kwargs: Any,
     ) -> RecordList: ...
     def read_many(
-        self,
-        identity: Identity,
-        ids: List[str],
-        fields: List[str] | None = None,
-        **kwargs: Any,
+        self, identity: Identity, type: str, ids: list[str], fields: list[str] | None = None, **kwargs: Any
     ) -> RecordList: ...
-    def search(
-        self,
-        identity: Identity,
-        params: Optional[Dict[str, Any]] = ...,
-        search_preference: Optional[str] = ...,
-        expand: bool = ...,
-        **kwargs: Any,
-    ) -> RecordList: ...
-    def launch(self, identity: Identity, data: Dict[str, Any]) -> bool: ...
+    def launch(self, identity: Identity, data: _JSON) -> bool: ...

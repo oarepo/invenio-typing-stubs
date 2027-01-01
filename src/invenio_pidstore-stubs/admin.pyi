@@ -1,35 +1,38 @@
-"""Admin model views for PersistentIdentifier.
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5a1511a095c255e8
+from typing import Any
 
-Type stubs for invenio_pidstore.admin.
-"""
+from _typeshed import Incomplete
+from flask_admin.contrib.sqla import ModelView
+from flask_admin.contrib.sqla.filters import FilterEqual
+from flask_sqlalchemy.query import Query
+from jinja2.runtime import Context
+from markupsafe import Markup
+from sqlalchemy.orm.util import AliasedClass
 
-from typing import Any, Dict, Tuple
-from uuid import UUID as UUID
+from .models import PersistentIdentifier
 
-from markupsafe import Markup as Markup
+type _JSON = dict[str, Any]
 
 def _(x: str) -> str: ...
-def object_formatter(v: Any, c: Any, m: Any, p: Any) -> Markup | str: ...
+def object_formatter(
+    v: PersistentIdentifierModelView | None, c: Context | None, m: PersistentIdentifier, p: str | None
+) -> Markup | str: ...
 
-class FilterUUID:
-    """UUID aware filter."""
+class FilterUUID(FilterEqual):
+    def apply(self, query: Query, value: str, alias: AliasedClass | None) -> Query: ...
 
-    def apply(self, query: Any, value: str, alias: Any) -> Any: ...
-
-class PersistentIdentifierModelView:
-    """ModelView for the PersistentIdentifier."""
-
+class PersistentIdentifierModelView(ModelView):
     can_create: bool
     can_edit: bool
     can_delete: bool
     can_view_details: bool
     column_display_all_relations: bool
-    column_list: Tuple[str, ...]
-    column_labels: Dict[str, str]
-    column_filters: Tuple[Any, ...]
-    column_searchable_list: Tuple[str, ...]
-    column_default_sort: Tuple[str, bool]
-    column_formatters: Dict[str, Any]
+    column_list: tuple[str, str, str, str, str, str, str, str]
+    column_labels: _JSON
+    column_filters: tuple[str, str, str, FilterUUID, Incomplete]
+    column_searchable_list: tuple[str]
+    column_default_sort: tuple[str, bool]
+    column_formatters: _JSON
     page_size: int
 
-pid_adminview: Dict[str, Any]
+pid_adminview: dict[str, str | type[PersistentIdentifierModelView | PersistentIdentifier]]

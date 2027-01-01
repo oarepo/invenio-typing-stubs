@@ -1,9 +1,10 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4e234a6da70a296d
 from invenio_drafts_resources.resources.records.args import SearchRequestArgsSchema
-from marshmallow import fields
+from marshmallow.fields import Boolean, String
 
 class RDMSearchRequestArgsSchema(SearchRequestArgsSchema):
-    style: fields.Str
-    locale: fields.Str
-    status: fields.Str
-    include_deleted: fields.Bool
-    shared_with_me: fields.Bool
+    style: String
+    locale: String
+    status: String
+    include_deleted: Boolean
+    shared_with_me: Boolean

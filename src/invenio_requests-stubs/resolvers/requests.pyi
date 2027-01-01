@@ -1,20 +1,16 @@
-from typing import Any, ClassVar
-
-from invenio_records_resources.records.api import Record as _BaseRecord
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 18abb6c28fccc66f
 from invenio_records_resources.references.entity_resolvers import RecordResolver
-from invenio_requests.records.api import Request as Request
-from invenio_requests.records.api import RequestEvent as RequestEvent
-from invenio_requests.services import (
-    RequestEventsServiceConfig as RequestEventsServiceConfig,
-)
-from invenio_requests.services import RequestsServiceConfig as RequestsServiceConfig
+
+from ..records.api import Request, RequestEvent
 
 class RequestResolver(RecordResolver):
-    type_id: ClassVar[str]
+    type_id: str
+
     def __init__(self) -> None: ...
-    def _reference_entity(self, entity: _BaseRecord) -> dict[str, Any]: ...
+    def _reference_entity(self, entity: Request) -> dict[str, str]: ...
 
 class RequestEventResolver(RecordResolver):
-    type_id: ClassVar[str]
+    type_id: str
+
     def __init__(self) -> None: ...
-    def _reference_entity(self, entity: _BaseRecord) -> dict[str, Any]: ...
+    def _reference_entity(self, entity: RequestEvent) -> dict[str, str]: ...

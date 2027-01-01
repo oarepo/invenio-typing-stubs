@@ -1,6 +1,7 @@
-from typing import Any, Dict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 939c317b06d196cb
+from collections.abc import Mapping
 
-from flask_babel import LazyString
+from flask_babel.speaklater import LazyString
 from invenio_administration.views.base import AdminResourceListView
 
 class VocabulariesListView(AdminResourceListView):
@@ -8,7 +9,7 @@ class VocabulariesListView(AdminResourceListView):
     name: str
     menu_label: LazyString
     resource_config: str
-    search_request_headers: Dict[str, str]
+    search_request_headers: Mapping[str, str]
     title: LazyString
     category: LazyString
     pid_path: str
@@ -18,7 +19,7 @@ class VocabulariesListView(AdminResourceListView):
     display_delete: bool
     display_edit: bool
     display_create: bool
-    item_field_list: Dict[str, Dict[str, Any]]
+    item_field_list: Mapping[str, Mapping[str, LazyString | int | str]]
     search_config_name: str
     search_facets_config_name: str
     search_sort_config_name: str

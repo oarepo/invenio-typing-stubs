@@ -1,45 +1,31 @@
-from typing import TYPE_CHECKING, ClassVar, Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. dc2086be8d4583ce
+from invenio_db import db
+from invenio_records.models import RecordMetadataBase
+from invenio_records.systemfields.relatedmodelfield import RelatedModelField
+from invenio_vocabularies.records.api import Vocabulary
+from sqlalchemy.orm.attributes import InstrumentedAttribute
 
-# Note: db.Model is used as a base class in the source. We intentionally
-# avoid importing a specific db type here and instead declare a loose name
-# so type checkers don't error on the base class while preserving the API shape.
-from invenio_records.models import RecordMetadata
-from sqlalchemy import Column
+class VocabularyType(db.Model):
+    __tablename__: str
+    id: InstrumentedAttribute[str]
+    pid_type: InstrumentedAttribute[str]
 
-if TYPE_CHECKING:
-    from invenio_records.systemfields.relatedmodelfield import RelatedModelField
-    from invenio_vocabularies.records.api import Vocabulary
-
-# Note: db.Model base comes from invenio_db.shared.SQLAlchemy.Model
-
-class _Model:
-    """Placeholder SQLAlchemy model base for stubs."""
-
-    ...
-
-class VocabularyType(_Model):
-    __tablename__: ClassVar[str]
-    id: Column
-    pid_type: Column
     @classmethod
-    def create(cls, **data) -> VocabularyType: ...
+    def create(cls, **data: str) -> VocabularyType: ...
     @classmethod
-    def dump_obj(
-        cls, field: RelatedModelField, record: Vocabulary, obj: VocabularyType
-    ) -> None: ...
+    def dump_obj(cls, field: RelatedModelField, record: Vocabulary, obj: VocabularyType) -> None: ...
     @classmethod
-    def load_obj(
-        cls, field: RelatedModelField, record: Vocabulary
-    ) -> Optional[VocabularyType]: ...
+    def load_obj(cls, field: RelatedModelField, record: Vocabulary) -> VocabularyType | None: ...
 
-class VocabularyMetadata(RecordMetadata):
-    ...
+class VocabularyMetadata(db.Model, RecordMetadataBase):
+    __tablename__: str
 
-class VocabularyScheme(_Model):
-    __tablename__: ClassVar[str]
-    id: Column
-    parent_id: Column
-    name: Column
-    uri: Column
+class VocabularyScheme(db.Model):
+    __tablename__: str
+    id: InstrumentedAttribute[str]
+    parent_id: InstrumentedAttribute[str]
+    name: InstrumentedAttribute[str | None]
+    uri: InstrumentedAttribute[str | None]
+
     @classmethod
-    def create(cls, **data) -> VocabularyScheme: ...
+    def create(cls, **data: str) -> VocabularyScheme: ...

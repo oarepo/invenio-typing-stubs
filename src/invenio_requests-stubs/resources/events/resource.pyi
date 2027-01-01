@@ -1,43 +1,29 @@
-from typing import Any, Dict, Generic, Tuple, TypeVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0224a832c84f76ed
+from collections.abc import Callable
+from typing import Any
 
+from _typeshed import Incomplete
 from invenio_records_resources.resources import RecordResource
-from invenio_records_resources.resources.records.resource import (
-    request_extra_args,
-    request_headers,
-)
-from invenio_requests.customizations.event_types import (
-    CommentEventType as CommentEventType,
-)
-from invenio_requests.resources.events.config import (
-    RequestCommentsResourceConfig,
-)
+from invenio_requests.resources.events.config import RequestCommentsResourceConfig
 from invenio_requests.services.events.service import RequestEventsService
 
-C = TypeVar("C", bound=RequestCommentsResourceConfig)
-S = TypeVar("S", bound=RequestEventsService)
+type _JSON = dict[str, Any]
 
-class RequestCommentsResource(RecordResource[C, S], Generic[C, S]):
-    list_view_args_parser: Any
-    item_view_args_parser: Any
-    search_args_parser: Any
-    data_parser: Any
-    def create_url_rules(self): ...
-    @list_view_args_parser
-    @request_extra_args
-    @data_parser
-    def create(self) -> Tuple[Dict[str, Any], int]: ...
-    @item_view_args_parser
-    @request_extra_args
-    def read(self) -> Tuple[Dict[str, Any], int]: ...
-    @item_view_args_parser
-    @request_extra_args
-    @request_headers
-    @data_parser
-    def update(self) -> Tuple[Dict[str, Any], int]: ...
-    @item_view_args_parser
-    @request_headers
-    def delete(self): ...
-    @list_view_args_parser
-    @request_extra_args
-    @search_args_parser
-    def search(self) -> Tuple[Dict[str, Any], int]: ...
+class RequestCommentsResource(RecordResource):
+    list_view_args_parser: Callable[[Callable[..., Incomplete]], Callable[..., Incomplete]]
+    item_view_args_parser: Callable[[Callable[..., Incomplete]], Callable[..., Incomplete]]
+    search_args_parser: Callable[[Callable[..., Incomplete]], Callable[..., Incomplete]]
+    data_parser: Callable[[Callable[..., Incomplete]], Callable[..., Incomplete]]
+    config: type[RequestCommentsResourceConfig]  # type: ignore
+    service: RequestEventsService  # type: ignore
+
+    def create_url_rules(self) -> list[_JSON]: ...
+    def create(self) -> tuple[_JSON, int]: ...
+    def reply(self) -> tuple[dict[str, Any], int]: ...
+    def read(self) -> tuple[_JSON, int]: ...
+    def update(self) -> tuple[_JSON, int]: ...
+    def delete(self) -> tuple[str, int]: ...
+    def search(self) -> tuple[_JSON, int]: ...
+    def focused_list(self) -> tuple[dict[str, Any], int]: ...
+    def get_replies(self) -> tuple[dict[str, Any], int]: ...
+    def focused_replies(self) -> tuple[dict[str, Any], int]: ...

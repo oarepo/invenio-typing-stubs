@@ -1,13 +1,19 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 19e3eb29b3cacc15
+from collections.abc import Mapping, Sequence
 
-from typing import Any, Dict, List, Type
-
-import marshmallow as ma  # type: ignore[import-untyped]
-from flask_principal import Identity  # type: ignore[import-untyped]
-from invenio_db.uow import UnitOfWork  # type: ignore[import-untyped]
+from flask_babel.speaklater import LazyString
+from flask_principal import Identity
+from invenio_db.uow import UnitOfWork
+from invenio_rdm_records.requests.base import BaseRequest
+from invenio_rdm_records.services.permissions import RDMRequestsPermissionPolicy
+from invenio_records_resources.services import ConditionalLink, EndpointLink
+from invenio_records_resources.services.base.links import ExternalLink
 from invenio_requests.customizations import actions
-from invenio_requests.customizations.request_types import RequestType
-from marshmallow import fields  # type: ignore[import-untyped]
+from invenio_requests.customizations.actions import RequestAction
+from invenio_requests.records.api import Request, RequestEvent
+from marshmallow import validates
+from marshmallow.fields import Field
+from marshmallow.schema import Schema
 
 class UserSubmitAction(actions.SubmitAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...
@@ -33,30 +39,40 @@ class GuestAcceptAction(actions.AcceptAction):
 class UserAcceptAction(actions.AcceptAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...
 
-class UserAccessRequest(RequestType):
-    type_id: str
-    name: str
-    creator_can_be_none: bool
-    topic_can_be_none: bool
-    allowed_creator_ref_types: List[str]
-    allowed_receiver_ref_types: List[str]
-    allowed_topic_ref_types: List[str]
-    available_actions: Dict[str, Type[actions.RequestAction]]
-    payload_schema: Dict[str, fields.Field] | None
-    def _update_link_config(self, **context_vars: Any) -> Dict[str, Any]: ...
+def _is_created_by_current_user(
+    request: Request | RequestEvent,
+    vars: dict[
+        str, Identity | GuestAccessRequest | Request | RequestEvent | str | type[RDMRequestsPermissionPolicy] | None
+    ],
+) -> bool: ...
 
-class GuestAccessRequest(RequestType):
+class UserAccessRequest(BaseRequest):
     type_id: str
-    name: str
+    name: LazyString
     creator_can_be_none: bool
     topic_can_be_none: bool
-    allowed_creator_ref_types: List[str]
-    allowed_receiver_ref_types: List[str]
-    allowed_topic_ref_types: List[str]
-    available_actions: Dict[str, Type[actions.RequestAction]]
-    payload_schema: Dict[str, fields.Field] | None
-    payload_schema_cls: type[ma.Schema] | None
+    allowed_creator_ref_types: Sequence[str]
+    allowed_receiver_ref_types: Sequence[str]
+    allowed_topic_ref_types: Sequence[str]
+    links_item: Mapping[str, ConditionalLink | EndpointLink | ExternalLink]
+    available_actions: Mapping[str, type[RequestAction]]
+    payload_schema: Mapping[str, Field]
+
+class GuestAccessRequest(BaseRequest):
+    type_id: str
+    name: LazyString
+    creator_can_be_none: bool
+    topic_can_be_none: bool
+    allowed_creator_ref_types: Sequence[str]
+    allowed_receiver_ref_types: Sequence[str]
+    allowed_topic_ref_types: Sequence[str]
+    links_item: Mapping[str, ConditionalLink | EndpointLink | ExternalLink]
+    payload_schema_cls: type[Schema]
+
     @classmethod
     def _create_payload_cls(cls) -> None: ...
-    def _update_link_config(self, **context_vars: Any) -> Dict[str, Any]: ...
+    @validates("secret_link_expiration")
     def _validate_days(self, value: str) -> None: ...
+
+    available_actions: Mapping[str, type[RequestAction]]
+    payload_schema: Mapping[str, Field]

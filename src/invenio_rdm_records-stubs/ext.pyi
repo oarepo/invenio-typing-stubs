@@ -1,52 +1,101 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4733cfd96a8aaa7e
+from typing import type_check_only
 
-from typing import Any
-
-from flask import Blueprint, Flask
-from flask_principal import Identity
-
-# Keep imports minimal to avoid unresolved stub dependencies in type checkers.
+from flask.app import Flask as _Flask
+from flask.blueprints import Blueprint as _Blueprint
+from flask_principal import Identity, identity_loaded
+from invenio_collections.resources.resource import CollectionsResource
+from invenio_collections.services.service import CollectionsService
+from invenio_files_rest.app import Flask
 from invenio_records_resources.resources.files import FileResource
 
-def on_identity_loaded(sender: Any, identity: Identity) -> None: ...
+from .oaiserver.resources.resources import OAIPMHServerResource
+from .oaiserver.services.config import OAIPMHServerServiceConfig
+from .oaiserver.services.services import OAIPMHServerService
+from .resources import (
+    IIIFResource,
+    RDMCommunityRecordsResource,
+    RDMGrantsAccessResource,
+    RDMParentGrantsResource,
+    RDMParentRecordLinksResource,
+    RDMRecordResource,
+)
+from .resources.resources import RDMRecordCommunitiesResource, RDMRecordRequestsResource
+from .services import (
+    CommunityRecordsService,
+    IIIFService,
+    RDMCommunityRecordsConfig,
+    RDMFileDraftServiceConfig,
+    RDMFileRecordServiceConfig,
+    RDMRecordCommunitiesConfig,
+    RDMRecordRequestsConfig,
+    RDMRecordService,
+    RDMRecordServiceConfig,
+    RecordRequestsService,
+)
+from .services.communities.service import RecordCommunitiesService
+from .services.community_inclusion.service import CommunityInclusionService
+from .services.config import (
+    RDMMediaFileDraftServiceConfig,
+    RDMMediaFileRecordServiceConfig,
+    RDMRecordMediaFilesServiceConfig,
+)
+from .services.storage.service import StorageService
 
-blueprint: Blueprint
+@identity_loaded.connect
+def on_identity_loaded(_: Flask, identity: Identity) -> None: ...
 
-class InvenioRDMRecords:
-    def __init__(self, app: Flask | None = None) -> None: ...
-    def init_app(self, app: Flask) -> None: ...
-    def init_config(self, app: Flask) -> None: ...
-    def service_configs(self, app: Flask) -> type: ...
-    def init_services(self, app: Flask) -> None: ...
-    def init_resource(self, app: Flask) -> None: ...
-    def fix_datacite_configs(self, app: Flask) -> None: ...
+blueprint: _Blueprint
 
-    # Services
-    records_service: Any
-    records_media_files_service: Any
-    iiif_service: Any
-    record_communities_service: Any
-    community_records_service: Any
-    community_inclusion_service: Any
-    record_requests_service: Any
-    oaipmh_server_service: Any
+@type_check_only
+class _ServiceConfigs:
+    record: RDMRecordServiceConfig
+    record_with_media_files: RDMRecordMediaFilesServiceConfig
+    file: RDMFileRecordServiceConfig
+    file_draft: RDMFileDraftServiceConfig
+    media_file: RDMMediaFileRecordServiceConfig
+    media_file_draft: RDMMediaFileDraftServiceConfig
+    oaipmh_server: type[OAIPMHServerServiceConfig]
+    record_communities: RDMRecordCommunitiesConfig
+    community_records: RDMCommunityRecordsConfig
+    record_requests: RDMRecordRequestsConfig
 
-    # Resources
-    records_resource: Any
+class InvenioRDMRecords(object):
+    records_service: RDMRecordService
+    storage_service: StorageService
+    records_media_files_service: RDMRecordService
+    iiif_service: IIIFService
+    record_communities_service: RecordCommunitiesService
+    community_records_service: CommunityRecordsService
+    community_inclusion_service: CommunityInclusionService
+    record_requests_service: RecordRequestsService
+    oaipmh_server_service: OAIPMHServerService
+    community_collections_service: CollectionsService
+    records_resource: RDMRecordResource
     record_files_resource: FileResource
     draft_files_resource: FileResource
     record_media_files_resource: FileResource
     draft_media_files_resource: FileResource
-    parent_record_links_resource: Any
-    parent_grants_resource: Any
-    grant_user_access_resource: Any
-    grant_group_access_resource: Any
-    record_communities_resource: Any
-    record_requests_resource: Any
-    community_records_resource: Any
-    oaipmh_server_resource: Any
-    iiif_resource: Any
+    parent_record_links_resource: RDMParentRecordLinksResource
+    parent_grants_resource: RDMParentGrantsResource
+    grant_user_access_resource: RDMGrantsAccessResource
+    grant_group_access_resource: RDMGrantsAccessResource
+    record_communities_resource: RDMRecordCommunitiesResource
+    record_requests_resource: RDMRecordRequestsResource
+    community_records_resource: RDMCommunityRecordsResource
+    oaipmh_server_resource: OAIPMHServerResource
+    iiif_resource: IIIFResource
+    community_collections_resource: CollectionsResource
 
-def finalize_app(app: Flask) -> None: ...
-def api_finalize_app(app: Flask) -> None: ...
-def init(app: Flask) -> None: ...
+    def __init__(self, app: _Flask | None = None) -> None: ...
+    def init_app(self, app: _Flask) -> None: ...
+    def init_config(self, app: _Flask) -> None: ...
+    def service_configs(self, app: _Flask) -> type[_ServiceConfigs]: ...
+    def init_services(self, app: _Flask) -> None: ...
+    def init_resource(self, app: _Flask) -> None: ...
+    def fix_datacite_configs(self, app: _Flask) -> None: ...
+
+def init_menu(app: _Flask) -> None: ...
+def finalize_app(app: _Flask) -> None: ...
+def api_finalize_app(app: _Flask) -> None: ...
+def init(app: _Flask) -> None: ...

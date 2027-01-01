@@ -1,8 +1,5 @@
-from invenio_requests.services.events.config import (
-    RequestEventsServiceConfig as RequestEventsServiceConfig,
-)
-from invenio_requests.services.events.service import (
-    RequestEventsService as RequestEventsService,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 004e96d9d3a50b11
+from .config import RequestEventsServiceConfig
+from .service import RequestEventsService
 
-__all__ = ["RequestEventsService", "RequestEventsServiceConfig"]
+__all__ = ("RequestEventsService", "RequestEventsServiceConfig")

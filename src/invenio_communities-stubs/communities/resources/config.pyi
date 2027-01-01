@@ -1,47 +1,23 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 79a91da255d79e7c
 from collections.abc import Callable, Mapping
-from typing import Any
 
-import marshmallow as ma
-from flask import Response
-from flask_resources import ResponseHandler
-from invenio_communities.communities.resources.args import (
-    CommunitiesSearchRequestArgsSchema as CommunitiesSearchRequestArgsSchema,
-)
-from invenio_communities.communities.resources.serializer import (
-    UICommunityJSONSerializer as UICommunityJSONSerializer,
-)
-from invenio_communities.errors import CommunityDeletedError as CommunityDeletedError
-from invenio_communities.errors import (
-    CommunityFeaturedEntryDoesNotExistError as CommunityFeaturedEntryDoesNotExistError,
-)
-from invenio_communities.errors import LogoNotFoundError as LogoNotFoundError
-from invenio_communities.errors import LogoSizeLimitError as LogoSizeLimitError
-from invenio_communities.errors import (
-    OpenRequestsForCommunityDeletionError as OpenRequestsForCommunityDeletionError,
-)
-from invenio_communities.errors import (
-    SetDefaultCommunityError as SetDefaultCommunityError,
-)
-from invenio_records_resources.resources import (
-    RecordResourceConfig,
-    SearchRequestArgsSchema,
-)
-from invenio_records_resources.services.base.config import ConfiguratorMixin
+from flask_resources import HTTPJSONException, ResponseHandler
+from invenio_communities.communities.resources.args import CommunitiesSearchRequestArgsSchema
+from invenio_communities.errors import CommunityError
+from invenio_records_resources.resources import RecordResourceConfig
+from invenio_records_resources.services.base.config import ConfiguratorMixin, FromConfig
 from invenio_requests.resources.requests.config import RequestSearchRequestArgsSchema
-from werkzeug.exceptions import HTTPException
+from marshmallow.fields import Field
+from werkzeug.wrappers.response import Response
 
-community_error_handlers: Mapping[type, Any]
+community_error_handlers: dict[type[CommunityError], Callable[[CommunityError], Response | HTTPJSONException]]
 
 class CommunityResourceConfig(RecordResourceConfig, ConfiguratorMixin):
-    # NOTE: configs expose immutable defaults so overrides replace instead of
-    # mutating shared state.
-    url_prefix: str | None
-    routes: Mapping[str, str]
-    request_search_args: type[SearchRequestArgsSchema]
-    request_view_args: Mapping[str, ma.fields.Field]
-    error_handlers: Mapping[
-        int | type[HTTPException] | type[BaseException],
-        Callable[[Exception], Response],
-    ]
+    blueprint_name: str
+    url_prefix: str
+    routes: dict[str, str]
+    request_search_args: type[CommunitiesSearchRequestArgsSchema]
+    request_view_args: Mapping[str, Field]
+    error_handlers: FromConfig
     request_community_requests_search_args: type[RequestSearchRequestArgsSchema]
-    response_handlers: Mapping[str, ResponseHandler]
+    response_handlers: dict[str, ResponseHandler]

@@ -1,11 +1,11 @@
-from _typeshed import Incomplete
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 013c2fc57e1c514f
+from invenio_db import db
 from invenio_records.models import RecordMetadataBase
+from sqlalchemy.orm.attributes import InstrumentedAttribute
 
-class _Model: ...
-
-class AuditLog(_Model, RecordMetadataBase):
+class AuditLog(db.Model, RecordMetadataBase):
     __tablename__: str
-    encoder: Incomplete
-    action: Incomplete
-    resource_type: Incomplete
-    user_id: Incomplete
+    encoder: None
+    action: InstrumentedAttribute[str]
+    resource_type: InstrumentedAttribute[str]
+    user_id: InstrumentedAttribute[str]

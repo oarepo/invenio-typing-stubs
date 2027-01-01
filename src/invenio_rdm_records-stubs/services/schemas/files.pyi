@@ -1,50 +1,59 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 49c7397c7eb805e1
+from typing import Any
 
-from marshmallow import Schema
-from marshmallow import fields as fields
-from marshmallow_utils.fields import SanitizedUnicode
+from invenio_rdm_records.records.api import RDMFileDraft, RDMFileRecord
+from invenio_records_resources.records.systemfields.files.manager import FilesManager
+from marshmallow import Schema, pre_load
+from marshmallow.fields import Boolean, Dict, Integer, List, Nested, String
+from marshmallow.utils import _Missing
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.permissions import FieldPermissionsMixin
 
 class MetadataSchema(Schema):
-    page: fields.Integer
-    type: fields.String
-    language: fields.String
-    encoding: fields.String
-    charset: fields.String
-    previewer: fields.String
-    width: fields.Integer
-    height: fields.Integer
+    page: Integer
+    type: String
+    language: String
+    encoding: String
+    charset: String
+    previewer: String
+    width: Integer
+    height: Integer
 
 class AccessSchema(Schema):
-    hidden: fields.Boolean
+    hidden: Boolean
 
 class ProcessorSchema(Schema):
-    type: fields.String
-    status: fields.String
-    source_file_id: fields.String
-    props: fields.Dict
+    type: String
+    status: String
+    source_file_id: String
+    props: Dict
 
 class FileSchema(Schema):
-    id: fields.String
-    checksum: fields.String
-    ext: fields.String
-    size: fields.Integer
-    mimetype: fields.String
-    storage_class: fields.String
-    key: SanitizedUnicode
-    metadata: fields.Nested
-    access: fields.Nested
-    processor: fields.Nested
+    id: String
+    checksum: String
+    ext: String
+    size: Integer
+    mimetype: String
+    storage_class: String
+    key: _SanitizedUnicode
+    metadata: Nested
+    access: Nested
+    processor: Nested
 
-class FilesSchema(Schema):
+class FilesSchema(Schema, FieldPermissionsMixin):
     field_dump_permissions: dict[str, str]
-    enabled: fields.Boolean
-    default_preview: SanitizedUnicode
-    order: fields.List
-    count: fields.Integer
-    total_bytes: fields.Integer
-    entries: fields.Dict
-    def clean(self, data, **kwargs): ...
-    def get_attribute(self, obj, attr, default): ...
+    enabled: Boolean
+    default_preview: _SanitizedUnicode
+    order: List
+    count: Integer
+    total_bytes: Integer
+    entries: Dict
+
+    @pre_load
+    def clean(self, data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...
+    def get_attribute(
+        self, obj: FilesManager, attr: str, default: _Missing
+    ) -> bool | dict[str, RDMFileDraft | RDMFileRecord] | int | list[str] | _Missing: ...
 
 class MediaFileSchema(FileSchema):
-    language: fields.Nested
+    language: Nested

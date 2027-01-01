@@ -1,23 +1,14 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1496763dcd1acff0
+from typing import Any
 
-from typing import Any, Mapping, Optional
+from invenio_rdm_records.resources.serializers.datacite import DataCite45Schema
+from marshmallow.fields import Method
+from marshmallow.utils import _Missing
 
-import idutils as idutils
-from invenio_base import invenio_url_for as invenio_url_for
-from invenio_rdm_records.resources.serializers.datacite.schema import (
-    DataCite43Schema as DataCite43Schema,
-)
-from marshmallow import ValidationError as ValidationError
-from marshmallow import fields as fields
-from marshmallow import missing as missing
-from marshmallow import validate as validate
-from marshmallow_utils.html import sanitize_unicode as sanitize_unicode
+type _JSON = dict[str, Any]
 
-class DcatSchema(DataCite43Schema):
-    _files: fields.Method
-    def get_files(
-        self, obj: Mapping[str, Any]
-    ) -> Optional[list[Mapping[str, Any]]]: ...
-    def get_subjects(
-        self, obj: Mapping[str, Any]
-    ) -> Optional[list[Mapping[str, Any]]]: ...
+class DcatSchema(DataCite45Schema):
+    _files: Method
+
+    def get_files(self, obj: _JSON) -> _Missing: ...
+    def get_subjects(self, obj: _JSON) -> list[dict[str, str | None]] | _Missing: ...

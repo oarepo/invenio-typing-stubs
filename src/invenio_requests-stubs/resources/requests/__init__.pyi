@@ -1,8 +1,5 @@
-from invenio_requests.resources.requests.config import (
-    RequestsResourceConfig as RequestsResourceConfig,
-)
-from invenio_requests.resources.requests.resource import (
-    RequestsResource as RequestsResource,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 411db95478c6cb8e
+from .config import RequestsResourceConfig
+from .resource import RequestsResource
 
-__all__ = ["RequestsResource", "RequestsResourceConfig"]
+__all__ = ("RequestsResource", "RequestsResourceConfig")

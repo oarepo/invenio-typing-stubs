@@ -1,35 +1,20 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e08acb7f08b38ade
+from collections.abc import Callable
 
-from collections.abc import Callable, Mapping
-from typing import Any, ParamSpec, TypeVar
-
-import marshmallow as ma
+from _typeshed import Incomplete
 from flask_resources.config import ConfigAttrValue
-from flask_resources.parsers.base import RequestParser
-from flask_resources.parsers.body import RequestBodyParser
+from marshmallow.fields import Field
+from marshmallow.schema import Schema
 
-P = ParamSpec("P")
-R = TypeVar("R")
-
-ParsersMapping = (
-    Mapping[str, RequestBodyParser]
-    | dict[str, RequestBodyParser]
-    | ConfigAttrValue[Mapping[str, RequestBodyParser]]
-)
+from .base import RequestParser
+from .body import RequestBodyParser
 
 def request_parser(
-    schema_or_parser: (
-        ConfigAttrValue[RequestParser | type[ma.Schema] | dict[str, Any]]
-        | RequestParser
-        | type[ma.Schema]
-        | dict[str, Any]
-    ),
-    location: str | None = ...,
-    **options: Any,
-) -> Callable[[Callable[P, R]], Callable[P, R]]: ...
+    schema_or_parser: dict[str, Field] | type[Schema] | RequestParser | ConfigAttrValue,
+    location: str | None = None,
+    **options: str,
+) -> Callable[..., Incomplete]: ...
 def request_body_parser(
-    parsers: ParsersMapping = ...,
-    default_content_type: str | ConfigAttrValue[str | None] | None = ...,
-) -> Callable[[Callable[P, R]], Callable[P, R]]: ...
-
-__all__ = ("request_parser", "request_body_parser")
+    parsers: dict[str, Incomplete | RequestBodyParser] | ConfigAttrValue = ...,
+    default_content_type: ConfigAttrValue | str = "application/json",
+) -> Callable[..., Incomplete]: ...

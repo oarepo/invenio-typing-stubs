@@ -1,83 +1,66 @@
-from invenio_drafts_resources.records import ParentRecordStateMixin
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 87711d5cd8b79e87
+from collections.abc import Generator
 from datetime import timedelta
-from typing import ClassVar, Generator, Literal, overload
+from typing import Literal, Self, overload
 from uuid import UUID
 
-from invenio_drafts_resources.records.systemfields import (
-    ParentField as ParentField,
-)
-from invenio_drafts_resources.records.systemfields import (
-    VersionsField as VersionsField,
-)
+from invenio_drafts_resources.records.models import ParentRecordStateMixin
 from invenio_pidstore.models import PIDStatus
 from invenio_pidstore.providers.recordid_v2 import RecordIdProviderV2
-from invenio_records.models import RecordMetadata
+from invenio_records.models import RecordMetadataBase
 from invenio_records.systemfields import ModelField
 from invenio_records_resources.records import Record as RecordBase
-from invenio_records_resources.records.systemfields import (
-    PIDField,
-    PIDStatusCheckField,
-)
+from invenio_records_resources.records.systemfields import PIDField, PIDStatusCheckField
+
+from .systemfields import ParentField, VersionsField
 
 class DraftRecordIdProviderV2(RecordIdProviderV2):
-    default_status_with_obj: ClassVar[PIDStatus]
+    default_status_with_obj: PIDStatus
 
 class ParentRecord(RecordBase):
-    model_cls: ClassVar[type[RecordMetadata]]
-    pid: ClassVar[PIDField]
+    model_cls: type[RecordMetadataBase] | None
+    pid: PIDField
 
 class Record(RecordBase):
-    is_draft: ClassVar[bool]
-    model_cls: ClassVar[type[RecordMetadata]]
-    versions_model_cls: ClassVar[type[ParentRecordStateMixin]]
-    parent_record_cls: ClassVar[type[ParentRecord]]
-    pid: ClassVar[PIDField]
-    is_published: ClassVar[PIDStatusCheckField]
-    parent: ClassVar[ParentField]
-    versions: ClassVar[VersionsField]
+    is_draft: bool
+    model_cls: type[RecordMetadataBase] | None
+    versions_model_cls: type[ParentRecordStateMixin]
+    parent_record_cls: type[ParentRecord]
+    pid: PIDField
+    is_published: PIDStatusCheckField
+    parent: ParentField
+    versions: VersionsField
+
     @overload
     @classmethod
     def get_records_by_parent(
-        cls, parent: "ParentRecord", with_deleted: bool = True
-    ) -> Generator["Record", None, None]: ...  # keep typing as there are two branches
+        cls, parent: ParentRecord, with_deleted: bool = True, *, ids_only: Literal[True]
+    ) -> Generator[UUID, None, None]: ...
     @overload
     @classmethod
     def get_records_by_parent(
-        cls,
-        parent: "ParentRecord",
-        with_deleted: bool,
-        ids_only: Literal[True],
-    ) -> Generator[UUID, None, None]: ...  # keep typing as there are two branches
-    @overload
+        cls, parent: ParentRecord, with_deleted: bool = True, ids_only: Literal[False] = False
+    ) -> Generator[Self, None, None]: ...
     @classmethod
-    def get_records_by_parent(
-        cls,
-        parent: "ParentRecord",
-        with_deleted: bool,
-        ids_only: Literal[False],
-    ) -> Generator["Record", None, None]: ...
+    def get_latest_by_parent(cls, parent: ParentRecord, id_only: bool = False) -> Self | UUID | None: ...
     @classmethod
-    def get_latest_by_parent(
-        cls, parent: "ParentRecord", id_only: bool = ...
-    ) -> "Record" | UUID | None: ...
-    @classmethod
-    def publish(cls, draft: "Draft") -> "Record": ...
+    def publish(cls, draft: Draft) -> Self: ...
     def register(self) -> None: ...
 
 class Draft(Record):
-    is_draft: ClassVar[bool]
-    model_cls: ClassVar[type[RecordMetadata]]
-    versions_model_cls: ClassVar[type[ParentRecordStateMixin]]
-    parent_record_cls: ClassVar[type[ParentRecord]]
-    pid: ClassVar[PIDField]
-    parent: ClassVar[ParentField]
-    versions: ClassVar[VersionsField]
-    expires_at: ClassVar[ModelField]
-    fork_version_id: ClassVar[ModelField]
+    is_draft: bool
+    model_cls: type[RecordMetadataBase] | None
+    versions_model_cls: type[ParentRecordStateMixin]
+    parent_record_cls: type[ParentRecord]
+    pid: PIDField
+    parent: ParentField
+    versions: VersionsField
+    expires_at: ModelField
+    fork_version_id: ModelField
 
     @classmethod
-    def new_version(cls, record: "Record") -> "Draft": ...
+    def new_version(cls, record: Record) -> Self: ...
     @classmethod
-    def edit(cls, record: "Record") -> "Draft": ...
+    def edit(cls, record: Record) -> Self: ...
     @classmethod
-    def cleanup_drafts(cls, td: timedelta, search_gc_deletes: int = ...) -> None: ...
+    def cleanup_drafts(cls, td: timedelta, search_gc_deletes: int = 60, max_drafts: int = 1000) -> int: ...

@@ -1,4 +1,4 @@
-from invenio_records_resources.records.api import Record
-from invenio_vocabularies.contrib.names.names import record_type as record_type
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bf6cdd123bf74c68
+from invenio_records_resources.factories.factory import _RecordWithModelPID
 
-Name: type[Record]
+Name: type[_RecordWithModelPID]

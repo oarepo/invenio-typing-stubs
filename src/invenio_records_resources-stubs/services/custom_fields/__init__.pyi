@@ -1,17 +1,10 @@
-"""Custom Fields for InvenioRDM."""
-
-from invenio_records_resources.services.custom_fields.base import BaseCF, BaseListCF
-from invenio_records_resources.services.custom_fields.boolean import BooleanCF
-from invenio_records_resources.services.custom_fields.date import (
-    EDTFDateStringCF,
-    ISODateStringCF,
-)
-from invenio_records_resources.services.custom_fields.number import DoubleCF, IntegerCF
-from invenio_records_resources.services.custom_fields.schema import (
-    CustomFieldsSchema,
-    CustomFieldsSchemaUI,
-)
-from invenio_records_resources.services.custom_fields.text import KeywordCF, TextCF
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c35221694922ad46
+from .base import BaseCF, BaseListCF
+from .boolean import BooleanCF
+from .date import EDTFDateStringCF, ISODateStringCF
+from .number import DoubleCF, IntegerCF
+from .schema import CustomFieldsSchema, CustomFieldsSchemaUI
+from .text import KeywordCF, TextCF
 
 __all__ = (
     "BaseCF",

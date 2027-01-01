@@ -1,9 +1,6 @@
-from typing import Type
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5063126705c6f68d
+from invenio_records_resources.resources.records.config import RecordResourceConfig
+from invenio_records_resources.resources.records.resource import RecordResource
 
-from invenio_records_resources.resources import RecordResource, RecordResourceConfig
-from invenio_vocabularies.contrib.affiliations.affiliations import (
-    record_type as record_type,
-)
-
-AffiliationsResourceConfig: Type[RecordResourceConfig]
-AffiliationsResource: Type[RecordResource]
+AffiliationsResourceConfig: type[RecordResourceConfig] | None
+AffiliationsResource: type[RecordResource] | None

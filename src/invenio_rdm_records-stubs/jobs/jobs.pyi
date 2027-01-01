@@ -1,6 +1,4 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 954201bd3c481f90
 from invenio_jobs.jobs import JobType
 
-# a JobType instance created at import time
-update_expired_embargos_cls: JobType
+update_expired_embargos_cls: type[JobType]

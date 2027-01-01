@@ -1,25 +1,26 @@
-from typing import Any, Dict, Mapping, Type
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 52520405096e6e0d
+from collections.abc import Callable, Mapping
+from functools import partial
+from re import Match
+from typing import Any
 
+from flask_babel.speaklater import LazyString
 from invenio_records_resources.services import SearchOptions
-from invenio_records_resources.services.records.components import ServiceComponent
-from invenio_records_resources.services.records.queryparser import QueryParser
-from invenio_vocabularies.services.components import PIDComponent as PIDComponent
+from invenio_records_resources.services.records.components import DataComponent
+from invenio_records_resources.services.records.queryparser.query import QueryParser
 
-affiliation_schemes: Dict[
-    str, Dict[str, Any]
-]  # intentionally not using a LocalProxy[Dict[str, Dict[str, Any]]] here as mypy does not understand it
-affiliation_edmo_country_mappings: Dict[
-    str, str
-]  # intentionally not using a LocalProxy[Dict[str, str]] here as mypy does not understand it
-localized_title: (
-    str  # intentionally not using a LocalProxy[str] here as mypy does not understand it
-)
+from ...services.components import PIDComponent
+
+type _QueryParser = type[QueryParser] | partial[Any]
+
+affiliation_schemes: dict[str, dict[str, Callable[[str], bool | Match[str] | None] | LazyString]]
+affiliation_edmo_country_mappings: dict[str, str]
+localized_title: str
 
 class AffiliationsSearchOptions(SearchOptions):
-    # NOTE: immutable defaults ensure subclasses override instead of mutating.
-    suggest_parser_cls: type[QueryParser] | None
+    suggest_parser_cls: _QueryParser | None
     sort_default: str
     sort_default_no_query: str
     sort_options: Mapping[str, Mapping[str, Any]]
 
-service_components: tuple[Type[ServiceComponent], ...]
+service_components: list[type[DataComponent | PIDComponent]]

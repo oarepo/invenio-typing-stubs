@@ -1,26 +1,18 @@
-from typing import Any, Optional, Self, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 11961ba511497166
+from typing import Any, Self, overload
 
 from invenio_records.api import Record
-from invenio_records.systemfields.base import SystemField
 
-class DictField(SystemField):  # type: ignore[misc]
+from ..dictutils import clear_none
+from .base import SystemField
+
+class DictField(SystemField):
     clear_none: bool
     create_if_missing: bool
 
-    def __init__(
-        self,
-        key: Optional[str] = ...,
-        clear_none: bool = ...,
-        create_if_missing: bool = ...,
-    ): ...
-    # NOTE: parameter names mirror the runtime implementation
-    # (``DictField.__get__(self, record, owner=None)`` and
-    # ``DictField.__set__(self, record, value)``) so that subclasses which keep
-    # the runtime names stay valid overrides.
-    @overload  # type: ignore[override]
-    def __get__(self, record: None, owner: type[Record]) -> Self: ...  # type: ignore # keep typing tighter
+    def __init__(self, key: str | None = None, clear_none: bool = False, create_if_missing: bool = True) -> None: ...
     @overload
-    def __get__(  # type: ignore # keep typing tighter
-        self, record: Record, owner: type[Record]
-    ) -> dict[str, Any]: ...
-    def __set__(self, record: Record, value: dict[str, Any]) -> None: ...  # type: ignore[override]
+    def __get__(self, record: None, owner: type | None = None) -> Self: ...
+    @overload
+    def __get__(self, record: object, owner: type | None = None) -> Any: ...
+    def __set__(self, record: Record, value: dict[str, Any] | str) -> None: ...

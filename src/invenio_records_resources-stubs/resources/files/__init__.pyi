@@ -1,17 +1,5 @@
-# -*- coding: utf-8 -*-
-#
-# Copyright (C) 2020 CERN.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 92a5888f1c7c940e
+from .config import FileResourceConfig
+from .resource import FileResource
 
-"""Invenio Resources module to create REST APIs."""
-
-from invenio_records_resources.resources.files.config import FileResourceConfig
-from invenio_records_resources.resources.files.resource import FileResource
-
-__all__ = (
-    "FileResourceConfig",
-    "FileResource",
-)
+__all__ = ("FileResourceConfig", "FileResource")

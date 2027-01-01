@@ -1,194 +1,181 @@
-from typing import Any, Dict, Generic, Iterator, List, Optional, Tuple, Type, TypeVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. de2ad5142ddd68f6
+from collections.abc import Generator
+from typing import Any
+from uuid import UUID
 
-from flask_principal import (
-    Identity,
-)
+from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
-from invenio_indexer.api import RecordIndexer  # type: ignore[import-untyped]
-from invenio_records_resources.records.api import (
-    Record,
-)
-from invenio_records_resources.services.base.links import LinksTemplate
-from invenio_records_resources.services.base.service import Service
-from invenio_records_resources.services.records.config import (
-    RecordServiceConfig,
-    SearchOptions,
-)
+from invenio_indexer.api import RecordIndexer
+from invenio_records_resources.records.api import Record
+from invenio_records_resources.services.base.config import ServiceConfig
+from invenio_records_resources.services.records.components.base import ServiceComponent
+from invenio_records_resources.services.records.config import RecordServiceConfig, SearchOptions
 from invenio_records_resources.services.records.results import (
+    ExpandableField,
     RecordBulkItem,
     RecordBulkList,
     RecordItem,
     RecordList,
 )
-from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
-from invenio_search import RecordsSearchV2  # type: ignore[import-untyped]
-from opensearch_dsl.response import Response  # type: ignore[import-untyped]
+from invenio_search.api import RecordsSearchV2
+from opensearch_dsl.query import Bool, MatchAll, Query, Term, Terms
+from opensearch_dsl.response import Response
+
+from ..base import LinksTemplate, Service
+from .schema import ServiceSchemaWrapper
+
+type _JSON = dict[str, Any]
 
 class RecordIndexerMixin:
     @property
     def indexer(self) -> RecordIndexer: ...
     def record_to_index(self, record: Record) -> str: ...
 
-C = TypeVar("C", bound=RecordServiceConfig)
+class RecordService(Service, RecordIndexerMixin):
+    _schema: ServiceSchemaWrapper | None
+    config: RecordServiceConfig | type[RecordServiceConfig]  # type: ignore
 
-class RecordService(Service[C], RecordIndexerMixin, Generic[C]):
-    def _create(
+    def __init__(self, config: ServiceConfig | type[RecordServiceConfig]) -> None: ...
+    @property
+    def schema(self) -> ServiceSchemaWrapper: ...
+    @property
+    def components(self) -> Generator[ServiceComponent, None, None]: ...
+    @property
+    def record_cls(self) -> Any: ...
+    @property
+    def links_item_tpl(self) -> LinksTemplate: ...
+    @property
+    def expandable_fields(self) -> list[ExpandableField]: ...
+    def check_revision_id(self, record: Record, expected_revision_id: int | None) -> None: ...
+    def create_search(
         self,
-        record_cls: Type[Record],
         identity: Identity,
-        data: Dict[str, Any],
-        raise_errors: bool = ...,
-        uow: UnitOfWork = ...,
-        expand: bool = ...,
-    ) -> RecordItem: ...
-    def _read_many(
+        record_cls: type[Record],
+        search_opts: type[SearchOptions],
+        permission_action: str | None = "read",
+        preference: str | None = None,
+        extra_filter: Query | None = None,
+        versioning: bool = True,
+    ) -> RecordsSearchV2: ...
+    def search_request(
         self,
         identity: Identity,
-        search_query: Any,
-        fields: Optional[List[str]] = ...,
-        max_records: int = ...,
-        record_cls: None = ...,
-        search_opts: None = ...,
-        extra_filter: None = ...,
-        preference: None = ...,
-        sort: None = ...,
-        **kwargs,
-    ) -> Response: ...
+        params: _JSON,
+        record_cls: type[Record],
+        search_opts: type[SearchOptions],
+        preference: str | None = None,
+        extra_filter: Query | None = None,
+        permission_action: str | None = "read",
+        versioning: bool = True,
+    ) -> RecordsSearchV2: ...
     def _search(
         self,
         action: str,
         identity: Identity,
-        params: Dict[str, Any],
-        search_preference: Optional[str],
-        record_cls: type[RecordItem] | None = ...,
-        search_opts: type[SearchOptions] | None = ...,
-        extra_filter: Any | None = ...,
-        permission_action: str = ...,
-        versioning: bool = ...,
-        **kwargs,
+        params: _JSON,
+        search_preference: str | None,
+        record_cls: type[Record] | None = None,
+        search_opts: type[SearchOptions] | None = None,
+        extra_filter: Query | None = None,
+        permission_action: str | None = "read",
+        versioning: bool = True,
+        **kwargs: Any,
     ) -> RecordsSearchV2: ...
-    def check_revision_id(
+    def search(
         self,
-        record: Record,
-        expected_revision_id: Optional[int],
-    ): ...
-    @property
-    def components(self) -> Iterator[Any]: ...
+        identity: Identity,
+        params: _JSON | None = None,
+        search_preference: str | None = None,
+        expand: bool = False,
+        **kwargs: Any,
+    ) -> RecordList: ...
+    def scan(
+        self,
+        identity: Identity,
+        params: _JSON | None = None,
+        search_preference: str | None = None,
+        expand: bool = False,
+        **kwargs: Any,
+    ) -> RecordList: ...
+    def reindex(
+        self,
+        identity: Identity,
+        params: _JSON | None = None,
+        search_preference: str | None = None,
+        search_query: Bool | Terms | None = None,
+        extra_filter: Terms | None = None,
+        **kwargs: Any,
+    ) -> bool: ...
     def create(
-        self,
-        identity: Identity,
-        data: Dict[str, Any],
-        uow: UnitOfWork = ...,
-        expand: bool = ...,
+        self, identity: Identity, data: _JSON, uow: UnitOfWork | None = None, expand: bool = False, **kwargs: Any
     ) -> RecordItem: ...
-    def create_or_update_many(
+    def _create(
+        self,
+        record_cls: type[Record],
+        identity: Identity,
+        data: _JSON,
+        raise_errors: bool = True,
+        uow: UnitOfWork | None = None,
+        expand: bool = False,
+        **kwargs: Any,
+    ) -> RecordItem: ...
+    def read(
         self,
         identity: Identity,
-        data: List[Tuple[str, Dict[str, Any]]],
-        uow: UnitOfWork = ...,
-    ) -> RecordBulkList: ...
-    def create_search(
+        id_: str | tuple[str, str] | UUID,
+        expand: bool = False,
+        action: str = "read",
+        **kwargs: Any,
+    ) -> RecordItem: ...
+    def exists(self, identity: Identity, id_: str, **kwargs: Any) -> bool: ...
+    def _read_many(
         self,
         identity: Identity,
-        record_cls: Type[Record],
-        search_opts: Type[SearchOptions],
-        permission_action: str = ...,
-        preference: Optional[str] = ...,
-        extra_filter: None = ...,
-        versioning: bool = ...,
-    ) -> RecordsSearchV2: ...
+        search_query: Bool | MatchAll,
+        fields: list[str] | None = None,
+        max_records: int = 150,
+        record_cls: type[Record] | None = None,
+        search_opts: type[SearchOptions] | None = None,
+        extra_filter: Bool | Term | None = None,
+        preference: str | None = None,
+        sort: str | None = None,
+        **kwargs: Any,
+    ) -> Response: ...
+    def read_many(
+        self, identity: Identity, ids: list[str], fields: list[str] | None = None, **kwargs: Any
+    ) -> RecordList: ...
+    def read_all(self, identity: Identity, fields: list[str], max_records: int = 150, **kwargs: Any) -> RecordList: ...
+    def update(
+        self,
+        identity: Identity,
+        id_: str | tuple[str, str] | UUID,
+        data: _JSON,
+        revision_id: int | None = None,
+        uow: UnitOfWork | None = None,
+        expand: bool = False,
+        **kwargs: Any,
+    ) -> RecordItem: ...
     def delete(
         self,
         identity: Identity,
-        id_: str,
-        revision_id: Optional[int] = ...,
-        uow: UnitOfWork = ...,
+        id_: str | tuple[str, str],
+        revision_id: int | None = None,
+        uow: UnitOfWork | None = None,
+        **kwargs: Any,
     ) -> bool: ...
-    @property
-    def expandable_fields(self) -> List[Any]: ...
-    @property
-    def links_item_tpl(self) -> LinksTemplate: ...
+    def rebuild_index(self, identity: Identity, uow: UnitOfWork | None = None) -> bool: ...
     def on_relation_update(
         self,
         identity: Identity,
         record_type: str,
-        records_info: List[Any],
+        records_info: list[tuple[int, str, int]],
         notif_time: str,
-        limit: int = ...,
-    ): ...
-    def read(
-        self,
-        identity: Identity,
-        id_: str,
-        expand: bool = ...,
-        action: str = ...,
-    ) -> RecordItem: ...
-    def read_all(
-        self, identity: Identity, fields: List[str], max_records: int = ..., **kwargs
-    ) -> RecordList: ...
-    def read_many(
-        self,
-        identity: Identity,
-        ids: List[str],
-        fields: Optional[List[str]] = ...,
-        **kwargs,
-    ) -> RecordList: ...
-    @property
-    def record_cls(
-        self,
-    ) -> Type[Record]: ...
-    def reindex(
-        self,
-        identity: Identity,
-        params: dict[str, Any] | None = ...,
-        search_preference: str | None = ...,
-        search_query: Optional[Any] = ...,
-        extra_filter: Any | None = ...,
-        **kwargs,
+        limit: int = 100,
     ) -> bool: ...
-    def scan(
-        self,
-        identity: Identity,
-        params: Optional[Dict[str, Any]] = ...,
-        search_preference: None = ...,
-        expand: bool = ...,
-        **kwargs,
-    ) -> RecordList: ...
-    @property
-    def schema(self) -> ServiceSchemaWrapper: ...
-    def search(
-        self,
-        identity: Identity,
-        params: Optional[Dict[str, Any]] = ...,
-        search_preference: Optional[str] = ...,
-        expand: bool = ...,
-        **kwargs,
-    ) -> RecordList: ...
-    def search_request(
-        self,
-        identity: Identity,
-        params: Dict[str, Any],
-        record_cls: Type[Record],
-        search_opts: Type[SearchOptions],
-        preference: Optional[str] = ...,
-        extra_filter: None = ...,
-        permission_action: str = ...,
-        versioning: bool = ...,
-    ) -> RecordsSearchV2: ...
-    def update(
-        self,
-        identity: Identity,
-        id_: str,
-        data: Dict[str, Any],
-        revision_id: Optional[int] = ...,
-        uow: UnitOfWork = ...,
-        expand: bool = ...,
-    ) -> RecordItem: ...
-    def exists(self, identity: Identity, id_: str) -> bool: ...
-    def rebuild_index(self, identity: Identity, uow: UnitOfWork = ...) -> bool: ...
-
-    # inherited but with narrowed return types
-    def result_bulk_item(self, *args: Any, **kwargs: Any) -> RecordBulkItem: ...
-    def result_bulk_list(self, *args: Any, **kwargs: Any) -> RecordBulkList: ...
+    def create_or_update_many(
+        self, identity: Identity, data: list[tuple[str, _JSON]], uow: UnitOfWork | None = None
+    ) -> RecordBulkList: ...
     def result_item(self, *args: Any, **kwargs: Any) -> RecordItem: ...
     def result_list(self, *args: Any, **kwargs: Any) -> RecordList: ...
+    def result_bulk_item(self, *args: Any, **kwargs: Any) -> RecordBulkItem: ...
+    def result_bulk_list(self, *args: Any, **kwargs: Any) -> RecordBulkList: ...

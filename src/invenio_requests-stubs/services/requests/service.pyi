@@ -1,76 +1,77 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a8266b02ce2e87df
 from datetime import datetime
-from typing import Any, Dict, Generic, List, Optional, TypeVar, Union
+from typing import Any
+from uuid import UUID
 
-import marshmallow as ma
-from _typeshed import Incomplete
 from flask_principal import Identity
-from invenio_db.uow import UnitOfWork, dummy_uow
-from invenio_records_resources.services import RecordService
-from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
-from invenio_requests.customizations import RequestActions as RequestActions
-from invenio_requests.customizations import RequestType
-from invenio_requests.customizations.event_types import (
-    CommentEventType as CommentEventType,
-)
-from invenio_requests.errors import CannotExecuteActionError as CannotExecuteActionError
-from invenio_requests.proxies import current_events_service as current_events_service
-from invenio_requests.proxies import (
-    current_request_type_registry as current_request_type_registry,
-)
+from invenio_db.uow import UnitOfWork
+from invenio_records_resources.records.api import Record
+from invenio_records_resources.services import RecordService, ServiceSchemaWrapper
+from invenio_records_resources.services.base import LinksTemplate
+from invenio_requests.customizations.request_types import RequestType
 from invenio_requests.records.api import Request
-from invenio_requests.resolvers.registry import ResolverRegistry as ResolverRegistry
 from invenio_requests.services.requests.config import RequestsServiceConfig
-from invenio_requests.services.requests.links import RequestLinksTemplate
 from invenio_requests.services.requests.results import RequestItem, RequestList
-from invenio_requests.services.results import (
-    EntityResolverExpandableField as EntityResolverExpandableField,
-)
-from invenio_requests.services.results import (
-    MultiEntityResolverExpandableField as MultiEntityResolverExpandableField,
-)
+from invenio_requests.services.schemas import RequestSchema
+from werkzeug.local import LocalProxy
 
-C = TypeVar("C", bound=RequestsServiceConfig)
+from ..results import EntityResolverExpandableField, MultiEntityResolverExpandableField
 
-class RequestsService(RecordService[C], Generic[C]):
+type _JSON = dict[str, Any]
+
+class RequestsService(RecordService):
+    config: RequestsServiceConfig  # type: ignore
+
     @property
-    def links_item_tpl(self) -> RequestLinksTemplate: ...
+    def links_item_tpl(self) -> LinksTemplate: ...
     @property
-    def request_type_registry(self) -> Any: ...
+    def request_type_registry(self) -> LocalProxy: ...
+    def _wrap_schema(self, schema: type[RequestSchema]) -> ServiceSchemaWrapper: ...
     @property
-    def expandable_fields(
-        self,
-    ) -> List[EntityResolverExpandableField | MultiEntityResolverExpandableField]: ...
-    def _execute(
-        self, identity: Identity, request: Request, action: str, uow: UnitOfWork
-    ) -> None: ...
-    def create(  # type: ignore[override]
+    def expandable_fields(self) -> list[EntityResolverExpandableField | MultiEntityResolverExpandableField]: ...
+    def create(
         self,
         identity: Identity,
-        data: Dict[str, Any],
-        request_type: RequestType,
-        receiver: Dict[str, str] | Any | None = None,
-        creator: Dict[str, str] | Any | None = None,
-        topic: Dict[str, str] | Any | None = None,
-        expires_at: Optional[datetime] = None,
-        uow: UnitOfWork = dummy_uow,
+        data: _JSON,
+        request_type: RequestType | type[RequestType],
+        receiver: dict[str, str] | Any | None,
+        creator: dict[str, str] | Record | str | None = None,
+        topic: dict[str, str] | Record | None = None,
+        expires_at: datetime | None = None,
+        uow: UnitOfWork | None = None,
         expand: bool = False,
+        **kwargs: Any,
     ) -> RequestItem: ...
+    def read(self, identity: Identity, id_: str | UUID, expand: bool = False, **kwargs: Any) -> RequestItem: ...
+    def update(
+        self,
+        identity: Identity,
+        id_: str | UUID,
+        data: _JSON,
+        revision_id: int | None = None,
+        uow: UnitOfWork | None = None,
+        expand: bool = False,
+        **kwargs: Any,
+    ) -> RequestItem: ...
+    def delete(self, identity: Identity, id_: str | UUID, uow: UnitOfWork | None = None, **kwargs: Any) -> bool: ...
+    def _execute(self, identity: Identity, request: Request, action: str, uow: UnitOfWork) -> None: ...
     def execute_action(
         self,
         identity: Identity,
-        id_: Union[str, int],
+        id_: str | UUID,
         action: str,
-        data: Optional[Dict[str, Any]] = None,
-        uow: UnitOfWork = dummy_uow,
+        data: _JSON | None = None,
+        uow: UnitOfWork | None = None,
         expand: bool = False,
         **kwargs: Any,
     ) -> RequestItem: ...
     def search_user_requests(
         self,
         identity: Identity,
-        params: Optional[Dict[str, Any]] = None,
-        search_preference: Optional[str] = None,
+        params: _JSON | None = None,
+        search_preference: str | None = None,
         expand: bool = False,
         **kwargs: Any,
     ) -> RequestList: ...
-    def _wrap_schema(self, schema: type[ma.Schema]) -> ServiceSchemaWrapper: ...
+    def lock_request(self, identity: Identity, id_: str | UUID, uow: UnitOfWork | None = None) -> None: ...
+    def unlock_request(self, identity: Identity, id_: str | UUID, uow: UnitOfWork | None = None) -> None: ...

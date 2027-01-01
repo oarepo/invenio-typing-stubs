@@ -1,16 +1,10 @@
-from typing import Generator, TypedDict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 03f7f04145f81e95
+from collections.abc import Generator
+from typing import Any
 
-from _typeshed import Incomplete
 from marshmallow.exceptions import ValidationError
 
-class ValidationErrorDict(TypedDict):
-    field: str
-    messages: list[str]
-
 def _iter_errors_dict(
-    message_node: dict[str | int, Incomplete] | list[str] | str,
-    fieldpath: str = ...,
-) -> Generator[ValidationErrorDict, None, None]: ...
-def validation_error_to_list_errors(
-    exception: ValidationError,
-) -> list[ValidationErrorDict]: ...
+    message_node: dict[int | str, Any] | list[str], fieldpath: str = ""
+) -> Generator[dict[str, Any], None, None]: ...
+def validation_error_to_list_errors(exception: ValidationError) -> list[dict[str, Any]]: ...

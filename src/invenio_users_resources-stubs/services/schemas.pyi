@@ -1,0 +1,135 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 47bb98cee0dc4a56
+from typing import Any
+
+from invenio_accounts.utils import DomainStatus
+from invenio_records_resources.services.records.schema import BaseGhostSchema, BaseRecordSchema
+from invenio_users_resources.records.api import UserAggregate
+from marshmallow import Schema, post_load, pre_load, validates_schema
+from marshmallow.fields import Boolean, Constant, Dict, Email, Integer, List, Method, Nested, String
+from marshmallow_utils.fields.links import Links as _Links2
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
+from marshmallow_utils.permissions import FieldPermissionsMixin
+
+class DomainInfoSchema(Schema):
+    status: String
+    tld: String
+    flagged: Boolean
+
+class IdentitiesSchema(Schema):
+    github: String
+    orcid: String
+
+class UserPreferencesSchema(Schema):
+    visibility: String
+    email_visibility: String
+    locale: String
+    timezone: String
+
+class UserProfileSchema(Schema):
+    full_name: String
+    affiliations: String
+
+def validate_username(value: str) -> None: ...
+
+class UserSchema(BaseRecordSchema, FieldPermissionsMixin):
+    field_dump_permissions: dict[str, str]
+    id: String
+    active: Boolean
+    confirmed: Boolean
+    blocked: Boolean
+    verified: Boolean
+    status: String
+    visibility: String
+    is_current_user: Method
+    email: Email
+    domain: String
+    domaininfo: Nested
+    identities: Nested
+    username: String
+    profile: Dict
+    preferences: Nested
+    blocked_at: _TZDateTime
+    verified_at: _TZDateTime
+    confirmed_at: _TZDateTime
+    current_login_at: _TZDateTime
+    current_login_ip: String
+    last_login_at: _TZDateTime
+    last_login_ip: String
+    login_count: Integer
+    created: _TZDateTime
+    updated: _TZDateTime
+
+    def is_self(self, obj: UserAggregate) -> bool: ...
+
+class GroupSchema(BaseRecordSchema):
+    id: String
+    name: String
+    title: String
+    description: _SanitizedUnicode
+    provider: String
+    is_managed: Boolean
+
+class UserGhostSchema(BaseGhostSchema):
+    id: _SanitizedUnicode
+    profile: Constant
+    username: Constant
+
+class AnonymousSchema(Schema):
+    id: _SanitizedUnicode
+    is_anonymous: Constant
+    profile: Constant
+    username: Constant
+    email: Constant
+
+class SystemUserSchema(BaseGhostSchema):
+    id: Constant
+    profile: Constant
+    username: Constant
+    email: Constant
+
+class NotificationPreferences(Schema):
+    enabled: Boolean
+
+class DomainOrgSchema(Schema):
+    id: Integer
+    pid: String
+    name: String
+    props: Dict
+    is_parent: Boolean
+
+    @validates_schema
+    def validate_props(self, data: dict[str, str | dict[str, str]], **kwargs: Any) -> None: ...
+
+def validate_domain(value: str) -> None: ...
+
+class DomainSchema(Schema):
+    id: String
+    domain: String
+    tld: String
+    status: Integer
+    status_name: String
+    category: Integer
+    category_name: String
+    flagged: Boolean
+    flagged_source: String
+    org: List
+    num_users: Integer
+    num_active: Integer
+    num_inactive: Integer
+    num_confirmed: Integer
+    num_verified: Integer
+    num_blocked: Integer
+    created: _TZDateTime
+    updated: _TZDateTime
+    links: _Links2
+
+    class Meta:
+        unknown: str
+
+    @pre_load
+    def preprocess(self, data: dict[str, str], **kwargs: Any) -> dict[str, str]: ...
+    @post_load
+    def postprocess(self, data: dict[str, str | None], **kwargs: Any) -> dict[str, int | DomainStatus | str | None]: ...
+    @validates_schema
+    def validate_category(self, data: dict[str, str | None], **kwargs: Any) -> None: ...

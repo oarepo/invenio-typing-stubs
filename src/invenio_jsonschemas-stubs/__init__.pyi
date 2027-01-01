@@ -1,22 +1,7 @@
-from __future__ import annotations
-
-from .ext import (
-    InvenioJSONSchemas as InvenioJSONSchemas,
-)
-from .ext import (
-    InvenioJSONSchemasAPI as InvenioJSONSchemasAPI,
-)
-from .ext import (
-    InvenioJSONSchemasUI as InvenioJSONSchemasUI,
-)
-from .proxies import current_jsonschemas as current_jsonschemas
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 502007ea46083451
+from .ext import InvenioJSONSchemas, InvenioJSONSchemasAPI, InvenioJSONSchemasUI
+from .proxies import current_jsonschemas
 
 __version__: str
 
-__all__ = (
-    "__version__",
-    "InvenioJSONSchemas",
-    "InvenioJSONSchemasUI",
-    "InvenioJSONSchemasAPI",
-    "current_jsonschemas",
-)
+__all__ = ("__version__", "InvenioJSONSchemas", "InvenioJSONSchemasUI", "InvenioJSONSchemasAPI", "current_jsonschemas")

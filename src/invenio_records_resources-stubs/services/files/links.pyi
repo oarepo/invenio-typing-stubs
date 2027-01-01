@@ -1,11 +1,13 @@
-from typing import Any, Dict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9fc05e619392b7f4
+from flask_principal import Identity
+from invenio_records_resources.records.api import FileRecord
 
-from invenio_records_resources.services.base import EndpointLink, Link
+from ..base import EndpointLink, Link
 
 class FileLink(Link):
     @staticmethod
-    def vars(obj: Any, vars: Dict[str, Any]) -> None: ...
+    def vars(file_record: FileRecord, vars: dict[str, Identity | str]) -> None: ...
 
 class FileEndpointLink(EndpointLink):
     @staticmethod
-    def vars(obj: Any, vars: Dict[str, Any]) -> None: ...
+    def vars(file_record: FileRecord, vars: dict[str, Identity | str]) -> None: ...

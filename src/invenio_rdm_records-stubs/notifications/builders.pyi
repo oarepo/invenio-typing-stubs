@@ -1,281 +1,189 @@
-# -*- coding: utf-8 -*-
-
-from __future__ import annotations
-
-from typing import Any, ClassVar, Optional, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0166efb9bce2a8b7
+from collections.abc import Sequence
 
 from flask_principal import Identity
 from invenio_notifications.models import Notification
 from invenio_notifications.services.builders import NotificationBuilder
 from invenio_notifications.services.filters import RecipientFilter
-from invenio_notifications.services.generators import (
-    ContextGenerator,
-    RecipientBackendGenerator,
-    RecipientGenerator,
-)
-from invenio_records_resources.records.api import Record
+from invenio_notifications.services.generators.backends import RecipientBackendGenerator
+from invenio_notifications.services.generators.context import ContextGenerator
+from invenio_notifications.services.generators.recipients import RecipientGenerator
+from invenio_rdm_records.records.api import RDMRecord
 from invenio_requests.records.api import Request
 
 class CommunityInclusionNotificationBuilder(NotificationBuilder):
-    """Base notification builder for record community inclusion events."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
-class CommunityInclusionSubmittedNotificationBuilder(
-    CommunityInclusionNotificationBuilder,
-):
-    """Notification builder for record community inclusion submitted."""
-
-    type: ClassVar[str]
+class CommunityInclusionSubmittedNotificationBuilder(CommunityInclusionNotificationBuilder):
+    type: str
 
 class GuestAccessRequestTokenCreateNotificationBuilder(NotificationBuilder):
-    """Notification builder for user access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
-    def build(cls, record: Record, email: str, verify_url: str) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
+    def build(cls, record: RDMRecord, email: str, verify_url: str) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class GuestAccessRequestDeclineNotificationBuilder(NotificationBuilder):
-    """Notification builder for user access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class GuestAccessRequestCancelNotificationBuilder(NotificationBuilder):
-    """Notification builder for user access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request, identity: Identity) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class GuestAccessRequestSubmittedNotificationBuilder(NotificationBuilder):
-    """Notification builder for submitted guest access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class GuestAccessRequestSubmitNotificationBuilder(NotificationBuilder):
-    """Notification builder for guest access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class GuestAccessRequestAcceptNotificationBuilder(NotificationBuilder):
-    """Notification builder for user access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request, access_url: str) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class UserAccessRequestDeclineNotificationBuilder(NotificationBuilder):
-    """Notification builder for user access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class UserAccessRequestCancelNotificationBuilder(NotificationBuilder):
-    """Notification builder for user access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request, identity: Identity) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class UserAccessRequestSubmitNotificationBuilder(NotificationBuilder):
-    """Notification builder for user access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class UserAccessRequestAcceptNotificationBuilder(NotificationBuilder):
-    """Notification builder for user access requests."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(cls, request: Request) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class GrantUserAccessNotificationBuilder(NotificationBuilder):
-    """Notification builder for user access grant."""
-
-    type: ClassVar[str]
+    type: str
 
     @classmethod
-    @overload
     def build(
-        cls,
-        record: Record,
-        user: Any,
-        permission: str,
-        message: Optional[str] = ...,
+        cls, record: RDMRecord, user: dict[str, str], permission: str, message: str | None = None
     ) -> Notification: ...
-    @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
 class CommunityInclusionActionNotificationBuilder(NotificationBuilder):
-    """Notification builder for inclusion actions."""
-
-    type: ClassVar[str]
-
     @classmethod
-    @overload
     def build(cls, identity: Identity, request: Request) -> Notification: ...
+
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
+
+class CommunityInclusionAcceptNotificationBuilder(CommunityInclusionActionNotificationBuilder):
+    type: str
+
+class CommunityInclusionCancelNotificationBuilder(CommunityInclusionActionNotificationBuilder):
+    type: str
+    recipients: Sequence[RecipientGenerator]
+
+class CommunityInclusionDeclineNotificationBuilder(CommunityInclusionActionNotificationBuilder):
+    type: str
+
+class CommunityInclusionExpireNotificationBuilder(CommunityInclusionActionNotificationBuilder):
+    type: str
+    context: Sequence[ContextGenerator]
+
+class RecordDeletionActionNotificationBuilder(NotificationBuilder):
+    type: str
+
     @classmethod
-    @overload
-    def build(cls, **kwargs) -> Notification: ...
+    def build(cls, request: Request) -> Notification: ...
 
-    context: ClassVar[list[ContextGenerator]]
-    recipients: ClassVar[list[RecipientGenerator]]
-    recipient_filters: ClassVar[list[RecipientFilter]]
-    recipient_backends: ClassVar[list[RecipientBackendGenerator]]
+    context: Sequence[ContextGenerator]
+    recipients: Sequence[RecipientGenerator]
+    recipient_filters: Sequence[RecipientFilter]
+    recipient_backends: Sequence[RecipientBackendGenerator]
 
-class CommunityInclusionAcceptNotificationBuilder(
-    CommunityInclusionActionNotificationBuilder,
-):
-    """Notification builder for inclusion accept action."""
+class RecordDeletionAcceptNotificationBuilder(RecordDeletionActionNotificationBuilder):
+    type: str
 
-    type: ClassVar[str]
-
-class CommunityInclusionCancelNotificationBuilder(
-    CommunityInclusionActionNotificationBuilder,
-):
-    """Notification builder for inclusion cancel action."""
-
-    type: ClassVar[str]
-    recipients: ClassVar[list[RecipientGenerator]]
-
-class CommunityInclusionDeclineNotificationBuilder(
-    CommunityInclusionActionNotificationBuilder,
-):
-    """Notification builder for inclusion decline action."""
-
-    type: ClassVar[str]
-
-class CommunityInclusionExpireNotificationBuilder(
-    CommunityInclusionActionNotificationBuilder,
-):
-    """Notification builder for inclusion expire action."""
-
-    type: ClassVar[str]
-    context: ClassVar[list[ContextGenerator]]
+class RecordDeletionDeclineNotificationBuilder(RecordDeletionActionNotificationBuilder):
+    type: str

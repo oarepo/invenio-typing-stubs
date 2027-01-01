@@ -1,22 +1,10 @@
-from invenio_records.systemfields.base import (
-    SystemField,
-    SystemFieldContext,
-    SystemFieldsMeta,
-    SystemFieldsMixin,
-)
-from invenio_records.systemfields.constant import ConstantField
-from invenio_records.systemfields.dict import DictField
-from invenio_records.systemfields.model import ModelField
-from invenio_records.systemfields.relatedmodelfield import (
-    RelatedModelField,
-    RelatedModelFieldContext,
-)
-from invenio_records.systemfields.relations import (
-    ModelRelation,
-    MultiRelationsField,
-    PKRelation,
-    RelationsField,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. be249e6597196711
+from .base import SystemField, SystemFieldContext, SystemFieldsMeta, SystemFieldsMixin
+from .constant import ConstantField
+from .dict import DictField
+from .model import ModelField
+from .relatedmodelfield import RelatedModelField, RelatedModelFieldContext
+from .relations import ModelRelation, MultiRelationsField, PKRelation, RelationsField
 
 __all__ = (
     "ConstantField",

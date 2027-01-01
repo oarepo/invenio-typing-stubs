@@ -1,30 +1,20 @@
-from typing import Any, Dict, List, Union
+# Written by rpte-stubs. Put changes into stubs.toml, not here. eb2b53d056ed02d0
+from typing import Any
 
-from invenio_records.api import Record as BaseRecord
+from invenio_records.api import Record
 from invenio_records.dumpers import Dumper, SearchDumperExt
 from invenio_records_resources.records.api import FileRecord
+
+type _JSON = dict[str, Any]
 
 class CustomFieldsDumperExt(SearchDumperExt):
     _fields_var: str
     key: str
 
-    def __init__(self, fields_var: str, key: str = ...) -> None: ...
-    def dump(self, record: BaseRecord, data: dict[str, Any]) -> None: ...
-    def load(self, data: dict[str, Any], record_cls: type[BaseRecord]) -> None: ...
+    def __init__(self, fields_var: str, key: str = "custom_fields") -> None: ...
+    def dump(self, record: Record, data: _JSON) -> None: ...
+    def load(self, data: _JSON, record_cls: type[Record]) -> None: ...
 
 class PartialFileDumper(Dumper):
-    def dump(self, record: BaseRecord, data: Dict[Any, Any]) -> Dict[
-        str,
-        Union[
-            Dict[str, str],
-            str,
-            Dict[str, Union[str, Dict[str, Dict[str, str]], List[str]]],
-            Dict[str, Dict[str, str]],
-            List[str],
-        ],
-    ]: ...
-    def load(
-        self,
-        data: dict[str, Any],
-        record_cls: type[FileRecord],
-    ) -> FileRecord: ...
+    def dump(self, record: Record, data: _JSON) -> dict[str, Any]: ...
+    def load(self, data: _JSON, record_cls: type[Record]) -> FileRecord: ...

@@ -1,60 +1,30 @@
-from invenio_rdm_records.resources.config import (
-    RDMCommunityRecordsResourceConfig as RDMCommunityRecordsResourceConfig,
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1f3f6a92b1204eb5
+from .config import (
+    RDMCollectionsResourceConfig,
+    RDMCommunityRecordsResourceConfig,
+    RDMDraftFilesResourceConfig,
+    RDMGrantGroupAccessResourceConfig,
+    RDMGrantUserAccessResourceConfig,
+    RDMParentGrantsResourceConfig,
+    RDMParentRecordLinksResourceConfig,
+    RDMRecordCommunitiesResourceConfig,
+    RDMRecordFilesResourceConfig,
+    RDMRecordRequestsResourceConfig,
+    RDMRecordResourceConfig,
 )
-from invenio_rdm_records.resources.config import (
-    RDMDraftFilesResourceConfig as RDMDraftFilesResourceConfig,
-)
-from invenio_rdm_records.resources.config import (
-    RDMGrantGroupAccessResourceConfig as RDMGrantGroupAccessResourceConfig,
-)
-from invenio_rdm_records.resources.config import (
-    RDMGrantUserAccessResourceConfig as RDMGrantUserAccessResourceConfig,
-)
-from invenio_rdm_records.resources.config import (
-    RDMParentGrantsResourceConfig as RDMParentGrantsResourceConfig,
-)
-from invenio_rdm_records.resources.config import (
-    RDMParentRecordLinksResourceConfig as RDMParentRecordLinksResourceConfig,
-)
-from invenio_rdm_records.resources.config import (
-    RDMRecordCommunitiesResourceConfig as RDMRecordCommunitiesResourceConfig,
-)
-from invenio_rdm_records.resources.config import (
-    RDMRecordFilesResourceConfig as RDMRecordFilesResourceConfig,
-)
-from invenio_rdm_records.resources.config import (
-    RDMRecordRequestsResourceConfig as RDMRecordRequestsResourceConfig,
-)
-from invenio_rdm_records.resources.config import (
-    RDMRecordResourceConfig as RDMRecordResourceConfig,
-)
-from invenio_rdm_records.resources.iiif import (
-    IIIFResource as IIIFResource,
-)
-from invenio_rdm_records.resources.iiif import (
-    IIIFResourceConfig as IIIFResourceConfig,
-)
-from invenio_rdm_records.resources.resources import (
-    RDMCommunityRecordsResource as RDMCommunityRecordsResource,
-)
-from invenio_rdm_records.resources.resources import (
-    RDMGrantsAccessResource as RDMGrantsAccessResource,
-)
-from invenio_rdm_records.resources.resources import (
-    RDMParentGrantsResource as RDMParentGrantsResource,
-)
-from invenio_rdm_records.resources.resources import (
-    RDMParentRecordLinksResource as RDMParentRecordLinksResource,
-)
-from invenio_rdm_records.resources.resources import (
-    RDMRecordRequestsResource as RDMRecordRequestsResource,
-)
-from invenio_rdm_records.resources.resources import (
-    RDMRecordResource as RDMRecordResource,
+from .iiif import IIIFResource, IIIFResourceConfig
+from .resources import (
+    RDMCommunityRecordsResource,
+    RDMGrantsAccessResource,
+    RDMParentGrantsResource,
+    RDMParentRecordLinksResource,
+    RDMRecordRequestsResource,
+    RDMRecordResource,
 )
 
 __all__ = (
     "IIIFResource",
+    "RDMCollectionsResourceConfig",
     "IIIFResourceConfig",
     "RDMCommunityRecordsResource",
     "RDMCommunityRecordsResourceConfig",

@@ -1,24 +1,21 @@
-from typing import Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 63e61964be469b40
+from collections.abc import Callable
 
-# note: the actual implementation uses dynamic imports, here we just import
-# the opensearch libraries directly for typing purposes
-import opensearch_dsl as dsl
-import opensearchpy as search
-from opensearchpy import OpenSearch as SearchEngine
+from _typeshed import Incomplete
+from opensearchpy.client import OpenSearch
 
 ES: str
 OS: str
-
+SearchEngine: Incomplete | type[OpenSearch]
 SEARCH_DISTRIBUTION: str
 
-def check_search_version(
-    distribution: str, version: int | Callable[[int], bool]
-) -> bool: ...
+import opensearch_dsl as dsl
+import opensearchpy as search
+
+def check_search_version(distribution: str, version: int | Callable[[int], bool]) -> bool: ...
 def check_es_version(version: int | Callable[[int], bool]) -> bool: ...
 def check_os_version(version: int | Callable[[int], bool]) -> bool: ...
 def uses_es7() -> bool: ...
-
-# Expose the dynamically selected libraries
 
 __all__ = (
     "ES",

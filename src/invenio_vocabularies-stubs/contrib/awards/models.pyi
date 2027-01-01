@@ -1,6 +1,4 @@
-from typing import Type
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3f645a4275e7b635
+from invenio_records.models import RecordMetadataBase
 
-from invenio_vocabularies.contrib.awards.awards import record_type as record_type
-from invenio_vocabularies.records.models import VocabularyMetadata
-
-AwardsMetadata: Type[VocabularyMetadata]
+AwardsMetadata: type[RecordMetadataBase]

@@ -1,23 +1,6 @@
-from invenio_vocabularies.contrib.subjects.facets import (
-    SubjectsLabels as SubjectsLabels,
-)
-from invenio_vocabularies.contrib.subjects.resources import (
-    SubjectsResource as SubjectsResource,
-)
-from invenio_vocabularies.contrib.subjects.resources import (
-    SubjectsResourceConfig as SubjectsResourceConfig,
-)
-from invenio_vocabularies.contrib.subjects.services import (
-    SubjectsService as SubjectsService,
-)
-from invenio_vocabularies.contrib.subjects.services import (
-    SubjectsServiceConfig as SubjectsServiceConfig,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 71c41304dc7819b4
+from .facets import SubjectsLabels
+from .resources import SubjectsResource, SubjectsResourceConfig
+from .services import SubjectsService, SubjectsServiceConfig
 
-__all__ = [
-    "SubjectsLabels",
-    "SubjectsResource",
-    "SubjectsResourceConfig",
-    "SubjectsService",
-    "SubjectsServiceConfig",
-]
+__all__ = ["SubjectsLabels", "SubjectsResource", "SubjectsResourceConfig", "SubjectsService", "SubjectsServiceConfig"]

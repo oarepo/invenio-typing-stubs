@@ -1,0 +1,13 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ca64123c33284492
+from typing import Any
+
+from celery import shared_task
+
+@shared_task
+def send_security_email(data: dict[str, Any]) -> None: ...
+@shared_task
+def clean_session_table() -> None: ...
+@shared_task
+def delete_ips() -> None: ...
+@shared_task
+def update_domain_status() -> None: ...

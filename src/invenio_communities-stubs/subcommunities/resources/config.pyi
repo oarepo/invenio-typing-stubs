@@ -1,32 +1,26 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a8feeee9184a75e5
 from collections.abc import Callable, Mapping
 from typing import Any
 
-import marshmallow as ma
-from flask import Response
 from flask_resources import RequestBodyParser, ResourceConfig, ResponseHandler
-from invenio_communities.communities.resources.args import (
-    CommunitiesSearchRequestArgsSchema as CommunitiesSearchRequestArgsSchema,
-)
+from invenio_communities.communities.resources.args import CommunitiesSearchRequestArgsSchema
 from invenio_records_resources.services.base.config import ConfiguratorMixin
-from werkzeug.exceptions import HTTPException
+from marshmallow.fields import UUID, Field
+
+type _Fields = Mapping[str, Field]
 
 json_response_handler: ResponseHandler
 
 class SubCommunityResourceConfig(ConfiguratorMixin, ResourceConfig):
-    # NOTE: annotate with immutable-friendly defaults to prevent shared mutable
-    # state while still allowing subclass overrides.
-    blueprint_name: str | None
-    url_prefix: str | None
-    routes: Mapping[str, str]
-    request_view_args: Mapping[str, ma.fields.Field]
-    request_read_args: Mapping[str, Any]
-    request_extra_args: Mapping[str, ma.fields.Field]
+    blueprint_name: str
+    url_prefix: str
+    routes: dict[str, str]
+    request_view_args: dict[str, UUID]
+    request_read_args: _Fields
+    request_extra_args: _Fields
     request_body_parsers: Mapping[str, RequestBodyParser]
-    default_content_type: str | None
+    default_content_type: str
     request_search_args: type[CommunitiesSearchRequestArgsSchema]
-    response_handlers: Mapping[str, ResponseHandler]
-    default_accept_mimetype: str | None
-    error_handlers: Mapping[
-        int | type[HTTPException] | type[BaseException],
-        Callable[[Exception], Response],
-    ]
+    response_handlers: dict[str, ResponseHandler]
+    default_accept_mimetype: str
+    error_handlers: dict[type[Exception], Callable[..., Any]]

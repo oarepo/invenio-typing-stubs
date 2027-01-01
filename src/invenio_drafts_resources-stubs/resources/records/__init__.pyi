@@ -1,8 +1,5 @@
-from invenio_drafts_resources.resources.records.config import (
-    RecordResourceConfig as RecordResourceConfig,
-)
-from invenio_drafts_resources.resources.records.resource import (
-    RecordResource as RecordResource,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e4068b794bbd45e7
+from .config import RecordResourceConfig
+from .resource import RecordResource
 
-__all__ = ["RecordResource", "RecordResourceConfig"]
+__all__ = ("RecordResource", "RecordResourceConfig")

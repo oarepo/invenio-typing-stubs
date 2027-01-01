@@ -1,5 +1,1 @@
-from invenio_communities.communities.dumpers.featured import (
-    FeaturedDumperExt as FeaturedDumperExt,
-)
-
-__all__ = ("FeaturedDumperExt",)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e3b0c44298fc1c14

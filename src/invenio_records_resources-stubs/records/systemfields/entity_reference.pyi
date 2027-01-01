@@ -1,38 +1,47 @@
-from typing import Any, Callable, Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 570de1e92217fbd0
+from collections.abc import Callable, Iterable, Sequence
+from functools import partial
+from typing import Self, overload
 
+from invenio_accounts.models import User
 from invenio_records.systemfields import SystemField
 from invenio_records_resources.records.api import Record
-from invenio_records_resources.references.entity_resolvers import EntityProxy
+from invenio_records_resources.references.registry import ResolverRegistryBase
+
+from ...references.entity_resolvers import EntityProxy
 
 class ReferencedEntityField(SystemField):
-    _ref_check: Optional[Callable[[Record, Optional[dict[str, str]]], bool]]
-    _registry: Any
+    _ref_check: partial[bool]
+    _registry: type[ResolverRegistryBase]
 
     def __init__(
         self,
-        key: Optional[str] = ...,
-        reference_check_func: Optional[
-            Callable[[Record, Optional[dict[str, str]]], bool]
-        ] = ...,
-        resolver_registry: Any = ...,
+        key: str | None = None,
+        reference_check_func: partial[bool] | None = None,
+        resolver_registry: type[ResolverRegistryBase] | None = None,
     ) -> None: ...
-    def _check_reference(
-        self, instance: Record, ref_dict: Optional[dict[str, str]]
-    ) -> bool: ...
-    def set_obj(
-        self,
-        instance: Record,
-        obj: Optional[dict[str, str] | EntityProxy | Any],
-    ) -> None: ...
-    def obj(self, instance: Record) -> Optional[EntityProxy]: ...
+    def _check_reference(self, instance: Record, ref_dict: dict[str, str]) -> bool: ...
+    def set_obj(self, instance: Record, obj: dict[str, str]) -> None: ...
+    def __set__(self, record: Record, value: dict[str, str]) -> None: ...
+    def obj(self, instance: Record) -> EntityProxy: ...
+    @overload
+    def __get__(self, record: None, owner: type | None = None) -> Self: ...
+    @overload
+    def __get__(self, record: object, owner: type | None = None) -> EntityProxy | None: ...
 
 class MultiReferenceEntityField(ReferencedEntityField):
-    def set_obj(self, instance: Record, obj: Any) -> None: ...
-    def obj(self, instance: Record) -> list[EntityProxy]: ...  # type: ignore[override]
+    def set_obj(
+        self, instance: Record, objs: Iterable[dict[str, str] | EntityProxy | User | Record | str | int | None]
+    ) -> None: ...
+    def obj(self, instance: Record) -> list[EntityProxy]: ...
+    @overload
+    def __get__(self, record: None, owner: type | None = None) -> Self: ...
+    @overload
+    def __get__(self, record: object, owner: type | None = None) -> list[EntityProxy]: ...  # type: ignore
 
 def check_allowed_references(
     get_allows_none: Callable[[Record], bool],
-    get_allowed_types: Callable[[Record], list[str]],
+    get_allowed_types: Callable[[Record], Sequence[str]],
     request: Record,
-    ref_dict: Optional[dict[str, str]],
+    ref_dict: dict[str, str],
 ) -> bool: ...

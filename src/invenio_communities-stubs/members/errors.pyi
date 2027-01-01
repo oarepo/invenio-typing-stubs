@@ -1,4 +1,5 @@
-from ..errors import CommunityError as CommunityError
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d5d1f9ef2c7e5765
+from ..errors import CommunityError
 
 class AlreadyMemberError(CommunityError): ...
 class InvalidMemberError(CommunityError): ...
