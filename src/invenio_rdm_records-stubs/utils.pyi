@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ae1bc5721fa825b4
-from typing import Any
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e462b7a7d2909163
+from typing import Any, Literal, overload
 
 from flask_principal import Identity
 from invenio_accounts.models import User
@@ -19,6 +19,8 @@ from .tokens.errors import (
     TokenDecodeError as TokenDecodeError,
 )
 
+type _JSON = dict[str, Any]
+
 def get_or_create_user(email: str) -> User: ...
 
 class ChainObject:
@@ -27,8 +29,14 @@ class ChainObject:
 
     def __init__(self, *objs: Record, aliases: dict[str, Record] | None = None) -> None: ...
     def __getattr__(self, name: str) -> Any: ...
-    def __getitem__(self, key: str) -> dict[str, Any]: ...
-    def get(self, key: str, default: dict[str, Any] | None = None) -> dict[str, Any] | None: ...
+    @overload
+    def __getitem__(self, key: Literal["metadata", "pids", "access"]) -> _JSON: ...
+    @overload
+    def __getitem__(self, key: str) -> Any: ...
+    @overload
+    def get(self, key: Literal["metadata", "pids", "access"], default: None = None) -> _JSON | None: ...
+    @overload
+    def get(self, key: str, default: Any = None) -> Any: ...
 
 def verify_token(identity: Identity) -> None: ...
 def simple_deepcopy(

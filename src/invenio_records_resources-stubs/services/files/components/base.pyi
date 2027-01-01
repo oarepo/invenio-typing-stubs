@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. edf0388cd60e0227
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a684b832f561dfa6
 from io import IOBase
 from typing import Any
 
@@ -15,7 +15,7 @@ class FileServiceComponent(BaseServiceComponent):
     service: FileService | RecordService
 
     def list_files(self, identity: Identity, id_: Identity, record: Record) -> None: ...
-    def init_files(self, identity: Identity, id_: str, record: Record, data: _JSON) -> None: ...
+    def init_files(self, identity: Identity, id_: str, record: Record, data: list[_JSON]) -> None: ...
     def update_file_metadata(
         self, identity: Identity, id_: str, file_key: str, record: Record, data: _JSON
     ) -> None: ...

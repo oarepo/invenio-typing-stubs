@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 657105020d3d4c9f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1838c63cdb5e8ccf
 from typing import Any
 
 from flask_principal import Identity
@@ -31,7 +31,7 @@ class CommunityInclusionService:
         record: Draft | Record,
         community: Community,
         request: Request | AttrProxy,
-        data: _JSON,
+        data: _JSON | None,
         uow: UnitOfWork,
     ) -> RequestItem: ...
     def include(self, identity: Identity, community: Community, request: Request, uow: UnitOfWork) -> RequestItem: ...

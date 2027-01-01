@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4c3bd3c6f36bd698
-from typing import Any, Self, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 23680db8d4c66030
+from typing import Any, Literal, Self, overload
 from uuid import UUID
 
 from invenio_records.dictutils import dict_lookup as dict_lookup, parse_lookup_key as parse_lookup_key
@@ -26,7 +26,10 @@ class AttrProxy:
     def get_object(self) -> Request: ...
     def get_object_shim(self) -> Request: ...
     def __getattr__(self, attr: str) -> Any: ...
-    def __getitem__(self, attr: str) -> dict[str, str] | str: ...
+    @overload
+    def __getitem__(self, attr: Literal["id", "type", "status"]) -> str: ...
+    @overload
+    def __getitem__(self, attr: str) -> Any: ...
 
 class RelatedRecord(SystemField):
     _record_cls: type[Request]

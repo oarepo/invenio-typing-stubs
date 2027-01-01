@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ff224fea4f756535
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e24f2c07126490c3
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
-from typing import Any
+from typing import Any, Literal, overload
 
 from flask_principal import Identity
 from flask_sqlalchemy.model import Model
@@ -25,6 +25,7 @@ from ...pagination import Pagination as Pagination
 from ..base import ServiceItemResult as ServiceItemResult, ServiceListResult as ServiceListResult
 
 type _JSON = dict[str, Any]
+type _TextKeys = Literal["id", "created", "updated"]
 
 class RecordItem(ServiceItemResult):
     _identity: Identity
@@ -51,7 +52,14 @@ class RecordItem(ServiceItemResult):
     ) -> None: ...
     @property
     def id(self) -> str: ...
-    def __getitem__(self, key: str) -> dict[str, Any] | str: ...
+    @overload
+    def __getitem__(self, key: _TextKeys) -> str: ...
+    @overload
+    def __getitem__(self, key: Literal["links", "metadata"]) -> _JSON: ...
+    @overload
+    def __getitem__(self, key: Literal["revision_id"]) -> int: ...
+    @overload
+    def __getitem__(self, key: str) -> Any: ...
     @property
     def links(self) -> dict[str, Any]: ...
     @property

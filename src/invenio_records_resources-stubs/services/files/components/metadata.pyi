@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 55be493e930056d1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ac58b9d6229363a5
 from typing import Any
 
 from flask_principal import Identity
@@ -16,7 +16,7 @@ type _JSON = dict[str, Any]
 class FileMetadataComponent(FileServiceComponent):
     service: FileService  # type: ignore
 
-    def init_files(self, identity: Identity, id_: str, record: Record, data: _JSON) -> None: ...
+    def init_files(self, identity: Identity, id_: str, record: Record, data: list[_JSON]) -> None: ...
     def update_file_metadata(
         self, identity: Identity, id_: str, file_key: str, record: Record, data: _JSON
     ) -> None: ...
