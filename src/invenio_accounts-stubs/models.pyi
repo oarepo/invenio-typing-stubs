@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ddbd6ff2d8f2a61
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e0c8ec816b4f675c
 from datetime import datetime
 from ipaddress import IPv4Address
 from typing import Any
@@ -14,6 +14,7 @@ from sqlalchemy.orm.collections import InstrumentedList
 from sqlalchemy.sql.elements import BinaryExpression
 from sqlalchemy.sql.schema import Index
 from sqlalchemy.sql.sqltypes import JSON
+from werkzeug.local import LocalProxy
 
 from .errors import AlreadyLinkedError as AlreadyLinkedError
 from .profiles import UserPreferenceDict as UserPreferenceDict, UserProfileDict as UserProfileDict
@@ -24,6 +25,7 @@ from .utils import (
     validate_username as validate_username,
 )
 
+type _CurrentUser = User | LocalProxy[Any]
 type _JSON = dict[str, Any]
 
 json_field: JSON
@@ -156,11 +158,11 @@ class UserIdentity(db.Model, db.Timestamp):
     @classmethod
     def get_user(cls, method: str, external_id: str) -> User | None: ...
     @classmethod
-    def create(cls, user: User, method: str, external_id: str) -> None: ...
+    def create(cls, user: _CurrentUser, method: str, external_id: str) -> None: ...
     @classmethod
     def delete_by_external_id(cls, method: str, external_id: str) -> None: ...
     @classmethod
-    def delete_by_user(cls, method: str, user: User) -> None: ...
+    def delete_by_user(cls, method: str, user: _CurrentUser) -> None: ...
 
 class DomainOrg(db.Model):
     __tablename__: str

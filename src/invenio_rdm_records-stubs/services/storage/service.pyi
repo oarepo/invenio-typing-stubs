@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d45588ed34de4162
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 85c730fd7c26011e
 from logging import Logger
 from typing import Any
 from uuid import UUID
@@ -18,6 +18,9 @@ from invenio_rdm_records.services.results import RDMRecordList
 from invenio_rdm_records.services.services import RDMRecordService
 from invenio_records.models import RecordMetadataBase
 from invenio_search.engine import dsl as dsl
+from werkzeug.local import LocalProxy
+
+type _CurrentUser = User | LocalProxy[Any]
 
 logger: Logger
 
@@ -37,7 +40,7 @@ class StorageService:
     def user_max_additional_quota(self, user: int | None = None) -> int: ...
     def max_additional_quota_value(self, user_id: int, record: RDMDraft | None = None) -> int: ...
     def remaining_storage(self, user_id: int, record: RDMDraft | None) -> int: ...
-    def _search_user_resources(self, user: User, drafts: bool = False) -> RDMRecordList: ...
+    def _search_user_resources(self, user: _CurrentUser, drafts: bool = False) -> RDMRecordList: ...
     def _resolve_records_and_quotas(
         self, items: RDMRecordList, draft: bool = False
     ) -> tuple[list[tuple[dict[str, Any], RDMRecord | RDMDraft]], dict[UUID, int]]: ...
@@ -48,5 +51,5 @@ class StorageService:
         self, user: User, items: RDMRecordList, draft: bool = False
     ) -> tuple[list[dict[str, dict[str, Any] | RDMRecord | RDMDraft | int]], int, int]: ...
     def get_user_storage_usage(
-        self, user: User, include_drafts: bool = True
+        self, user: _CurrentUser, include_drafts: bool = True
     ) -> dict[str, int | list[dict[str, dict[str, Any] | RDMRecord | RDMDraft | int]]]: ...

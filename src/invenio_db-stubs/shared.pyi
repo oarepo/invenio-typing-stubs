@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e65571b4477f48c7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d103058fffccd85f
 from datetime import datetime
-from typing import Any
+from typing import Any, final
 
 from flask_sqlalchemy import SQLAlchemy as FlaskSQLAlchemy
 from flask_sqlalchemy.model import Model as _Model
@@ -14,8 +14,11 @@ from sqlalchemy.sql.schema import MetaData as _MetaData
 from sqlalchemy.sql.sqltypes import DateTime as _DateTime
 from sqlalchemy.types import TypeDecorator
 
+@final
 class _Database(SQLAlchemy):
-    class Timestamp(Timestamp): ...
+    class Timestamp(_Timestamp): ...
+
+class _Timestamp(Timestamp): ...
 
 NAMING_CONVENTION: dict
 metadata: _MetaData

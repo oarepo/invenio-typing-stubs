@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8ea9dff06d03b2dc
-from _thread import lock
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 55b84433f4fa74fe
 from collections.abc import Callable
 from importlib.metadata import EntryPoints
+from threading import Lock
 from typing import Any
 
 from _typeshed import Incomplete
@@ -12,7 +12,7 @@ def _set_default_custom_scheme_config(scheme_config: dict[str, Any]) -> dict[str
 
 class CustomSchemesRegistry:
     _instance: CustomSchemesRegistry | None
-    _lock: lock
+    _lock: Lock
 
     def __new__(cls) -> CustomSchemesRegistry: ...
     @property

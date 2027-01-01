@@ -1,14 +1,27 @@
 [project]
 name = "oarepo-invenio-typing-stubs"
-version = "1.0.0a1"
-description = "OAREPO typing package for invenio packages. Stub files only."
+version = "1.0.0b1"
+description = "Type stubs for InvenioRDM and the Invenio packages it is made of"
 readme = "README.md"
-requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+# The stubs use the syntax of 3.12. Which version Invenio itself runs on does not matter
+requires-python = ">=3.12"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Flask",
+    "Programming Language :: Python :: 3",
+    "Typing :: Stubs Only",
+]
 
 dependencies = [
     "celery-types",
     "types-lxml",
 ]
+
+[project.urls]
+Homepage = "https://github.com/oarepo/invenio-typing-stubs"
+Issues = "https://github.com/oarepo/invenio-typing-stubs/issues"
 
 [project.optional-dependencies]
 tests = [
@@ -53,6 +66,8 @@ incompatible-property-override = "ignore"
 lost-keyword-for-regular-parameter = "ignore"
 # "type: ignore" comments are kept for users running other type checkers.
 unused-type-ignore-comment = "ignore"
+# In tests/usage.py, such a comment marks a mistake that ty has to find.
+unused-ignore-comment = "error"
 
 [tool.ty.analysis]
 # Optional upstream dependencies, not installed in the dev environment.
@@ -60,5 +75,38 @@ allowed-unresolved-imports = [
     "flask_admin.**",
     "invenio_admin.**",
     "invenio_github.**",
+    "invenio_vcs.**",
     "pydash.**",
+    "sentry_sdk.**",
 ]
+
+# What the types of other libraries cannot express, or what is wrong in Invenio itself.
+[[tool.ty.overrides]]
+include = [
+    "src/invenio_accounts-stubs/models.pyi",
+    "src/invenio_files_rest-stubs/models.pyi",
+    "src/invenio_records-stubs/models.pyi",
+    "src/invenio_records_resources-stubs/records/models.pyi",
+]
+# SQLAlchemy wants setters to take exactly what the property returns
+rules = { invalid-argument-type = "ignore" }
+
+[[tool.ty.overrides]]
+include = ["src/invenio_sitemap-stubs/tasks.pyi", "src/invenio_users_resources-stubs/services/users/tasks.pyi"]
+# celery-types knows no "retry", and "ignore_results" should be "ignore_result"
+rules = { no-matching-overload = "ignore" }
+
+[[tool.ty.overrides]]
+include = ["src/invenio_oauthclient-stubs/contrib/settings.pyi"]
+# werkzeug.cached_property is gone since werkzeug 2.1
+rules = { missing-module-member = "ignore" }
+
+[[tool.ty.overrides]]
+include = ["src/invenio_rdm_records-stubs/checks/requests.pyi"]
+# Classes that inherit from an entry of a dictionary
+rules = { unsupported-base = "ignore" }
+
+[[tool.ty.overrides]]
+include = ["src/invenio_records_resources-stubs/services/records/facets/response.pyi"]
+# opensearch_dsl.response is there, but opensearch_dsl does not import it by itself
+rules = { possibly-missing-submodule = "ignore" }

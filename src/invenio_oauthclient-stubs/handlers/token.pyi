@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f7ee9bb89355d5c9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 292a098c2016e1a3
 from datetime import datetime
 from functools import partial
 from typing import Any
@@ -8,6 +8,7 @@ from flask_oauthlib.client import OAuthRemoteApp
 from invenio_accounts.models import User
 from invenio_db import db as db
 from invenio_i18n import gettext as _
+from werkzeug.local import LocalProxy
 
 from ..errors import (
     OAuthClientError as OAuthClientError,
@@ -16,6 +17,8 @@ from ..errors import (
 )
 from ..models import RemoteToken as RemoteToken
 from ..proxies import current_oauthclient as current_oauthclient
+
+type _CurrentUser = User | LocalProxy[Any]
 
 def get_session_next_url(remote_app: str) -> str | None: ...
 def set_session_next_url(remote_app: str, url: str | None) -> None: ...
@@ -34,7 +37,7 @@ def token_setter(
     secret: str = "",
     token_type: str = "",
     extra_data: dict[str, Any] | None = None,
-    user: User | None = None,
+    user: _CurrentUser | None = None,
     refresh_token: str | None = None,
     expires: datetime | None = None,
 ) -> RemoteToken | None: ...

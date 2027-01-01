@@ -1,14 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 010cd9b03f1edf7d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 937acdb5ab7e2f78
 from collections.abc import Generator
 from datetime import timedelta
-from typing import Literal, Self, overload
+from typing import Any, Literal, Self, overload
 from uuid import UUID
 
 from invenio_db import db as db
 from invenio_drafts_resources.records.models import ParentRecordStateMixin
 from invenio_pidstore.models import PIDStatus as PIDStatus
 from invenio_pidstore.providers.recordid_v2 import RecordIdProviderV2 as RecordIdProviderV2
-from invenio_records.models import RecordMetadataBase
 from invenio_records.systemfields import ModelField as ModelField
 from invenio_records_resources.records import Record as RecordBase
 from invenio_records_resources.records.systemfields import (
@@ -22,12 +21,12 @@ class DraftRecordIdProviderV2(RecordIdProviderV2):
     default_status_with_obj: PIDStatus
 
 class ParentRecord(RecordBase):
-    model_cls: type[RecordMetadataBase] | None
+    model_cls: type[Any]
     pid: PIDField
 
 class Record(RecordBase):
     is_draft: bool
-    model_cls: type[RecordMetadataBase] | None
+    model_cls: type[Any]
     versions_model_cls: type[ParentRecordStateMixin]
     parent_record_cls: type[ParentRecord]
     pid: PIDField
@@ -53,7 +52,7 @@ class Record(RecordBase):
 
 class Draft(Record):
     is_draft: bool
-    model_cls: type[RecordMetadataBase] | None
+    model_cls: type[Any]
     versions_model_cls: type[ParentRecordStateMixin]
     parent_record_cls: type[ParentRecord]
     pid: PIDField
