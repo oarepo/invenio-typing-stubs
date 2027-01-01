@@ -1,0 +1,13 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6cab92896ac29339
+from typing import Any
+
+from invenio_app_rdm.records_ui.views.records import PreviewFile
+
+previewable_extensions: list[str]
+
+def create_container_item_preview_link(record_id: str, container_filename: str, item_path: str) -> str: ...
+def convert_zip_list_container(
+    entries: list[dict[str, Any]], directories: list[dict[str, Any]], record_id: str, container_filename: str
+) -> dict[str, Any]: ...
+def can_preview(file: PreviewFile) -> bool: ...
+def preview(file: PreviewFile) -> str: ...

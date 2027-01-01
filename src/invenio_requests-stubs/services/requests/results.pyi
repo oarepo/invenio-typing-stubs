@@ -1,65 +1,78 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3e530538d79edb40
 from collections.abc import Generator
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any
 
 from flask_principal import Identity
-from invenio_records_resources.services.records.results import RecordItem, RecordList
+from invenio_records_resources.services.base.links import LinksTemplate
+from invenio_records_resources.services.records.facets.response import FacetsResponse
+from invenio_records_resources.services.records.results import MultiFieldsResolver, RecordItem, RecordList
 from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
 from invenio_requests.records.api import Request
-from invenio_requests.services.requests.links import RequestLinksTemplate
 from invenio_requests.services.requests.service import RequestsService
+from invenio_requests.services.results import EntityResolverExpandableField, MultiEntityResolverExpandableField
+from opensearch_dsl.response.hit import Hit
+from werkzeug.local import LocalProxy
+
+type _JSON = dict[str, Any]
 
 class RequestItem(RecordItem):
+    _data: dict[str, Any] | None
+    _identity: Identity
+    _request: Request
+    _record: Request
+    _service: RequestsService
+    _schema: ServiceSchemaWrapper
+    _fields_resolver: MultiFieldsResolver
+    _expand: bool
+
     def __init__(
         self,
         service: RequestsService,
         identity: Identity,
         request: Request,
-        errors: Optional[List[Dict[str, Any]]] = None,
-        links_tpl: Optional[RequestLinksTemplate] = None,
-        schema: Optional[ServiceSchemaWrapper] = None,
-        expandable_fields: Optional[List[Any]] = None,
+        errors: list[dict[str, Any]] | None = None,
+        links_tpl: LinksTemplate | None = None,
+        schema: ServiceSchemaWrapper | None = None,
+        expandable_fields: list[EntityResolverExpandableField | MultiEntityResolverExpandableField] | None = None,
         expand: bool = False,
     ) -> None: ...
-
-    _service : RequestsService
-    _identity : Identity
-    _request : Request
-    _record: Request
-    _errors: Optional[List[Dict[str, Any]]]
-    _links_tpl: Optional[RequestLinksTemplate]
-    _schema: Optional[ServiceSchemaWrapper]
-    _expand: bool
-
+    @property
+    def id(self) -> str: ...
+    def __getitem__(self, key: str) -> bool | dict[str, Any] | str: ...
+    @property
+    def links(self) -> dict[str, Any]: ...
+    @links.setter
+    def links_tpl(self, links_tpl: LinksTemplate) -> None: ...
     @property
     def _obj(self) -> Request: ...
     @property
-    def id(self) -> str: ...
-    def __getitem__(self, key: str) -> Any: ...
+    def data(self) -> _JSON: ...
     @property
-    def links(self) -> Dict[str, Any]: ...
-    @property
-    def links_tpl(self) -> RequestLinksTemplate: ...
-    @links_tpl.setter
-    def links_tpl(self, links_tpl: RequestLinksTemplate) -> None: ...
-    @property
-    def data(self) -> Dict[str, Any]: ...
-    @property
-    def errors(self) -> List[Dict[str, Any]]: ...
-    def to_dict(self) -> Dict[str, Any]: ...
-    def has_permissions_to(self, actions: List[str]) -> Dict[str, bool]: ...
+    def errors(self) -> list[_JSON]: ...
+    def to_dict(self) -> _JSON: ...
+    def has_permissions_to(self, actions: list[str]) -> dict[str, bool]: ...
 
 class RequestList(RecordList):
+    _identity: Identity
+    _results: Generator[Hit, None, None] | FacetsResponse
+    _service: RequestsService | LocalProxy
+    _params: dict[str, Any]
+    _links_tpl: LinksTemplate | None
+    _links_item_tpl: LinksTemplate
+    _fields_resolver: MultiFieldsResolver
+    _expand: bool
+
     def __init__(
         self,
-        service: RequestsService,
+        service: RequestsService | LocalProxy,
         identity: Identity,
-        results: Iterator[Any],
-        params: Optional[Dict[str, Any]] = None,
-        links_tpl: Optional[Any] = None,
-        links_item_tpl: Optional[RequestLinksTemplate] = None,
-        expandable_fields: Optional[List[Any]] = None,
+        results: Generator[Hit, None, None] | FacetsResponse,
+        params: _JSON | None = None,
+        links_tpl: LinksTemplate | None = None,
+        links_item_tpl: LinksTemplate | None = None,
+        expandable_fields: list[EntityResolverExpandableField | MultiEntityResolverExpandableField] | None = None,
         expand: bool = False,
     ) -> None: ...
     @property
-    def hits(self) -> Generator[Dict[str, Any], None, None]: ...
-    def to_dict(self) -> Dict[str, Any]: ...
+    def hits(self) -> Generator[_JSON, None, None]: ...
+    def to_dict(self) -> _JSON: ...

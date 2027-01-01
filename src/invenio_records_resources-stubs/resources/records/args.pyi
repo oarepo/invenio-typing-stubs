@@ -1,34 +1,23 @@
-# -*- coding: utf-8 -*-
-#
-# Copyright (C) 2020 CERN.
-# Copyright (C) 2020 Northwestern University.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
-
-"""Schemas for parameter parsing."""
-
-from typing import Any, ClassVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 16905818a267160a
+from typing import Any
+from uuid import UUID
 
 from flask_resources.parsers import MultiDictSchema
-from marshmallow import fields
-from marshmallow.decorators import post_load
-from werkzeug.datastructures import ImmutableMultiDict
+from marshmallow import post_load, validates
+from marshmallow.fields import Integer, String
+from werkzeug.datastructures.structures import ImmutableMultiDict
 
 class SearchRequestArgsSchema(MultiDictSchema):
-    """Request URL query string arguments."""
-
-    q: ClassVar[fields.String]
-    suggest: ClassVar[fields.String]
-    sort: ClassVar[fields.String]
-    page: ClassVar[fields.Int]
-    size: ClassVar[fields.Int]
+    q: String
+    suggest: String
+    sort: String
+    page: Integer
+    size: Integer
+    max_page_size: int | None
 
     @post_load(pass_original=True)
     def facets(
-        self,
-        data: dict[str, Any],
-        original_data: ImmutableMultiDict[str, str] | None = None,
-        **kwargs: Any,
+        self, data: dict[str, bool | int | str | UUID], original_data: ImmutableMultiDict | None = None, **kwargs: Any
     ) -> dict[str, Any]: ...
+    @validates("size")
+    def validate_max_page_size(self, value: int) -> None: ...

@@ -1,19 +1,19 @@
-from typing import Any, ClassVar, Mapping, Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f351b5b8196840d
+from typing import Any, Self, overload
 
-from invenio_rdm_records.records.systemfields.access.access_settings import (
-    AccessSettings,
-)
-from invenio_rdm_records.records.systemfields.access.grants import Grants
-from invenio_rdm_records.records.systemfields.access.links import Links
-from invenio_rdm_records.records.systemfields.access.owners import Owner
+from invenio_rdm_records.records.api import RDMParent
 from invenio_records.systemfields import SystemField
 
-class ParentRecordAccess:
-    grant_cls: ClassVar[type[Grants]]
-    links_cls: ClassVar[type[Links]]
-    owner_cls: ClassVar[type[Owner]]
-    settings_cls: ClassVar[type[AccessSettings]]
+from ..access_settings import AccessSettings
+from ..grants import Grants
+from ..links import Links
+from ..owners import Owner
 
+class ParentRecordAccess:
+    grant_cls: type[Grants]
+    links_cls: type[Links]
+    owner_cls: type[Owner]
+    settings_cls: type[AccessSettings]
     _owned_by: Owner
     grants: Grants
     links: Links
@@ -22,46 +22,49 @@ class ParentRecordAccess:
 
     def __init__(
         self,
-        owned_by: Optional[Owner] = ...,
-        grants: Optional[Grants] = ...,
-        links: Optional[Links] = ...,
-        owner_cls: Optional[type[Owner]] = ...,
-        settings: Optional[AccessSettings] = ...,
-        grants_cls: Optional[type[Grants]] = ...,
-        links_cls: Optional[type[Links]] = ...,
-        settings_cls: Optional[type[AccessSettings]] = ...,
+        owned_by: Owner | None = None,
+        grants: Grants | None = None,
+        links: Links | None = None,
+        owner_cls: type[Owner] | None = None,
+        settings: AccessSettings | None = None,
+        grants_cls: type[Grants] | None = None,
+        links_cls: type[Links] | None = None,
+        settings_cls: type[AccessSettings] | None = None,
     ) -> None: ...
     @property
     def owned_by(self) -> Owner: ...
     @owned_by.setter
-    def owned_by(self, value: Mapping[str, Any] | Owner) -> None: ...
+    def owned_by(self, value: dict[str, int | str] | None) -> None: ...
     @property
     def owner(self) -> Owner: ...
     @owner.setter
-    def owner(self, value: Mapping[str, Any] | Owner) -> None: ...
+    def owner(self, value: dict[str, int | str]) -> None: ...
     @property
     def settings(self) -> AccessSettings: ...
     @settings.setter
-    def settings(self, value: Mapping[str, Any] | AccessSettings) -> None: ...
+    def settings(self, value: dict[str, bool | int | str | None]) -> None: ...
     def dump(self) -> dict[str, Any]: ...
-    def refresh_from_dict(self, access_dict: Mapping[str, Any]) -> None: ...
+    def refresh_from_dict(self, access_dict: dict[str, Any]) -> None: ...
     @classmethod
     def from_dict(
         cls,
-        access_dict: Optional[Mapping[str, Any]],
-        owner_cls: Optional[type[Owner]] = ...,
-        grants_cls: Optional[type[Grants]] = ...,
-        links_cls: Optional[type[Links]] = ...,
-        settings_cls: Optional[type[AccessSettings]] = ...,
+        access_dict: dict[str, Any],
+        owner_cls: type[Owner] | None = None,
+        grants_cls: type[Grants] | None = None,
+        links_cls: type[Links] | None = None,
+        settings_cls: type[AccessSettings] | None = None,
     ) -> ParentRecordAccess: ...
     def __repr__(self) -> str: ...
 
 class ParentRecordAccessField(SystemField):
-    def __init__(
-        self, key: str = ..., access_obj_class: type[ParentRecordAccess] = ...
-    ) -> None: ...
-    def obj(self, instance: Any) -> ParentRecordAccess: ...
-    def set_obj(
-        self, record: Any, obj: Mapping[str, Any] | ParentRecordAccess
-    ) -> None: ...
-    def pre_commit(self, record: Any) -> None: ...
+    _access_obj_class: type[ParentRecordAccess]
+
+    def __init__(self, key: str = "access", access_obj_class: type[ParentRecordAccess] = ...) -> None: ...
+    def obj(self, instance: RDMParent) -> ParentRecordAccess: ...
+    def set_obj(self, record: RDMParent, obj: dict[str, Any] | ParentRecordAccess) -> None: ...
+    @overload
+    def __get__(self, record: None, owner: type[RDMParent] | None = ...) -> Self: ...
+    @overload
+    def __get__(self, record: RDMParent, owner: type[RDMParent] | None = ...) -> ParentRecordAccess: ...
+    def __set__(self, record: RDMParent, obj: dict[str, Any] | ParentRecordAccess) -> None: ...
+    def pre_commit(self, record: RDMParent) -> None: ...

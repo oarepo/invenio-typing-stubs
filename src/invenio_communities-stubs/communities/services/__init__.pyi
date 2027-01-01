@@ -1,18 +1,7 @@
-from invenio_communities.communities.services.components import (
-    DefaultCommunityComponents as DefaultCommunityComponents,
-)
-from invenio_communities.communities.services.config import (
-    CommunityFileServiceConfig as CommunityFileServiceConfig,
-)
-from invenio_communities.communities.services.config import (
-    CommunityServiceConfig as CommunityServiceConfig,
-)
-from invenio_communities.communities.services.config import (
-    SearchOptions as SearchOptions,
-)
-from invenio_communities.communities.services.service import (
-    CommunityService as CommunityService,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9c12c086436141a2
+from .components import DefaultCommunityComponents
+from .config import CommunityFileServiceConfig, CommunityServiceConfig, SearchOptions
+from .service import CommunityService
 
 __all__ = (
     "CommunityService",

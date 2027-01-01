@@ -1,29 +1,10 @@
-from typing import ClassVar
-
-from invenio_records_resources.services.files.transfer.base import Transfer as Transfer
-from invenio_records_resources.services.files.transfer.constants import (
-    FETCH_TRANSFER_TYPE,
-    LOCAL_TRANSFER_TYPE,
-    MULTIPART_TRANSFER_TYPE,
-    REMOTE_TRANSFER_TYPE,
-)
-from invenio_records_resources.services.files.transfer.providers.fetch import (
-    FetchTransfer,
-)
-from invenio_records_resources.services.files.transfer.providers.local import (
-    LocalTransfer,
-)
-from invenio_records_resources.services.files.transfer.providers.multipart import (
-    MultipartTransfer,
-)
-from invenio_records_resources.services.files.transfer.providers.remote import (
-    RemoteTransfer,
-)
-
-class TransferStatus:
-    PENDING: ClassVar[str]
-    COMPLETED: ClassVar[str]
-    FAILED: ClassVar[str]
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f0cb7b85dd38016f
+from .base import Transfer, TransferStatus
+from .constants import FETCH_TRANSFER_TYPE, LOCAL_TRANSFER_TYPE, MULTIPART_TRANSFER_TYPE, REMOTE_TRANSFER_TYPE
+from .providers.fetch import FetchTransfer
+from .providers.local import LocalTransfer
+from .providers.multipart import MultipartTransfer
+from .providers.remote import RemoteTransfer
 
 __all__ = (
     "Transfer",

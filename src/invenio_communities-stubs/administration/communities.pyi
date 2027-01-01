@@ -1,21 +1,19 @@
-from typing import Any, Dict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b5f7d5f79cad5d0d
+from collections.abc import Mapping
+from functools import partial
+from typing import Any
 
-from invenio_administration.views.base import (
-    AdminResourceDetailView,
-    AdminResourceListView,
-)
-from invenio_communities.communities.schema import (
-    CommunityFeaturedSchema as CommunityFeaturedSchema,
-)
+from flask_babel.speaklater import LazyString
+from invenio_administration.views.base import AdminResourceDetailView, AdminResourceListView
 
 class CommunityListView(AdminResourceListView):
     api_endpoint: str
     name: str
     resource_config: str
-    search_request_headers: Dict[str, str]  # HTTP headers dict
-    title: str
-    menu_label: str
-    category: str
+    search_request_headers: Mapping[str, str]
+    title: LazyString
+    menu_label: LazyString
+    category: LazyString
     pid_path: str
     icon: str
     template: str
@@ -23,24 +21,25 @@ class CommunityListView(AdminResourceListView):
     display_delete: bool
     display_create: bool
     display_edit: bool
-    item_field_list: Dict[str, Dict[str, Any]]  # Field configuration dict
-    actions: Dict[str, Dict[str, Any]]  # Actions configuration dict
+    item_field_list: Mapping[str, Mapping[str, LazyString | int | str]]
+    actions: dict[str, Mapping[str, Any]]
     search_config_name: str
     search_facets_config_name: str
     search_sort_config_name: str
-    def init_search_config(self): ...
+
+    def init_search_config(self) -> partial[dict[str, Any]]: ...
 
 class CommunityDetailView(AdminResourceDetailView):
     url: str
     api_endpoint: str
     name: str
     resource_config: str
-    title: str
+    title: LazyString
     template: str
     display_delete: bool
     display_edit: bool
     list_view_name: str
     pid_path: str
-    request_headers: Dict[str, str]  # HTTP headers dict
-    actions: Dict[str, Dict[str, Any]]  # Actions configuration dict
-    item_field_list: Dict[str, Dict[str, Any]]  # Field configuration dict
+    request_headers: Mapping[str, str]
+    actions: dict[str, Mapping[str, Any]]
+    item_field_list: Mapping[str, Mapping[str, bool | LazyString | int]]

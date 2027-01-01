@@ -1,15 +1,10 @@
-from __future__ import annotations
-
-from typing import Any
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 16c68f8eefae1262
 class AccessSettings:
-    """Access settings for a parent record."""
-
     allow_user_requests: bool
     allow_guest_requests: bool
     accept_conditions_text: str | None
     secret_link_expiration: int
 
-    def __init__(self, settings_dict: dict[str, Any]) -> None: ...
-    def dump(self) -> dict[str, Any]: ...
+    def __init__(self, settings_dict: dict[str, bool | int | str | None]) -> None: ...
+    def dump(self) -> dict[str, bool | int | str | None]: ...
     def __repr__(self) -> str: ...

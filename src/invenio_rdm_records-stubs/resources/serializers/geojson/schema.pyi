@@ -1,11 +1,13 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 854bed1cc0a4606c
+from typing import Any
 
-from typing import Any, Mapping
+from marshmallow import Schema
+from marshmallow.fields import Constant, Method
 
-from marshmallow import Schema as Schema
-from marshmallow import fields as fields
+type _JSON = dict[str, Any]
 
 class GeoJSONSchema(Schema):
-    features: fields.Method
-    type: fields.Constant
-    def get_locations(self, obj: Mapping[str, Any]) -> list[Mapping[str, Any]]: ...
+    features: Method
+    type: Constant
+
+    def get_locations(self, obj: _JSON) -> list[dict[str, Any]]: ...

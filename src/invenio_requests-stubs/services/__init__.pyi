@@ -1,21 +1,15 @@
-from invenio_requests.services.events import (
-    RequestEventsService as RequestEventsService,
-)
-from invenio_requests.services.events import (
-    RequestEventsServiceConfig as RequestEventsServiceConfig,
-)
-from invenio_requests.services.requests import RequestsService as RequestsService
-from invenio_requests.services.requests import (
-    RequestsServiceConfig as RequestsServiceConfig,
-)
-from invenio_requests.services.user_moderation import (
-    UserModerationRequestService as UserModerationRequestService,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 04b87e998e6ab589
+from .events import RequestEventsService, RequestEventsServiceConfig
+from .files import RequestFilesService, RequestFilesServiceConfig
+from .requests import RequestsService, RequestsServiceConfig
+from .user_moderation import UserModerationRequestService
 
-__all__ = [
+__all__ = (
     "RequestEventsService",
     "RequestEventsServiceConfig",
+    "RequestFilesService",
+    "RequestFilesServiceConfig",
     "RequestsService",
     "RequestsServiceConfig",
     "UserModerationRequestService",
-]
+)

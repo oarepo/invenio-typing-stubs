@@ -1,234 +1,114 @@
-from typing import Any, Callable, Generic, ParamSpec, TypeAlias, TypeVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 52d3a33684f5728c
+from collections.abc import Callable
+from typing import Any
 
+from flask.wrappers import Response
+from flask_babel.speaklater import LazyString
+from flask_resources import Resource
+from invenio_drafts_resources.resources import RecordResource
+from invenio_rdm_records.records.api import RDMParent
 from invenio_rdm_records.resources.config import (
     RDMCommunityRecordsResourceConfig,
+    RDMGrantGroupAccessResourceConfig,
+    RDMGrantUserAccessResourceConfig,
     RDMParentGrantsResourceConfig,
     RDMParentRecordLinksResourceConfig,
+    RDMRecordCommunitiesResourceConfig,
+    RDMRecordRequestsResourceConfig,
     RDMRecordResourceConfig,
 )
-from invenio_rdm_records.services.access.service import RecordAccessService
-from invenio_rdm_records.services.community_records.service import (
-    CommunityRecordsService,
-)
+from invenio_rdm_records.services.communities.service import RecordCommunitiesService
+from invenio_rdm_records.services.community_records.service import CommunityRecordsService
+from invenio_rdm_records.services.requests.service import RecordRequestsService
 from invenio_rdm_records.services.services import RDMRecordService
-from invenio_records_resources.resources import RecordResourceConfig
 from invenio_records_resources.resources.errors import ErrorHandlersMixin
-from invenio_records_resources.resources.records.resource import (
-    RecordResource,
-    request_data,
-    request_extra_args,
-    request_headers,
-    request_read_args,
-    request_search_args,
-    request_view_args,
-)
-from invenio_records_resources.services.records.service import RecordService
 
-P = ParamSpec("P")
-R = TypeVar("R")
-Decorator: TypeAlias = Callable[[Callable[P, R]], Callable[P, R]]
-AnyDecorator: TypeAlias = Callable[[Callable[..., Any]], Callable[..., Any]]
+type _JSON = dict[str, Any]
 
-# Typed alias for the response_handler decorator factory to avoid Any; keep simple
-response_handler: Callable[..., AnyDecorator]
+def response_header_signposting(f: Callable[..., Response]) -> Callable[..., Response]: ...
 
-def response_header_signposting(f: Callable[P, R]) -> Callable[P, R]: ...
+class RDMRecordResource(RecordResource):
+    config: RDMRecordResourceConfig  # type: ignore
+    service: RDMRecordService  # type: ignore
 
-CRecord = TypeVar("CRecord", bound=RDMRecordResourceConfig)
-SRecord = TypeVar("SRecord", bound=RDMRecordService)
-
-class RDMRecordResource(RecordResource[CRecord, SRecord], Generic[CRecord, SRecord]):
-    def create_url_rules(self) -> list[dict[str, Any]]: ...
-    @request_headers
-    @request_extra_args
-    @request_view_args
-    def search_revisions(self) -> tuple[dict[str, Any], int]: ...
-    @request_headers
-    @request_extra_args
-    @request_read_args
-    @request_view_args
-    def read_revision(self) -> tuple[dict[str, Any], int]: ...
-    @request_extra_args
-    @request_read_args
-    @request_view_args
-    @response_header_signposting
-    @response_handler()
-    def read(self) -> tuple[dict[str, Any], int]: ...
-    @request_headers
-    @request_view_args
-    @request_data
+    def create_url_rules(self) -> list[_JSON]: ...
+    def search_revisions(self) -> tuple[list[dict[str, Any]], int]: ...
+    def read_revision(self) -> tuple[list[dict[str, Any]], int]: ...
+    def read(self) -> tuple[_JSON, int]: ...
     def set_record_quota(self) -> tuple[dict[str, Any], int]: ...
-    @request_headers
-    @request_view_args
-    @request_data
     def set_user_quota(self) -> tuple[dict[str, Any], int]: ...
-    @request_headers
-    @request_view_args
-    @request_data
     def delete_record(self) -> tuple[dict[str, Any], int]: ...
-    @request_headers
-    @request_view_args
-    @request_data
+    def request_deletion(self) -> tuple[dict[str, Any], int]: ...
+    def file_modification(self) -> tuple[dict[str, Any], int]: ...
+    def quota_increase(self) -> tuple[dict[str, Any], int]: ...
     def restore_record(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    @response_handler()
     def review_read(self) -> tuple[dict[str, Any], int]: ...
-    @request_headers
-    @request_view_args
-    @request_data
     def review_update(self) -> tuple[dict[str, Any], int]: ...
-    @request_headers
-    @request_view_args
     def review_delete(self) -> tuple[str, int]: ...
-    @request_headers
-    @request_view_args
-    @request_data
     def review_submit(self) -> tuple[dict[str, Any], int]: ...
-    @request_extra_args
-    @request_view_args
-    @response_handler()
     def pids_reserve(self) -> tuple[dict[str, Any], int]: ...
-    @request_extra_args
-    @request_view_args
-    @response_handler()
     def pids_discard(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    @request_data
     def create_access_request(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    @request_data
     def update_access_settings(self) -> tuple[dict[str, Any], int]: ...
 
-class RDMRecordCommunitiesResource(ErrorHandlersMixin):
-    def __init__(self, config: Any, service: Any) -> None: ...
-    def create_url_rules(self) -> list[dict[str, Any]]: ...
-    @request_search_args
-    @request_view_args
-    @response_handler(many=True)
-    def search(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    @request_data
-    def add(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    @request_data
-    def remove(self) -> tuple[dict[str, Any], int]: ...
-    @request_extra_args
-    @request_search_args
-    @request_view_args
-    @response_handler(many=True)
+class RDMRecordCommunitiesResource(ErrorHandlersMixin, Resource):
+    service: RecordCommunitiesService
+    config: RDMRecordCommunitiesResourceConfig  # type: ignore
+
+    def __init__(self, config: RDMRecordCommunitiesResourceConfig, service: RecordCommunitiesService) -> None: ...
+    def create_url_rules(self) -> list[_JSON]: ...
+    def search(self) -> tuple[_JSON, int]: ...
+    def add(self) -> tuple[dict[str, list[dict[str, Any]]], int]: ...
+    def remove(self) -> tuple[dict[str, list[dict[str, LazyString | str]]], int]: ...
     def get_suggestions(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    @request_data
-    def set_default(self) -> tuple[dict[str, Any], int]: ...
+    def set_default(self) -> tuple[RDMParent, int]: ...
 
-class RDMRecordRequestsResource(ErrorHandlersMixin):
-    def __init__(self, config: Any, service: Any) -> None: ...
-    def create_url_rules(self) -> list[dict[str, Any]]: ...
-    @request_extra_args
-    @request_search_args
-    @request_view_args
-    @response_handler(many=True)
-    def search(self) -> tuple[dict[str, Any], int]: ...
+class RDMRecordRequestsResource(ErrorHandlersMixin, Resource):
+    service: RecordRequestsService
+    config: RDMRecordRequestsResourceConfig  # type: ignore
 
-CParentLinks = TypeVar("CParentLinks", bound=RDMParentRecordLinksResourceConfig)
-SParentLinks = TypeVar("SParentLinks", bound=RecordService)
+    def __init__(self, config: RDMRecordRequestsResourceConfig, service: RecordRequestsService) -> None: ...
+    def create_url_rules(self) -> list[_JSON]: ...
+    def search(self) -> tuple[_JSON, int]: ...
 
-class RDMParentRecordLinksResource(
-    RecordResource[CParentLinks, SParentLinks], Generic[CParentLinks, SParentLinks]
-):
-    def create_url_rules(self) -> list[dict[str, Any]]: ...
-    @request_view_args
-    @request_data
-    @response_handler()
-    def create(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    @response_handler()
-    def read(self) -> tuple[dict[str, Any], int]: ...
-    def update(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    @request_data
-    @response_handler()
+class RDMParentRecordLinksResource(RecordResource):
+    config: RDMParentRecordLinksResourceConfig  # type: ignore
+    service: RDMRecordService  # type: ignore
+
+    def create_url_rules(self) -> list[_JSON]: ...
+    def create(self) -> tuple[_JSON, int]: ...
+    def read(self) -> tuple[_JSON, int]: ...
+    def update(self) -> tuple[_JSON, int]: ...
+    def partial_update(self) -> tuple[dict[str, str], int]: ...
+    def delete(self) -> tuple[str, int]: ...
+    def search(self) -> tuple[_JSON, int]: ...
+
+class RDMParentGrantsResource(RecordResource):
+    config: RDMParentGrantsResourceConfig  # type: ignore
+    service: RDMRecordService  # type: ignore
+
+    def create_url_rules(self) -> list[_JSON]: ...
+    def read(self) -> tuple[_JSON, int]: ...
+    def create(self) -> tuple[_JSON, int]: ...
+    def update(self) -> tuple[_JSON, int]: ...
     def partial_update(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
     def delete(self) -> tuple[str, int]: ...
-    @request_search_args
-    @request_view_args
-    @response_handler(many=True)
-    def search(self) -> tuple[dict[str, Any], int]: ...
+    def search(self) -> tuple[_JSON, int]: ...
 
-CParentGrants = TypeVar("CParentGrants", bound=RDMParentGrantsResourceConfig)
-SParentGrants = TypeVar("SParentGrants", bound=RecordAccessService)
+class RDMGrantsAccessResource(RecordResource):
+    config: RDMGrantGroupAccessResourceConfig | RDMGrantUserAccessResourceConfig  # type: ignore
+    service: RDMRecordService  # type: ignore
 
-class RDMParentGrantsResource(
-    RecordResource[CParentGrants, SParentGrants], Generic[CParentGrants, SParentGrants]
-):
-    def create_url_rules(self) -> list[dict[str, Any]]: ...
-    @request_extra_args
-    @request_view_args
-    @response_handler()
-    def read(self) -> tuple[dict[str, Any], int]: ...
-    @request_extra_args
-    @request_view_args
-    @request_data
-    @response_handler()
-    def create(self) -> tuple[dict[str, Any], int]: ...
-    @request_extra_args
-    @request_view_args
-    @request_data
-    @response_handler()
-    def update(self) -> tuple[dict[str, Any], int]: ...
-    @request_extra_args
-    @request_view_args
-    @request_data
-    @response_handler()
-    def partial_update(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
+    def create_url_rules(self) -> list[_JSON]: ...
+    def read(self) -> tuple[_JSON, int]: ...
     def delete(self) -> tuple[str, int]: ...
-    @request_extra_args
-    @request_search_args
-    @request_view_args
-    @response_handler(many=True)
-    def search(self) -> tuple[dict[str, Any], int]: ...
-
-CGrantsAccess = TypeVar("CGrantsAccess", bound=RecordResourceConfig)
-SGrantsAccess = TypeVar("SGrantsAccess", bound=RecordAccessService)
-
-class RDMGrantsAccessResource(
-    RecordResource[CGrantsAccess, SGrantsAccess], Generic[CGrantsAccess, SGrantsAccess]
-):
-    def create_url_rules(self) -> list[dict[str, Any]]: ...
-    @request_extra_args
-    @request_view_args
-    @response_handler()
-    def read(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    def delete(self) -> tuple[str, int]: ...
-    @request_extra_args
-    @request_search_args
-    @request_view_args
-    @response_handler(many=True)
-    def search(self) -> tuple[dict[str, Any], int]: ...
-    @request_extra_args
-    @request_view_args
-    @request_data
-    @response_handler()
+    def search(self) -> tuple[_JSON, int]: ...
     def partial_update(self) -> tuple[dict[str, Any], int]: ...
 
-CCommunityRecords = TypeVar(
-    "CCommunityRecords", bound=RDMCommunityRecordsResourceConfig
-)
-SCommunityRecords = TypeVar("SCommunityRecords", bound=CommunityRecordsService)
+class RDMCommunityRecordsResource(RecordResource):
+    config: RDMCommunityRecordsResourceConfig  # type: ignore
+    service: CommunityRecordsService  # type: ignore
 
-class RDMCommunityRecordsResource(
-    RecordResource[CCommunityRecords, SCommunityRecords],
-    Generic[CCommunityRecords, SCommunityRecords],
-):
-    def create_url_rules(self) -> list[dict[str, Any]]: ...
-    @request_search_args
-    @request_view_args
-    @response_handler(many=True)
-    def search(self) -> tuple[dict[str, Any], int]: ...
-    @request_view_args
-    @response_handler()
-    @request_data
-    def delete(self) -> tuple[dict[str, Any], int]: ...
+    def create_url_rules(self) -> list[_JSON]: ...
+    def search(self) -> tuple[_JSON, int]: ...
+    def delete(self) -> tuple[dict[str, list[dict[str, LazyString | str]]], int]: ...

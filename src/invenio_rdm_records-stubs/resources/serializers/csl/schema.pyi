@@ -1,21 +1,42 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7418e436c6725d93
 from typing import Any
 
 from flask_resources.serializers import BaseSerializerSchema
-from invenio_rdm_records.resources.serializers.schemas import CommonFieldsMixin
-from marshmallow import Schema
+from marshmallow import Schema, pre_dump
+from marshmallow.fields import List, Method, String
+from marshmallow.utils import _Missing
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields.strippedhtml import StrippedHTML as _StrippedHTML
+
+from ..schemas import CommonFieldsMixin
+
+type _JSON = dict[str, Any]
 
 class CSLCreatorSchema(Schema):
+    family: String
+    given: String
+
+    @pre_dump
     def update_names(self, data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...
 
-def add_if_not_none(
-    year: int | None, month: int | None, day: int | None
-) -> list[int]: ...
+def add_if_not_none(year: str, month: str | None, day: str | None) -> list[str]: ...
 
 class CSLJSONSchema(BaseSerializerSchema, CommonFieldsMixin):
-    def get_type(self, obj: dict[str, Any]) -> Any: ...
-    def get_issued(self, obj: dict[str, Any]) -> dict[str, Any] | Any: ...
-    def get_language(self, obj: dict[str, Any]) -> Any: ...
-    def get_isbn(self, obj: dict[str, Any]) -> Any: ...
-    def get_issn(self, obj: dict[str, Any]) -> Any: ...
+    id_: _SanitizedUnicode
+    type_: Method
+    title: _SanitizedUnicode
+    abstract: _StrippedHTML
+    author: List
+    issued: Method
+    language: Method
+    version: _SanitizedUnicode
+    doi: Method
+    isbn: Method
+    issn: Method
+    publisher: _SanitizedUnicode
+
+    def get_type(self, obj: _JSON) -> str: ...
+    def get_issued(self, obj: _JSON) -> dict[str, list[list[str]]]: ...
+    def get_language(self, obj: _JSON) -> _Missing | str: ...
+    def get_isbn(self, obj: _JSON) -> _Missing: ...
+    def get_issn(self, obj: _JSON) -> _Missing: ...

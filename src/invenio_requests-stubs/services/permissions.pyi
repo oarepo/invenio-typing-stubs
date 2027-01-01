@@ -1,28 +1,27 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d36762cd53696a5d
 from invenio_records_permissions import RecordPermissionPolicy
-from invenio_records_permissions.generators import Generator
-from invenio_requests.services.generators import Commenter as Commenter
-from invenio_requests.services.generators import Creator as Creator
-from invenio_requests.services.generators import Receiver as Receiver
-from invenio_requests.services.generators import Reviewers as Reviewers
-from invenio_requests.services.generators import Status as Status
-from invenio_requests.services.generators import Topic as Topic
+from invenio_records_permissions.generators import Generator, SameAs
+
+type _Permission = list[Generator] | SameAs
 
 class PermissionPolicy(RecordPermissionPolicy):
-    # NOTE: tuples keep these generator lists immutable on the base class while
-    # enabling subclasses to override with their own tuples of generators.
-    can_create: tuple[Generator, ...]
-    can_search: tuple[Generator, ...]
-    can_search_user_requests = can_search
-    can_read: tuple[Generator, ...]
-    can_update: tuple[Generator, ...]
-    can_manage_access_options: tuple[Generator, ...]
-    can_action_delete: tuple[Generator, ...]
-    can_action_submit: tuple[Generator, ...]
-    can_action_cancel: tuple[Generator, ...]
-    can_action_expire: tuple[Generator, ...]
-    can_action_accept: tuple[Generator, ...]
-    can_action_decline: tuple[Generator, ...]
-    can_update_comment: tuple[Generator, ...]
-    can_delete_comment: tuple[Generator, ...]
-    can_create_comment: tuple[Generator, ...]
-    can_unused: tuple[Generator, ...]
+    can_create: _Permission
+    can_search: _Permission
+    can_search_user_requests: _Permission
+    can_read: _Permission
+    can_update: _Permission
+    can_manage_access_options: _Permission
+    can_action_delete: _Permission
+    can_action_submit: _Permission
+    can_action_cancel: _Permission
+    can_action_expire: _Permission
+    can_action_accept: _Permission
+    can_action_decline: _Permission
+    can_lock_request: _Permission
+    can_update_comment: _Permission
+    can_delete_comment: _Permission
+    can_create_comment: _Permission
+    can_reply_comment: _Permission
+    can_unused: _Permission
+    can_manage_files: _Permission
+    can_read_files: _Permission

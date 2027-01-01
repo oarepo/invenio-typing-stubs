@@ -1,67 +1,119 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 039409df1025a264
+from typing import Any
 
 from flask_principal import Identity
-from invenio_db.uow import UnitOfWork, dummy_uow
-from invenio_records_resources.records.api import Record as BaseRecord
-from invenio_records_resources.services.records.components import (
-    DataComponent,
-    ServiceComponent,
-)
-from invenio_requests.customizations.event_types import (
-    ReviewersUpdatedType as ReviewersUpdatedType,
-)
-from invenio_requests.proxies import current_events_service as current_events_service
+from invenio_db.uow import UnitOfWork
+from invenio_records_resources.services.records.components import DataComponent, ServiceComponent
+from invenio_requests.records.api import Request, RequestEvent
+from invenio_requests.services.events.service import RequestEventsService
+from invenio_requests.services.requests.results import RequestItem
+from invenio_requests.services.requests.service import RequestsService
 
-if TYPE_CHECKING:
-    from invenio_requests.records.api import Request
+type _JSON = dict[str, Any]
 
 class RequestNumberComponent(ServiceComponent):
+    service: RequestsService  # type: ignore
+
     def create(
-        self,
-        identity: Identity,
-        data: Optional[Dict[str, Any]] = None,
-        record: Optional["Request"] = None,
-        **kwargs: Any,
+        self, identity: Identity, data: _JSON | None = None, record: Request | None = None, **kwargs: Any
     ) -> None: ...
 
 class EntityReferencesComponent(ServiceComponent):
+    service: RequestsService  # type: ignore
+
     def create(
-        self,
-        identity: Identity,
-        data: Optional[Dict[str, Any]] = None,
-        record: Optional["Request"] = None,
-        **kwargs: Any,
+        self, identity: Identity, data: _JSON | None = None, record: Request | None = None, **kwargs: Any
     ) -> None: ...
 
 class RequestDataComponent(DataComponent):
+    service: RequestsService  # type: ignore
+
     def update(
-        self,
-        identity: Identity,
-        data: Optional[Dict[str, Any]] = None,
-        record: BaseRecord | None = None,
-        **kwargs: Any,
+        self, identity: Identity, data: _JSON | None = None, record: Request | None = None, **kwargs: Any
     ) -> None: ...
 
 class RequestReviewersComponent(ServiceComponent):
-    def _ensure_no_duplicates(self, reviewers: List[Any]) -> List[Any]: ...
+    service: RequestsService  # type: ignore
+
     def _reviewers_updated(
-        self, previous_reviewers: List[Any], new_reviewers: List[Any]
-    ) -> bool: ...
-    def _validate_reviewers(self, reviewers: List[Any]) -> None: ...
+        self, previous_reviewers: list[dict[str, str]], new_reviewers: list[dict[str, str]]
+    ) -> tuple[str, list[dict[str, str]]]: ...
+    def _validate_reviewers(self, reviewers: list[dict[str, str]]) -> None: ...
+    def _ensure_no_duplicates(self, reviewers: list[dict[str, str]]) -> list[dict[str, str]]: ...
     def update(
         self,
         identity: Identity,
-        data: Optional[Dict[str, Any]] = None,
-        record: BaseRecord | None = None,
-        uow: UnitOfWork = dummy_uow,
+        data: _JSON | None = None,
+        record: Request | None = None,
+        uow: UnitOfWork | None = None,
         **kwargs: Any,
     ) -> None: ...
 
 class RequestPayloadComponent(DataComponent):
+    service: RequestsService  # type: ignore
+
     def update(
+        self, identity: Identity, data: _JSON | None = None, record: Request | None = None, **kwargs: Any
+    ) -> None: ...
+
+class RequestLockComponent(ServiceComponent):
+    service: RequestsService  # type: ignore
+
+    def lock_request(
+        self, identity: Identity, record: RequestItem | None = None, uow: UnitOfWork | None = None, **kwargs: Any
+    ) -> None: ...
+    def unlock_request(
+        self, identity: Identity, record: RequestItem | None = None, uow: UnitOfWork | None = None, **kwargs: Any
+    ) -> None: ...
+
+class RequestCommentFileValidationComponent(ServiceComponent):
+    service: RequestEventsService  # type: ignore
+
+    def _check_file_references(
         self,
         identity: Identity,
-        data: Optional[Dict[str, Any]] = None,
-        record: BaseRecord | None = None,
+        data: _JSON | None = None,
+        event: RequestEvent | None = None,
+        uow: UnitOfWork | None = None,
+        **kwargs: Any,
+    ) -> None: ...
+    def create(
+        self,
+        identity: Identity,
+        data: _JSON | None = None,
+        event: RequestEvent | None = None,
+        errors: list[dict[str, Any]] | None = None,
+        uow: UnitOfWork | None = None,
+        **kwargs: Any,
+    ) -> None: ...
+    def update_comment(
+        self,
+        identity: Identity,
+        data: _JSON | None = None,
+        event: RequestEvent | None = None,
+        request: Request | None = None,
+        uow: UnitOfWork | None = None,
+        **kwargs: Any,
+    ) -> None: ...
+
+class RequestCommentFileCleanupComponent(ServiceComponent):
+    service: RequestEventsService  # type: ignore
+
+    def update_comment(
+        self,
+        identity: Identity,
+        data: _JSON | None = None,
+        event: RequestEvent | None = None,
+        request: Request | None = None,
+        uow: UnitOfWork | None = None,
+        **kwargs: Any,
+    ) -> None: ...
+    def delete_comment(
+        self,
+        identity: Identity,
+        data: _JSON | None = None,
+        event: RequestEvent | None = None,
+        request: Request | None = None,
+        uow: UnitOfWork | None = None,
         **kwargs: Any,
     ) -> None: ...

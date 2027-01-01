@@ -1,24 +1,17 @@
-# Copyright (C) 2020-2024 CERN.
-# Copyright (C) 2020-2024 Northwestern University.
-# Copyright (C) 2021-2024 TU Wien.
-# Copyright (C) 2023-2024 Graz University of Technology.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
-
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f876cb86735733d7
 from collections.abc import Generator
-from typing import Any, Self
 
+from invenio_records_resources.services.records.facets.facets import DateFacet, TermsFacet
+from invenio_records_resources.services.records.params.facets import FacetsParam
 from invenio_search.engine import dsl
+from opensearch_dsl.response.aggs import FieldBucketData
+from opensearch_dsl.utils import AttrDict
 
-class FacetsResponse(dsl.response.Response):  # type: ignore[misc]  # ty: ignore[possibly-missing-submodule]
+class FacetsResponse(dsl.response.Response):
     @classmethod
-    def create_response_cls(cls, facets_param: Any) -> type[Self]: ...
-    def _iter_facets(self) -> Generator[tuple[str, Any, Any, Any], None, None]: ...
+    def create_response_cls(cls, facets_param: FacetsParam) -> type[FacetsResponse]: ...
+    def _iter_facets(self) -> Generator[tuple[str, DateFacet | TermsFacet, FieldBucketData, list[str]], None, None]: ...
     @property
-    def facets(self) -> dsl.AttrDict: ...
+    def facets(self) -> AttrDict: ...
     @property
-    def labelled_facets(self) -> dsl.AttrDict: ...
+    def labelled_facets(self) -> AttrDict: ...

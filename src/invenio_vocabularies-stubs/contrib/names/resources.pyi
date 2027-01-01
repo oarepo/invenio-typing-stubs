@@ -1,24 +1,17 @@
-from collections.abc import Mapping
-from typing import Any, Generic, TypeVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 37a14904261de85c
+from typing import Any
 
-from invenio_records_resources.resources.records.config import RecordResourceConfig
-from invenio_records_resources.resources.records.resource import (
-    RecordResource,
-    request_view_args,
-)
-from invenio_vocabularies.contrib.names.services import NamesService
-from marshmallow import fields
+from invenio_records_resources.resources.records.resource import request_view_args
+from marshmallow.fields import String
 
-class NamesResourceConfig(RecordResourceConfig):
-    # NOTE: configs expose immutable defaults so subclasses override instead of
-    # mutating shared state.
-    routes: Mapping[str, str]
-    request_view_args: Mapping[str, fields.Field]
+from .names import record_type
 
-C = TypeVar("C", bound=NamesResourceConfig)
-S = TypeVar("S", bound=NamesService)
+type _JSON = dict[str, Any]
 
-class NamesResource(RecordResource[C, S], Generic[C, S]):
-    def create_url_rules(self) -> list[Any]: ...
-    @request_view_args
-    def name_resolve_by_id(self): ...
+class NamesResourceConfig(record_type.resource_config_cls):
+    routes: dict[str, str]
+    request_view_args: dict[str, String]
+
+class NamesResource(record_type.resource_cls):
+    def create_url_rules(self) -> list[_JSON]: ...
+    def name_resolve_by_id(self) -> tuple[dict[str, Any], int]: ...

@@ -1,0 +1,6 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e33f9a784e4e4ca9
+from flask.app import Flask
+from flask.blueprints import Blueprint as _Blueprint
+
+def _show_browse_page() -> bool: ...
+def create_ui_blueprint(app: Flask) -> _Blueprint: ...

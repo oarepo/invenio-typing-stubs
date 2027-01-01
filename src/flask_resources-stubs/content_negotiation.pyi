@@ -1,49 +1,29 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0f5cdb85bd224121
+from collections.abc import Callable, Collection
 
-from collections.abc import Callable, Iterable, Mapping
-from typing import Any, ParamSpec, Protocol, TypeAlias, TypeVar
-
-from flask import Response
+from _typeshed import Incomplete
 from flask_resources.config import ConfigAttrValue
-from werkzeug.datastructures import MIMEAccept
+from flask_resources.responses import ResponseHandler
+from werkzeug.datastructures.accept import MIMEAccept as _MIMEAccept
 
-P = ParamSpec("P")
-R = TypeVar("R")
-
-class ResponseHandlerProtocol(Protocol):
-    def make_response(
-        self, obj_or_list: Any, code: int, many: bool = False
-    ) -> Response: ...
-
-ResponseHandlersResolvable: TypeAlias = (
-    ConfigAttrValue[Mapping[str, ResponseHandlerProtocol]]
-    | Mapping[str, ResponseHandlerProtocol]
-    | None
-)
-
-class ContentNegotiator:
+class ContentNegotiator(object):
     @classmethod
     def match(
         cls,
-        mimetypes: Iterable[str],
-        accept_mimetypes: MIMEAccept,
-        formats_map: Mapping[str, str],
+        mimetypes: Collection[str],
+        accept_mimetypes: _MIMEAccept,
+        formats_map: dict[str, str],
         fmt: str | None,
-        default: str | None = ...,
+        default: str | None = None,
     ) -> str | None: ...
     @classmethod
     def match_by_accept(
-        cls,
-        mimetypes: Iterable[str],
-        accept_mimetypes: MIMEAccept,
-        default: str | None = ...,
+        cls, mimetypes: Collection[str], accept_mimetypes: _MIMEAccept, default: str | None = None
     ) -> str | None: ...
     @classmethod
-    def match_by_format(
-        cls, formats_map: Mapping[str, str], fmt: str | None
-    ) -> str | None: ...
+    def match_by_format(cls, formats_map: dict[str, str], fmt: str | None) -> str | None: ...
 
 def with_content_negotiation(
-    response_handlers: ResponseHandlersResolvable = ...,
-    default_accept_mimetype: ConfigAttrValue[str | None] | str | None = ...,
-) -> Callable[[Callable[P, R]], Callable[P, R]]: ...
+    response_handlers: dict[str, ResponseHandler] | ConfigAttrValue | None = None,
+    default_accept_mimetype: ConfigAttrValue | str | None = None,
+) -> Callable[..., Incomplete]: ...

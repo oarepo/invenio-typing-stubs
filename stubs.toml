@@ -1,0 +1,16 @@
+# Settings of the stub generator. Used by build.sh, which creates .temp
+venv = ".venv"
+packages = ["invenio_*", "flask_resources", "idutils", "flask_principal"]
+exclude = ["*.alembic", "*.alembic.*"]
+recorded = ["data/rpte-types"]
+tested = ["data/test-types"]
+types = ["rpte_stubs.configs:invenio", "data/overrides"]  # the later one wins
+plugins = ["rpte_stubs.llm:LLM"]
+out = "src"
+
+[options."rpte_stubs.llm:LLM"]
+base_url = "https://llm.ai.e-infra.cz/v1/"
+model = "deepseek-thinking"
+token_file = "~/.einfra_llm.token"
+modules = ["invenio_*"]
+guesses = "data/guesses.jsonl"

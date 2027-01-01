@@ -1,11 +1,12 @@
-from __future__ import annotations
-
-from marshmallow import Schema
-from marshmallow import fields as fields
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9a0adc03483ea76b
+from marshmallow import Schema, validates
+from marshmallow.fields import List, String
 
 class RecordSchema(Schema):
-    id: fields.Str
+    id: String
 
 class CommunityRecordsSchema(Schema):
-    records: fields.List
-    def validate_records(self, value): ...
+    records: List
+
+    @validates("records")
+    def validate_records(self, value: list[dict[str, str]]) -> None: ...

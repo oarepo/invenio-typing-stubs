@@ -1,39 +1,28 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5f2bcb5ffd78da3a
 from collections.abc import Callable, Mapping
 from typing import Any
 
-import marshmallow as ma
-from flask import Response
 from flask_resources import ResourceConfig
 from flask_resources.responses import ResponseHandler
 from invenio_records_resources.resources.records.args import SearchRequestArgsSchema
 from invenio_records_resources.services.base.config import ConfiguratorMixin
-from werkzeug.exceptions import HTTPException
+from marshmallow.fields import Boolean, Field, Integer, String
+from werkzeug.wrappers.response import Response
 
-oaipmh_error_handlers: Mapping[
-    int | type[HTTPException] | type[BaseException],
-    Callable[[Exception], Response],
-]
+type _Fields = Mapping[str, Field]
+
+oaipmh_error_handlers: dict[type[Exception], Callable[[Exception], Response]]
 
 class OAIPMHServerSearchRequestArgsSchema(SearchRequestArgsSchema):
-    managed: ma.fields.Boolean
-    sort_direction: ma.fields.Str
+    managed: Boolean
+    sort_direction: String
 
 class OAIPMHServerResourceConfig(ResourceConfig, ConfiguratorMixin):
-    # NOTE: configs expose immutable defaults so overrides replace them instead
-    # of mutating shared state.
-    blueprint_name: str | None
-    url_prefix: str | None
-    routes: Mapping[str, str]
-
-    request_read_args: Mapping[str, Any]
-    request_view_args: Mapping[str, ma.fields.Field]
-    request_search_args: (
-        type[SearchRequestArgsSchema] | type[OAIPMHServerSearchRequestArgsSchema]
-    )
-
-    error_handlers: Mapping[
-        int | type[HTTPException] | type[BaseException],
-        Callable[[Exception], Response],
-    ]
-
-    response_handlers: Mapping[str, ResponseHandler]
+    blueprint_name: str
+    url_prefix: str
+    routes: dict[str, str]
+    request_read_args: _Fields
+    request_view_args: dict[str, Integer]
+    request_search_args: type[OAIPMHServerSearchRequestArgsSchema]
+    error_handlers: dict[type[Exception], Callable[..., Any]]
+    response_handlers: dict[str, ResponseHandler]

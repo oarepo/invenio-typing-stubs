@@ -1,0 +1,9 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b4723e4ada108adc
+from flask.app import Flask
+
+from .ext import InvenioLoggingBase
+
+class InvenioLoggingConsole(InvenioLoggingBase):
+    def init_app(self, app: Flask) -> None: ...
+    def init_config(self, app: Flask) -> None: ...
+    def install_handler(self, app: Flask) -> None: ...

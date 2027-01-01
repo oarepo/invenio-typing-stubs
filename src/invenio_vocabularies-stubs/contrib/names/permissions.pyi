@@ -1,11 +1,9 @@
-from invenio_records_permissions.generators import Generator as Generator
-from invenio_vocabularies.services.generators import IfTags as IfTags
-from invenio_vocabularies.services.permissions import (
-    PermissionPolicy as PermissionPolicy,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1af55b85a15a5351
+from invenio_records_permissions.generators import Generator, SameAs
+from invenio_vocabularies.services.permissions import PermissionPolicy
+
+type _Permission = list[Generator] | SameAs
 
 class NamesPermissionPolicy(PermissionPolicy):
-    # NOTE: tuples keep the defaults immutable in the base policy but subclasses
-    # can still override them with their own generator tuples.
-    can_search: tuple[Generator, ...]
-    can_read: tuple[Generator, ...]
+    can_search: _Permission
+    can_read: _Permission

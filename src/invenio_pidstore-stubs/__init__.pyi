@@ -1,12 +1,7 @@
-"""Module that mints, stores, registers and resolves persistent identifiers.
-
-Type stubs for invenio_pidstore package.
-"""
-
-from invenio_pidstore.ext import InvenioPIDStore as InvenioPIDStore
-from invenio_pidstore.proxies import current_pidstore as current_pidstore
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d1142ab7cf4ff7b9
+from .ext import InvenioPIDStore
+from .proxies import current_pidstore
 
 __version__: str
 
-# Workaround for tools that don't see reexports: copy __all__ from source
-__all__ = ("__version__", "InvenioPIDStore", "current_pidstore")
+__all__ = ("InvenioPIDStore", "__version__", "current_pidstore")

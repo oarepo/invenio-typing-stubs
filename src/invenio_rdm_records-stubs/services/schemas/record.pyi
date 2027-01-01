@@ -1,49 +1,51 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5f0daa79bfff9712
 from typing import Any
 
+from invenio_drafts_resources.services.records.schema import RecordSchema
 from marshmallow import Schema
-from marshmallow import fields as fields
-from marshmallow_utils.fields import (
-    EDTFDateTimeString,
-    NestedAttribute,
-    SanitizedHTML,
-    SanitizedUnicode,
-)
+from marshmallow.fields import Boolean, Dict, Integer, List, Nested, String
+from marshmallow_utils.fields.edtfdatestring import EDTFDateTimeString as _EDTFDateTimeString
+from marshmallow_utils.fields.nestedattr import NestedAttribute as _NestedAttribute
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.permissions import FieldPermissionsMixin
 
-def validate_scheme(scheme) -> None: ...
+from .fields import SanitizedHTML
+from .review import CleanReviewMixin
+
+def validate_scheme(scheme: str) -> None: ...
 
 class InternalNoteSchema(Schema):
-    id: SanitizedUnicode
-    timestamp: EDTFDateTimeString
-    added_by: fields.Nested
+    id: _SanitizedUnicode
+    timestamp: _EDTFDateTimeString
+    added_by: Nested
     note: SanitizedHTML
 
     class Meta:
-        unknown: Any
+        unknown: str
 
-class RDMRecordSchema(Schema):
-    pids: fields.Dict
-    metadata: NestedAttribute
-    custom_fields: NestedAttribute
-    access: NestedAttribute
-    files: NestedAttribute
-    media_files: NestedAttribute
-    revision: fields.Integer
-    versions: NestedAttribute
-    parent: NestedAttribute
-    is_published: fields.Boolean
-    status: fields.String
-    tombstone: fields.Nested
-    deletion_status: fields.Nested
-    internal_notes: fields.List
-    stats: NestedAttribute
+class RDMRecordSchema(RecordSchema, FieldPermissionsMixin, CleanReviewMixin):
+    class Meta:
+        unknown: str
+
+    pids: Dict
+    metadata: _NestedAttribute
+    custom_fields: _NestedAttribute
+    access: _NestedAttribute
+    files: _NestedAttribute
+    media_files: _NestedAttribute
+    revision: Integer
+    versions: _NestedAttribute
+    parent: _NestedAttribute
+    is_published: Boolean
+    status: String
+    tombstone: Nested
+    deletion_status: Nested
+    internal_notes: List
+    stats: _NestedAttribute
+    review: Nested
     field_dump_permissions: dict[str, str]
     field_load_permissions: dict[str, str]
 
-    class Meta:
-        unknown: Any
-
-    def default_nested(self, data): ...
-    def hide_tombstone(self, data): ...
-    def post_dump(self, data, many, **kwargs): ...
+    def default_nested(self, data: dict[str, Any]) -> dict[str, Any]: ...
+    def hide_tombstone(self, data: dict[str, Any]) -> dict[str, Any]: ...
+    def post_dump(self, data: dict[str, Any], many: bool, **kwargs: Any) -> dict[str, Any]: ...

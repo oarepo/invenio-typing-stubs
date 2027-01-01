@@ -1,20 +1,16 @@
-from typing import Any, Dict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e2f1d6f9a0eff518
+from flask.app import Flask
+from invenio_audit_logs.services.action import AuditLogAction
+from invenio_audit_logs.services.schema import AuditLogSchema
 
-from flask import Flask
-from invenio_audit_logs import config as config
-from invenio_audit_logs.resources import AuditLogResource as AuditLogResource
-from invenio_audit_logs.resources import (
-    AuditLogResourceConfig as AuditLogResourceConfig,
-)
-from invenio_audit_logs.services import AuditLogService as AuditLogService
-from invenio_audit_logs.services import AuditLogServiceConfig as AuditLogServiceConfig
+from .resources import AuditLogResource
+from .services import AuditLogService
 
-class InvenioAuditLogs:
-    """Invenio-Audit-Logs extension."""
-
+class InvenioAuditLogs(object):
     audit_log_service: AuditLogService
     audit_log_resource: AuditLogResource
-    actions_registry: Dict[str, Any]
+    actions_registry: dict[str, type[AuditLogAction]]
+    schema_cache: dict[str, type[AuditLogSchema]]
 
     def __init__(self, app: Flask | None = None) -> None: ...
     def init_app(self, app: Flask) -> None: ...

@@ -1,14 +1,12 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3d64b9832f75d0da
+from typing import Any
 
-from typing import Mapping
+from flask_principal import Identity
+from invenio_search.api import RecordsSearchV2
 
-from _typeshed import Incomplete
-from invenio_records_resources.services.records.params.base import ParamInterpreter
+from .base import ParamInterpreter
+
+type _JSON = dict[str, Any]
 
 class PaginationParam(ParamInterpreter):
-    def apply(
-        self,
-        identity: Incomplete,
-        search: Incomplete,
-        params: Mapping[str, Incomplete],
-    ) -> Incomplete: ...
+    def apply(self, identity: Identity, search: RecordsSearchV2, params: _JSON) -> RecordsSearchV2: ...

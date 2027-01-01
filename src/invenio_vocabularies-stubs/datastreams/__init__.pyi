@@ -1,7 +1,5 @@
-from invenio_vocabularies.datastreams.datastreams import DataStream as DataStream
-from invenio_vocabularies.datastreams.datastreams import StreamEntry as StreamEntry
-from invenio_vocabularies.datastreams.factories import (
-    DataStreamFactory as DataStreamFactory,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 66efb805008e92d0
+from .datastreams import DataStream, StreamEntry
+from .factories import DataStreamFactory
 
-__all__ = ["DataStream", "DataStreamFactory", "StreamEntry"]
+__all__ = ("DataStream", "DataStreamFactory", "StreamEntry")

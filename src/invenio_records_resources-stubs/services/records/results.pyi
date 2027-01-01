@@ -1,152 +1,160 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cd816df6b1cba91b
 from abc import ABC, abstractmethod
-from typing import Any, Iterable, Iterator, Optional
+from collections.abc import Generator, Iterator
+from typing import Any
 
-from invenio_records_resources.pagination import Pagination
-from invenio_records_resources.records.api import Record
-from invenio_records_resources.services.base import Service
-from invenio_records_resources.services.base.links import Link, LinksTemplate
-from invenio_records_resources.services.base.results import (
-    ServiceBulkItemResult,
-    ServiceBulkListResult,
-    ServiceItemResult,
-    ServiceListResult,
-)
+from flask_principal import Identity
+from flask_sqlalchemy.model import Model
+from flask_sqlalchemy.pagination import QueryPagination
+from invenio_records_resources.records.api import FileRecord, Record
+from invenio_records_resources.services.base.links import LinksTemplate, NestedLinks
+from invenio_records_resources.services.base.results import ServiceBulkItemResult, ServiceBulkListResult
+from invenio_records_resources.services.base.service import Service
+from invenio_records_resources.services.files.service import FileService
 from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
 from invenio_records_resources.services.records.service import RecordService
+from opensearch_dsl.response import Response
+from opensearch_dsl.response.hit import Hit
 
-class ExpandableField(ABC):
-    def __init__(self, field_name: str): ...
-    @property
-    def field_name(self) -> str: ...
-    @abstractmethod
-    def get_value_service(self, value: Any) -> Any: ...
-    @abstractmethod
-    def ghost_record(self, value: Any) -> Any: ...
-    @abstractmethod
-    def system_record(self) -> Any: ...
-    def has(self, service: Service, value: Any) -> bool: ...
-    def add_service_value(self, service: Service, value: Any) -> None: ...
-    def add_dereferenced_record(
-        self, service: Service, value: Any, resolved_rec: Any
-    ) -> None: ...
-    def get_dereferenced_record(self, service: Service, value: Any) -> Any: ...
-    @abstractmethod
-    def pick(self, identity: Any, resolved_rec: Any) -> Any: ...
+from ...pagination import Pagination
+from ..base import ServiceItemResult, ServiceListResult
 
-class FieldsResolver:
-    def __init__(self, expandable_fields: Optional[list[ExpandableField]]): ...
-    def resolve(
-        self,
-        identity: Any,
-        hits: Iterable[dict[str, Any]],
-    ) -> None: ...
-    def expand(
-        self,
-        identity: Any,
-        hit: dict[str, Any],
-    ) -> dict[str, Any]: ...
-
-class MultiFieldsResolver(FieldsResolver):
-    def expand(self, identity: Any, hit: dict[str, Any]) -> dict[str, Any]: ...
-
-class RecordBulkItem(ServiceBulkItemResult):
-    def __init__(
-        self,
-        op_type: str,
-        record: Record,
-        errors: Optional[list[Any]],
-        exc: Optional[BaseException],
-    ): ...
-    @property
-    def errors(self) -> Optional[list[Any]]: ...
-    @property
-    def op_type(self) -> str: ...
-    @property
-    def record(
-        self,
-    ) -> Record: ...
-    @property
-    def exc(self) -> Optional[BaseException]: ...
-
-class RecordBulkList(ServiceBulkListResult):
-    def __init__(self, service: Service, identity: Any, results: list[Any]): ...
-    @property
-    def results(self) -> Iterator[RecordBulkItem]: ...
+type _JSON = dict[str, Any]
 
 class RecordItem(ServiceItemResult):
-    _service: RecordService  # keep typing
-    _identity: Any  # keep typing
-    _record: Record  # keep typing
-    _errors: Optional[list[Any]]  # keep typing
-    _links_tpl: Optional[LinksTemplate]  # keep typing
-    _schema: ServiceSchemaWrapper  # keep typing
-    _expandable_fields: Optional[list[ExpandableField]]  # keep typing
-    _expand: bool  # keep typing
-    _nested_links_item: Optional[list[Link]]  # keep typing
-    _data: Optional[dict[str, Any]]  # keep typing
+    _identity: Identity
+    _links_tpl: LinksTemplate | None
+    _record: Any
+    _service: FileService | RecordService
+    _schema: ServiceSchemaWrapper
+    _fields_resolver: FieldsResolver
+    _expand: bool | dict[str, Any]
+    _nested_links_item: list[NestedLinks] | None
+    _data: dict[str, Any] | None
 
-    def __getitem__(self, key: str) -> Any: ...
     def __init__(
         self,
-        service: Service,
-        identity: Any,
-        record: Record,
-        errors: Optional[list[Any]] = ...,
-        links_tpl: Optional[LinksTemplate] = ...,
-        schema: Optional[ServiceSchemaWrapper] = ...,
-        expandable_fields: Optional[list[ExpandableField]] = ...,
-        expand: bool = ...,
-        nested_links_item: Optional[list[Link]] = ...,
-    ): ...
-    @property
-    def _obj(self) -> Record: ...
-    @property
-    def data(self) -> dict[str, Any]: ...
-    def has_permissions_to(self, actions: list[str]) -> dict[str, bool]: ...
+        service: FileService | RecordService,
+        identity: Identity,
+        record: dict | Model | FileRecord | Record,
+        errors: list[dict[str, Any]] | None = None,
+        links_tpl: LinksTemplate | None = None,
+        schema: ServiceSchemaWrapper | None = None,
+        expandable_fields: list[ExpandableField] | None = None,
+        expand: bool | dict[str, Any] = False,
+        nested_links_item: list[NestedLinks] | None = None,
+    ) -> None: ...
     @property
     def id(self) -> str: ...
+    def __getitem__(self, key: str) -> dict[str, Any] | str: ...
     @property
     def links(self) -> dict[str, Any]: ...
     @property
-    def errors(self) -> Optional[list[Any]]: ...
-    def to_dict(self) -> dict[str, Any]: ...
+    def _obj(self) -> Any: ...
+    @property
+    def data(self) -> _JSON: ...
+    @property
+    def errors(self) -> list[_JSON]: ...
+    def to_dict(self) -> _JSON: ...
+    def has_permissions_to(self, actions: list[str] | set[str]) -> dict[str, bool]: ...
 
 class RecordList(ServiceListResult):
-    _expand: bool  # keep typing
-    _identity: Any  # keep typing
-    _fields_resolver: Optional[FieldsResolver]  # keep typing
-    _schema: ServiceSchemaWrapper  # keep typing
-    _expandable_fields: Optional[list[ExpandableField]]  # keep typing
-    _links_tpl: Optional[LinksTemplate]  # keep typing
-    _links_item_tpl: Optional[LinksTemplate]  # keep typing
-    _nested_links_item: Optional[list[Link]]  # keep typing
-    _service: RecordService  # keep typing
-    _results: Any  # keep typing
-    _params: Optional[dict[str, Any]]  # keep typing
+    _identity: Identity
+    _results: Generator[Hit, None, None] | QueryPagination | list[Hit] | Response
+    _service: RecordService
+    _schema: ServiceSchemaWrapper
+    _params: dict[str, Any] | None
+    _links_tpl: LinksTemplate | None
+    _links_item_tpl: LinksTemplate | None
+    _nested_links_item: list[NestedLinks] | None
+    _fields_resolver: FieldsResolver
+    _expand: bool
 
     def __init__(
         self,
         service: RecordService,
-        identity: Any,
-        results: Any,
-        params: Optional[dict[str, Any]] = ...,
-        links_tpl: Optional[LinksTemplate] = ...,
-        links_item_tpl: Optional[LinksTemplate] = ...,
-        nested_links_item: Optional[list[Link]] = ...,
-        schema: Optional[ServiceSchemaWrapper] = ...,
-        expandable_fields: Optional[list[ExpandableField]] = ...,
-        expand: bool = ...,
-    ): ...
-    def __iter__(self) -> Iterator[dict[str, Any]]: ...
+        identity: Identity,
+        results: Generator[Hit, None, None] | QueryPagination | list[Hit] | Response,
+        params: _JSON | None = None,
+        links_tpl: LinksTemplate | None = None,
+        links_item_tpl: LinksTemplate | None = None,
+        nested_links_item: list[NestedLinks] | None = None,
+        schema: ServiceSchemaWrapper | None = None,
+        expandable_fields: list[ExpandableField] | None = None,
+        expand: bool = False,
+    ) -> None: ...
     def __len__(self) -> int: ...
+    def __iter__(self) -> Generator[dict[str, Any], None, None]: ...
     @property
-    def aggregations(self) -> Optional[dict[str, Any]]: ...
+    def total(self) -> int: ...
     @property
-    def hits(self) -> Iterator[dict[str, Any]]: ...
+    def aggregations(self) -> dict[str, dict[str, Any]] | None: ...
+    @property
+    def hits(self) -> Generator[_JSON, None, None]: ...
     @property
     def pagination(self) -> Pagination: ...
-    def to_dict(self) -> dict[str, Any]: ...
+    def to_dict(self) -> _JSON: ...
+
+class RecordBulkItem(ServiceBulkItemResult):
+    def __init__(
+        self, op_type: str, record: dict[str, Any] | Record, errors: list[dict[str, Any]], exc: Exception | None
+    ) -> None: ...
     @property
-    def total(self) -> Optional[int]: ...
+    def op_type(self) -> str: ...
+    @property
+    def record(self) -> dict[str, Any] | Record: ...
+    @property
+    def errors(self) -> list[_JSON]: ...
+    @property
+    def exc(self) -> Exception | None: ...
+
+class RecordBulkList(ServiceBulkListResult):
+    _identity: Identity
+    _service: RecordService
+    _results: list[RecordBulkItem]
+
+    def __init__(
+        self,
+        service: RecordService,
+        identity: Identity,
+        results: list[tuple[str, dict[str, Any] | Record, list[dict[str, Any]], None]],
+    ) -> None: ...
+    @property
+    def results(self) -> Iterator[RecordBulkItem]: ...
+
+class ExpandableField(ABC):
+    _service_values: dict[RecordService, dict[str, dict[str, Any] | None]]
+
+    def __init__(self, field_name: str) -> None: ...
+    @property
+    def field_name(self) -> str: ...
+    @abstractmethod
+    def get_value_service(
+        self, value: str | dict[str, str] | list[dict[str, str]]
+    ) -> tuple[str, Service] | list[tuple[str, Service]]: ...
+    @abstractmethod
+    def ghost_record(self, value: dict[str, str]) -> dict[str, Any]: ...
+    @abstractmethod
+    def system_record(self) -> dict[str, Any] | list[dict[str, Any]]: ...
+    def has(self, service: Service, value: str) -> bool: ...
+    def add_service_value(self, service: Service, value: str) -> None: ...
+    def add_dereferenced_record(self, service: Service, value: str, resolved_rec: dict[str, Any] | None) -> None: ...
+    def get_dereferenced_record(self, service: Service, value: str) -> dict[str, Any]: ...
+    @abstractmethod
+    def pick(
+        self, identity: Identity, resolved_rec: dict[str, Any] | list[dict[str, Any]]
+    ) -> dict[str, Any] | list[dict[str, Any]] | None: ...
+
+class FieldsResolver:
+    _fields: list[ExpandableField] | None
+
+    def __init__(self, expandable_fields: list[ExpandableField] | None) -> None: ...
+    def _collect_values(self, hits: list[dict[str, Any]]) -> dict[RecordService, set[str]]: ...
+    def _find_fields(self, service: RecordService, value: str) -> list[ExpandableField]: ...
+    def _fetch_referenced(self, grouped_values: dict[RecordService, set[str]], identity: Identity) -> None: ...
+    def resolve(self, identity: Identity, hits: list[dict[str, Any]]) -> None: ...
+    def expand(self, identity: Identity, hit: dict[str, Any]) -> dict[str, dict[str, Any]]: ...
+
+class MultiFieldsResolver(FieldsResolver):
+    def _collect_values(self, hits: list[dict[str, Any]]) -> dict[RecordService, set[str]]: ...
+    def expand(self, identity: Identity, hit: dict[str, Any]) -> dict[str, dict[str, Any]]: ...

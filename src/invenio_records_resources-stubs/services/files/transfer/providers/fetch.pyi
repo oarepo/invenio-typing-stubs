@@ -1,28 +1,26 @@
-from io import BufferedReader, BytesIO
-from typing import Any, ClassVar, Dict, Optional, Union
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6d1dce909c73e46f
+from typing import Any
 
-from invenio_records_resources.records.api import (
-    FileRecord,
-    Record,
-)
-from invenio_records_resources.services.files.transfer.providers.remote import (
-    RemoteTransferBase,
-)
-from werkzeug.wsgi import LimitedStream
+from invenio_records_resources.records.api import FileRecord, Record
+from marshmallow import validates
+from marshmallow.fields import String, Url
+from urllib3.response import HTTPResponse
+
+from ...schema import BaseTransferSchema
+from .remote import RemoteTransferBase
 
 class FetchTransfer(RemoteTransferBase):
-    transfer_type: ClassVar[str]
+    transfer_type: str
+
+    class Schema(BaseTransferSchema):
+        url: Url
+        error: String
+
+        @validates("url")
+        def validate_names(self, value: str) -> None: ...
+
+    def init_file(self, record: Record, file_metadata: dict[str, Any], **kwargs: Any) -> FileRecord: ...
+    def set_file_content(self, stream: HTTPResponse, content_length: int | None) -> None: ...
     def commit_file(self) -> None: ...
-    def init_file(
-        self, record: Record, file_metadata: Dict[str, Any], **kwargs
-    ) -> FileRecord: ...
-    def set_file_content(
-        self,
-        stream: Union[BytesIO, BufferedReader, LimitedStream],
-        content_length: Optional[int],
-    ) -> None: ...
     @property
     def status(self) -> str: ...
-
-    class Schema(RemoteTransferBase.Schema):
-        def validate_names(self, value: str) -> None: ...

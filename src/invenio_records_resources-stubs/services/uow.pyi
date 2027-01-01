@@ -1,74 +1,89 @@
-from typing import Any, List, Optional, Union
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4c2f62e26982f958
+from collections.abc import Generator
+from typing import Any
+from uuid import UUID
 
-from invenio_db.uow import ModelCommitOp as ModelCommitOp
-from invenio_db.uow import ModelDeleteOp as ModelDeleteOp
-from invenio_db.uow import Operation, UnitOfWork
-from invenio_db.uow import unit_of_work as unit_of_work
-from invenio_indexer.api import RecordIndexer  # type: ignore[import-untyped]
+from celery.app.task import Task
+from celery.local import Proxy
+from invenio_db.uow import ModelCommitOp, ModelDeleteOp, Operation, UnitOfWork, unit_of_work
+from invenio_indexer.api import RecordIndexer
 from invenio_records_resources.records.api import FileRecord, Record
+from opensearch_dsl.index import Index
 
-class ChangeNotificationOp(Operation):
-    def __init__(self, record_type: str, records: List[Record]): ...
-    def on_post_commit(self, uow: UnitOfWork): ...
-
-class RecordBulkCommitOp(Operation):
-    def __init__(
-        self,
-        records: List[Record],
-        indexer: Optional[RecordIndexer] = ...,
-        index_refresh: bool = ...,
-    ): ...
-    def on_commit(self, uow: UnitOfWork): ...
-    def on_register(self, uow: UnitOfWork): ...
+__all__ = ["ModelCommitOp", "ModelDeleteOp", "Operation", "UnitOfWork", "unit_of_work"]
 
 class RecordCommitOp(Operation):
+    _record: FileRecord | Record
+    _indexer: RecordIndexer | None
+    _index_refresh: bool
+
     def __init__(
-        self,
-        record: Union[FileRecord, Record],
-        indexer: Optional[RecordIndexer] = ...,
-        index_refresh: bool = ...,
-    ): ...
-    def on_commit(self, uow: UnitOfWork): ...
-    def on_register(self, uow: UnitOfWork): ...
+        self, record: FileRecord | Record, indexer: RecordIndexer | None = None, index_refresh: bool = False
+    ) -> None: ...
+    def on_register(self, uow: UnitOfWork) -> None: ...
+    def on_commit(self, uow: UnitOfWork) -> None: ...
 
 class RecordIndexOp(RecordCommitOp):
-    def on_register(self, uow: UnitOfWork): ...
-
-class RecordDeleteOp(Operation):
-    def __init__(
-        self,
-        record: Record,
-        indexer: Optional[RecordIndexer] = ...,
-        force: bool = ...,
-        index_refresh: bool = ...,
-    ): ...
-    def on_commit(self, uow: UnitOfWork): ...
-    def on_register(self, uow: UnitOfWork): ...
-
-class RecordIndexDeleteOp(RecordDeleteOp):
-    def on_register(self, uow: UnitOfWork): ...
+    def on_register(self, uow: UnitOfWork) -> None: ...
 
 class RecordBulkIndexOp(Operation):
-    def __init__(self, records_iter: Any, indexer: Optional[RecordIndexer] = ...): ...
-    def on_post_commit(self, uow: UnitOfWork): ...
+    _records_iter: Generator[UUID | str, None, None]
+    _indexer: RecordIndexer
+
+    def __init__(
+        self, records_iter: Generator[UUID | str, None, None], indexer: RecordIndexer | None = None
+    ) -> None: ...
+    def on_post_commit(self, uow: UnitOfWork) -> None: ...
+
+class RecordDeleteOp(Operation):
+    _record: Record
+    _indexer: RecordIndexer
+    _force: bool
+    _index_refresh: bool
+
+    def __init__(
+        self, record: Record, indexer: RecordIndexer | None = None, force: bool = False, index_refresh: bool = False
+    ) -> None: ...
+    def on_register(self, uow: UnitOfWork) -> None: ...
+    def on_commit(self, uow: UnitOfWork) -> None: ...
+
+class RecordIndexDeleteOp(RecordDeleteOp):
+    def on_register(self, uow: UnitOfWork) -> None: ...
 
 class IndexRefreshOp(Operation):
-    def __init__(self, indexer: Any, index: Optional[str] = ..., **kwargs: Any): ...
-    def on_post_commit(self, uow: UnitOfWork): ...
+    _indexer: RecordIndexer
+    _index: Index | None
+    _kwargs: dict[str, Any]
+
+    def __init__(self, indexer: RecordIndexer, index: Index | None = None, **kwargs: Any) -> None: ...
+    def on_post_commit(self, uow: UnitOfWork) -> None: ...
 
 class TaskOp(Operation):
-    def __init__(self, celery_task: Any, *args, **kwargs): ...
-    def on_post_commit(self, uow: UnitOfWork): ...
-    celery_kwargs: dict[str, Any]
+    _celery_task: Task | Proxy
+    _args: tuple[str, ...]
+    _kwargs: dict[str, Any]
+    celery_kwargs: dict[str, int | str]
+
+    def __init__(self, celery_task: Task | Proxy, *args: Any, **kwargs: Any) -> None: ...
+    def on_post_commit(self, uow: UnitOfWork) -> None: ...
     @classmethod
     def for_async_apply(
         cls,
-        celery_task: Any,
-        args: Optional[tuple[Any, ...]] = ...,
-        kwargs: Optional[dict[str, Any]] = ...,
-        **celery_kwargs: Any,
-    ) -> "TaskOp": ...
+        celery_task: Task | Proxy,
+        args: tuple[str, ...] | None = None,
+        kwargs: dict[str, Any] | None = None,
+        **celery_kwargs: int | str,
+    ) -> TaskOp: ...
 
 class TaskRevokeOp(Operation):
+    task_id: str
+
     def __init__(self, task_id: str) -> None: ...
+    def on_post_commit(self, uow: UnitOfWork) -> None: ...
+
+class ChangeNotificationOp(Operation):
+    _record_type: str
+    _records: list[Record]
+
+    def __init__(self, record_type: str, records: list[Record]) -> None: ...
     def on_post_commit(self, uow: UnitOfWork) -> None: ...

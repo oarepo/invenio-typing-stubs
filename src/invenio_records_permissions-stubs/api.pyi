@@ -1,8 +1,5 @@
-from typing import Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. dfa08526e12386ca
+from invenio_records_permissions.policies.base import BasePermissionPolicy
+from opensearch_dsl.query import Bool, MatchAll, MatchNone
 
-from invenio_records_permissions.policies import BasePermissionPolicy
-from invenio_search.engine import dsl
-
-def permission_filter(
-    permission: Optional[BasePermissionPolicy],
-) -> dsl.query.Query: ...
+def permission_filter(permission: BasePermissionPolicy | None) -> Bool | MatchAll | MatchNone: ...

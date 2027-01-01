@@ -1,8 +1,5 @@
-from invenio_requests.resources.events.config import (
-    RequestCommentsResourceConfig as RequestCommentsResourceConfig,
-)
-from invenio_requests.resources.events.resource import (
-    RequestCommentsResource as RequestCommentsResource,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 732ac4b7e3fbc0ad
+from .config import RequestCommentsResourceConfig
+from .resource import RequestCommentsResource
 
-__all__ = ["RequestCommentsResource", "RequestCommentsResourceConfig"]
+__all__ = ("RequestCommentsResource", "RequestCommentsResourceConfig")

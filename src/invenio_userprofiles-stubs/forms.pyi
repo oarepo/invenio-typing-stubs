@@ -1,0 +1,62 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4ed59e507946aa9c
+from types import EllipsisType
+from typing import Any, Callable
+
+from flask_security.forms import ConfirmRegisterForm, RegisterForm
+from flask_wtf import FlaskForm
+from werkzeug.datastructures.structures import ImmutableMultiDict
+from werkzeug.local import LocalProxy
+from wtforms.fields.core import UnboundField
+from wtforms.fields.simple import StringField as _StringField
+
+from .models import UserProfileProxy
+
+def strip_filter(text: str | None) -> str | None: ...
+def current_user_email(form: EmailProfileForm, field: _StringField) -> None: ...
+
+class ProfileForm(FlaskForm):
+    profile_proxy_cls: type[UserProfileProxy]
+    username: UnboundField | _StringField
+    full_name: UnboundField | _StringField
+    affiliations: UnboundField | _StringField
+
+    def __init__(self, formdata: EllipsisType | None = ..., **kwargs: Any) -> None: ...
+    def validate_username(self, field: _StringField) -> None: ...
+    def process(
+        self,
+        formdata: ImmutableMultiDict | None = None,
+        obj: LocalProxy | None = None,
+        data: dict[str, Any] | None = None,
+        extra_filters: dict[str, list[Callable[[Any], Any]]] | None = None,
+        **kwargs: Any,
+    ) -> None: ...
+    def populate_obj(self, user: LocalProxy) -> None: ...
+
+class EmailProfileForm(ProfileForm):
+    email: UnboundField | _StringField
+    email_repeat: UnboundField | _StringField
+
+class VerificationForm(FlaskForm):
+    send_verification_email: UnboundField
+
+def register_form_factory(Form: type[RegisterForm]) -> type[RegisterForm]: ...
+
+class PreferencesForm(FlaskForm):
+    profile_proxy_cls: type[UserProfileProxy]
+    visibility: UnboundField
+    email_visibility: UnboundField
+    locale: LocalProxy
+
+    def process(
+        self,
+        formdata: ImmutableMultiDict | None = None,
+        obj: LocalProxy | None = None,
+        data: dict[str, Any] | None = None,
+        extra_filters: dict[str, list[Callable[[Any], Any]]] | None = None,
+        **kwargs: Any,
+    ) -> None: ...
+    def populate_obj(self, user: LocalProxy) -> None: ...
+
+def confirm_register_form_factory(Form: type[ConfirmRegisterForm]) -> type[ConfirmRegisterForm]: ...
+def confirm_register_form_preferences_factory(Form: type[ConfirmRegisterForm]) -> type[ConfirmRegisterForm]: ...
+def _update_with_csrf_disabled(d: dict[str, Any] | None = None) -> dict[str, Any]: ...

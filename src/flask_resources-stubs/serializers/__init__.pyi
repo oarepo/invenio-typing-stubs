@@ -1,27 +1,15 @@
-from __future__ import annotations
-
-from flask_resources.serializers.base import (
-    BaseSerializer,
-    BaseSerializerSchema,
-    DumperMixin,
-    MarshmallowSerializer,
-)
-from flask_resources.serializers.csv import CSVSerializer
-from flask_resources.serializers.json import (
-    JSONEncoder,
-    JSONSerializer,
-    flask_request_options,
-)
-from flask_resources.serializers.simple import SimpleSerializer
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9a29280cc910fb59
+from .base import BaseSerializer, BaseSerializerSchema, DumperMixin, MarshmallowSerializer
+from .csv import CSVSerializer
+from .json import JSONSerializer
+from .simple import SimpleSerializer
 
 __all__ = (
     "BaseSerializer",
     "BaseSerializerSchema",
     "DumperMixin",
-    "MarshmallowSerializer",
     "CSVSerializer",
     "JSONSerializer",
-    "JSONEncoder",
-    "flask_request_options",
+    "MarshmallowSerializer",
     "SimpleSerializer",
 )

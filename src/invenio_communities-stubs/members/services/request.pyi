@@ -1,31 +1,51 @@
-from typing import Any
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3602b300a459beb0
+from collections.abc import Mapping, Sequence
 
+from flask_babel.speaklater import LazyString
 from flask_principal import Identity
 from invenio_communities.members.services.service import MemberService
-from invenio_communities.notifications.builders import (
-    CommunityInvitationAcceptNotificationBuilder as CommunityInvitationAcceptNotificationBuilder,
-)
-from invenio_communities.notifications.builders import (
-    CommunityInvitationCancelNotificationBuilder as CommunityInvitationCancelNotificationBuilder,
-)
-from invenio_communities.notifications.builders import (
-    CommunityInvitationDeclineNotificationBuilder as CommunityInvitationDeclineNotificationBuilder,
-)
-from invenio_communities.notifications.builders import (
-    CommunityInvitationExpireNotificationBuilder as CommunityInvitationExpireNotificationBuilder,
-)
-from invenio_communities.proxies import current_communities as current_communities
 from invenio_db.uow import UnitOfWork
-from invenio_records_resources.services import ConditionalLink
+from invenio_records_resources.services import ConditionalLink, EndpointLink
+from invenio_records_resources.services.base.links import ExternalLink
 from invenio_requests.customizations import RequestType, actions
+from invenio_requests.customizations.actions import RequestAction
+from invenio_requests.records.api import Request, RequestEvent
+from invenio_requests.services.permissions import PermissionPolicy
 
 def service() -> MemberService: ...
-def is_request_created_by_current_user(obj: Any, vars: dict[str, Any]) -> bool: ...
+def is_request_created_by_current_user(
+    obj: Request | RequestEvent,
+    vars: dict[
+        str,
+        Identity
+        | CommunityInvitation
+        | MembershipRequestRequestType
+        | Request
+        | RequestEvent
+        | str
+        | type[PermissionPolicy]
+        | None,
+    ],
+) -> bool: ...
 def update_vars_for_user_dashboard_request_view(
-    obj: Any, vars: dict[str, Any]
+    obj: Request | RequestEvent,
+    vars: dict[
+        str, Identity | MembershipRequestRequestType | Request | RequestEvent | str | type[PermissionPolicy] | None
+    ],
 ) -> None: ...
 def update_vars_for_community_dashboard_request_view(
-    obj: Any, vars: dict[str, Any]
+    obj: Request | RequestEvent,
+    vars: dict[
+        str,
+        Identity
+        | CommunityInvitation
+        | MembershipRequestRequestType
+        | Request
+        | RequestEvent
+        | str
+        | type[PermissionPolicy]
+        | None,
+    ],
 ) -> None: ...
 
 class AcceptAction(actions.AcceptAction):
@@ -42,16 +62,16 @@ class ExpireAction(actions.ExpireAction):
 
 class CommunityInvitation(RequestType):
     type_id: str
-    name: str
+    name: LazyString
     create_action: str
-    available_actions: dict[str, type]
+    available_actions: Mapping[str, type[RequestAction]]
     creator_can_be_none: bool
     topic_can_be_none: bool
-    allowed_creator_ref_types: list[str]
-    allowed_receiver_ref_types: list[str]
-    allowed_topic_ref_types: list[str]
-    needs_context: Any
-    links_item: dict[str, ConditionalLink]
+    allowed_creator_ref_types: Sequence[str]
+    allowed_receiver_ref_types: Sequence[str]
+    allowed_topic_ref_types: Sequence[str]
+    needs_context: dict[str, list[str]]
+    links_item: Mapping[str, ConditionalLink | EndpointLink | ExternalLink]
 
 class AcceptMembershipRequestAction(actions.AcceptAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...
@@ -67,13 +87,13 @@ class ExpireMembershipRequestAction(actions.ExpireAction):
 
 class MembershipRequestRequestType(RequestType):
     type_id: str
-    name: str
+    name: LazyString
     create_action: str
-    available_actions: dict[str, type]
+    available_actions: Mapping[str, type[RequestAction]]
     creator_can_be_none: bool
     topic_can_be_none: bool
-    allowed_creator_ref_types: list[str]
-    allowed_receiver_ref_types: list[str]
-    allowed_topic_ref_types: list[str]
-    needs_context: Any
-    links_item: dict[str, ConditionalLink]
+    allowed_creator_ref_types: Sequence[str]
+    allowed_receiver_ref_types: Sequence[str]
+    allowed_topic_ref_types: Sequence[str]
+    needs_context: dict[str, list[str]]
+    links_item: Mapping[str, ConditionalLink | EndpointLink | ExternalLink]

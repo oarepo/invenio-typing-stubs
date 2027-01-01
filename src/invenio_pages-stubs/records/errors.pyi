@@ -1,0 +1,6 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e2932d07e60db8f8
+class PageNotFoundError(Exception):
+    def __init__(self, identifier: int | str) -> None: ...
+
+class PageNotCreatedError(Exception):
+    def __init__(self, url: str) -> None: ...

@@ -1,57 +1,65 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b29144948b50062c
 from collections.abc import Mapping, Sequence
-from typing import Any, Dict, List, Optional, Type
+from typing import Any
 
 from flask_babel.speaklater import LazyString
 from flask_principal import Need
-from invenio_requests.customizations.actions import AcceptAction as AcceptAction
-from invenio_requests.customizations.actions import CancelAction as CancelAction
-from invenio_requests.customizations.actions import CreateAction as CreateAction
-from invenio_requests.customizations.actions import DeclineAction as DeclineAction
-from invenio_requests.customizations.actions import DeleteAction as DeleteAction
-from invenio_requests.customizations.actions import ExpireAction as ExpireAction
+from invenio_notifications.services.builders import NotificationBuilder
+from invenio_records_resources.references.entity_resolvers.base import EntityProxy, _NeedsKeys
+from invenio_records_resources.services.base.links import ConditionalLink, EndpointLink, ExternalLink
 from invenio_requests.customizations.actions import RequestAction
-from invenio_requests.customizations.actions import SubmitAction as SubmitAction
-from invenio_requests.customizations.states import RequestState
-from invenio_requests.notifications.builders import (
-    CommentRequestEventCreateNotificationBuilder as CommentRequestEventCreateNotificationBuilder,
-)
-from invenio_requests.proxies import current_requests as current_requests
 from invenio_requests.records.api import Request
-from marshmallow import Schema
+from invenio_requests.services.schemas import RequestSchema
 from marshmallow.fields import Field
+from marshmallow.schema import Schema
+
+from ..notifications.builders import CommentRequestEventReplyNotificationBuilder
+from .states import RequestState
+
+type _Fields = Mapping[str, Field]
+type _Link = ExternalLink | EndpointLink | ConditionalLink
+type _Links = Mapping[str, _Link]
+type _NeedsContext = _NeedsKeys | dict[str, Any]
 
 class RequestType:
     type_id: str
-    name: str | LazyString
-    available_statuses: Dict[str, RequestState]
+    name: LazyString | str
+    available_statuses: dict[str, RequestState]
     create_action: str
     delete_action: str
-    available_actions: Dict[str, Type[RequestAction]]
+    available_actions: Mapping[str, type[RequestAction]]
     creator_can_be_none: bool
     receiver_can_be_none: bool
     topic_can_be_none: bool
+    files_can_be_none: bool
     allowed_creator_ref_types: Sequence[str]
     allowed_receiver_ref_types: Sequence[str]
-    allowed_topic_ref_types: Sequence[str]
-    resolve_topic_needs: bool
-    payload_schema: Optional[Mapping[str, Field]]
-    payload_schema_cls: Optional[Type[Schema]]
-    comment_notification_builder: type
-    needs_context: Optional[Mapping[str, Any]]
 
     @classmethod
-    def allowed_reviewers_ref_types(cls) -> List[str]: ...
+    def allowed_reviewers_ref_types(cls) -> list[str]: ...
     @classmethod
     def reviewers_can_be_none(cls) -> bool: ...
     @classmethod
-    def entity_needs(cls, entity: Optional[Any]) -> List[Need]: ...
+    def locking_enabled(cls) -> bool: ...
+
+    allowed_topic_ref_types: Sequence[str]
+    resolve_topic_needs: bool
+    allowed_files_ref_types: list[str]
+    payload_schema: _Fields | None
+    payload_schema_cls: type[Schema] | None
+    comment_notification_builder: type[NotificationBuilder]
+    reply_notification_builder: type[CommentRequestEventReplyNotificationBuilder]
+    needs_context: _NeedsContext | None
+    links_item: _Links
+
     @classmethod
-    def _create_payload_cls(cls): ...
+    def entity_needs(cls, entity: EntityProxy) -> list[Need | tuple] | set[Need | tuple]: ...
     @classmethod
-    def _create_marshmallow_schema(cls) -> type[Schema]: ...
+    def _create_payload_cls(cls) -> None: ...
     @classmethod
-    def marshmallow_schema(cls) -> type[Schema]: ...
-    def _update_link_config(self, **context_values) -> Dict[str, Any]: ...
-    def generate_request_number(self, request: Request, **kwargs) -> str: ...
+    def _create_marshmallow_schema(cls) -> type[RequestSchema]: ...
+    @classmethod
+    def marshmallow_schema(cls) -> type[RequestSchema]: ...
+    def generate_request_number(self, request: Request, **kwargs: Any) -> str: ...
     def __str__(self) -> str: ...
     def __repr__(self) -> str: ...

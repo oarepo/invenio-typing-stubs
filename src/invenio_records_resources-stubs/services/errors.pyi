@@ -1,33 +1,25 @@
-from typing import Any, ClassVar, List, Optional, TypedDict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5678f315a3b85dc3
+from typing import Any
 
-from flask_principal import PermissionDenied
-from invenio_records_resources.records.api import Record
+from flask_principal import PermissionDenied as PermissionDenied
+from invenio_pidstore.models import PersistentIdentifier
+from invenio_records_resources.records.api import FileRecord, PersistentIdentifierWrapper, Record
 from marshmallow import ValidationError
 
 class RecordPermissionDeniedError(PermissionDenied):
-    """Record permission denied error."""
-
-    description: ClassVar[str]
-    record: Optional[Record]
-    action_name: Optional[str]
+    description: str
+    record: Record
+    action_name: str
 
     def __init__(
-        self,
-        action_name: Optional[str] = ...,
-        record: Optional[Record] = ...,
-        *args: Any,
-        **kwargs: Any,
+        self, action_name: str | None = None, record: Record | None = None, *args: Any, **kwargs: Any
     ) -> None: ...
 
 class PermissionDeniedError(PermissionDenied):
-    """Permission denied error."""
-
     @property
     def description(self) -> str: ...
 
 class RevisionIdMismatchError(Exception):
-    """Etag check exception."""
-
     record_revision_id: int
     expected_revision_id: int
 
@@ -35,55 +27,57 @@ class RevisionIdMismatchError(Exception):
     @property
     def description(self) -> str: ...
 
-class QuerystringValidationError(ValidationError):
-    """Error thrown when there is an issue with the querystring."""
-
-    ...
+class QuerystringValidationError(ValidationError): ...
 
 class ValidationErrorGroup(Exception):
-    """Error containing multiple validation errors."""
+    errors: list[dict[str, Any]]
 
-    class FieldValidationError(TypedDict):
-        field: str
-        messages: List[str]
+    def __init__(self, errors: list[dict[str, Any]]) -> None: ...
 
-    errors: List[FieldValidationError]
+class TransferException(Exception): ...
 
-    def __init__(self, errors: List[FieldValidationError]) -> None: ...
+class ArchiveDownloadTooLargeException(Exception):
+    max_size: int
 
-class TransferException(Exception):
-    """File transfer exception."""
-
-    ...
+    def __init__(self, max_size: int) -> None: ...
 
 class FacetNotFoundError(Exception):
-    """Facet not found exception."""
-
     vocabulary_id: str
 
     def __init__(self, vocabulary_id: str) -> None: ...
 
 class FileKeyNotFoundError(Exception):
-    """Error denoting that a record doesn't have a certain file."""
-
     recid: str
     file_key: str
 
     def __init__(self, recid: str, file_key: str) -> None: ...
 
 class FailedFileUploadException(Exception):
-    """File failed to upload exception."""
-
-    recid: str
+    recid: PersistentIdentifier | PersistentIdentifierWrapper
     file_key: str
-    file: Any
+    file: FileRecord
 
-    def __init__(self, recid: str, file: Any, file_key: str) -> None: ...
+    def __init__(
+        self, recid: PersistentIdentifier | PersistentIdentifierWrapper, file: FileRecord, file_key: str
+    ) -> None: ...
 
 class FilesCountExceededException(Exception):
-    """Files count is exceeding the max allowed exception."""
-
-    max_files: int
-    resulting_files_count: int
-
     def __init__(self, max_files: int, resulting_files_count: int) -> None: ...
+
+class NoExtractorFoundError(Exception):
+    file_key: str
+
+    def __init__(self, file_key: str) -> None: ...
+
+class ContainerNotAllowedError(Exception):
+    file_key: str
+
+    def __init__(self, file_key: str) -> None: ...
+
+class InvalidFileContentError(Exception):
+    file_key: str
+    msg: str
+
+    def __init__(self, file_key: str, msg: str) -> None: ...
+
+class InvalidZipException(ValueError): ...

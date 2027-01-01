@@ -1,15 +1,20 @@
-from collections.abc import Mapping
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 70f5edca8ee97366
+from collections.abc import Callable
 from typing import Any
 
 from flask_resources.responses import ResponseHandler
-from invenio_records_resources.resources import RecordResourceConfig
+from invenio_records_resources.resources import RecordResourceConfig, SearchRequestArgsSchema
+from marshmallow.fields import UUID, String
+
+class RequestCommentsSearchRequestArgsSchema(SearchRequestArgsSchema):
+    focus_event_id: UUID
 
 class RequestCommentsResourceConfig(RecordResourceConfig):
-    # NOTE: configs expose immutable defaults so subclasses override values
-    # without mutating shared state.
-    blueprint_name: str | None = None
-    url_prefix: str | None
-    routes: Mapping[str, str]
-    request_list_view_args: Mapping[str, Any]
-    request_item_view_args: Mapping[str, Any]
-    response_handlers: Mapping[str, ResponseHandler]
+    blueprint_name: str
+    url_prefix: str
+    routes: dict[str, str]
+    request_list_view_args: dict[str, String]
+    request_item_view_args: dict[str, String]
+    request_search_args: type[RequestCommentsSearchRequestArgsSchema]
+    response_handlers: dict[str, ResponseHandler]
+    error_handlers: dict[type[Exception], Callable[..., Any]]

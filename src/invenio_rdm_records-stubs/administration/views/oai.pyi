@@ -1,5 +1,8 @@
-from typing import Any, ClassVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 84184a910ec0b52e
+from collections.abc import Mapping
+from typing import Any
 
+from flask_babel.speaklater import LazyString
 from invenio_administration.views.base import (
     AdminResourceCreateView,
     AdminResourceDetailView,
@@ -8,55 +11,59 @@ from invenio_administration.views.base import (
 )
 
 class OaiPmhListView(AdminResourceListView):
-    api_endpoint: ClassVar[str]
-    name: ClassVar[str]
-    resource_config: ClassVar[str]
-    search_request_headers: ClassVar[dict[str, str]]
-    title: ClassVar[Any]
-    category: ClassVar[Any]
-    pid_path: ClassVar[str]
-    icon: ClassVar[str]
-    template: ClassVar[str]
-    display_search: ClassVar[bool]
-    display_delete: ClassVar[bool]
-    display_edit: ClassVar[bool]
-    item_field_list: ClassVar[dict[str, dict[str, Any]]]
-    search_config_name: ClassVar[str]
-    search_facets_config_name: ClassVar[str]
-    search_sort_config_name: ClassVar[str]
-    create_view_name: ClassVar[str]
-    resource_name: ClassVar[str]
+    api_endpoint: str
+    api_endpoint_name: str
+    name: str
+    resource_config: str
+    search_request_headers: Mapping[str, str]
+    title: LazyString
+    category: LazyString
+    pid_path: str
+    icon: str
+    template: str
+    display_search: bool
+    display_delete: bool
+    display_edit: bool
+    item_field_list: Mapping[str, Mapping[str, LazyString | int | str]]
+    search_config_name: str
+    search_facets_config_name: str
+    search_sort_config_name: str
+    create_view_name: str
+    resource_name: str
 
 class OaiPmhEditView(AdminResourceEditView):
-    name: ClassVar[str]
-    url: ClassVar[str]
-    resource_config: ClassVar[str]
-    pid_path: ClassVar[str]
-    api_endpoint: ClassVar[str]
-    title: ClassVar[Any]
-    list_view_name: ClassVar[Any]
-    form_fields: ClassVar[dict[str, dict[str, Any]]]
+    name: str
+    url: str
+    resource_config: str
+    pid_path: str
+    api_endpoint: str
+    api_endpoint_name: str
+    title: LazyString
+    list_view_name: LazyString
+    form_fields: Mapping[str, Mapping[str, Any]]
 
 class OaiPmhCreateView(AdminResourceCreateView):
-    name: ClassVar[str]
-    url: ClassVar[str]
-    resource_config: ClassVar[str]
-    pid_path: ClassVar[str]
-    api_endpoint: ClassVar[str]
-    title: ClassVar[Any]
-    list_view_name: ClassVar[Any]
-    form_fields: ClassVar[dict[str, dict[str, Any]]]
+    name: str
+    url: str
+    resource_config: str
+    pid_path: str
+    api_endpoint: str
+    api_endpoint_name: str
+    title: LazyString
+    list_view_name: LazyString
+    form_fields: Mapping[str, Mapping[str, Any]]
 
 class OaiPmhDetailView(AdminResourceDetailView):
-    url: ClassVar[str]
-    api_endpoint: ClassVar[str]
-    search_request_headers: ClassVar[dict[str, str]]
-    name: ClassVar[str]
-    resource_config: ClassVar[str]
-    title: ClassVar[Any]
-    template: ClassVar[str]
-    display_delete: ClassVar[bool]
-    display_edit: ClassVar[bool]
-    list_view_name: ClassVar[Any]
-    pid_path: ClassVar[str]
-    item_field_list: ClassVar[dict[str, dict[str, Any]]]
+    url: str
+    api_endpoint: str
+    api_endpoint_name: str
+    search_request_headers: dict[str, str]
+    name: str
+    resource_config: str
+    title: LazyString
+    template: str
+    display_delete: bool
+    display_edit: bool
+    list_view_name: LazyString
+    pid_path: str
+    item_field_list: Mapping[str, Mapping[str, bool | LazyString | int]]

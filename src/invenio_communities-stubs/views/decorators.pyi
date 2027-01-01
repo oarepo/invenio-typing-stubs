@@ -1,14 +1,12 @@
-from typing import Any, Callable, Protocol
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 308ed91dab6d3f43
+from collections.abc import Callable
 
-from invenio_communities.communities.resources.serializer import (
-    UICommunityJSONSerializer as UICommunityJSONSerializer,
-)
-from invenio_communities.proxies import current_communities as current_communities
+from flask.wrappers import Response
 
-class _ViewFunc(Protocol):
-    def __call__(self, **kwargs: Any) -> Any: ...
-
-def pass_community(serialize: bool) -> Callable[[_ViewFunc], _ViewFunc]: ...
-def warn_deprecation(
-    deprecated_route: str, new_route: str
-) -> Callable[[_ViewFunc], _ViewFunc]: ...
+def pass_community(
+    serialize: bool,
+) -> Callable[
+    [Callable[..., str | Response | tuple[str, int, dict[str, str]]]],
+    Callable[..., str | Response | tuple[str, int, dict[str, str]]],
+]: ...
+def warn_deprecation(deprecated_route: str, new_route: str) -> Callable[[Callable[..., str]], Callable[..., str]]: ...

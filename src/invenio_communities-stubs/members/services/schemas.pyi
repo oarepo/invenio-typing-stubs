@@ -1,76 +1,85 @@
-from typing import Any, Dict, Mapping, Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b493cb9f3e3fc8b5
+from typing import Any
 
+from _typeshed import Incomplete
 from invenio_communities.members.records.api import Member
-from invenio_communities.members.services.fields import RoleField as RoleField
-from marshmallow import Schema, fields, validates_schema
-from marshmallow_utils.fields import TZDateTime
+from marshmallow import Schema, validates_schema
+from marshmallow.fields import Boolean, Integer, List, Method, Nested, String
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
+
+from .fields import RoleField
 
 class MemberEntitySchema(Schema):
-    type: fields.String
-    id: fields.String
-    is_current_user: fields.Boolean
+    type: String
+    id: String
+    is_current_user: Boolean
 
 class MembersSchema(Schema):
-    members: fields.List
+    members: List
 
 class RequestSchema(Schema):
-    id: fields.String
-    status: fields.String
-    is_open: fields.Boolean
-    expires_at: fields.String
-    type: fields.Method
+    id: String
+    status: String
+    is_open: Boolean
+    expires_at: String
+    type: Method
+
     def serialize_request_type(
-        self,
-        member_request: Optional[Mapping[str, Any]],
-        context: Optional[Any] = None,
+        self, member_request: dict[str, bool | str], context: dict[str, Incomplete] | None = None
     ) -> str: ...
 
 class AddBulkSchema(MembersSchema, Schema):
     role: RoleField
-    visible: fields.Boolean
-    group_notification_enabled: fields.Boolean
+    visible: Boolean
+    group_notification_enabled: Boolean
 
 class InviteBulkSchema(AddBulkSchema):
-    message: fields.String
+    message: _SanitizedUnicode
 
 class UpdateBulkSchema(MembersSchema, Schema):
     role: RoleField
-    visible: fields.Boolean
-    group_notification_enabled: fields.Boolean
+    visible: Boolean
+    group_notification_enabled: Boolean
+
     @validates_schema
-    def validate_schema(self, data: Mapping[str, Any], **kwargs) -> None: ...
+    def validate_schema(self, data: dict[str, Any], **kwargs: Any) -> None: ...
 
 class DeleteBulkSchema(MembersSchema): ...
 
 class RequestMembershipSchema(Schema):
-    message: fields.String
+    message: _SanitizedUnicode
 
 class PublicDumpSchema(Schema):
-    id: fields.String
-    member: fields.Method
-    def get_member(self, obj: Member) -> Optional[Dict[str, str]]: ...
-    def get_user_member(self, user: Mapping[str, Any]) -> Dict[str, str]: ...
-    def get_group_member(self, group: Mapping[str, Any]) -> Dict[str, str]: ...
+    id: String
+    member: Method
+
+    def get_member(self, obj: Member) -> dict[str, str]: ...
+    def get_user_member(self, user: dict[str, Any]) -> dict[str, str]: ...
+    def get_group_member(self, group: dict[str, str]) -> dict[str, str]: ...
 
 class MemberDumpSchema(PublicDumpSchema):
-    role: fields.String
-    visible: fields.Boolean
-    group_notification_enabled: fields.Boolean
-    is_current_user: fields.Method
-    permissions: fields.Method
-    created: TZDateTime
-    updated: TZDateTime
-    revision_id: fields.Int
+    role: String
+    visible: Boolean
+    group_notification_enabled: Boolean
+    is_current_user: Method
+    permissions: Method
+    created: _TZDateTime
+    updated: _TZDateTime
+    revision_id: Integer
+
     def is_self(self, obj: Member) -> bool: ...
     def get_current_user(self, obj: Member) -> bool: ...
-    def get_permissions(self, obj: Member) -> Dict[str, bool]: ...
+    def get_permissions(self, obj: Member) -> dict[str, bool]: ...
 
 class InvitationDumpSchema(MemberDumpSchema):
-    request: fields.Nested
-    permissions: fields.Method
-    def get_permissions(self, obj: Mapping[str, Any]) -> Dict[str, bool]: ...
+    request: Nested
+    permissions: Method
+
+    def get_permissions(self, obj: Member) -> dict[str, bool]: ...
 
 class MembershipRequestDumpSchema(MemberDumpSchema):
-    request: fields.Nested
-    permissions: fields.Method
-    def get_permissions(self, obj: Mapping[str, Any]) -> Dict[str, bool]: ...
+    request: Nested
+    permissions: Method
+
+    def get_permissions(self, obj: Member) -> dict[str, bool]: ...

@@ -1,34 +1,31 @@
-from typing import Any, Optional, Self, Type, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9fa4721a36494e24
+from typing import Any, overload
 
-from invenio_communities.records.records.systemfields.communities.context import (
-    CommunitiesFieldContext as CommunitiesFieldContext,
-)
-from invenio_communities.records.records.systemfields.communities.manager import (
-    CommunitiesRelationManager as CommunitiesRelationManager,
-)
-from invenio_records.api import Record
+from flask_sqlalchemy.model import Model
+from invenio_records.dumpers.search import SearchDumper
 from invenio_records.systemfields import SystemField
+from invenio_records_resources.records.api import Record
 
-class CommunitiesField(SystemField):  # type: ignore[misc]
+from .context import CommunitiesFieldContext
+from .manager import CommunitiesRelationManager
+
+class CommunitiesField(SystemField):
+    _m2m_model_cls: type[Model]
+    _context_cls: type[CommunitiesFieldContext]
+    _manager_cls: type[CommunitiesRelationManager]
+
     def __init__(
         self,
-        m2m_model_cls: Type[Any],
+        m2m_model_cls: type[Model],
         key: str = "communities",
-        context_cls: Optional[Type[Any]] = None,
-        manager_cls: Optional[Type[Any]] = None,
+        context_cls: type[CommunitiesFieldContext] | None = None,
+        manager_cls: type[CommunitiesRelationManager] | None = None,
     ) -> None: ...
     def pre_commit(self, record: Record) -> None: ...
     def obj(self, record: Record) -> CommunitiesRelationManager: ...
-    def post_dump(
-        self, record: Record, data: Any, dumper: Optional[Any] = None
-    ) -> None: ...
-    def post_load(
-        self, record: Record, data: Any, loader: Optional[Any] = None
-    ) -> None: ...
-    @overload  # type: ignore[override]
-    def __get__(self, instance: None, owner: type[Record]) -> Self: ...  # type: ignore # keep typing tighter
     @overload
-    def __get__(  # type: ignore # keep typing tighter
-        self, instance: Record, owner: type[Record]
-    ) -> CommunitiesRelationManager: ...
-    def __set__(self, instance: Record, value: CommunitiesRelationManager) -> None: ...  # type: ignore[override]
+    def __get__(self, record: None, owner: type[Record] | None = ...) -> CommunitiesFieldContext: ...
+    @overload
+    def __get__(self, record: Record, owner: type[Record] | None = ...) -> CommunitiesRelationManager: ...
+    def post_dump(self, record: Record, data: Any, dumper: SearchDumper | None = None) -> None: ...
+    def post_load(self, record: Record, data: Any, loader: SearchDumper | None = None) -> None: ...

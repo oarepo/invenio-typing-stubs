@@ -1,20 +1,5 @@
-# -*- coding: utf-8 -*-
-#
-# Copyright (C) 2020 CERN.
-# Copyright (C) 2020 Northwestern University.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 878beb7f944b0b93
+from .api import File, FileRecord, Record
+from .models import FileRecordModelMixin
 
-"""Data access layer."""
-
-from invenio_records_resources.records.api import File, FileRecord, Record
-from invenio_records_resources.records.models import FileRecordModelMixin
-
-__all__ = (
-    "File",
-    "FileRecord",
-    "FileRecordModelMixin",
-    "Record",
-)
+__all__ = ("File", "FileRecord", "FileRecordModelMixin", "Record")

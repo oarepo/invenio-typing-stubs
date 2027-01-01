@@ -1,5 +1,5 @@
-from invenio_requests.records.api import Request as Request
-from invenio_requests.records.api import RequestEvent as RequestEvent
-from invenio_requests.records.models import RequestMetadata as RequestMetadata
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4ab6b9ca509b356c
+from .api import Request, RequestEvent
+from .models import RequestMetadata
 
-__all__ = ["Request", "RequestEvent", "RequestMetadata"]
+__all__ = ("Request", "RequestEvent", "RequestMetadata")

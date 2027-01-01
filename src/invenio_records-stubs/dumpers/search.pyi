@@ -1,40 +1,57 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5b7b81d87b31cfa2
+from collections.abc import Generator
+from datetime import datetime
 from typing import Any
+from uuid import UUID
 
-from invenio_records.dumpers.base import Dumper
+from flask_sqlalchemy.model import Model
+from invenio_records.api import Record
+
+from ..systemfields.model import ModelField
+from .base import Dumper
+
+type _JSON = dict[str, Any]
 
 class SearchDumperExt:
-    def dump(self, record: Any, data: dict[str, Any]) -> None: ...
-    def load(self, data: dict[str, Any], record_cls: type) -> None: ...
+    def dump(self, record: Record, data: _JSON) -> None: ...
+    def load(self, data: _JSON, record_cls: type[Record]) -> None: ...
 
 class SearchDumper(Dumper):
+    _extensions: list[SearchDumperExt]
+    _model_fields: dict[str, tuple[str, type[datetime | int | str | UUID]]]
+
     def __init__(
         self,
-        extensions: list[SearchDumperExt] | None = ...,
-        model_fields: dict[str, tuple[str, type]] | None = ...,
+        extensions: list[SearchDumperExt] | None = None,
+        model_fields: dict[str, tuple[str, type[datetime | int | str | UUID]]] | None = None,
     ) -> None: ...
     @staticmethod
-    def _sa_type(model_cls: type, model_field_name: str) -> type | None: ...
+    def _sa_type(model_cls: type[Model], model_field_name: str) -> type[bool | datetime | int | str | UUID]: ...
     @staticmethod
-    def _serialize(value: Any, dump_type: type | None) -> Any: ...
+    def _serialize(
+        value: Any, dump_type: type[bool | datetime | dict | int | str | UUID]
+    ) -> bool | dict[str, Any] | int | str | None: ...
     @staticmethod
-    def _deserialize(value: Any, dump_type: type | None) -> Any: ...
+    def _deserialize(
+        value: Any, dump_type: type[bool | datetime | dict | int | str | UUID]
+    ) -> bool | datetime | dict[str, Any] | int | str | UUID: ...
     def _dump_model_field(
         self,
-        record: Any,
+        record: Record,
         model_field_name: str,
         dump: dict[str, Any],
         dump_key: str,
-        dump_type: type | None,
+        dump_type: type[bool | datetime | dict | int | str | UUID] | None,
     ) -> None: ...
     def _load_model_field(
         self,
-        record_cls: type,
+        record_cls: type[Record],
         model_field_name: str,
         dump: dict[str, Any],
         dump_key: str,
-        dump_type: type | None,
-    ) -> Any: ...
+        dump_type: type[bool | datetime | dict | int | str | UUID] | None,
+    ) -> bool | datetime | dict[str, Any] | int | str | UUID | None: ...
     @staticmethod
-    def _iter_modelfields(record_cls: type): ...
-    def dump(self, record: Any, data: dict[str, Any]) -> dict[str, Any]: ...
-    def load(self, dump_data: dict[str, Any], record_cls: type) -> Any: ...
+    def _iter_modelfields(record_cls: type[Record]) -> Generator[ModelField, None, None]: ...
+    def dump(self, record: Record, data: _JSON) -> dict[str, Any]: ...
+    def load(self, dump_data: dict[str, Any], record_cls: type[Record]) -> Record: ...

@@ -1,6 +1,7 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ba29a75649ae1aa0
 from typing import Any
 
-class RecordsFixture:
-    def create(self, entry: dict[str, Any]) -> None: ...
+from .fixture import FixtureMixin
+
+class RecordsFixture(FixtureMixin):
+    def create(self, entry: dict[str, dict[str, Any]]) -> None: ...

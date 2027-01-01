@@ -1,16 +1,16 @@
-"""Record ID provider.
+# Written by rpte-stubs. Put changes into stubs.toml, not here. dc999ca40ddda90e
+from typing import Any
+from uuid import UUID
 
-Type stubs for invenio_pidstore.providers.recordid.
-"""
-
-from typing import ClassVar
-
-from invenio_pidstore.models import PIDStatus
-from invenio_pidstore.providers.base import BaseProvider
+from ..models import PIDStatus
+from .base import BaseProvider
 
 class RecordIdProvider(BaseProvider):
-    """Record identifier provider."""
+    pid_type: str
+    pid_provider: str | None
+    default_status: PIDStatus
 
-    pid_type: ClassVar[str]  # type: ignore[assignment]
-    pid_provider: ClassVar[None]  # type: ignore[assignment]
-    default_status: ClassVar[PIDStatus]
+    @classmethod
+    def create(
+        cls, object_type: str | None = None, object_uuid: UUID | None = None, **kwargs: Any
+    ) -> RecordIdProvider: ...

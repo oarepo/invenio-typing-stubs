@@ -1,6 +1,6 @@
-from invenio_audit_logs.ext import InvenioAuditLogs as InvenioAuditLogs
-
-# Export the same public API as the runtime package
-__all__ = ("__version__", "InvenioAuditLogs")
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6149076261d4c094
+from .ext import InvenioAuditLogs
 
 __version__: str
+
+__all__ = ("__version__", "InvenioAuditLogs")

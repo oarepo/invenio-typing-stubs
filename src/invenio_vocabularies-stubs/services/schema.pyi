@@ -1,52 +1,57 @@
-from typing import Any, Dict, Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6a2cdf8cbd99d20a
+from typing import Any
 
+from invenio_records_resources.records.api import Record
 from invenio_records_resources.services.records.schema import BaseRecordSchema
-from marshmallow import Schema, fields, pre_load, validates_schema
-from marshmallow_utils.fields import SanitizedUnicode
+from marshmallow import Schema, post_load, pre_dump, pre_load, validates_schema
+from marshmallow.fields import Dict, List, String
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 
-i18n_strings: fields.Dict
+i18n_strings: Dict
 
 class BaseVocabularyRelationSchema(Schema):
-    id: SanitizedUnicode
+    id: String
     administration_schema_type: str
 
 class VocabularyRelationSchema(BaseVocabularyRelationSchema):
-    title: fields.Dict
+    title: Dict
+
     @pre_load
-    def clean(self, data: Dict[str, Any], **kwargs: Any) -> Dict[str, Any]: ...
+    def clean(self, data: dict[str, Any] | str, **kwargs: Any) -> dict[str, str] | str: ...
 
 class ContribVocabularyRelationSchema(Schema):
-    id: SanitizedUnicode
-    ftf_name: Optional[str]
-    parent_field_name: Optional[str]
+    id: _SanitizedUnicode
+    ftf_name: str | None
+    parent_field_name: str | None
     administration_schema_type: str
+
     @validates_schema
-    def validate_relation_schema(self, data: Dict[str, Any], **kwargs: Any) -> None: ...
+    def validate_relation_schema(self, data: dict[str, str], **kwargs: Any) -> None: ...
 
 class BaseVocabularySchema(BaseRecordSchema):
-    title = i18n_strings
-    description = i18n_strings
-    icon: fields.Str
-    tags: fields.List
+    title: Dict
+    description: Dict
+    icon: String
+    tags: List
     administration_schema_type: str
 
 class VocabularySchema(BaseVocabularySchema):
-    props: fields.Dict
-    type: fields.Str
+    props: Dict
+    type: String
 
 class ModePIDFieldVocabularyMixin:
     @validates_schema
-    def validate_id(self, data: Dict[str, Any], **kwargs: Any) -> None: ...
-    def move_id(self, data: Dict[str, Any], **kwargs: Any) -> Dict[str, Any]: ...
-    def extract_pid_value(
-        self, data: Dict[str, Any], **kwargs: Any
-    ) -> Dict[str, Any]: ...
+    def validate_id(self, data: dict[str, Any], **kwargs: Any) -> None: ...
+    @post_load(pass_many=False)
+    def move_id(self, data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...
+    @pre_dump(pass_many=False)
+    def extract_pid_value(self, data: Record, **kwargs: Any) -> Record: ...
 
 class DatastreamObject(Schema):
-    type: fields.Str
-    args: fields.Dict
+    type: String
+    args: Dict
 
 class TaskSchema(Schema):
-    readers: fields.List
-    transformers: fields.List
-    writers: fields.List
+    readers: List
+    transformers: List
+    writers: List

@@ -1,41 +1,36 @@
-from typing import Any, Generic, Iterator, TypeVar, Union
+# Written by rpte-stubs. Put changes into stubs.toml, not here. dc183911cebf4d71
+from collections.abc import Generator
+from typing import Any
 
-from flask_principal import AnonymousIdentity, Identity
-from invenio_records_resources.services.base.components import BaseServiceComponent
+from flask_principal import Identity
+from invenio_records_permissions.policies.base import BasePermissionPolicy
 from invenio_records_resources.services.base.config import ServiceConfig
-from invenio_records_resources.services.base.results import (
-    ServiceBulkItemResult,
-    ServiceBulkListResult,
-    ServiceItemResult,
-    ServiceListResult,
-)
+from invenio_records_resources.services.base.results import ServiceBulkItemResult, ServiceItemResult, ServiceListResult
+from invenio_records_resources.services.files.components.content import FileContentComponent
+from invenio_records_resources.services.files.components.metadata import FileMetadataComponent
+from invenio_records_resources.services.files.components.multipart import FileMultipartContentComponent
+from invenio_records_resources.services.files.components.processor import FileProcessorComponent
+from invenio_records_resources.services.records.results import RecordBulkList
 
-# having generic here (unlike in sources) to be able to have subclasses
-# of config safely typed inside the Service
-C = TypeVar("C", bound=ServiceConfig)
+class Service:
+    config: ServiceConfig | type[ServiceConfig]
 
-class Service(Generic[C]):
-    config: C  # keep typing
-    def __init__(self, config: C) -> None: ...
-    def check_permission(
-        self,
-        identity: Union[Identity, AnonymousIdentity],
-        action_name: str,
-        **kwargs: Any,
-    ) -> bool: ...
+    def __init__(self, config: ServiceConfig | type[ServiceConfig] | None) -> None: ...
+    def permission_policy(self, action_name: str, **kwargs: Any) -> BasePermissionPolicy: ...
+    def check_permission(self, identity: Identity, action_name: str, **kwargs: Any) -> bool: ...
+    def require_permission(self, identity: Identity, action_name: str, **kwargs: Any) -> None: ...
     @property
-    def components(self) -> Iterator[BaseServiceComponent]: ...
+    def components(
+        self,
+    ) -> Generator[
+        FileContentComponent | FileMetadataComponent | FileMultipartContentComponent | FileProcessorComponent,
+        None,
+        None,
+    ]: ...
+    def run_components(self, action: str, *args: Any, **kwargs: Any) -> None: ...
     @property
     def id(self) -> str: ...
-    def permission_policy(self, action_name: str, **kwargs: Any) -> Any: ...
-    def require_permission(
-        self,
-        identity: Union[Identity, AnonymousIdentity],
-        action_name: str,
-        **kwargs: Any,
-    ) -> None: ...
-    def result_bulk_item(self, *args: Any, **kwargs: Any) -> ServiceBulkItemResult: ...
-    def result_bulk_list(self, *args: Any, **kwargs: Any) -> ServiceBulkListResult: ...
     def result_item(self, *args: Any, **kwargs: Any) -> ServiceItemResult: ...
     def result_list(self, *args: Any, **kwargs: Any) -> ServiceListResult: ...
-    def run_components(self, action: str, *args: Any, **kwargs: Any) -> None: ...
+    def result_bulk_item(self, *args: Any, **kwargs: Any) -> ServiceBulkItemResult: ...
+    def result_bulk_list(self, *args: Any, **kwargs: Any) -> RecordBulkList: ...

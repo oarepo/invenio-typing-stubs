@@ -1,36 +1,28 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4320293461eaf0bd
 import json
 from collections.abc import Callable
-from typing import Any, Protocol
+from typing import Any
 
-from flask_resources.serializers.base import BaseSerializer
+from _typeshed import Incomplete
+from speaklater import _LazyString
 
-def flask_request_options() -> dict[str, Any]: ...
+from .base import BaseSerializer
+
+type _JSON = dict[str, Any]
+
+def flask_request_options() -> dict[str, bool | int]: ...
 
 class JSONEncoder(json.JSONEncoder):
-    def default(self, o: Any) -> Any: ...
-
-class _EncoderFactory(Protocol):
-    def __call__(self) -> json.JSONEncoder: ...
-
-OptionsResolvable = dict[str, Any] | Callable[[], dict[str, Any]]
-EncoderResolvable = type[json.JSONEncoder] | _EncoderFactory
+    def default(self, obj: Incomplete | _LazyString) -> str: ...
 
 class JSONSerializer(BaseSerializer):
-    _options: OptionsResolvable | None
-    _encoder: EncoderResolvable | json.JSONEncoder
+    _options: Callable[..., Incomplete] | dict[str, bool | int]
+    _encoder: type[JSONEncoder]
 
-    def __init__(
-        self,
-        encoder: EncoderResolvable | json.JSONEncoder | None = ...,
-        options: OptionsResolvable | None = ...,
-    ) -> None: ...
+    def __init__(self, encoder: Incomplete | None = None, options: dict[str, bool | int] | None = None) -> None: ...
     @property
-    def dumps_options(self) -> dict[str, Any]: ...
+    def dumps_options(self) -> dict[str, bool | int]: ...
     @property
-    def encoder(self) -> type[json.JSONEncoder]: ...
-    def serialize_object(self, obj: Any) -> str: ...
-    def serialize_object_list(self, obj_list: Any) -> str: ...
-
-__all__ = ("JSONSerializer", "JSONEncoder", "flask_request_options")
+    def encoder(self) -> type[JSONEncoder]: ...
+    def serialize_object(self, obj: dict[int | str, Any]) -> str: ...
+    def serialize_object_list(self, obj_list: _JSON | list[_JSON]) -> str: ...

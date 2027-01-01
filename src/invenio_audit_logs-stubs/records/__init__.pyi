@@ -1,3 +1,4 @@
-from invenio_audit_logs.records.api import AuditLog as AuditLog
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ec7dcb74967999a9
+from .api import AuditLog
 
-__all__ = ["AuditLog"]
+__all__ = ("AuditLog",)

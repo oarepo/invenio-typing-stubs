@@ -1,6 +1,20 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 48b9ea0f353bb23f
+from typing import Any
+
+from flask_principal import Identity
+from invenio_records_resources.records.api import Record
 from invenio_records_resources.services.records.components import ServiceComponent
+from invenio_vocabularies.contrib.names.services import NamesService
+
+type _JSON = dict[str, Any]
 
 class InternalIDComponent(ServiceComponent):
     field: str
-    def create(self, identity, data=None, record=None, **kwargs) -> None: ...
-    def update(self, identity, data=None, record=None, **kwargs) -> None: ...
+    service: NamesService  # type: ignore
+
+    def create(
+        self, identity: Identity, data: _JSON | None = None, record: Record | None = None, **kwargs: Any
+    ) -> None: ...
+    def update(
+        self, identity: Identity, data: _JSON | None = None, record: Record | None = None, **kwargs: Any
+    ) -> None: ...

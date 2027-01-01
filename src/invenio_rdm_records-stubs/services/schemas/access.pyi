@@ -1,22 +1,31 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f0fe89dacac19982
+from typing import Any
 
-from marshmallow import Schema
-from marshmallow import fields as fields
-from marshmallow_utils.fields import ISODateString, SanitizedUnicode
+from invenio_rdm_records.records.systemfields.access.field.record import RecordAccess
+from marshmallow import Schema, validates, validates_schema
+from marshmallow.fields import Boolean
+from marshmallow.utils import _Missing
+from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
 from marshmallow_utils.fields.nestedattr import NestedAttribute
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 
 class EmbargoSchema(Schema):
-    active: fields.Boolean
-    until: ISODateString
-    reason: SanitizedUnicode
-    def validate_embargo(self, data, **kwargs): ...
+    active: Boolean
+    until: _ISODateString
+    reason: _SanitizedUnicode
+
+    @validates_schema
+    def validate_embargo(self, data: dict[str, bool | str | None], **kwargs: Any) -> None: ...
 
 class AccessSchema(Schema):
-    record: SanitizedUnicode
-    files: SanitizedUnicode
+    record: _SanitizedUnicode
+    files: _SanitizedUnicode
     embargo: NestedAttribute
-    status: SanitizedUnicode
-    def validate_protection_value(self, value, field_name): ...
-    def get_attribute(self, obj, attr, default): ...
-    def validate_record_protection(self, value, data_key=None): ...
-    def validate_files_protection(self, value, data_key=None): ...
+    status: _SanitizedUnicode
+
+    def validate_protection_value(self, value: str, field_name: str) -> None: ...
+    def get_attribute(self, obj: RecordAccess, key: str, default: _Missing) -> str: ...
+    @validates("record")
+    def validate_record_protection(self, value: str, data_key: None = None) -> None: ...
+    @validates("files")
+    def validate_files_protection(self, value: str, data_key: None = None) -> None: ...

@@ -1,0 +1,9 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c6428e539528435e
+from invenio_app_rdm.records_ui.views.records import PreviewFile as _PreviewFile
+from invenio_previewer.api import PreviewFile
+
+previewable_extensions: list[str]
+
+def validate(file: PreviewFile | _PreviewFile) -> bool: ...
+def can_preview(file: PreviewFile | _PreviewFile) -> bool: ...
+def preview(file: PreviewFile | _PreviewFile) -> str: ...

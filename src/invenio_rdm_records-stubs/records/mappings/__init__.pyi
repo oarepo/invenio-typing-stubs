@@ -1,5 +1,1 @@
-"""Search mappings package for InvenioRDM records and drafts.
-
-This package contains search index mappings for records and drafts. The source
-module defines no runtime symbols.
-"""
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e3b0c44298fc1c14

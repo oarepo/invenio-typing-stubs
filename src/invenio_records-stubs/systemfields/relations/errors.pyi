@@ -1,4 +1,5 @@
-from invenio_records.errors import RecordsError
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 034d8f1c2a21ec14
+from ...errors import RecordsError
 
 class RelationError(RecordsError): ...
 class InvalidRelationValue(RelationError): ...

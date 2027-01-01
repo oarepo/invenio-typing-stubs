@@ -1,8 +1,5 @@
-from invenio_drafts_resources.records.systemfields.parent import (
-    ParentField as ParentField,
-)
-from invenio_drafts_resources.records.systemfields.versions import (
-    VersionsField as VersionsField,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bf0ca97e1ce996d7
+from .parent import ParentField
+from .versions import VersionsField
 
-__all__ = ["ParentField", "VersionsField"]
+__all__ = ("ParentField", "VersionsField")

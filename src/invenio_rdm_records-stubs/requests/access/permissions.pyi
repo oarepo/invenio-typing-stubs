@@ -1,7 +1,6 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b2181584fe4855a5
+from functools import partial
 
-from typing import Any
+from flask_principal import Need
 
-
-class AccessRequestTokenNeed:
-    def __call__(self, *args: Any, **kwargs: Any) -> Any: ...
+AccessRequestTokenNeed: partial[Need]

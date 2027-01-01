@@ -1,0 +1,6 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 87ab3e7fe0fb2251
+from flask.app import Flask
+
+class InvenioConfigInstanceFolder(object):
+    def __init__(self, app: Flask | None = None) -> None: ...
+    def init_app(self, app: Flask) -> None: ...

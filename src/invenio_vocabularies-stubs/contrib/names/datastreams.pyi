@@ -1,55 +1,73 @@
-from collections.abc import Generator
-from typing import Any, Dict, Optional, Tuple
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 03e9ce1488fd9cd3
+from collections.abc import Callable, Generator, Iterable
+from io import IOBase
+from pathlib import Path
+from tarfile import ExFileObject, TarFile
+from typing import Any
+from zipfile import ZipFile
 
-from invenio_vocabularies.contrib.names.s3client import S3OrcidClient as S3OrcidClient
-from invenio_vocabularies.datastreams import StreamEntry as StreamEntry
-from invenio_vocabularies.datastreams.errors import TransformerError as TransformerError
-from invenio_vocabularies.datastreams.readers import BaseReader as BaseReader
-from invenio_vocabularies.datastreams.readers import (
-    SimpleHTTPReader as SimpleHTTPReader,
-)
-from invenio_vocabularies.datastreams.transformers import (
-    BaseTransformer as BaseTransformer,
-)
-from invenio_vocabularies.datastreams.writers import ServiceWriter as ServiceWriter
+from flask.app import Flask
+from invenio_vocabularies.contrib.names.s3client import S3OrcidClient
+from invenio_vocabularies.datastreams.datastreams import StreamEntry
 from werkzeug.utils import cached_property
 
+from ...datastreams.readers import BaseReader, SimpleHTTPReader
+from ...datastreams.transformers import BaseTransformer
+from ...datastreams.writers import ServiceWriter
+
 class OrcidDataSyncReader(BaseReader):
-    s3_client: Any
-    since: Any
+    s3_client: S3OrcidClient
+    since: str | None
+
     def __init__(
-        self, origin=None, mode: str = "r", since=None, *args, **kwargs
+        self, origin: str | None = None, mode: str = "r", since: str | None = None, *args: Any, **kwargs: Any
     ) -> None: ...
-    def read(self, item=None, *args, **kwargs) -> Generator[Any, None, None]: ...
+    def _fetch_orcid_data(self, app: Flask, orcid_to_sync: str, bucket: str) -> bytes | None: ...
+    def _process_lambda_file(self, fileobj: ExFileObject) -> Generator[str, None, None]: ...
+    def _iter(self, orcids: Iterable[str]) -> Generator[bytes, None, None]: ...
+    def read(
+        self, item: bytes | str | IOBase | TarFile | ZipFile | None = None, *args: Any, **kwargs: Any
+    ) -> Generator[bytes, None, None]: ...
+    def _chunked_iter(self, iterable: Iterable[str], batch_size: int) -> Generator[list[str], None, None]: ...
 
 class OrcidHTTPReader(SimpleHTTPReader):
-    def __init__(self, *args, test_mode: bool = True, **kwargs) -> None: ...
+    def __init__(self, *args: Any, test_mode: bool = True, **kwargs: Any) -> None: ...
 
 DEFAULT_NAMES_EXCLUDE_REGEX: str
 
 class OrcidOrgToAffiliationMapper:
-    def __init__(self, org_ids_mapping=None, org_ids_mapping_file=None) -> None: ...
+    _org_ids_mapping_file: str | Path | None
+
+    def __init__(
+        self, org_ids_mapping: dict[tuple[str, str], str] | None = None, org_ids_mapping_file: str | Path | None = None
+    ) -> None: ...
     @cached_property
-    def org_ids_mapping(self) -> Dict[Tuple[str, str], str]: ...
-    def __call__(self, org_scheme: str, org_id: str) -> Optional[str]: ...
+    def org_ids_mapping(self) -> dict[tuple[str, str], str]: ...
+    def __call__(self, org_scheme: str, org_id: str) -> str: ...
 
 class OrcidTransformer(BaseTransformer):
+    _names_exclude_regex: str
+    _org_id_to_affiliation_id_func: OrcidOrgToAffiliationMapper
+
     def __init__(
         self,
-        *args,
-        names_exclude_regex=...,
-        org_id_to_affiliation_id_func=None,
-        **kwargs,
+        *args: Any,
+        names_exclude_regex: str = ...,
+        org_id_to_affiliation_id_func: Callable[[str, str], str] | None = None,
+        **kwargs: Any,
     ) -> None: ...
-    def org_id_to_affiliation_id(self, org_scheme, org_id): ...
+    def org_id_to_affiliation_id(self, org_scheme: str, org_id: str) -> str: ...
     def apply(self, stream_entry: StreamEntry, **kwargs: Any) -> StreamEntry: ...
+    def _is_valid_name(self, name: str) -> bool: ...
+    def _extract_affiliations(self, record: dict[str, dict[str, Any]]) -> list[dict[str, str]]: ...
+    def _extract_affiliation_id(self, org: dict[str, Any]) -> str: ...
 
 class NamesServiceWriter(ServiceWriter):
-    def __init__(self, *args, **kwargs) -> None: ...
-    def _entry_id(self, entry: Dict[str, Any]) -> Any: ...
+    def __init__(self, *args: Any, **kwargs: Any) -> None: ...
+    def _entry_id(self, entry: dict[str, Any]) -> str: ...
 
-VOCABULARIES_DATASTREAM_READERS: dict[str, type[OrcidHTTPReader | OrcidDataSyncReader]]
+VOCABULARIES_DATASTREAM_READERS: dict[str, type[OrcidDataSyncReader | OrcidHTTPReader]]
 VOCABULARIES_DATASTREAM_TRANSFORMERS: dict[str, type[OrcidTransformer]]
 VOCABULARIES_DATASTREAM_WRITERS: dict[str, type[NamesServiceWriter]]
-DATASTREAM_CONFIG: Dict[str, Any]
-ORCID_PRESET_DATASTREAM_CONFIG: Dict[str, Any]
+DATASTREAM_CONFIG: dict[str, list[dict[str, Any]]]
+ORCID_PRESET_DATASTREAM_CONFIG: dict[str, Any]

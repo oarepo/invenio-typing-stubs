@@ -1,17 +1,4 @@
-from typing import Any
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9fbd7830238f8fe1
+from invenio_records_resources.factories.factory import RecordTypeFactory
 
-from invenio_vocabularies.contrib.funders.config import (
-    FundersSearchOptions as FundersSearchOptions,
-)
-from invenio_vocabularies.contrib.funders.config import (
-    service_components as service_components,
-)
-from invenio_vocabularies.contrib.funders.schema import FunderSchema as FunderSchema
-from invenio_vocabularies.contrib.funders.serializer import (
-    FunderL10NItemSchema as FunderL10NItemSchema,
-)
-from invenio_vocabularies.services.permissions import (
-    PermissionPolicy as PermissionPolicy,
-)
-
-record_type: Any
+record_type: RecordTypeFactory

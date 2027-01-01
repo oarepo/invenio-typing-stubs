@@ -1,15 +1,16 @@
-from typing import Any
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d51fec99f3c0dc4c
+from flask_babel.speaklater import LazyString
 from invenio_records_resources.services.custom_fields import BaseCF
+from marshmallow.fields import Nested
 
 class ThesisCF(BaseCF):
     @property
-    def field(self): ...
+    def field(self) -> Nested: ...
     @property
-    def mapping(self) -> dict[str, Any]: ...
+    def mapping(self) -> dict[str, dict[str, dict[str, str]] | str]: ...
 
-THESIS_NAMESPACE: dict[str, str | None]
-
+THESIS_NAMESPACE: dict[str, None]
 THESIS_CUSTOM_FIELDS: list[ThesisCF]
-
-THESIS_CUSTOM_FIELDS_UI: dict[str, Any]
+THESIS_CUSTOM_FIELDS_UI: dict[
+    str, LazyString | list[dict[str, str | dict[str, LazyString | str | dict[str, LazyString | str]]]]
+]

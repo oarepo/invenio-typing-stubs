@@ -1,16 +1,17 @@
-class BibTexFormatter:
-    """Formatter class for bibtex entry definitions."""
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bc7cf7ac1e1f6270
+from typing import Any
 
-    book: dict[str, list[str] | str]
-    booklet: dict[str, list[str] | str]
-    misc: dict[str, list[str] | str]
-    in_proceedings: dict[str, list[str] | str]
-    proceedings: dict[str, list[str] | str]
-    in_collection: dict[str, list[str] | str]
-    in_book: dict[str, list[str] | str]
-    article: dict[str, list[str] | str]
-    unpublished: dict[str, list[str] | str]
-    thesis: dict[str, list[str] | str]
-    manual: dict[str, list[str] | str]
-    dataset: dict[str, list[str] | str]
-    software: dict[str, list[str] | str]
+class BibTexFormatter:
+    book: dict[str, Any]
+    booklet: dict[str, Any]
+    misc: dict[str, Any]
+    in_proceedings: dict[str, Any]
+    proceedings: dict[str, Any]
+    in_collection: dict[str, Any]
+    in_book: dict[str, Any]
+    article: dict[str, Any]
+    unpublished: dict[str, Any]
+    thesis: dict[str, Any]
+    manual: dict[str, Any]
+    dataset: dict[str, Any]
+    software: dict[str, Any]

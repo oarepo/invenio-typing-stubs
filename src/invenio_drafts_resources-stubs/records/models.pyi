@@ -1,31 +1,37 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c19930821fd6c69f
 from datetime import datetime
-from typing import ClassVar, Optional
-from uuid import UUID
 
 from invenio_records.models import RecordMetadataBase
 from sqlalchemy.ext.declarative import declared_attr
-from sqlalchemy.orm import Mapped
+from sqlalchemy.orm.attributes import InstrumentedAttribute
+from sqlalchemy.orm.relationships import _RelationshipDeclared
+from sqlalchemy.sql.schema import Column
 
-class ParentRecordMixin[ParentModel: type]:
-    __parent_record_model__: ClassVar[type]
-    @declared_attr
-    def parent_id(cls) -> Mapped[UUID]: ...
-    @declared_attr
-    def parent(cls) -> Mapped[ParentModel]: ...
-    index: Mapped[Optional[int]]
+class ParentRecordMixin:
+    __parent_record_model__: type[RecordMetadataBase] | None
 
-class ParentRecordStateMixin[ParentModel: type, RecordModel: type, DraftModel: type]:
-    __parent_record_model__: ClassVar[type]
-    __record_model__: ClassVar[type]
-    __draft_model__: ClassVar[type]
     @declared_attr
-    def parent_id(cls) -> Mapped[UUID]: ...
+    def parent_id(cls) -> Column: ...
     @declared_attr
-    def latest_id(cls) -> Mapped[Optional[UUID]]: ...
-    latest_index: Mapped[Optional[int]]
+    def parent(cls) -> _RelationshipDeclared: ...
+
+    index: InstrumentedAttribute[int | None]
+
+class ParentRecordStateMixin:
+    __parent_record_model__: type[RecordMetadataBase] | None
+    __record_model__: type[RecordMetadataBase] | None
+    __draft_model__: type[DraftMetadataBase] | None
+
     @declared_attr
-    def next_draft_id(cls) -> Mapped[Optional[UUID]]: ...
+    def parent_id(cls) -> Column: ...
+    @declared_attr
+    def latest_id(cls) -> Column: ...
+
+    latest_index: InstrumentedAttribute[int | None]
+
+    @declared_attr
+    def next_draft_id(cls) -> Column: ...
 
 class DraftMetadataBase(RecordMetadataBase):
-    fork_version_id: Mapped[Optional[int]]
-    expires_at: Mapped[Optional[datetime]]
+    fork_version_id: InstrumentedAttribute[int | None]
+    expires_at: InstrumentedAttribute[datetime]

@@ -1,17 +1,9 @@
-"""Persistent identifier fetchers.
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 31282479d762bf96
+from collections import namedtuple
+from typing import Any
+from uuid import UUID
 
-Type stubs for invenio_pidstore.fetchers.
-"""
+FetchedPID = namedtuple("FetchedPID", ["provider", "pid_type", "pid_value"])
 
-import uuid
-from typing import Any, Dict, NamedTuple
-
-class FetchedPID(NamedTuple):
-    """A pid fetcher."""
-
-    provider: type[Any]
-    pid_type: str
-    pid_value: str
-
-def recid_fetcher_v2(record_uuid: uuid.UUID, data: Dict[str, Any]) -> FetchedPID: ...
-def recid_fetcher(record_uuid: uuid.UUID, data: Dict[str, Any]) -> FetchedPID: ...
+def recid_fetcher_v2(record_uuid: UUID, data: dict[str, str]) -> FetchedPID: ...
+def recid_fetcher(record_uuid: str | UUID, data: dict[str, Any]) -> FetchedPID: ...

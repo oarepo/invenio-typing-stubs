@@ -1,23 +1,37 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 635a0dcaaf580f8f
 from typing import Any
 
-from marshmallow import Schema
+from marshmallow import Schema, pre_load
+from marshmallow.fields import Field, List, Method
+from marshmallow.schema import Schema as _Schema
+from marshmallow.utils import _Missing
+from werkzeug.datastructures.structures import ImmutableMultiDict
 
 class MultiDictSchema(Schema):
-    LIST_TYPES: list[type[Any]]
+    class Meta:
+        unknown: str
+
+    LIST_TYPES: list[type[List]]
 
     @classmethod
-    def is_list_field(cls, field: Any) -> bool: ...
-    def flatten_multidict(self, data: Any, **kwargs: Any) -> Any: ...
+    def is_list_field(cls, field: Field) -> bool: ...
+    @pre_load
+    def flatten_multidict(self, data: ImmutableMultiDict, **kwargs: bool | None) -> dict[str, Any]: ...
 
 class BaseListSchema(Schema):
-    def get_hits(self, obj_list: Any) -> Any: ...
-    def get_aggs(self, obj_list: Any) -> Any: ...
-    def get_links(self, obj_list: Any) -> Any: ...
-    def get_sorting_option(self, obj_list: Any) -> Any: ...
+    hits: Method
+    aggregations: Method
+    links: Method
+    sortBy: Method
+    object_schema_cls: type[_Schema]
+
+    def __init__(self, object_schema_cls: type[_Schema] | None = None, **kwargs: dict[str, str]) -> None: ...
+    def get_hits(self, obj_list: dict[str, Any]) -> dict[str, Any]: ...
+    def get_aggs(self, obj_list: dict[str, Any]) -> dict[str, dict[str, Any]] | _Missing: ...
+    def get_links(self, obj_list: dict[str, Any]) -> dict[str, str] | _Missing: ...
+    def get_sorting_option(self, obj_list: dict[str, Any]) -> str | _Missing: ...
 
 class BaseObjectSchema(Schema):
-    def dump(self, obj: Any, **kwargs: Any) -> Any: ...
+    object_key: str | None
 
-__all__ = ("MultiDictSchema", "BaseListSchema", "BaseObjectSchema")
+    def dump(self, obj: dict[str, Any], **kwargs: bool) -> dict[str, Any]: ...

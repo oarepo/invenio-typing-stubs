@@ -1,24 +1,18 @@
-from typing import Any, Optional, Protocol, Union
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7951b7cb1c72195c
+from collections.abc import Generator
+from uuid import UUID
 
 from invenio_db.uow import UnitOfWork
-from invenio_drafts_resources.records.api import ParentRecord
-from invenio_indexer.api import RecordIndexer  # type: ignore[import-untyped]
+from invenio_drafts_resources.records.api import Draft, ParentRecord, Record
+from invenio_drafts_resources.services.records.service import RecordService
+from invenio_indexer.api import RecordIndexer
 from invenio_records_resources.services.uow import RecordCommitOp
-
-class _IndexerContext(Protocol):
-    """Protocol for a service-like object carrying indexer context."""
-
-    record_cls: type
-    draft_cls: type
-    indexer: RecordIndexer
-    draft_indexer: RecordIndexer
+from werkzeug.local import LocalProxy
 
 class ParentRecordCommitOp(RecordCommitOp):
-    """Parent record commit operation, bulk indexing records and drafts."""
-
-    _indexer_context: Optional[Union[_IndexerContext, dict[str, Any]]]
-    _record_cls: type
-    _draft_cls: type
+    _indexer_context: dict[str, RecordService | LocalProxy] | None
+    _record_cls: type[Record]
+    _draft_cls: type[Draft]
     _record_indexer: RecordIndexer
     _draft_indexer: RecordIndexer
     _bulk_index: bool
@@ -26,8 +20,9 @@ class ParentRecordCommitOp(RecordCommitOp):
     def __init__(
         self,
         parent: ParentRecord,
-        indexer_context: Optional[Union[_IndexerContext, dict[str, Any]]] = ...,
-        bulk_index: bool = ...,
+        indexer_context: dict[str, RecordService | LocalProxy] | None = None,
+        bulk_index: bool = True,
     ) -> None: ...
+    def _get_siblings(self) -> tuple[Generator[UUID, None, None], Generator[UUID, None, None]]: ...
     def on_commit(self, uow: UnitOfWork) -> None: ...
     def on_post_commit(self, uow: UnitOfWork) -> None: ...

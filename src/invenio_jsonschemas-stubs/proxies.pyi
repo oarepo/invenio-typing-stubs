@@ -1,10 +1,6 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3f5ae6be756f9478
+from invenio_jsonschemas.ext import InvenioJSONSchemasState
+from werkzeug.local import LocalProxy
 
-from jsonref import JsonRef
-
-from .ext import InvenioJSONSchemasState, JSONSchema
-
-current_jsonschemas: InvenioJSONSchemasState  # intentionally not using a LocalProxy[InvenioJSONSchemasState] here as mypy does not understand it
-current_refresolver_store: dict[
-    str, JSONSchema | JsonRef
-]  # intentionally not using a LocalProxy[dict[str, JSONSchema | JsonRef]] here as mypy does not understand it
+current_jsonschemas: InvenioJSONSchemasState
+current_refresolver_store: LocalProxy

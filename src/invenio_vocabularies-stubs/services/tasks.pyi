@@ -1,7 +1,7 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4cf430c8eed67773
 from typing import Any
 
-from invenio_vocabularies.datastreams.factories import (
-    DataStreamFactory as DataStreamFactory,
-)
+from celery import shared_task
 
-def process_datastream(config: dict[str, Any]) -> None: ...
+@shared_task(ignore_result=True)
+def process_datastream(config: dict[str, list[dict[str, Any]]]) -> None: ...

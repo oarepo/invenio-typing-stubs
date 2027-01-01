@@ -1,37 +1,91 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b7d8bda2aa564bcc
+from collections.abc import Callable
+from typing import Any
 
-from typing import Optional, Tuple, Mapping, Any, Iterable
-
-import marshmallow as ma
 from _typeshed import Incomplete
-from invenio_records_resources.services.base import Service
+from flask_principal import AnonymousIdentity, Identity
+from flask_sqlalchemy.model import Model
+from invenio_pidstore.models import PersistentIdentifier
+from invenio_records_permissions.policies.base import BasePermissionPolicy
+from invenio_records_resources.records.api import FileRecord, PersistentIdentifierWrapper, Record
+from invenio_records_resources.services.base.service import Service
+from invenio_records_resources.services.files.service import FileService
+from marshmallow import Schema, pre_load
+from marshmallow.fields import Constant, Integer, String
+from marshmallow.schema import Schema as _Schema
+from marshmallow_utils.fields.links import Links as _Links2
+from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
+from marshmallow_utils.links import LinksFactory
+from opensearch_dsl.response.hit import Hit
+from opensearch_dsl.utils import HitMeta
+from typing_extensions import TypedDict
 
-class BaseRecordSchema(ma.Schema):
-    def clean(
-        self, input_data: dict[str, Incomplete], **kwargs
-    ) -> dict[str, Incomplete]: ...
+type _JSON = dict[str, Any]
+type _SchemaContext = _SchemaKeys | dict[str, Any]
 
-class BaseGhostSchema(ma.Schema): ...
+class _SchemaKeys(TypedDict, total=False, extra_items=Any):
+    identity: Identity | AnonymousIdentity
+    field_permission_check: Callable[..., bool]
+
+class BaseRecordSchema(Schema):
+    id: String
+    created: _TZDateTime
+    updated: _TZDateTime
+    links: _Links2
+    revision_id: Integer
+
+    @pre_load
+    def clean(self, input_data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...
+
+class BaseGhostSchema(Schema):
+    is_ghost: Constant
 
 class ServiceSchemaWrapper:
-    def __init__(
-        self,
-        service: Service,
-        schema: type[ma.Schema],
-    ): ...
+    _schema_cls: type[_Schema]
+    schema: _Schema
+    _permission_policy_cls: type[BasePermissionPolicy]
+
+    def __init__(self, service: Service, schema: type[_Schema]) -> None: ...
     def _build_context(
-        self, base_context: dict[str, Incomplete]
-    ) -> dict[str, Incomplete]: ...
-    def dump(
         self,
-        data: Any,
-        schema_args: dict[str, Any] | None = ...,
-        context: Optional[dict[str, Incomplete]] = ...,
-    ) -> dict[str, Incomplete]: ...
+        base_context: dict[
+            str,
+            Callable[..., Incomplete]
+            | Identity
+            | Model
+            | int
+            | PersistentIdentifier
+            | PersistentIdentifierWrapper
+            | Record
+            | FileService
+            | LinksFactory
+            | HitMeta
+            | str,
+        ],
+    ) -> dict[
+        str,
+        Callable[..., bool]
+        | Identity
+        | Model
+        | int
+        | PersistentIdentifier
+        | PersistentIdentifierWrapper
+        | Record
+        | FileService
+        | LinksFactory
+        | HitMeta
+        | str,
+    ]: ...
     def load(
         self,
-        data: Mapping[str, Any] | Iterable[Mapping[str, Any]],
-        schema_args: dict[str, Any] | None = ...,
-        context: Optional[dict[str, Incomplete]] = ...,
-        raise_errors: bool = ...,
-    ) -> Tuple[dict[str, Incomplete], list[dict[str, Incomplete]]]: ...
+        data: dict[str, Any] | list[dict[str, Any]],
+        schema_args: _JSON | None = None,
+        context: _SchemaContext | None = None,
+        raise_errors: bool = True,
+    ) -> tuple[dict[str, Any] | list[dict[str, Any]], list[dict[str, Any]]]: ...
+    def dump(
+        self,
+        data: dict | dict[str, Any] | Model | FileRecord | Record | Hit,
+        schema_args: _JSON | None = None,
+        context: _SchemaContext | None = None,
+    ) -> dict[str, Any]: ...

@@ -1,8 +1,8 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d0bae874f677d49c
 from collections.abc import Callable
-from typing import Any
 
-from invenio_requests.proxies import current_requests as current_requests
+from werkzeug.wrappers.response import Response
 
 def pass_request(
     expand: bool = False,
-) -> Callable[[Callable[..., Any]], Callable[..., Any]]: ...
+) -> Callable[[Callable[..., str | Response | None]], Callable[..., str | Response | None]]: ...

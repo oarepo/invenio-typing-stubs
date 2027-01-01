@@ -1,11 +1,10 @@
-from __future__ import annotations
-
-from flask_resources.config import from_conf
-from flask_resources.content_negotiation import with_content_negotiation
-from flask_resources.context import resource_requestctx
-from flask_resources.deserializers.json import JSONDeserializer
-from flask_resources.errors import HTTPJSONException, create_error_handler
-from flask_resources.parsers import (
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 918d9a1ac222ba21
+from .config import from_conf
+from .content_negotiation import with_content_negotiation
+from .context import resource_requestctx
+from .deserializers import JSONDeserializer
+from .errors import HTTPJSONException, create_error_handler
+from .parsers import (
     BaseListSchema,
     BaseObjectSchema,
     MultiDictSchema,
@@ -14,37 +13,33 @@ from flask_resources.parsers import (
     request_body_parser,
     request_parser,
 )
-from flask_resources.resources import Resource, ResourceConfig, route
-from flask_resources.responses import ResponseHandler, response_handler
-from flask_resources.serializers import (
-    CSVSerializer,
-    JSONSerializer,
-    MarshmallowSerializer,
-)
+from .resources import Resource, ResourceConfig, route
+from .responses import ResponseHandler, response_handler
+from .serializers import CSVSerializer, JSONSerializer, MarshmallowSerializer
 
-__version__ = "1.2.0"
+__version__: str
 
-__all__: tuple[str, ...] = (
-    "__version__",
-    "create_error_handler",
-    "from_conf",
+__all__ = (
+    "BaseListSchema",
+    "BaseObjectSchema",
+    "CSVSerializer",
     "HTTPJSONException",
     "JSONDeserializer",
     "JSONSerializer",
-    "CSVSerializer",
+    "MarshmallowSerializer",
     "MultiDictSchema",
-    "request_body_parser",
-    "request_parser",
     "RequestBodyParser",
     "RequestParser",
-    "resource_requestctx",
     "Resource",
     "ResourceConfig",
-    "response_handler",
     "ResponseHandler",
+    "__version__",
+    "create_error_handler",
+    "from_conf",
+    "request_body_parser",
+    "request_parser",
+    "resource_requestctx",
+    "response_handler",
     "route",
     "with_content_negotiation",
-    "BaseListSchema",
-    "MarshmallowSerializer",
-    "BaseObjectSchema",
 )

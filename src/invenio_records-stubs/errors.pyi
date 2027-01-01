@@ -1,10 +1,4 @@
-"""Errors for Invenio-Records module (stub)."""
-
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 680b41a2d5af3cee
 class RecordsError(Exception): ...
-
-
 class MissingModelError(RecordsError): ...
-
-
 class RecordsRefResolverConfigError(RecordsError): ...

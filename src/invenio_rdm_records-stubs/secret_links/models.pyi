@@ -1,29 +1,34 @@
-from __future__ import annotations
-
-from datetime import date, datetime
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0071fd8e18e12076
+from datetime import datetime
 from typing import Any
+from uuid import UUID
 
 from flask_principal import Need
+from invenio_db import db
+from sqlalchemy.orm.attributes import InstrumentedAttribute
 
-SUPPORTED_DIGEST_ALGORITHMS: tuple[str, ...]
+from .serializers import SecretLinkSerializer as SecretLinkSerializer
 
-class _Model: ...  # keep typing base for SQLAlchemy models
+type _JSON = dict[str, Any]
 
-class SecretLink(_Model):
-    id: Any
-    token: str
-    created: datetime
-    expires_at: datetime | None
-    permission_level: str
-    origin: str
-    description: str
+SUPPORTED_DIGEST_ALGORITHMS: tuple[str, str]
+
+class SecretLink(db.Model):
+    __tablename__: str
+    id: InstrumentedAttribute[UUID]
+    token: InstrumentedAttribute[str]
+    created: InstrumentedAttribute[datetime]
+    expires_at: InstrumentedAttribute[datetime | None]
+    permission_level: InstrumentedAttribute[str]
+    origin: InstrumentedAttribute[str]
+    description: InstrumentedAttribute[str]
 
     def revoke(self) -> None: ...
-    def to_dict(self) -> dict[str, Any]: ...
+    def to_dict(self) -> _JSON: ...
     @property
     def need(self) -> Need: ...
     @property
-    def extra_data(self) -> dict[str, Any] | None: ...
+    def extra_data(self) -> dict[str, str]: ...
     @property
     def is_expired(self) -> bool: ...
     @classmethod
@@ -32,14 +37,12 @@ class SecretLink(_Model):
     def create(
         cls,
         permission_level: str,
-        extra_data: dict[str, Any] | None = ...,
-        expires_at: date | datetime | None = ...,
-        origin: str | None = ...,
-        description: str | None = ...,
+        extra_data: dict[str, str] | None = None,
+        expires_at: datetime | None = None,
+        origin: str | None = None,
+        description: str | None = None,
     ) -> SecretLink: ...
     @classmethod
-    def validate_token(cls, token: str, expected_data: dict[str, Any]) -> bool: ...
+    def validate_token(cls, token: str, expected_data: dict[str, str]) -> bool: ...
     @staticmethod
-    def load_token(
-        token: str, expected_data: dict[str, Any] | None = ..., *, force: bool = ...
-    ) -> dict[str, Any] | None: ...
+    def load_token(token: str, expected_data: dict[str, str] | None = None, force: bool = False) -> dict[str, Any]: ...

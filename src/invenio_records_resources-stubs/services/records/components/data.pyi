@@ -1,36 +1,25 @@
-# -*- coding: utf-8 -*-
-#
-# Copyright (C) 2020-2022 CERN.
-# Copyright (C) 2021 Northwestern University.
-# Copyright (C) 2023 Graz University of Technology.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
-
-"""Records service component base classes."""
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7474592214bf4f97
 from typing import Any
 
 from flask_principal import Identity
 from invenio_records_resources.records.api import Record
-from invenio_records_resources.services.records.components.base import ServiceComponent
+from invenio_records_resources.services.records.service import RecordService
+
+from .base import ServiceComponent
+
+type _JSON = dict[str, Any]
 
 class DataComponent(ServiceComponent):
-    """Service component which sets all data in the record."""
+    service: RecordService  # type: ignore
 
     def create(
         self,
         identity: Identity,
-        data: dict[str, Any] | None = None,
+        data: _JSON | None = None,
         record: Record | None = None,
-        errors: list[Any] | None = None,
+        errors: list[dict[str, Any]] | None = None,
         **kwargs: Any,
     ) -> None: ...
     def update(
-        self,
-        identity: Identity,
-        data: dict[str, Any] | None = None,
-        record: Record | None = None,
-        **kwargs: Any,
+        self, identity: Identity, data: _JSON | None = None, record: Record | None = None, **kwargs: Any
     ) -> None: ...

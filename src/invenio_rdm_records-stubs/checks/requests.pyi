@@ -1,29 +1,34 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4fee55c1e668992c
+from collections.abc import Mapping
 
 from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
-from invenio_rdm_records.requests import community_inclusion, community_submission
-from invenio_requests.customizations.actions import RequestAction
+from invenio_rdm_records.requests.community_inclusion import SubmitAction
+from invenio_rdm_records.requests.community_submission import CancelAction
+from invenio_requests.customizations.actions import CancelAction as _CancelAction, CreateAction, RequestAction
 
-# At runtime these are looked up from the parent types' available_actions dicts, so
-# only the dict's value contract is declared; the concrete classes may change upstream.
-BaseCommunitySubmissionCreateAction: type[RequestAction]
-BaseCommunitySubmissionCancelAction: type[RequestAction]
-BaseCommunityInclussionSubmitAction: type[RequestAction]
-BaseCommunityInclusionCancelAction: type[RequestAction]
+from ..requests import community_inclusion, community_submission
 
-class SubmissionCreateAction(RequestAction):
+BaseCommunitySubmissionCreateAction: type[CreateAction]
+BaseCommunitySubmissionCancelAction: type[CancelAction]
+
+class SubmissionCreateAction(BaseCommunitySubmissionCreateAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...
 
-class SubmissionCancelAction(RequestAction):
+class SubmissionCancelAction(BaseCommunitySubmissionCancelAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...
 
-class CommunitySubmission(community_submission.CommunitySubmission): ...
+class CommunitySubmission(community_submission.CommunitySubmission):
+    available_actions: Mapping[str, type[RequestAction]]
+
+BaseCommunityInclussionSubmitAction: type[SubmitAction]
+BaseCommunityInclusionCancelAction: type[_CancelAction]
 
 class InclusionSubmitAction(community_inclusion.SubmitAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...
 
-class InclusionCancelAction(RequestAction):
+class InclusionCancelAction(BaseCommunityInclusionCancelAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...
 
-class CommunityInclusion(community_inclusion.CommunityInclusion): ...
+class CommunityInclusion(community_inclusion.CommunityInclusion):
+    available_actions: Mapping[str, type[RequestAction]]

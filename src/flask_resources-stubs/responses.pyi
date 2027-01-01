@@ -1,44 +1,29 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5b49be8cca451358
+from collections.abc import Callable
+from typing import Any
 
-from collections.abc import Callable, Mapping
-from typing import Any, ParamSpec, Protocol, TypeAlias
+from _typeshed import Incomplete
+from flask.wrappers import Response as _Response
+from flask_resources.serializers.base import MarshmallowSerializer
+from flask_resources.serializers.csv import CSVSerializer
+from flask_resources.serializers.json import JSONSerializer
 
-from flask import Response
+type _JSON = dict[str, Any]
 
-P = ParamSpec("P")
-
-class SerializerProtocol(Protocol):
-    def serialize_object(self, obj: Any) -> str: ...
-    def serialize_object_list(self, obj_list: Any) -> str: ...
-
-HeadersFactory = Callable[[Any, int, bool], Mapping[str, str]]
-
-ResponseTuple: TypeAlias = (
-    tuple[Any, int]
-    | tuple[Any, int, Mapping[str, str]]
-    | tuple[Response, int]
-    | tuple[Response, int, Mapping[str, str]]
-)
-
-def response_handler(
-    many: bool = False,
-) -> Callable[[Callable[P, Response | ResponseTuple]], Callable[P, Response]]: ...
+def response_handler(many: bool = False) -> Callable[..., Incomplete]: ...
 
 class ResponseHandler:
-    serializer: SerializerProtocol
-    headers: Mapping[str, str] | HeadersFactory | None
+    serializer: MarshmallowSerializer | CSVSerializer | JSONSerializer
+    headers: Callable[..., Incomplete] | None
 
     def __init__(
         self,
-        serializer: SerializerProtocol,
-        headers: Mapping[str, str] | HeadersFactory | None = None,
+        serializer: MarshmallowSerializer | CSVSerializer | JSONSerializer,
+        headers: Callable[..., Incomplete] | None = None,
     ) -> None: ...
     def make_headers(
-        self,
-        obj_or_list: Any,
-        code: int,
-        many: bool = False,
-    ) -> Mapping[str, str]: ...
+        self, obj_or_list: _JSON | list[_JSON] | None, code: int, many: bool = False
+    ) -> dict[str, str]: ...
     def make_response(
-        self, obj_or_list: Any, code: int, many: bool = False
-    ) -> Response: ...
+        self, obj_or_list: _JSON | list[_JSON] | _Response | None, code: int, many: bool = False
+    ) -> _Response: ...

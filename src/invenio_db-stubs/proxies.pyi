@@ -1,3 +1,4 @@
-from invenio_db.shared import SQLAlchemy
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a177db91a50531b5
+from flask_sqlalchemy.extension import SQLAlchemy
 
-current_db: SQLAlchemy  # intentionally not using a LocalProxy[SQLAlchemy] here as mypy does not understand it
+current_db: SQLAlchemy

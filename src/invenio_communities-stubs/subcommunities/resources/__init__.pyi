@@ -1,4 +1,5 @@
-from .config import SubCommunityResourceConfig as SubCommunityResourceConfig
-from .resource import SubCommunityResource as SubCommunityResource
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c3ee53bb16a61609
+from .config import SubCommunityResourceConfig
+from .resource import SubCommunityResource
 
-__all__ = ['SubCommunityResource', 'SubCommunityResourceConfig']
+__all__ = ("SubCommunityResource", "SubCommunityResourceConfig")

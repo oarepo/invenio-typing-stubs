@@ -1,4 +1,3 @@
-from typing import Dict, Iterable
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1fa1ba29158118ed
 class SubjectsLabels:
-    def __call__(self, ids: Iterable[str]) -> Dict[str, str]: ...
+    def __call__(self, ids: list[str]) -> dict[str, str]: ...

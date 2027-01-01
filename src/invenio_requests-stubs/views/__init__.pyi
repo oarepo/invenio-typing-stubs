@@ -1,15 +1,15 @@
-from flask import Blueprint
-from invenio_requests.views.api import (
-    create_request_events_bp as create_request_events_bp,
-)
-from invenio_requests.views.api import create_requests_bp as create_requests_bp
-from invenio_requests.views.ui import create_ui_blueprint as create_ui_blueprint
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 110550b2ba33802e
+from flask.blueprints import Blueprint as _Blueprint
 
-__all__ = [
+from .api import create_request_events_bp, create_request_files_bp, create_requests_bp
+from .ui import create_ui_blueprint
+
+blueprint: _Blueprint
+
+__all__ = (
     "blueprint",
     "create_ui_blueprint",
     "create_requests_bp",
     "create_request_events_bp",
-]
-
-blueprint: Blueprint
+    "create_request_files_bp",
+)

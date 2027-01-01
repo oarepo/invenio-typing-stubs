@@ -1,44 +1,24 @@
-from typing import Any, Dict, Generic, Tuple, TypeVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5bb4d6429e974016
+from typing import Any
 
 from flask.blueprints import Blueprint
 from invenio_records_resources.resources import RecordResource
-from invenio_records_resources.resources.records.resource import (
-    request_data,
-    request_extra_args,
-    request_headers,
-    request_search_args,
-    request_view_args,
-)
 from invenio_requests.resources.requests.config import RequestsResourceConfig
 from invenio_requests.services.requests.service import RequestsService
 
-C = TypeVar("C", bound=RequestsResourceConfig)
-S = TypeVar("S", bound=RequestsService)
+type _JSON = dict[str, Any]
 
-class RequestsResource(RecordResource[C, S], Generic[C, S]):
-    def create_blueprint(self, **options: Any) -> Blueprint: ...
-    def create_url_rules(self): ...
-    @request_extra_args
-    @request_search_args
-    @request_view_args
-    def search(self) -> Tuple[Dict[str, Any], int]: ...
-    @request_extra_args
-    @request_search_args
-    @request_view_args
-    def search_user_requests(self) -> Tuple[Dict[str, Any], int]: ...
-    @request_extra_args
-    @request_view_args
-    def read(self) -> Tuple[Dict[str, Any], int]: ...
-    @request_extra_args
-    @request_headers
-    @request_view_args
-    @request_data
-    def update(self) -> Tuple[Dict[str, Any], int]: ...
-    @request_headers
-    @request_view_args
-    def delete(self) -> Tuple[str, int]: ...
-    @request_extra_args
-    @request_view_args
-    @request_headers
-    @request_data
-    def execute_action(self) -> Tuple[Dict[str, Any], int]: ...
+class RequestsResource(RecordResource):
+    config: RequestsResourceConfig  # type: ignore
+    service: RequestsService  # type: ignore
+
+    def create_blueprint(self, **options: str) -> Blueprint: ...
+    def create_url_rules(self) -> list[_JSON]: ...
+    def search(self) -> tuple[_JSON, int]: ...
+    def search_user_requests(self) -> tuple[dict[str, Any], int]: ...
+    def read(self) -> tuple[_JSON, int]: ...
+    def update(self) -> tuple[_JSON, int]: ...
+    def delete(self) -> tuple[str, int]: ...
+    def execute_action(self) -> tuple[dict[str, Any], int]: ...
+    def lock_request(self) -> tuple[str, int]: ...
+    def unlock_request(self) -> tuple[str, int]: ...

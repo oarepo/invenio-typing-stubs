@@ -1,14 +1,7 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 26dd1a6a9ea08021
+from typing import Any
 
-from typing import TypeAlias
-
-from flask_resources.deserializers.base import DeserializerMixin
-
-JSONValue: TypeAlias = (
-    str | int | float | bool | None | dict[str, "JSONValue"] | list["JSONValue"]
-)
+from .base import DeserializerMixin
 
 class JSONDeserializer(DeserializerMixin):
-    def deserialize(
-        self, data: str | bytes | bytearray | memoryview | None
-    ) -> JSONValue | None: ...
+    def deserialize(self, data: bytes | str) -> dict[str, Any] | list[dict[str, Any]] | None: ...

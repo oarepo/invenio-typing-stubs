@@ -1,11 +1,9 @@
-from typing import Any
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bd826838f93decab
 from invenio_search.ext import _SearchState
+from opensearchpy.client import OpenSearch
 
 def _get_current_search() -> _SearchState: ...
-def _get_current_search_client() -> Any: ...
+def _get_current_search_client() -> OpenSearch: ...
 
-current_search: _SearchState  # intentionally not using a LocalProxy[_SearchState] here as mypy does not understand it
-current_search_client: (
-    Any  # intentionally not using a LocalProxy[Any] here as mypy does not understand it
-)
+current_search: _SearchState
+current_search_client: OpenSearch

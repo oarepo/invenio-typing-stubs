@@ -1,20 +1,20 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8ae905314b9b0fd8
+from collections.abc import Callable
 from typing import Any
 
-from flask_resources import BaseListSchema as BaseListSchema
-from flask_resources import MarshmallowSerializer as MarshmallowSerializer
-from flask_resources.serializers import JSONSerializer as JSONSerializer
-from flask_resources.serializers import SimpleSerializer as SimpleSerializer
-from invenio_rdm_records.contrib.journal.processors import (
-    JournalDataciteDumper as JournalDataciteDumper,
-)
-from invenio_rdm_records.resources.serializers.datacite.schema import (
-    DataCite43Schema as DataCite43Schema,
-)
+from flask_resources import MarshmallowSerializer
+
+from ....contrib.journal.processors import JournalDataciteDumper as JournalDataciteDumper
+from .schema import DataCite43Schema as DataCite43Schema, DataCite45Schema as DataCite45Schema
 
 class DataCite43JSONSerializer(MarshmallowSerializer):
-    def __init__(self, **options: Any) -> None: ...
+    def __init__(self, is_parent: bool = False, **options: dict[str, bool | int]) -> None: ...
 
 class DataCite43XMLSerializer(MarshmallowSerializer):
-    def __init__(self, **options: Any) -> None: ...
+    def __init__(self, **options: Callable[[dict[str, Any]], str]) -> None: ...
+
+class DataCite45JSONSerializer(MarshmallowSerializer):
+    def __init__(self, is_parent: bool = False, **options: dict[str, bool | int]) -> None: ...
+
+class DataCite45XMLSerializer(MarshmallowSerializer):
+    def __init__(self, **options: Callable[[dict[str, Any]], str]) -> None: ...

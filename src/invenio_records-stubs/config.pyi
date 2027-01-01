@@ -1,5 +1,10 @@
-# Default configuration values for records
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 72b596c3c1d3288f
+from collections.abc import Mapping
 
-RECORDS_VALIDATION_TYPES: dict[str, object]
-RECORDS_REFRESOLVER_CLS: object | None
-RECORDS_REFRESOLVER_STORE: object | None
+from _typeshed import Incomplete
+from jsonresolver.contrib.base import RefResolverBase
+from werkzeug.local import LocalProxy
+
+RECORDS_VALIDATION_TYPES: dict[str, type[Incomplete] | tuple[type[Incomplete], ...]]
+RECORDS_REFRESOLVER_CLS: str | type[RefResolverBase] | None
+RECORDS_REFRESOLVER_STORE: str | Mapping[str, Incomplete] | LocalProxy | None

@@ -1,3 +1,4 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c8e5b175d34ef169
 class SecretLinkError(Exception): ...
 
 class InvalidPermissionLevelError(SecretLinkError):

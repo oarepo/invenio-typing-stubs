@@ -1,0 +1,26 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1bc77f98b2536bc1
+from datetime import datetime
+from typing import Any
+
+from _typeshed import Incomplete
+from aiobotocore.client import AioBaseClient
+from s3fs.core import S3FileSystem
+
+class MultipartS3File:
+    fs: S3FileSystem
+    path: str
+    bucket: str
+    key: str
+    version_id: Incomplete | None
+    s3_client: AioBaseClient
+    acl: str
+    upload_id: str | None
+
+    def __init__(self, fs: S3FileSystem, path: str, upload_id: str | None = None) -> None: ...
+    def create_multipart_upload(self) -> str: ...
+    def get_parts(self, max_parts: int) -> list[dict[str, datetime | int | str]]: ...
+    def upload_part(self, part_number: Incomplete, data: Incomplete) -> Incomplete: ...
+    def _complete_operation_part_parameters(self, part: dict[str, datetime | int | str]) -> dict[str, int | str]: ...
+    def get_part_links(self, max_parts: int, url_expiration: int) -> dict[str, list[dict[str, int | str]]]: ...
+    def complete_multipart_upload(self, parts: list[dict[str, datetime | int | str]]) -> dict[str, Any]: ...
+    def abort_multipart_upload(self) -> Incomplete: ...

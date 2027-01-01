@@ -1,32 +1,35 @@
-from typing import ClassVar, Self, Type
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6637111092c90965
+from typing import Any, Self
+from uuid import UUID
 
 from invenio_pidstore.providers.base import BaseProvider
+from invenio_records_resources.records.api import Record
+from invenio_vocabularies.records.api import Vocabulary
 
 class VocabularyIdProvider(BaseProvider):
     @classmethod
     def create(
         cls,
-        pid_type=None,
-        pid_value=None,
-        object_type=None,
-        object_uuid=None,
-        status=None,
-        **kwargs,
-    ) -> Self: ...
+        object_type: str | None = None,
+        object_uuid: UUID | None = None,
+        record: Vocabulary | None = None,
+        **kwargs: Any,
+    ) -> VocabularyIdProvider: ...
 
 class CustomVocabularyPIDProvider(BaseProvider):
-    pid_type: ClassVar[str | None]
+    pid_type: str | None
+
     @classmethod
     def create(
         cls,
-        pid_type=None,
-        pid_value=None,
-        object_type=None,
-        object_uuid=None,
-        status=None,
-        **kwargs,
+        object_type: str | None = None,
+        object_uuid: UUID | None = None,
+        record: Record | None = None,
+        **kwargs: Any,
     ) -> Self: ...
 
 class PIDProviderFactory:
     @staticmethod
-    def create(pid_type: str, base_cls=...) -> Type[CustomVocabularyPIDProvider]: ...
+    def create(
+        pid_type: str, base_cls: type[CustomVocabularyPIDProvider] = ...
+    ) -> type[CustomVocabularyPIDProvider]: ...

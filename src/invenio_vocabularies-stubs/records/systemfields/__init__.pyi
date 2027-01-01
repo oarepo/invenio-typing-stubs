@@ -1,8 +1,4 @@
-from invenio_vocabularies.records.systemfields.pid import (
-    BaseVocabularyPIDFieldContext as BaseVocabularyPIDFieldContext,
-)
-from invenio_vocabularies.records.systemfields.pid import (
-    VocabularyPIDFieldContext as VocabularyPIDFieldContext,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b0963d7e499cee79
+from .pid import BaseVocabularyPIDFieldContext, VocabularyPIDFieldContext
 
-__all__ = ["BaseVocabularyPIDFieldContext", "VocabularyPIDFieldContext"]
+__all__ = ("BaseVocabularyPIDFieldContext", "VocabularyPIDFieldContext")

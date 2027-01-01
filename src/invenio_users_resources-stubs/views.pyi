@@ -1,0 +1,9 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3decc3eba0c28168
+from flask.app import Flask
+from flask.blueprints import Blueprint as _Blueprint
+
+blueprint: _Blueprint
+
+def create_users_resources_bp(app: Flask) -> _Blueprint: ...
+def create_groups_resources_bp(app: Flask) -> _Blueprint: ...
+def create_domains_resources_bp(app: Flask) -> _Blueprint: ...

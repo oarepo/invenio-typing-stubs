@@ -1,27 +1,25 @@
-from typing import Any, Dict, Mapping, Type
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b3ff487cf4b243e9
+from collections.abc import Callable, Mapping
+from functools import partial
+from typing import Any
 
+from flask_babel.speaklater import LazyString
 from invenio_records_resources.services import SearchOptions
-from invenio_records_resources.services.records.components import ServiceComponent
-from invenio_records_resources.services.records.queryparser import QueryParser
-from invenio_vocabularies.services.components import (
-    ModelPIDComponent as ModelPIDComponent,
-)
+from invenio_records_resources.services.records.components import DataComponent
+from invenio_records_resources.services.records.queryparser.query import QueryParser
 
-funder_schemes: Dict[
-    str, Dict[str, Any]
-]  # intentionally not using a LocalProxy[Dict[str, Dict[str, Any]]] here as mypy does not understand it
-funder_fundref_doi_prefix: (
-    str  # intentionally not using a LocalProxy[str] here as mypy does not understand it
-)
-localized_title: (
-    str  # intentionally not using a LocalProxy[str] here as mypy does not understand it
-)
+from ...services.components import ModelPIDComponent
+
+type _QueryParser = type[QueryParser] | partial[Any]
+
+funder_schemes: dict[str, dict[str, Callable[[str], bool] | LazyString]]
+funder_fundref_doi_prefix: str
+localized_title: str
 
 class FundersSearchOptions(SearchOptions):
-    # NOTE: immutable defaults ensure overrides replace rather than mutate.
-    suggest_parser_cls: type[QueryParser] | None
+    suggest_parser_cls: _QueryParser | None
     sort_default: str
     sort_default_no_query: str
     sort_options: Mapping[str, Mapping[str, Any]]
 
-service_components: tuple[Type[ServiceComponent], ...]
+service_components: list[type[DataComponent | ModelPIDComponent]]

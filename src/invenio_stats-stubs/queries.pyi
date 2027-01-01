@@ -1,0 +1,81 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3169e92fd7a42c81
+from collections.abc import Callable
+from datetime import datetime
+from typing import Any, Never
+
+from opensearch_dsl.search import Search
+from opensearchpy.client import OpenSearch
+from werkzeug.local import LocalProxy
+
+class Query(object):
+    name: str
+    index: str
+    client: LocalProxy
+
+    def __init__(
+        self, name: str, index: str, client: OpenSearch | LocalProxy | None = None, *args: Any, **kwargs: Any
+    ) -> None: ...
+    def extract_date(self, date: datetime) -> datetime: ...
+    def run(self, *args: Any, **kwargs: Any) -> Never: ...
+
+class DateHistogramQuery(Query):
+    allowed_intervals: list[str]
+    time_field: str
+    copy_fields: dict[str, str]
+    query_modifiers: list[Callable[..., Search]]
+    required_filters: dict[str, str]
+    metric_fields: dict[str, tuple[str, str, dict[str, int]]]
+    allowed_metrics: set[str]
+
+    def __init__(
+        self,
+        time_field: str = "timestamp",
+        copy_fields: dict[str, str] | None = None,
+        query_modifiers: list[Callable[..., Search]] | None = None,
+        required_filters: dict[str, str] | None = None,
+        metric_fields: dict[str, tuple[str, str, dict[str, int]]] | None = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> None: ...
+    def validate_arguments(self, interval: str, start_date: datetime, end_date: datetime, **kwargs: Any) -> None: ...
+    def build_query(self, interval: str, start_date: datetime, end_date: datetime, **kwargs: Any) -> Search: ...
+    def process_query_result(
+        self, query_result: dict[str, Any], interval: str, start_date: datetime, end_date: datetime
+    ) -> dict[str, Any]: ...
+    def run(
+        self, interval: str = "day", start_date: datetime | None = None, end_date: datetime | None = None, **kwargs: Any
+    ) -> dict[str, Any]: ...
+
+class TermsQuery(Query):
+    time_field: str
+    copy_fields: dict[str, str]
+    query_modifiers: list[Callable[..., Search]]
+    required_filters: dict[str, str]
+    aggregated_fields: list[str]
+    metric_fields: dict[str, tuple[str, str, dict[str, int]]]
+    max_bucket_size: int
+
+    def __init__(
+        self,
+        time_field: str = "timestamp",
+        copy_fields: dict[str, str] | None = None,
+        query_modifiers: list[Callable[..., Search]] | None = None,
+        required_filters: dict[str, str] | None = None,
+        aggregated_fields: list[str] | None = None,
+        metric_fields: dict[str, tuple[str, str, dict[str, int]]] | None = None,
+        max_bucket_size: int = 10000,
+        *args: Any,
+        **kwargs: Any,
+    ) -> None: ...
+    def validate_arguments(self, start_date: datetime | None, end_date: datetime | None, **kwargs: Any) -> None: ...
+    def build_query(self, start_date: datetime | None, end_date: datetime | None, **kwargs: Any) -> Search: ...
+    def process_query_result(
+        self, query_result: dict[str, Any], start_date: datetime | None, end_date: datetime | None
+    ) -> dict[str, float | None]: ...
+    def run(
+        self, start_date: datetime | None = None, end_date: datetime | None = None, **kwargs: Any
+    ) -> dict[str, float | None]: ...
+
+ESQuery = Query
+ESDateHistogramQuery = DateHistogramQuery
+ESTermsQuery = TermsQuery

@@ -1,8 +1,4 @@
-from typing import Type
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 47af7de50b33af80
+from invenio_records_resources.factories.factory import _RecordWithModelPID
 
-from invenio_records_resources.records.api import Record
-from invenio_vocabularies.contrib.affiliations.affiliations import (
-    record_type as record_type,
-)
-
-Affiliation: Type[Record]
+Affiliation: type[_RecordWithModelPID]

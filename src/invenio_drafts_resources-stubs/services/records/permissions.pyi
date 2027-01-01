@@ -1,16 +1,15 @@
-from invenio_records_permissions.generators import Generator
-from invenio_records_permissions.policies.records import (
-    RecordPermissionPolicy as RecordPermissionPolicyBase,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 65efb317406d419e
+from invenio_records_permissions.generators import Generator, SameAs
+from invenio_records_permissions.policies.records import RecordPermissionPolicy as RecordPermissionPolicyBase
+
+type _Permission = list[Generator] | SameAs
 
 class RecordPermissionPolicy(RecordPermissionPolicyBase):
-    # NOTE: tuples keep the defaults immutable at this level while still letting
-    # subclasses replace the attribute with their own generators.
-    can_create: tuple[Generator, ...]
-    can_new_version: tuple[Generator, ...]
-    can_edit: tuple[Generator, ...]
-    can_publish: tuple[Generator, ...]
-    can_read_draft: tuple[Generator, ...]
-    can_update_draft: tuple[Generator, ...]
-    can_delete_draft: tuple[Generator, ...]
-    can_manage_files: tuple[Generator, ...]
+    can_create: _Permission
+    can_new_version: _Permission
+    can_edit: _Permission
+    can_publish: _Permission
+    can_read_draft: _Permission
+    can_update_draft: _Permission
+    can_delete_draft: _Permission
+    can_manage_files: _Permission

@@ -1,0 +1,9 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d893c0ce64c96dc8
+from importlib.metadata import EntryPoints
+from typing import Any
+
+from flask.app import Flask
+
+def entry_points(group: str) -> EntryPoints: ...
+def obj_or_import_string(value: Any, default: Any | None = None) -> Any: ...
+def load_or_import_from_config(key: str, app: Flask | None = None, default: Any | None = None) -> Any: ...

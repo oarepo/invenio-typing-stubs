@@ -1,107 +1,207 @@
-from typing import Any, Callable, Dict, List, Mapping, Optional, Union
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 586f9532e5160609
+from collections.abc import Callable, Generator, Mapping
+from types import SimpleNamespace
+from typing import Any
 
-from flask_principal import (
-    Identity,
-)
+from _typeshed import Incomplete
+from flask_principal import AnonymousIdentity, Identity
+from flask_sqlalchemy.model import Model
+from invenio_records_permissions.policies.base import BasePermissionPolicy
 from invenio_records_resources.pagination import Pagination
 from invenio_records_resources.records.api import FileRecord, Record
-from invenio_records_resources.services.files.links import FileEndpointLink
-from invenio_records_resources.services.records.links import (
-    RecordEndpointLink,
-    RecordLink,
-)
+from opensearch_dsl.response.hit import Hit
+from typing_extensions import NotRequired, TypedDict
+from uritemplate.template import URITemplate as _URITemplate
+from werkzeug.local import LocalProxy
 
-def preprocess_vars(vars: Dict[str, Any]) -> Dict[str, Any]: ...
+type _Link = ExternalLink | EndpointLink | ConditionalLink
+type _LinkContext = _LinkKeys | dict[str, Any]
+type _Links = Mapping[str, _Link]
 
-class EndpointLink:
-    def __init__(
-        self,
-        endpoint: str,
-        when: Optional[Callable] = ...,
-        vars: Optional[Callable] = ...,
-        params: Optional[List[str]] = ...,
-    ): ...
-    def expand(
-        self,
-        obj: Union[Record, FileRecord, Pagination, Any],
-        context: Dict[str, Any],
-    ) -> str: ...
-    def should_render(
-        self,
-        obj: Union[Record, FileRecord, Pagination, Any],
-        context: Dict[str, Any],
-    ) -> bool: ...
-    @staticmethod
-    def vars(obj: Any, vars: Dict[str, Any]) -> None: ...
+class _LinkKeys(TypedDict, extra_items=Any):
+    identity: Identity | AnonymousIdentity
+    ui: NotRequired[str]
+    api: NotRequired[str]
+    args: NotRequired[dict[str, Any]]
+    action: NotRequired[str]
+    permission_policy_cls: NotRequired[type[BasePermissionPolicy]]
 
-class ExternalLink:
-    def __init__(
-        self,
-        uritemplate: str,
-        when: Optional[Callable] = ...,
-        vars: Optional[Callable] = ...,
-    ): ...
-
-class Link:
-    def __init__(self, *args, **kwargs): ...
+def _unpack_dict(data: dict[str, Incomplete]) -> Generator[tuple[str, Incomplete], None, None]: ...
+def preprocess_vars(vars: dict[str, Identity | str]) -> dict[str, Identity | str]: ...
 
 class LinksTemplate:
-    def __init__(
-        self,
-        links: (
-            Mapping[
-                str,
-                RecordLink
-                | Link
-                | RecordEndpointLink
-                | FileEndpointLink
-                | EndpointLink,
-            ]
-            | None
-        ) = ...,
-        context: Any = ...,
-    ): ...
+    _links: dict[str, ExternalLink | ConditionalLink | EndpointLink]
+    _context: dict[str, Any]
+
+    def __init__(self, links: _Links | None = None, context: dict[str, Any] | None = None) -> None: ...
     @property
-    def context(
-        self,
-    ) -> Dict[str, Any]: ...
+    def context(self) -> dict[str, Any]: ...
     def expand(
         self,
         identity: Identity,
-        obj: Union[Record, FileRecord, Pagination, Any],
-    ) -> Dict[str, str]: ...
+        obj: FileRecord
+        | dict
+        | dict[str, bool | int | str]
+        | Model
+        | Pagination
+        | FileRecord
+        | Record
+        | Hit
+        | SimpleNamespace
+        | LocalProxy,
+    ) -> dict[str, Any]: ...
+
+class ExternalLink:
+    _uritemplate: _URITemplate
+    _when_func: Callable[[Record, _LinkContext], bool]
+
+    def __init__(
+        self, uritemplate: str, when: Callable[..., bool] | None = None, vars: Callable[..., None] | None = None
+    ) -> None: ...
+    def should_render(self, obj: Record, ctx: _LinkContext) -> bool: ...
+    @staticmethod
+    def vars(obj: Record, vars: dict[str, Identity | str]) -> None: ...
+    def expand(self, obj: Record, context: _LinkContext) -> str: ...
+
+class Link(ExternalLink):
+    def __init__(self, *args: Any, **kwargs: Any) -> None: ...
+
+class EndpointLink:
+    _endpoint: str
+    _when_func: (
+        Callable[
+            [
+                Record
+                | dict
+                | dict[str, int | str]
+                | Model
+                | Pagination
+                | FileRecord
+                | Record
+                | Hit
+                | SimpleNamespace
+                | LocalProxy,
+                dict[str, Any],
+            ],
+            bool,
+        ]
+        | None
+    )
+    _params: list[str]
+    _anchor_func: Callable[
+        [
+            Record
+            | dict
+            | dict[str, int | str]
+            | Model
+            | Pagination
+            | FileRecord
+            | Record
+            | Hit
+            | SimpleNamespace
+            | LocalProxy,
+            dict[str, Any],
+        ],
+        str | None,
+    ]
+
+    def __init__(
+        self,
+        endpoint: str,
+        when: Callable[..., bool] | None = None,
+        vars: Callable[..., None] | None = None,
+        params: list[str] | None = None,
+        anchor: Callable[..., str] | str | None = None,
+    ) -> None: ...
+    def should_render(
+        self,
+        obj: Record
+        | dict
+        | dict[str, int | str]
+        | Model
+        | Pagination
+        | FileRecord
+        | Record
+        | Hit
+        | SimpleNamespace
+        | LocalProxy,
+        context: _LinkContext,
+    ) -> bool: ...
+    @staticmethod
+    def vars(
+        obj: Record
+        | dict
+        | dict[str, int | str]
+        | Model
+        | Pagination
+        | FileRecord
+        | Record
+        | Hit
+        | SimpleNamespace
+        | LocalProxy,
+        vars: dict[str, Any],
+    ) -> None: ...
+    def expand(
+        self,
+        obj: Record
+        | dict
+        | dict[str, int | str]
+        | Model
+        | Pagination
+        | FileRecord
+        | Record
+        | Hit
+        | SimpleNamespace
+        | LocalProxy,
+        context: _LinkContext,
+    ) -> str: ...
+    def set_anchor(
+        self,
+        anchor: Callable[
+            [
+                Record
+                | dict
+                | dict[str, int | str]
+                | Model
+                | Pagination
+                | FileRecord
+                | Record
+                | Hit
+                | SimpleNamespace
+                | LocalProxy,
+                dict[str, Any],
+            ],
+            str | None,
+        ],
+    ) -> None: ...
 
 class ConditionalLink:
+    _condition: Callable[[Record, _LinkContext], bool]
+    _if_link: EndpointLink | ExternalLink
+    _else_link: EndpointLink | ExternalLink
+
     def __init__(
         self,
-        cond: Optional[Callable] = None,
-        if_: Optional[
-            Link | EndpointLink
-        ] = None,  # keep typing as there are two different link classes
-        else_: Optional[Link | EndpointLink] = None,
-    ): ...
-    def should_render(
-        self, obj: Union[Record, FileRecord, Pagination, Any], ctx: Dict[str, Any]
-    ) -> bool: ...
-    def expand(
-        self, obj: Union[Record, FileRecord, Pagination, Any], ctx: Dict[str, Any]
-    ) -> str: ...
+        cond: Callable[[Record, _LinkContext], bool] | None = None,
+        if_: EndpointLink | ExternalLink | None = None,
+        else_: EndpointLink | ExternalLink | None = None,
+    ) -> None: ...
+    def should_render(self, obj: Record, ctx: _LinkContext) -> bool: ...
+    def expand(self, obj: Record, ctx: _LinkContext) -> str: ...
 
 class NestedLinks:
+    links: dict[str, EndpointLink]
+    load_key: str
+    dump_key: str
+    context_func: Callable[[Identity, Record, str, FileRecord], dict[str, str]]
+
     def __init__(
         self,
-        links: Dict[
-            str,
-            Union[RecordLink, Link, RecordEndpointLink, FileEndpointLink, EndpointLink],
-        ],
+        links: dict[str, EndpointLink],
         key: str | None = None,
         load_key: str | None = None,
         dump_key: str | None = None,
-        context_func: Any | None = None,
-    ): ...
-    def context(
-        self, identity: Identity, record: Record, key: str, value: Any
-    ) -> Dict[str, Any]: ...
-    def expand(
-        self, identity: Identity, record: Record, data: Dict[str, Any]
-    ) -> Any: ...
+        context_func: Callable[[Identity, Record, str, FileRecord], dict[str, str]] | None = None,
+    ) -> None: ...
+    def context(self, identity: Identity, record: Record, key: str, value: FileRecord) -> dict[str, str]: ...
+    def expand(self, identity: Identity, record: Record, data: dict[str, Any]) -> None: ...

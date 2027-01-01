@@ -1,6 +1,9 @@
-from typing import Any
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 24f77a93812d3aec
+from typing import Any, Never
 
-class InvenioRefResolver:  # inherits from jsonschema.RefResolver at runtime
-    def resolve_remote(self, uri: str) -> Any: ...
+from jsonresolver.contrib.jsonschema import RefResolverBase
+
+class InvenioRefResolver(RefResolverBase):
+    def resolve_remote(self, uri: str) -> Never: ...
 
 def urljoin_with_custom_scheme(*args: Any, **kwargs: Any) -> str: ...

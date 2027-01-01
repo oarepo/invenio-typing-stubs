@@ -1,0 +1,9 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 81dac3da0ebd149a
+class RequestFileSizeLimitError(Exception):
+    def __init__(self) -> None: ...
+
+class RequestFileNotFoundError(Exception):
+    def __init__(self) -> None: ...
+
+class RequestFileArgumentMissingError(Exception):
+    def __init__(self) -> None: ...

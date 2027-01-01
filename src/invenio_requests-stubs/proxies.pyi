@@ -1,17 +1,17 @@
-from invenio_requests.customizations import RequestType, EventType
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d2e5bab3259507b0
 from invenio_requests.ext import InvenioRequests
 from invenio_requests.registry import TypeRegistry
-from invenio_requests.resources import RequestsResource
-from invenio_requests.services import (
-    RequestEventsService,
-    RequestsService,
-    UserModerationRequestService,
-)
+from invenio_requests.resources.requests.resource import RequestsResource
+from invenio_requests.services.events.service import RequestEventsService
+from invenio_requests.services.files.service import RequestFilesService
+from invenio_requests.services.requests.service import RequestsService
+from invenio_requests.services.user_moderation.service import UserModerationRequestService
 
-current_requests: InvenioRequests  # intentionally not using a LocalProxy[InvenioRequests] here as mypy does not understand it
-current_request_type_registry: TypeRegistry[RequestType]  # intentionally not using a LocalProxy[TypeRegistry] here as mypy does not understand it
-current_event_type_registry: TypeRegistry[EventType]  # intentionally not using a LocalProxy[TypeRegistry] here as mypy does not understand it
-current_requests_service: RequestsService  # intentionally not using a LocalProxy[RequestsService] here as mypy does not understand it
-current_events_service: RequestEventsService  # intentionally not using a LocalProxy[RequestEventsService] here as mypy does not understand it
-current_requests_resource: RequestsResource  # intentionally not using a LocalProxy[RequestsResource] here as mypy does not understand it
-current_user_moderation_service: UserModerationRequestService  # intentionally not using a LocalProxy[UserModerationRequestService] here as mypy does not understand it
+current_requests: InvenioRequests
+current_request_type_registry: TypeRegistry
+current_event_type_registry: TypeRegistry
+current_requests_service: RequestsService
+current_request_files_service: RequestFilesService
+current_events_service: RequestEventsService
+current_requests_resource: RequestsResource
+current_user_moderation_service: UserModerationRequestService

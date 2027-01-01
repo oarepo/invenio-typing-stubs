@@ -1,18 +1,9 @@
-# Copyright (C) 2020-2024 CERN.
-# Copyright (C) 2020-2024 Northwestern University.
-# Copyright (C) 2021-2024 TU Wien.
-# Copyright (C) 2023-2024 Graz University of Technology.
-#
-# Invenio-Records-Resources is free software; you can redistribute it and/or
-# modify it under the terms of the MIT License; see LICENSE file for more
-# details.
-
-from __future__ import annotations
-
-from typing import Any
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 47b308c0a47f9962
+from invenio_records_resources.records.systemfields.relations import PIDRelation
 
 class RecordRelationLabels:
-    relation: Any  # Relation field
-    lookup_key: str
-    def __init__(self, relation: Any, lookup_key: str) -> None: ...
-    def __call__(self, ids: list[str]) -> dict[str, Any]: ...
+    relation: PIDRelation
+    lookup_key: list[str] | str
+
+    def __init__(self, relation: PIDRelation, lookup_key: list[str] | str) -> None: ...
+    def __call__(self, ids: list[str]) -> dict[str, str]: ...

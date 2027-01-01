@@ -1,16 +1,21 @@
-from typing import Any, Optional
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 77d978fe5e0d3b2f
+from functools import partial
+from typing import Self
 
 from flask_principal import Identity
 from invenio_records_resources.services.records.params import SuggestQueryParser
-from invenio_search.engine import dsl
+from opensearch_dsl.query import Bool, MultiMatch
 
 class FilteredSuggestQueryParser(SuggestQueryParser):
-    filter_field: Optional[str]
+    filter_field: str | None
+
+    @classmethod
+    def factory(cls, filter_field: str | None = None, **extra_params: list[str]) -> partial[Self]: ...
     def __init__(
         self,
-        identity: Optional[Identity] = None,
-        filter_field: Optional[str] = None,
-        extra_params: Optional[dict[str, Any]] = None,
+        identity: Identity | None = None,
+        filter_field: str | None = None,
+        extra_params: dict[str, list[str]] | None = None,
     ) -> None: ...
-    def parse(self, query_str: str) -> dsl.query.Query: ...
+    def parse(self, query_str: str) -> MultiMatch | Bool: ...
     def extract_subtype_s(self, query_str: str) -> tuple[list[str], str]: ...

@@ -1,7 +1,7 @@
-from invenio_vocabularies.resources import VocabulariesResource as VocabulariesResource
-from invenio_vocabularies.services.service import (
-    VocabulariesService as VocabulariesService,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a75f58a52f848232
+from werkzeug.local import LocalProxy
 
-current_service: VocabulariesService  # intentionally not using a LocalProxy[VocabulariesService] here as mypy does not understand it
-current_resource: VocabulariesResource  # intentionally not using a LocalProxy[VocabulariesResource] here as mypy does not understand it
+def _ext_proxy(attr: str) -> LocalProxy: ...
+
+current_service: LocalProxy
+current_resource: LocalProxy

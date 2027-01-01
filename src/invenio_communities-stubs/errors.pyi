@@ -1,38 +1,19 @@
-from typing import (
-    Any,
-    Dict,
-    Optional,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fcbf3585cb4a69bc
+from uuid import UUID
 
 from invenio_communities.communities.records.api import Community
-from invenio_communities.communities.records.systemfields.deletion_status import (
-    CommunityDeletionStatusEnum,
-)
+from invenio_communities.communities.records.systemfields.deletion_status import CommunityDeletionStatusEnum
 from invenio_communities.communities.services.results import CommunityItem
 
-from .utils import humanize_byte_size as humanize_byte_size
-
-class CommunityError(Exception):
-    """Base exception for community errors."""
-
-class CommunityDeletedError(CommunityError):
-    def __init__(
-        self, community: Community, result_item: Optional[CommunityItem] = ...
-    ) -> None: ...
-    community: Community
-    result_item: Optional[CommunityItem]
+class CommunityError(Exception): ...
 
 class CommunityFeaturedEntryDoesNotExistError(CommunityError):
-    def __init__(self, query_arguments: Dict[str, Any]) -> None: ...
-
-class DeletionStatusError(CommunityError):
-    def __init__(
-        self, community: Community, expected_status: CommunityDeletionStatusEnum
-    ) -> None: ...
-    community: Community
-    expected_status: CommunityDeletionStatusEnum
+    def __init__(self, query_arguments: dict[str, int | UUID]) -> None: ...
 
 class LogoNotFoundError(CommunityError):
+    def __init__(self) -> None: ...
+
+class LogoFileNotFoundError(CommunityError):
     def __init__(self) -> None: ...
 
 class LogoSizeLimitError(CommunityError):
@@ -40,6 +21,18 @@ class LogoSizeLimitError(CommunityError):
 
 class OpenRequestsForCommunityDeletionError(CommunityError):
     def __init__(self, requests: int) -> None: ...
+
+class CommunityDeletedError(CommunityError):
+    community: Community
+    result_item: CommunityItem
+
+    def __init__(self, community: Community, result_item: CommunityItem | None = None) -> None: ...
+
+class DeletionStatusError(CommunityError):
+    community: CommunityDeletionStatusEnum
+    expected_status: Community
+
+    def __init__(self, community: CommunityDeletionStatusEnum, expected_status: Community) -> None: ...
 
 class SetDefaultCommunityError(CommunityError):
     def __init__(self) -> None: ...

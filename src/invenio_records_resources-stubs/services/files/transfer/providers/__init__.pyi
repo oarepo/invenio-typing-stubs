@@ -1,21 +1,7 @@
-from invenio_records_resources.services.files.transfer.providers.fetch import (
-    FetchTransfer,
-)
-from invenio_records_resources.services.files.transfer.providers.local import (
-    LocalTransfer,
-)
-from invenio_records_resources.services.files.transfer.providers.multipart import (
-    MultipartTransfer,
-)
-from invenio_records_resources.services.files.transfer.providers.remote import (
-    RemoteTransfer,
-    RemoteTransferBase,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5a41b37786c8185b
+from .fetch import FetchTransfer
+from .local import LocalTransfer
+from .multipart import MultipartTransfer
+from .remote import RemoteTransfer, RemoteTransferBase
 
-__all__ = (
-    "RemoteTransferBase",
-    "RemoteTransfer",
-    "LocalTransfer",
-    "FetchTransfer",
-    "MultipartTransfer",
-)
+__all__ = ("RemoteTransferBase", "RemoteTransfer", "LocalTransfer", "FetchTransfer", "MultipartTransfer")

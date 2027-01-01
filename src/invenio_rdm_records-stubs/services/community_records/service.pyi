@@ -1,38 +1,48 @@
-from typing import Any, Dict, Generic, List, TypeVar
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fe04a84661c6c8ac
+from typing import Any
+from uuid import UUID
 
+from _typeshed import Incomplete
+from flask_babel.speaklater import LazyString
 from flask_principal import Identity
+from invenio_communities.communities.records.api import Community
 from invenio_db.uow import UnitOfWork
+from invenio_rdm_records.records.api import RDMRecord
 from invenio_rdm_records.services.config import RDMCommunityRecordsConfig
-from invenio_records_resources.services import RecordService
+from invenio_records_resources.services import RecordService, ServiceSchemaWrapper
 from invenio_records_resources.services.records.results import RecordList
-from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
+from opensearch_dsl.query import QueryString, Term
 
-C = TypeVar("C", bound=RDMCommunityRecordsConfig)
+type _JSON = dict[str, Any]
 
-class CommunityRecordsService(RecordService[C], Generic[C]):
+class CommunityRecordsService(RecordService):
+    _community_record_schema: ServiceSchemaWrapper
+    config: RDMCommunityRecordsConfig  # type: ignore
+
+    def __init__(self, config: RDMCommunityRecordsConfig) -> None: ...
     @property
     def community_record_schema(self) -> ServiceSchemaWrapper: ...
     @property
-    def community_cls(self): ...
-    def search(  # type: ignore[override]
+    def community_cls(self) -> type[Community]: ...
+    def search(
         self,
         identity: Identity,
-        community_id: str,
-        params: Dict[str, Any] | None = ...,
-        search_preference: str | None = ...,
-        extra_filter: Any | None = ...,
-        scan: bool = ...,
-        scan_params: Dict[str, Any] | None = ...,
+        community_id: str | UUID,
+        params: _JSON | None = None,
+        search_preference: str | None = None,
+        extra_filter: QueryString | Term | None = None,
+        scan: bool = False,
+        scan_params: dict[str, Incomplete] | None = None,
         **kwargs: Any,
     ) -> RecordList: ...
     def _remove(
-        self, community: Any, record: Any, identity: Identity
-    ) -> List[Dict[str, Any]]: ...
-    def delete(  # type: ignore[override]
+        self, community: Community, record: RDMRecord, identity: Identity
+    ) -> list[dict[str, LazyString | str]]: ...
+    def delete(
         self,
         identity: Identity,
         community_id: str,
-        data: Dict[str, Any],
-        revision_id: int | None = ...,
+        data: _JSON,
+        revision_id: int | None = None,
         uow: UnitOfWork | None = None,
-    ) -> List[Dict[str, Any]]: ...
+    ) -> list[dict[str, LazyString | str]]: ...

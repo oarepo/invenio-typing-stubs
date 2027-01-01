@@ -1,117 +1,155 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 83e8177359ecd738
+from collections.abc import Callable
+from re import Match
 from typing import Any
 
-from marshmallow import Schema
-from marshmallow import fields as fields
+from flask_babel.speaklater import LazyString
+from marshmallow import Schema, post_load, validates, validates_schema
+from marshmallow.fields import Dict, Float, List, Nested, String
+from marshmallow.validate import URL, Length
+from marshmallow_utils.fields.edtfdatestring import (
+    EDTFDateString as _EDTFDateString,
+    EDTFDateTimeString as _EDTFDateTimeString,
+)
+from marshmallow_utils.fields.identifier import (
+    IdentifierSet as _IdentifierSet,
+    IdentifierValueSet as _IdentifierValueSet,
+)
+from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.schemas import IdentifierSchema
 
-record_personorg_schemes: Any
-record_identifiers_schemes: Any
-record_location_schemes: Any
-record_related_identifiers_schemes: Any
+from .fields import SanitizedHTML
+
+record_personorg_schemes: dict[str, dict[str, Callable[[str], bool] | LazyString | str]]
+record_identifiers_schemes: dict[str, dict[str, Callable[[str], bool | Match | None] | LazyString | str]]
+record_related_identifiers_schemes: dict[str, dict[str, Callable[[str], bool | Match | None] | LazyString | str]]
+record_location_schemes: dict[str, dict[str, Callable[[str], bool] | LazyString]]
+
+def _not_blank(error_msg: LazyString) -> Length: ...
+def _valid_url(error_msg: LazyString) -> URL: ...
+def locale_validation(value: dict[str, str], field_name: str) -> None: ...
 
 class PersonOrOrganizationSchema(Schema):
     NAMES: list[str]
-    type: fields.Str
-    name: fields.Str
-    given_name: fields.Str
-    family_name: fields.Str
-    identifiers: fields.List
-    def validate_names(self, data, **kwargs): ...
-    def update_names(self, data, **kwargs): ...
+    type: _SanitizedUnicode
+    name: _SanitizedUnicode
+    given_name: _SanitizedUnicode
+    family_name: _SanitizedUnicode
+    identifiers: _IdentifierSet
 
-def validate_affiliations_data(data) -> None: ...
+    @validates_schema
+    def validate_names(self, data: dict[str, Any], **kwargs: Any) -> None: ...
+    @post_load
+    def update_names(self, data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...
+
+def validate_affiliations_data(data: dict[str, Any]) -> None: ...
 
 class CreatorSchema(Schema):
-    person_or_org: fields.Nested
-    role: fields.Dict
-    affiliations: fields.List
-    def validate_affiliations(self, data, **kwargs): ...
+    person_or_org: Nested
+    role: Nested
+    affiliations: List
+
+    @validates_schema
+    def validate_affiliations(self, data: dict[str, Any], **kwargs: Any) -> None: ...
 
 class ContributorSchema(Schema):
-    person_or_org: fields.Nested
-    role: fields.Dict
-    affiliations: fields.List
-    def validate_affiliations(self, data, **kwargs): ...
+    person_or_org: Nested
+    role: Nested
+    affiliations: List
+
+    @validates_schema
+    def validate_affiliations(self, data: dict[str, Any], **kwargs: Any) -> None: ...
 
 class TitleSchema(Schema):
-    title: fields.Str
-    type: fields.Str
-    lang: fields.Str
+    title: _SanitizedUnicode
+    type: Nested
+    lang: Nested
 
 class DescriptionSchema(Schema):
-    description: fields.Str
-    type: fields.Str
-    lang: fields.Str
+    description: SanitizedHTML
+    type: Nested
+    lang: Nested
 
-def _is_uri(uri) -> bool: ...
+def _is_uri(uri: str) -> bool: ...
 
 class PropsSchema(Schema):
-    url: fields.Str
-    scheme: fields.Str
+    url: _SanitizedUnicode
+    scheme: _SanitizedUnicode
 
 class RightsSchema(Schema):
-    id: fields.Str
-    title: fields.Dict
-    description: fields.Dict
-    icon: fields.Str
-    props: fields.Dict
-    link: fields.Str
-    def validate_title(self, value): ...
-    def validate_description(self, value): ...
-    def validate_rights(self, data, **kwargs): ...
+    id: _SanitizedUnicode
+    title: Dict
+    description: Dict
+    icon: String
+    props: Nested
+    link: _SanitizedUnicode
+
+    @validates("title")
+    def validate_title(self, value: dict[str, str]) -> None: ...
+    @validates("description")
+    def validate_description(self, value: dict[str, str]) -> None: ...
+    @validates_schema
+    def validate_rights(self, data: dict[str, str], **kwargs: Any) -> None: ...
 
 class DateSchema(Schema):
-    date: fields.Str
-    type: fields.Str
-    description: fields.Str
+    date: _EDTFDateTimeString
+    type: Nested
+    description: _SanitizedUnicode
 
-class RelatedIdentifierSchema(Schema):
-    relation_type: fields.Str
-    resource_type: fields.Str
-    def validate_related_identifier(self, data, **kwargs): ...
+class RelatedIdentifierSchema(IdentifierSchema):
+    def __init__(self, **kwargs: Any) -> None: ...
+
+    relation_type: Nested
+    resource_type: Nested
+
+    @validates_schema
+    def validate_related_identifier(self, data: dict[str, Any], **kwargs: Any) -> None: ...
 
 class FundingSchema(Schema):
-    funder: fields.Dict
-    award: fields.Dict
+    funder: Nested
+    award: Nested
 
-class ReferenceSchema(Schema):
-    reference: fields.Str
+class ReferenceSchema(IdentifierSchema):
+    def __init__(self, **kwargs: Any) -> None: ...
+
+    reference: _SanitizedUnicode
 
 class PointSchema(Schema):
-    lat: fields.Float
-    lon: fields.Float
+    lat: Float
+    lon: Float
 
 class LocationSchema(Schema):
-    geometry: fields.Dict
-    place: fields.Dict
-    identifiers: fields.List
-    description: fields.Str
-    def validate_data(self, data, **kwargs): ...
+    geometry: Nested
+    place: _SanitizedUnicode
+    identifiers: List
+    description: _SanitizedUnicode
+
+    @validates_schema
+    def validate_data(self, data: dict[str, Any], **kwargs: Any) -> None: ...
 
 class FeatureSchema(Schema):
-    features: fields.List
+    features: List
 
 class MetadataSchema(Schema):
-    resource_type: fields.Dict
-    creators: fields.List
-    title: fields.Str
-    additional_titles: fields.List
-    publisher: fields.Str
-    publication_date: fields.Str
-    subjects: fields.List
-    contributors: fields.List
-    dates: fields.List
-    languages: fields.List
-    identifiers: fields.List
-    related_identifiers: fields.List
-    sizes: fields.List
-    formats: fields.List
-    version: fields.Str
-    rights: fields.List
-    copyright: fields.Str
-    description: fields.Str
-    additional_descriptions: fields.List
-    locations: fields.Dict
-    funding: fields.List
-    references: fields.List
+    resource_type: Nested
+    creators: List
+    title: _SanitizedUnicode
+    additional_titles: List
+    publisher: _SanitizedUnicode
+    publication_date: _EDTFDateString
+    subjects: List
+    contributors: List
+    dates: List
+    languages: List
+    identifiers: _IdentifierValueSet
+    related_identifiers: List
+    sizes: List
+    formats: List
+    version: _SanitizedUnicode
+    rights: List
+    copyright: SanitizedHTML
+    description: SanitizedHTML
+    additional_descriptions: List
+    locations: Nested
+    funding: List
+    references: List

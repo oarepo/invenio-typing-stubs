@@ -1,19 +1,5 @@
-from invenio_vocabularies.contrib.funders.resources import (
-    FundersResource as FundersResource,
-)
-from invenio_vocabularies.contrib.funders.resources import (
-    FundersResourceConfig as FundersResourceConfig,
-)
-from invenio_vocabularies.contrib.funders.services import (
-    FundersService as FundersService,
-)
-from invenio_vocabularies.contrib.funders.services import (
-    FundersServiceConfig as FundersServiceConfig,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 953b6956a6707e29
+from .resources import FundersResource, FundersResourceConfig
+from .services import FundersService, FundersServiceConfig
 
-__all__ = [
-    "FundersResource",
-    "FundersResourceConfig",
-    "FundersService",
-    "FundersServiceConfig",
-]
+__all__ = ["FundersResource", "FundersResourceConfig", "FundersService", "FundersServiceConfig"]

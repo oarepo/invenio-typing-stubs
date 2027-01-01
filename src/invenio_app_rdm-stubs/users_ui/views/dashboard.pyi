@@ -1,0 +1,9 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2f871a5942f57afd
+from flask_login import login_required
+
+@login_required
+def uploads() -> str: ...
+@login_required
+def requests() -> str: ...
+@login_required
+def communities() -> str: ...

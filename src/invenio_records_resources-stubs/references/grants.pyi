@@ -1,8 +1,11 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9f2b747f1e8bccfb
+from flask_principal import Need
+
 class EntityGrant:
     _prefix: str
-    _need: tuple[str | int | None, ...]
+    _need: Need | tuple
 
-    def __init__(self, prefix: str, need: tuple[str | int | None, ...]) -> None: ...
+    def __init__(self, prefix: str, need: Need | tuple) -> None: ...
     @property
     def token(self) -> str: ...
     def __str__(self) -> str: ...

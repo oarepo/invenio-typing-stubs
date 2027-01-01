@@ -1,32 +1,24 @@
-from typing import Dict
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 15541060874c6ff4
+from typing import Any
 
-from invenio_communities.communities.records.api import Community as Community
-from invenio_communities.communities.schema import (
-    CommunityGhostSchema as CommunityGhostSchema,
-)
-from invenio_communities.communities.services.config import (
-    CommunityServiceConfig as CommunityServiceConfig,
-)
-from invenio_communities.generators import CommunityRoleNeed as CommunityRoleNeed
-from invenio_communities.proxies import (
-    current_communities as current_communities,
-)
-from invenio_communities.proxies import (
-    current_roles as current_roles,
-)
-from invenio_records_resources.references.entity_resolvers import (
-    RecordPKProxy,
-    RecordResolver,
-)
+from flask_principal import Identity
+from invenio_communities.generators import _Need
+from invenio_records_resources.references.entity_resolvers import RecordPKProxy, RecordResolver
+from invenio_records_resources.references.entity_resolvers.base import _NeedsKeys
 
-def pick_fields(identity, community_dict): ...
+from .records.api import Community
+
+type _NeedsContext = _NeedsKeys | dict[str, Any]
+
+def pick_fields(identity: Identity, community_dict: dict[str, Any]) -> dict[str, Any]: ...
 
 class CommunityPKProxy(RecordPKProxy):
-    def ghost_record(self, value): ...
-    def get_needs(self, ctx=None): ...
-    def pick_resolved_fields(self, identity, resolved_dict): ...
+    def ghost_record(self, value: dict[str, str]) -> dict[str, Any]: ...
+    def get_needs(self, ctx: _NeedsContext | None = None) -> list[_Need]: ...
+    def pick_resolved_fields(self, identity: Identity, resolved_dict: dict[str, Any]) -> dict[str, Any]: ...
 
 class CommunityResolver(RecordResolver):
     type_id: str
+
     def __init__(self) -> None: ...
-    def _reference_entity(self, entity) -> Dict[str, str]: ...
+    def _reference_entity(self, entity: Community) -> dict[str, str]: ...

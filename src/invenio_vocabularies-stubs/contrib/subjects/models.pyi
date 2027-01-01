@@ -1,4 +1,4 @@
-from invenio_vocabularies.contrib.subjects.subjects import record_type as record_type
-from invenio_vocabularies.records.models import VocabularyMetadata
+# Written by rpte-stubs. Put changes into stubs.toml, not here. df053238ddc10ac2
+from flask_sqlalchemy.model import Model
 
-SubjectsMetadata: type[VocabularyMetadata]
+SubjectsMetadata: type[Model] | None

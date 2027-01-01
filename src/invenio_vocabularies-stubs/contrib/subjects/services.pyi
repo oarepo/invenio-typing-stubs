@@ -1,15 +1,11 @@
-from typing import Generic, TypeVar
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. aa4df44bd5c9c1c3
+from flask_principal import Identity
 from invenio_records_resources.services.records.config import RecordServiceConfig
-from invenio_records_resources.services.records.service import RecordService
-from invenio_vocabularies.contrib.subjects.subjects import record_type as record_type
-from invenio_vocabularies.records.models import VocabularyScheme as VocabularyScheme
+
+from ...records.models import VocabularyScheme
+from .subjects import record_type
 
 SubjectsServiceConfig: type[RecordServiceConfig]
 
-C = TypeVar("C", bound=RecordServiceConfig)
-
-class SubjectsService(RecordService[C], Generic[C]):
-    def create_scheme(
-        self, identity, id_, name: str = "", uri: str = ""
-    ) -> VocabularyScheme: ...
+class SubjectsService(record_type.service_cls):
+    def create_scheme(self, identity: Identity, id_: str, name: str = "", uri: str = "") -> VocabularyScheme: ...

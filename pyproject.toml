@@ -16,16 +16,14 @@ tests = [
     "types-lxml>=2025.8.25",
 ]
 dev = [
-    "invenio-app-rdm[opensearch2,postgresql]>=14.0.0dev0",
-    "invenio-s3",
+    "invenio-app-rdm[opensearch2,postgresql,s3]>=15.0.0dev0",
     "ty",
     "types-lxml>=2025.8.25",
 ]
 
 [dependency-groups]
 dev = [
-    "invenio-app-rdm[opensearch2,postgresql]>=14.0.0dev0",
-    "invenio-s3",
+    "invenio-app-rdm[opensearch2,postgresql,s3]>=15.0.0dev0",
     "ty",
     "types-lxml>=2025.8.25",
 ]
@@ -35,24 +33,15 @@ dev = [
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.sdist]
+# Only needed to generate the stubs
+exclude = ["/data"]
+
 [tool.hatch.build.targets.wheel]
-packages = [
-    "src/flask_principal-stubs",
-    "src/flask_resources-stubs",
-    "src/invenio_audit_logs-stubs",
-    "src/invenio_communities-stubs",
-    "src/invenio_db-stubs",
-    "src/invenio_drafts_resources-stubs",
-    "src/invenio_jsonschemas-stubs",
-    "src/invenio_pidstore-stubs",
-    "src/invenio_rdm_records-stubs",
-    "src/invenio_records_permissions-stubs",
-    "src/invenio_records_resources-stubs",
-    "src/invenio_records-stubs",
-    "src/invenio_requests-stubs",
-    "src/invenio_search-stubs",
-    "src/invenio_vocabularies-stubs",
-]
+only-include = ["src"]
+# Only helps to edit data/overrides
+exclude = ["/src/rpte_types.pyi"]
+sources = ["src"]
 
 [tool.ty.rules]
 # The stubs mirror upstream code, which does not follow the Liskov principle.

@@ -1,22 +1,9 @@
-from typing import Optional, Self, Union, overload
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e0823cc9a88bf207
 from invenio_records.systemfields import SystemField
-from invenio_records_resources.records.api import Record
-from invenio_search.engine import dsl
+from opensearch_dsl.index import Index
 
-class IndexField(SystemField):  # type: ignore[misc]
-    _index: dsl.Index
-    search_alias: Optional[str]  # keep typing as it is defined in constructor
+class IndexField(SystemField):
+    _index: Index
 
-    def __init__(
-        self,
-        index_or_alias: Union[dsl.Index, str],
-        search_alias: Optional[str | list[str] | tuple[str]] = None,
-    ) -> None: ...
-    @overload  # type: ignore[override]
-    def __get__(self, instance: None, owner: type[Record]) -> Self: ...  # type: ignore # keep typing tighter
-    @overload
-    def __get__(  # type: ignore # keep typing tighter
-        self, instance: Record, owner: type[Record]
-    ) -> dsl.Index: ...
-    def __set__(self, instance: Record, value: dsl.Index) -> None: ...  # type: ignore[override]
+    def __init__(self, index_or_alias: str, search_alias: str | list[str] | tuple[str, ...] | None = None) -> None: ...
+    def __get__(self, record: object, owner: type | None = None) -> Index: ...

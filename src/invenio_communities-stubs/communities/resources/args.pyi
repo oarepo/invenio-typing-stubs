@@ -1,6 +1,7 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5b508110c9c2e592
 from invenio_records_resources.resources.records.args import SearchRequestArgsSchema
-from marshmallow import fields
+from marshmallow.fields import Boolean, String
 
 class CommunitiesSearchRequestArgsSchema(SearchRequestArgsSchema):
-    status: fields.Str
-    include_deleted: fields.Bool
+    status: String
+    include_deleted: Boolean

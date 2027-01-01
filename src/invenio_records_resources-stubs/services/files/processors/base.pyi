@@ -1,9 +1,12 @@
-from typing import List
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9c3430f85fbc2a2c
 from invenio_records_resources.records.api import FileRecord
+from invenio_records_resources.services.files.processors.image import ImageMetadataExtractor
+from invenio_records_resources.services.files.processors.zip import ZipProcessor
 
 class ProcessorRunner:
-    def __init__(self, processors: List[FileProcessor]): ...
+    _processors: list[ImageMetadataExtractor | ZipProcessor]
+
+    def __init__(self, processors: list[ImageMetadataExtractor | ZipProcessor]) -> None: ...
     def run(self, file_record: FileRecord) -> None: ...
 
 class FileProcessor:

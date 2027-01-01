@@ -1,120 +1,100 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a15b2b7d07fafa61
+from _io import BufferedReader
+from collections.abc import Generator
 from contextlib import contextmanager
-from typing import IO, Any, ClassVar, Generator, Mapping, Self, TypedDict, overload
+from typing import Any, Self, overload
 from uuid import UUID
 
-from invenio_files_rest.models import (  # type: ignore[import-untyped]
-    FileInstance,
-    ObjectVersion,
-)
+from flask_sqlalchemy.model import Model
+from invenio_files_rest.models import FileInstance, ObjectVersion
 from invenio_records.api import Record as RecordBase
-from invenio_records.dumpers import Dumper
-from invenio_records.models import RecordMetadata
+from invenio_records.dumpers import SearchDumper
+from invenio_records.models import RecordMetadataBase
 from invenio_records.systemfields import DictField, SystemField, SystemFieldsMixin
 from invenio_records.systemfields.model import ModelField
-from invenio_records_resources.records.systemfields import PIDField
-from invenio_records_resources.records.transfer import TransferField
+
+from .transfer import TransferField
 
 class Record(RecordBase, SystemFieldsMixin):
-    send_signals: ClassVar[bool]
-    enable_jsonref: ClassVar[bool]
-    model_cls: ClassVar[type[RecordMetadata]]
-    dumper: ClassVar[Dumper]
-    metadata: ClassVar[DictField]
-    pid: ClassVar[
-        PIDField
-    ]  # keep typing ; this is not present on the record but is used overall
+    send_signals: bool
+    enable_jsonref: bool
+    model_cls: type[Model] | None
+    dumper: SearchDumper
+    metadata: DictField
 
 class FileAccess:
     _hidden: bool
     dirty: bool
 
-    def __init__(self, hidden: bool | None = ...) -> None: ...
-    def dump(self) -> dict[str, bool]: ...
-    @classmethod
-    def from_dict(cls, access_dict: dict[str, bool]) -> Self: ...
+    def __init__(self, hidden: bool | None = None) -> None: ...
     @property
     def hidden(self) -> bool: ...
     @hidden.setter
     def hidden(self, value: bool) -> None: ...
+    @classmethod
+    def from_dict(cls, access_dict: dict[str, bool]) -> Self: ...
+    def dump(self) -> dict[str, bool]: ...
 
-class FileAccessField(SystemField):  # type: ignore[misc]
+class FileAccessField(SystemField):
     _access_obj_class: type[FileAccess]
 
-    def __init__(
-        self, key: str | None = ..., access_obj_class: type[FileAccess] = ...
-    ) -> None: ...
-    def obj(self, instance: "FileRecord") -> FileAccess: ...
-    def set_obj(
-        self, record: "FileRecord", obj: dict[str, bool] | FileAccess
-    ) -> None: ...
-    def pre_commit(self, record: "FileRecord") -> None: ...
-    @overload  # type: ignore[override]
-    def __get__(self, instance: None, owner: type[FileRecord]) -> Self: ...  # type: ignore # keep typing tighter
+    def __init__(self, key: str | None = None, access_obj_class: type[FileAccess] = ...) -> None: ...
+    def obj(self, instance: FileRecord) -> FileAccess: ...
+    def set_obj(self, record: FileRecord, obj: dict[str, bool] | FileAccess) -> None: ...
     @overload
-    def __get__(  # type: ignore # keep typing tighter
-        self, instance: FileRecord, owner: type[FileRecord]
-    ) -> FileAccess: ...
-    def __set__(self, instance: FileRecord, value: FileAccess) -> None: ...  # type: ignore[override]
+    def __get__(self, record: None, owner: type[FileRecord] | None = ...) -> Self: ...
+    @overload
+    def __get__(self, record: FileRecord, owner: type[FileRecord] | None = ...) -> FileAccess: ...
+    def __set__(self, record: FileRecord, obj: dict[str, bool] | FileAccess) -> None: ...
+    def pre_commit(self, record: FileRecord) -> None: ...
 
 class FileRecord(RecordBase, SystemFieldsMixin):
-    send_signals: ClassVar[bool]
-    enable_jsonref: ClassVar[bool]
-    model_cls: ClassVar[type[RecordMetadata]]
-    record_cls: ClassVar[type["Record"] | None]
-    dumper: ClassVar[Dumper]
-    metadata: ClassVar[DictField]
-    access: ClassVar[FileAccessField]
-    key: ClassVar[ModelField]
-    object_version_id: ClassVar[ModelField]
-    object_version: ClassVar[ModelField]
-    record_id: ClassVar[ModelField]
-    _record: ClassVar[ModelField]
-    transfer: ClassVar[TransferField]
-
-    @property
-    def file(self) -> File | None: ...
     @classmethod
     def get_by_key(cls, record_id: UUID, key: str) -> Self | None: ...
-    def get_stream(self, mode: str) -> IO[bytes]: ...
     @classmethod
-    def list_by_record(
-        cls, record_id: UUID, with_deleted: bool = ...
-    ) -> Generator[Self, None, None]: ...
-    @contextmanager
-    def open_stream(self, mode: str) -> Generator[IO[bytes], None, None]: ...
+    def list_by_record(cls, record_id: UUID, with_deleted: bool = False) -> Generator[FileRecord, None, None]: ...
     @property
-    def record(self) -> "Record": ...
+    def file(self) -> File | None: ...
+    @property
+    def is_readable(self) -> bool: ...
+    @property
+    def has_content(self) -> bool: ...
+    @contextmanager
+    def open_stream(self, mode: str) -> Generator[BufferedReader, None, None]: ...
+    def get_stream(self, mode: str) -> BufferedReader: ...
+    @property
+    def record(self) -> Record: ...
     @classmethod
     def remove_all(cls, record_id: UUID) -> None: ...
 
+    send_signals: bool
+    enable_jsonref: bool
+    model_cls: type[RecordMetadataBase] | None
+    record_cls: type[Record] | None
+    dumper: SearchDumper
+    metadata: DictField
+    access: FileAccessField
+    key: ModelField
+    object_version_id: ModelField
+    object_version: ModelField
+    record_id: ModelField
+    _record: ModelField
+    transfer: TransferField
+
+    def __repr__(self) -> str: ...
+
 class File:
-    object_model: ObjectVersion | None
-    file_model: FileInstance | None
+    object_model: ObjectVersion
+    file_model: FileInstance
 
-    def __getattr__(self, name: str) -> Any: ...
-    def __init__(
-        self,
-        object_model: ObjectVersion | None = ...,
-        file_model: FileInstance | None = ...,
-    ) -> None: ...
-
-    class FileDump(TypedDict, total=False):
-        checksum: str
-        mimetype: str
-        size: int
-        ext: str | None
-        object_version_id: str
-        file_id: str
-
-    def dumps(self) -> FileDump: ...
-    @property
-    def ext(self) -> str | None: ...
+    def __init__(self, object_model: ObjectVersion | None = None, file_model: FileInstance | None = None) -> None: ...
     @classmethod
-    def from_dump(cls, data: Mapping[str, Any]) -> Self: ...
+    def from_dump(cls, data: dict[str, Any]) -> Self: ...
+    def dumps(self) -> dict[str, int | str]: ...
     @property
-    def key(self) -> str: ...
-    @property
-    def file_id(self) -> UUID: ...
+    def ext(self) -> str: ...
+    def __getattr__(self, name: str) -> Any: ...
+    def __repr__(self) -> str: ...
 
 class PersistentIdentifierWrapper:
     pid_value: str

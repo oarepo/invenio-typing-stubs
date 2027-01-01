@@ -1,8 +1,4 @@
-from invenio_records_resources.services.references.schema import (
-    EntityReferenceBaseSchema as EntityReferenceBaseSchema,
-)
-from invenio_records_resources.services.references.schema import (
-    MultipleEntityReferenceBaseSchema as MultipleEntityReferenceBaseSchema,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. aa352f61e08e5bcf
+from .schema import EntityReferenceBaseSchema, MultipleEntityReferenceBaseSchema
 
-__all__ = ["EntityReferenceBaseSchema", "MultipleEntityReferenceBaseSchema"]
+__all__ = ("EntityReferenceBaseSchema", "MultipleEntityReferenceBaseSchema")

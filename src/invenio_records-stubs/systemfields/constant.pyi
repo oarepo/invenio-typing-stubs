@@ -1,27 +1,18 @@
-from typing import Any, Dict, Optional, Self, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c242b7ae24ea6f1b
+from typing import Any, Self, overload
 
+from flask_sqlalchemy.model import Model
 from invenio_records.api import Record
-from invenio_records.systemfields.base import SystemField
 
-class ConstantField(SystemField):  # type: ignore[misc]
+from .base import SystemField
+
+class ConstantField(SystemField):
     value: Any
 
-    def __init__(
-        self,
-        key: Optional[str] = ...,
-        value: Any = ...,
-    ): ...
-    def pre_init(
-        self,
-        record: Record,
-        data: Optional[Dict[str, Any]],
-        model: Any = ...,
-        **kwargs: Any,
-    ) -> None: ...
-    @overload  # type: ignore[override]
-    def __get__(self, instance: None, owner: type[Record]) -> Self: ...  # type: ignore # keep typing tighter
+    def __init__(self, key: str | None = None, value: Any = "") -> None: ...
+    def pre_init(self, record: Record, data: Any, model: Model | None = None, **kwargs: Any) -> None: ...
+    def post_undelete(self, record: Record) -> None: ...
     @overload
-    def __get__(  # type: ignore # keep typing tighter
-        self, instance: Record, owner: type[Record]
-    ) -> Any: ...
-    def __set__(self, instance: Record, value: Any) -> None: ...  # type: ignore[override]
+    def __get__(self, record: None, owner: type | None = None) -> Self: ...
+    @overload
+    def __get__(self, record: object, owner: type | None = None) -> Any: ...

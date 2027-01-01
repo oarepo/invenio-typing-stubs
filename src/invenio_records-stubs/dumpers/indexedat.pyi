@@ -1,4 +1,15 @@
-from invenio_records.dumpers.search import SearchDumperExt
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 131ed8e454a82536
+from typing import Any
+
+from invenio_records.api import Record
+
+from .search import SearchDumperExt
+
+type _JSON = dict[str, Any]
 
 class IndexedAtDumperExt(SearchDumperExt):
-    def __init__(self, key: str = ...) -> None: ...
+    key: str
+
+    def __init__(self, key: str = "indexed_at") -> None: ...
+    def dump(self, record: Record, data: _JSON) -> None: ...
+    def load(self, data: _JSON, record_cls: type[Record]) -> None: ...

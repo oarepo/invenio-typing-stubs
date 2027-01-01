@@ -1,52 +1,37 @@
-from __future__ import annotations
-
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 416e1fb966687e81
 from collections.abc import Callable, KeysView
-from typing import Any, TypeAlias
+from functools import lru_cache
+from typing import Any
 
-from flask import Flask
+from flask.app import Flask
 from jsonref import JsonRef
-from werkzeug.routing import Map
+from jsonresolver.contrib.jsonref import _JsonLoader
+from werkzeug.routing.map import Map as _Map
+from werkzeug.utils import cached_property
 
-from . import config as config
-
-JSONSchemaValue: TypeAlias = (
-    str
-    | int
-    | float
-    | bool
-    | None
-    | dict[str, "JSONSchemaValue"]
-    | list["JSONSchemaValue"]
-)
-JSONSchema: TypeAlias = dict[str, JSONSchemaValue]
-
-class InvenioJSONSchemasState:
+class InvenioJSONSchemasState(object):
     app: Flask
     schemas: dict[str, str]
-    url_map: Map
+    url_map: _Map
 
     def __init__(self, app: Flask) -> None: ...
     def register_schemas_dir(self, directory: str) -> None: ...
     def register_schema(self, directory: str, path: str) -> None: ...
     def get_schema_dir(self, path: str) -> str: ...
     def get_schema_path(self, path: str) -> str: ...
-    def get_schema(
-        self,
-        path: str,
-        with_refs: bool = False,
-        resolved: bool = False,
-    ) -> dict: ...  # comment in code says dict is returned
+    @lru_cache(maxsize=1000)
+    def get_schema(self, path: str, with_refs: bool = False, resolved: bool = False) -> dict[str, Any]: ...
     def list_schemas(self) -> KeysView[str]: ...
     def url_to_path(self, url: str) -> str | None: ...
     def path_to_url(self, path: str) -> str | None: ...
-    @property
-    def loader_cls(self) -> Callable[[], Any] | None: ...
-    @property
-    def resolver_cls(self) -> Callable[[JSONSchema], JSONSchema] | None: ...
-    def refresolver_store(self) -> dict[str, JSONSchema | JsonRef]: ...
+    @cached_property
+    def loader_cls(self) -> type[_JsonLoader]: ...
+    @cached_property
+    def resolver_cls(self) -> Callable[[dict[str, Any] | JsonRef], dict[str, Any] | JsonRef]: ...
+    def refresolver_store(self) -> dict[str, dict[str, Any]]: ...
 
-class InvenioJSONSchemas:
-    kwargs: dict[str, Any]
+class InvenioJSONSchemas(object):
+    kwargs: dict[str, str | None]
     _state: InvenioJSONSchemasState
 
     def __init__(self, app: Flask | None = None, **kwargs: Any) -> None: ...
@@ -61,19 +46,7 @@ class InvenioJSONSchemas:
     def __getattr__(self, name: str) -> Any: ...
 
 class InvenioJSONSchemasUI(InvenioJSONSchemas):
-    def init_app(
-        self,
-        app: Flask,
-        entry_point_group: str | None = None,
-        register_blueprint: bool = True,
-        register_config_blueprint: str | None = None,
-    ) -> InvenioJSONSchemasState: ...
+    def init_app(self, app: Flask) -> InvenioJSONSchemasState: ...
 
 class InvenioJSONSchemasAPI(InvenioJSONSchemas):
-    def init_app(
-        self,
-        app: Flask,
-        entry_point_group: str | None = None,
-        register_blueprint: bool = True,
-        register_config_blueprint: str | None = None,
-    ) -> InvenioJSONSchemasState: ...
+    def init_app(self, app: Flask) -> InvenioJSONSchemasState: ...

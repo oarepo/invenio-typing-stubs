@@ -1,86 +1,95 @@
-from __future__ import annotations
+# Written by rpte-stubs. Put changes into stubs.toml, not here. da01ad3b75e19c14
+from collections.abc import Callable
+from typing import Any
 
-from typing import Any, Mapping
+from flask_babel.speaklater import LazyString
+from marshmallow import Schema, fields, post_dump
+from marshmallow.fields import Constant, Integer, Method, String
+from marshmallow.utils import _Missing
 
-from flask import current_app as current_app
-from marshmallow import Schema as Schema
-from marshmallow import fields as fields
-from marshmallow import missing as missing
-from marshmallow import post_dump as post_dump
-from marshmallow import pre_dump as pre_dump
+type _JSON = dict[str, Any]
 
 class SelfList(fields.List):
     def get_value(
-        self, obj: Mapping[str, Any], attr, accessor=None, default=missing
-    ): ...
+        self,
+        obj: dict[str, Any],
+        attr: str,
+        accessor: Callable[[Any, str, Any], Any] | None = None,
+        default: _Missing = ...,
+    ) -> list[dict[str, Any]]: ...
 
 class SelfNested(fields.Nested):
     def get_value(
-        self, obj: Mapping[str, Any], attr, accessor=None, default=missing
-    ): ...
+        self,
+        obj: dict[str, Any],
+        attr: str,
+        accessor: Callable[[Any, str, Any], Any] | None = None,
+        default: _Missing = ...,
+    ) -> dict[str, Any]: ...
 
 class IIIFInfoV2Schema(Schema):
     class Meta:
-        include: dict[str, fields.Field]
+        include: dict[str, Constant | String]
 
-    protocol: fields.Constant
-    profile: fields.Constant
-    tiles: fields.Constant
-    width: fields.Integer
-    height: fields.Integer
+    protocol: Constant
+    profile: Constant
+    tiles: Constant
+    width: Integer
+    height: Integer
 
 class IIIFImageServiceV2Schema(Schema):
     class Meta:
-        include: dict[str, fields.Field]
+        include: dict[str, Constant | String]
 
 class IIIFImageResourceV2Schema(Schema):
     class Meta:
-        include: dict[str, fields.Field]
+        include: dict[str, Constant | String]
 
-    format: fields.String
-    width: fields.Integer
-    height: fields.Integer
+    format: String
+    width: Integer
+    height: Integer
     service: SelfNested
 
 class IIIFImageV2Schema(Schema):
     class Meta:
-        include: dict[str, fields.Field]
+        include: dict[str, Constant | String]
 
-    motivation: fields.Constant
+    motivation: Constant
     resource: SelfNested
-    on: fields.String
+    on: String
 
 class IIIFCanvasV2Schema(Schema):
     class Meta:
-        include: dict[str, fields.Field]
+        include: dict[str, Constant | String]
 
-    label: fields.String
-    height: fields.Integer
-    width: fields.Integer
+    label: String
+    height: Integer
+    width: Integer
     images: SelfList
 
 class ListIIIFFilesAttribute(fields.List):
-    def get_value(self, obj: Mapping[str, Any], *args: Any, **kwargs: Any): ...
+    def get_value(self, obj: dict[str, Any], *args: Any, **kwargs: Any) -> list[dict[str, Any]]: ...
 
 class IIIFSequenceV2Schema(Schema):
     class Meta:
-        include: dict[str, fields.Field]
+        include: dict[str, Constant | String]
 
-    label: fields.Constant
-    viewingDirection: fields.Constant
-    viewingHint: fields.Constant
+    label: Constant
+    viewingDirection: Constant
+    viewingHint: Constant
     canvases: ListIIIFFilesAttribute
 
 class IIIFManifestV2Schema(Schema):
     class Meta:
-        include: dict[str, fields.Field]
+        include: dict[str, Constant | String]
 
-    label: fields.String
-    metadata: fields.Method
-    description: fields.String
-    license: fields.Method
+    label: String
+    metadata: Method
+    description: String
+    license: Method
     sequences: SelfList
-    def get_license(self, obj: Mapping[str, Any]): ...
-    def get_metadata(self, obj: Mapping[str, Any]): ...
+
+    def get_license(self, obj: _JSON) -> _Missing: ...
+    def get_metadata(self, obj: _JSON) -> list[dict[str, LazyString | str]]: ...
     @post_dump
-    def sortcanvases(self, manifest: Mapping[str, Any], many, **kwargs): ...
+    def sortcanvases(self, manifest: dict[str, Any], many: bool, **kwargs: Any) -> dict[str, Any]: ...

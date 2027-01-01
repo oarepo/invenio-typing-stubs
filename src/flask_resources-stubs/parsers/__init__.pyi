@@ -1,20 +1,15 @@
-from __future__ import annotations
-
-from flask_resources.parsers.base import RequestParser
-from flask_resources.parsers.body import RequestBodyParser
-from flask_resources.parsers.decorators import request_body_parser, request_parser
-from flask_resources.parsers.schema import (
-    BaseListSchema,
-    BaseObjectSchema,
-    MultiDictSchema,
-)
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f88ea77d35b5ca70
+from .base import RequestParser
+from .body import RequestBodyParser
+from .decorators import request_body_parser, request_parser
+from .schema import BaseListSchema, BaseObjectSchema, MultiDictSchema
 
 __all__ = (
-    "RequestParser",
-    "RequestBodyParser",
-    "request_parser",
+    "MultiDictSchema",
     "request_body_parser",
+    "request_parser",
+    "RequestBodyParser",
+    "RequestParser",
     "BaseListSchema",
     "BaseObjectSchema",
-    "MultiDictSchema",
 )
