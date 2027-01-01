@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 71c6fba52f87f606
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 71c45e1775de1c63
 from collections.abc import Iterator
-from typing import Any
+from typing import Any, Literal, overload
 
 from flask_principal import Identity
 from invenio_records_resources.services.base.links import LinksTemplate
@@ -10,6 +10,7 @@ from invenio_users_resources.records.api import GroupAggregate
 from invenio_users_resources.services.groups.service import GroupsService
 
 type _JSON = dict[str, Any]
+type _TextKeys = Literal["id", "created", "updated"]
 
 class GroupItem(RecordItem):
     _data: dict[str, Any] | None
@@ -32,7 +33,14 @@ class GroupItem(RecordItem):
     ) -> None: ...
     @property
     def id(self) -> str: ...
-    def __getitem__(self, key: str) -> str: ...
+    @overload
+    def __getitem__(self, key: _TextKeys) -> str: ...
+    @overload
+    def __getitem__(self, key: Literal["links"]) -> _JSON: ...
+    @overload
+    def __getitem__(self, key: Literal["revision_id"]) -> int: ...
+    @overload
+    def __getitem__(self, key: str) -> Any: ...
     @property
     def links(self) -> dict[str, str]: ...
     @property

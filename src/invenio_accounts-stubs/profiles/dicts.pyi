@@ -1,8 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c2565cebeed3eda9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 18a89216b731ebec
 from typing import Any
 
 from invenio_base.utils import load_or_import_from_config as load_or_import_from_config
 from marshmallow.schema import Schema
+
+type _JSONValue = dict[str, Any] | list[Any] | str | float | bool | None
 
 class ValidatedDict(dict):
     _schema: Schema
@@ -15,7 +17,7 @@ class ValidatedDict(dict):
     def popitem(self, *args: Any, **kwargs: Any) -> tuple[str, Any]: ...
     def update(self, e: dict[str, str], **f: Any) -> None: ...
     def setdefault(self, key: Any, default: Any = None) -> Any: ...
-    def __setitem__(self, key: str, value: str) -> None: ...
+    def __setitem__(self, key: str, value: _JSONValue) -> None: ...
     def __delitem__(self, key: str) -> None: ...
 
 class UserProfileDict(ValidatedDict):

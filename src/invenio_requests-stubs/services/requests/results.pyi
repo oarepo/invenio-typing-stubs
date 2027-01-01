@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ef871bd34a0ab24e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0967ad3df2f34d4e
 from collections.abc import Iterator
-from typing import Any
+from typing import Any, Literal, overload
 
 from flask_principal import Identity
 from invenio_records_resources.services.base.links import LinksTemplate
@@ -18,6 +18,7 @@ from opensearch_dsl.response.hit import Hit
 from werkzeug.local import LocalProxy
 
 type _JSON = dict[str, Any]
+type _TextKeys = Literal["id", "created", "updated"]
 
 class RequestItem(RecordItem):
     _data: dict[str, Any] | None
@@ -42,7 +43,16 @@ class RequestItem(RecordItem):
     ) -> None: ...
     @property
     def id(self) -> str: ...
-    def __getitem__(self, key: str) -> bool | dict[str, Any] | str: ...
+    @overload
+    def __getitem__(self, key: _TextKeys | Literal["type", "status"]) -> str: ...
+    @overload
+    def __getitem__(self, key: Literal["links"]) -> _JSON: ...
+    @overload
+    def __getitem__(self, key: Literal["revision_id"]) -> int: ...
+    @overload
+    def __getitem__(self, key: Literal["is_open", "is_closed", "is_expired"]) -> bool: ...
+    @overload
+    def __getitem__(self, key: str) -> Any: ...
     @property
     def links(self) -> dict[str, Any]: ...
     @links.setter

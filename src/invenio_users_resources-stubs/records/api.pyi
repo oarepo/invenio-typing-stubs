@@ -1,7 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c1fc2099aa3066da
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1c19330725a57924
 from collections import namedtuple
-from datetime import datetime
-from ipaddress import IPv4Address
 from typing import Any, Self, overload
 from uuid import UUID
 
@@ -61,7 +59,7 @@ class BaseAggregate(Record):
     metadata: None
     model: Any
 
-    def __getitem__(self, name: str) -> bool | datetime | dict[str, Any] | int | IPv4Address | str | None: ...
+    def __getitem__(self, name: str) -> Any: ...
     def __repr__(self) -> str: ...
     def __unicode__(self) -> str: ...
     @classmethod
