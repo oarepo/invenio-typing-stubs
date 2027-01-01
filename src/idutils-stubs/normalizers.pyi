@@ -1,5 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 511cc375b2bc7519
+# Written by rpte-stubs. Put changes into stubs.toml, not here. eab37dd9f6bdf600
+from .proxies import custom_schemes_registry as custom_schemes_registry
 from .utils import *
+from .validators import is_arxiv_post_2007 as is_arxiv_post_2007, is_arxiv_pre_2007 as is_arxiv_pre_2007
 
 def normalize_doi(val: str) -> str: ...
 def normalize_handle(val: str) -> str: ...

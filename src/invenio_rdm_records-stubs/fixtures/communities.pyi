@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2ada6f9357edae81
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6a3d3af393225f71
 from pathlib import Path
 from typing import Any
 
 from celery.app.task import Task
 
-from .fixture import FixtureMixin
+from .fixture import FixtureMixin as FixtureMixin
 
 class CommunitiesFixture(FixtureMixin):
     logo_path: Path

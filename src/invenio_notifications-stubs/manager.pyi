@@ -1,8 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. af41ee1653dc5145
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b5acfa318d8bd564
 from celery.result import AsyncResult
 from invenio_notifications.backends.email import EmailNotificationBackend
 from invenio_notifications.models import Notification, Recipient
 from invenio_notifications.services.builders import NotificationBuilder
+
+from .tasks import broadcast_notification as broadcast_notification, dispatch_notification as dispatch_notification
 
 class NotificationManager:
     backends: dict[str, EmailNotificationBackend]

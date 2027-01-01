@@ -1,5 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c00668402ad108d6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0a1288e9304b467b
 from flask_babel.speaklater import LazyString
+from invenio_i18n import lazy_gettext as _
 
 BASE_TEMPLATE: str
 HEADER_TEMPLATE: str

@@ -1,7 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 928abf1c36d13a95
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9e39c958c8e49213
 from typing import Any
 
-from flask_resources import Resource
+from flask_resources import (
+    Resource as Resource,
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
+from invenio_administration.marshmallow_utils import jsonify_schema as jsonify_schema
 from invenio_jobs.resources.config import (
     JobLogResourceConfig,
     JobsResourceConfig,
@@ -9,7 +15,13 @@ from invenio_jobs.resources.config import (
     TasksResourceConfig,
 )
 from invenio_jobs.services.services import JobLogService, JobsService, RunsService, TasksService
-from invenio_records_resources.resources.errors import ErrorHandlersMixin
+from invenio_records_resources.resources.errors import ErrorHandlersMixin as ErrorHandlersMixin
+from invenio_records_resources.resources.records.resource import (
+    request_data as request_data,
+    request_headers as request_headers,
+    request_search_args as request_search_args,
+    request_view_args as request_view_args,
+)
 
 type _JSON = dict[str, Any]
 

@@ -1,15 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 556becc91ec4d13f
-from _io import BufferedRandom, BufferedReader, BufferedWriter
-from collections.abc import Callable, Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fa6f6f034d8cd83b
+from _io import BufferedRandom, BufferedReader, BufferedWriter, _IOBase
+from collections.abc import Callable, Iterator
 from datetime import datetime
-from io import IOBase
 from pathlib import Path
 
 from invenio_files_rest.limiters import FileSizeLimit
 from invenio_files_rest.models import FileInstance
 from werkzeug.wsgi import LimitedStream
 
-from .base import FileStorage
+from ..helpers import make_path as make_path
+from .base import FileStorage as FileStorage
 
 class FS:
     _root_directory: Path
@@ -20,7 +20,7 @@ class FS:
     def exists(self, path: str) -> bool: ...
     def remove(self, path: str) -> None: ...
     def removedir(self, path: str) -> None: ...
-    def walk(self, path: str) -> Generator[tuple[str, list[str], list[str]], None, None]: ...
+    def walk(self, path: str) -> Iterator[tuple[str, list[str], list[str]]]: ...
     def _get_full_path(self, path: str) -> Path: ...
     @classmethod
     def _get_path_from_uri(cls, uri_or_path: str) -> Path: ...
@@ -45,7 +45,7 @@ class PyFSFileStorage(FileStorage):
     def initialize(self, size: int = 0) -> tuple[str, int, None]: ...
     def save(
         self,
-        incoming_stream: BufferedReader | IOBase,
+        incoming_stream: _IOBase,
         size_limit: FileSizeLimit | None = None,
         size: int | None = None,
         chunk_size: int | None = None,

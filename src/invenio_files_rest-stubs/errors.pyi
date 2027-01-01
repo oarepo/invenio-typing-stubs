@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 68d18b7a8c3c3aec
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 616a86675c56d661
 from typing import Any
 
-from invenio_rest.errors import RESTException, RESTValidationError
+from invenio_rest.errors import RESTException as RESTException, RESTValidationError as RESTValidationError
 
 class FilesException(RESTException):
     code: int

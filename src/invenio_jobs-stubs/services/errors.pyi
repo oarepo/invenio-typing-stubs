@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5a06e0c5a5daa4e8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b808390297fce6a7
 from typing import Any
 from uuid import UUID
 
+from invenio_i18n import gettext as _
 from invenio_jobs.models import Run, RunStatusEnum
 
 class JobsError(Exception):

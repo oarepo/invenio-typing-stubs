@@ -1,15 +1,21 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e6e193cc669b2b9e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a0e493f9869bf883
 from collections.abc import Callable
 from typing import Any
 
 from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask.typing import ResponseReturnValue
-from invenio_administration.menu import AdminMenu
+from invenio_administration.menu import AdminMenu as AdminMenu
 from invenio_administration.views.dashboard import AdminDashboardView
 from invenio_files_rest.app import Flask as _Flask
+from invenio_i18n import lazy_gettext as _
 
-from .views.base import AdminView
+from .error_handlers import register_blueprint_error_handlers as register_blueprint_error_handlers
+from .views.base import (
+    AdminFormView as AdminFormView,
+    AdminResourceDetailView as AdminResourceDetailView,
+    AdminView as AdminView,
+)
 
 class Administration:
     app: _Flask

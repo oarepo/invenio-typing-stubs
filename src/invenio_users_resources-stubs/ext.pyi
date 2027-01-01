@@ -1,10 +1,33 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fd2355c3528e3b3b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c8e2b795ea19f6a3
 from collections.abc import Callable
 
 from flask.app import Flask
+from invenio_accounts.proxies import current_db_change_history as current_db_change_history
+from invenio_accounts.signals import (
+    datastore_post_commit as datastore_post_commit,
+    datastore_pre_commit as datastore_pre_commit,
+)
+from invenio_base.utils import entry_points as entry_points
+from invenio_db import db as db
 
-from .resources import DomainsResource, GroupsResource, UsersResource
-from .services import DomainsService, GroupsService, UsersService
+from . import config as config
+from .records.hooks import post_commit as post_commit, pre_commit as pre_commit
+from .resources import (
+    DomainsResource as DomainsResource,
+    DomainsResourceConfig as DomainsResourceConfig,
+    GroupsResource as GroupsResource,
+    GroupsResourceConfig as GroupsResourceConfig,
+    UsersResource as UsersResource,
+    UsersResourceConfig as UsersResourceConfig,
+)
+from .services import (
+    DomainsService as DomainsService,
+    DomainsServiceConfig as DomainsServiceConfig,
+    GroupsService as GroupsService,
+    GroupsServiceConfig as GroupsServiceConfig,
+    UsersService as UsersService,
+    UsersServiceConfig as UsersServiceConfig,
+)
 
 class InvenioUsersResources(object):
     users_service: UsersService

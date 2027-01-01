@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6a2cdf8cbd99d20a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 29b9366642fb95dc
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
 from invenio_records_resources.records.api import Record
-from invenio_records_resources.services.records.schema import BaseRecordSchema
+from invenio_records_resources.services.records.schema import BaseRecordSchema as BaseRecordSchema
 from marshmallow import Schema, post_load, pre_dump, pre_load, validates_schema
 from marshmallow.fields import Dict, List, String
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode

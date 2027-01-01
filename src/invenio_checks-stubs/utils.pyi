@@ -1,10 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4fd84ce8174b0e7c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d9c73d4b047ebf66
 from functools import _lru_cache_wrapper
 
 from flask_babel.speaklater import LazyString as _LazyString
 from invenio_checks.base import Check
 from invenio_checks.contrib.file_formats import FileFormatDatabase, FileFormatsCheck
 from invenio_checks.models import CheckRun
+from invenio_i18n import LazyString as LazyString
+from invenio_i18n.ext import current_i18n as current_i18n
 
 def _get_locale_settings() -> tuple[str, str]: ...
 def translate_field(field_value: dict[str, str] | _LazyString | str) -> str: ...

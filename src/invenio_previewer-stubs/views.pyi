@@ -1,9 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 309d2461c4414176
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 81a95071f92a7676
 from typing import Any
 
 from flask.blueprints import Blueprint as _Blueprint
 from invenio_pidstore.models import PersistentIdentifier
 from invenio_records.api import Record
+
+from .api import PreviewFile as PreviewFile
+from .extensions import default as default
+from .proxies import current_previewer as current_previewer
 
 blueprint: _Blueprint
 

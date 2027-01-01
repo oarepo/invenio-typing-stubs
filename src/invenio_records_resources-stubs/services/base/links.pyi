@@ -1,11 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 586f9532e5160609
-from collections.abc import Callable, Generator, Mapping
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 00ee9af64a5ecc78
+from collections.abc import Callable, Iterator, Mapping
 from types import SimpleNamespace
 from typing import Any
 
 from _typeshed import Incomplete
 from flask_principal import AnonymousIdentity, Identity
 from flask_sqlalchemy.model import Model
+from invenio_base import invenio_url_for as invenio_url_for
+from invenio_records.dictutils import dict_lookup as dict_lookup
 from invenio_records_permissions.policies.base import BasePermissionPolicy
 from invenio_records_resources.pagination import Pagination
 from invenio_records_resources.records.api import FileRecord, Record
@@ -14,7 +16,7 @@ from typing_extensions import NotRequired, TypedDict
 from uritemplate.template import URITemplate as _URITemplate
 from werkzeug.local import LocalProxy
 
-type _Link = ExternalLink | EndpointLink | ConditionalLink
+type _Link = ExternalLink | EndpointLink | ConditionalLink | Any
 type _LinkContext = _LinkKeys | dict[str, Any]
 type _Links = Mapping[str, _Link]
 
@@ -26,7 +28,7 @@ class _LinkKeys(TypedDict, extra_items=Any):
     action: NotRequired[str]
     permission_policy_cls: NotRequired[type[BasePermissionPolicy]]
 
-def _unpack_dict(data: dict[str, Incomplete]) -> Generator[tuple[str, Incomplete], None, None]: ...
+def _unpack_dict(data: dict[str, Incomplete]) -> Iterator[tuple[str, Incomplete]]: ...
 def preprocess_vars(vars: dict[str, Identity | str]) -> dict[str, Identity | str]: ...
 
 class LinksTemplate:
@@ -36,27 +38,14 @@ class LinksTemplate:
     def __init__(self, links: _Links | None = None, context: dict[str, Any] | None = None) -> None: ...
     @property
     def context(self) -> dict[str, Any]: ...
-    def expand(
-        self,
-        identity: Identity,
-        obj: FileRecord
-        | dict
-        | dict[str, bool | int | str]
-        | Model
-        | Pagination
-        | FileRecord
-        | Record
-        | Hit
-        | SimpleNamespace
-        | LocalProxy,
-    ) -> dict[str, Any]: ...
+    def expand(self, identity: Identity, obj: Any) -> dict[str, Any]: ...
 
 class ExternalLink:
     _uritemplate: _URITemplate
     _when_func: Callable[[Record, _LinkContext], bool]
 
     def __init__(
-        self, uritemplate: str, when: Callable[..., bool] | None = None, vars: Callable[..., None] | None = None
+        self, uritemplate: str, when: Callable[..., bool] | None = None, vars: Callable[..., object] | None = None
     ) -> None: ...
     def should_render(self, obj: Record, ctx: _LinkContext) -> bool: ...
     @staticmethod
@@ -109,9 +98,9 @@ class EndpointLink:
         self,
         endpoint: str,
         when: Callable[..., bool] | None = None,
-        vars: Callable[..., None] | None = None,
+        vars: Callable[..., object] | None = None,
         params: list[str] | None = None,
-        anchor: Callable[..., str] | str | None = None,
+        anchor: Callable[..., str | None] | str | None = None,
     ) -> None: ...
     def should_render(
         self,
@@ -182,7 +171,7 @@ class ConditionalLink:
 
     def __init__(
         self,
-        cond: Callable[[Record, _LinkContext], bool] | None = None,
+        cond: Callable[..., bool] | None = None,
         if_: EndpointLink | ExternalLink | None = None,
         else_: EndpointLink | ExternalLink | None = None,
     ) -> None: ...

@@ -1,9 +1,21 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1c5abf18e5c7ad78
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ba17b22057daf44f
 from typing import Any
 
+from flask_resources import (
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
 from invenio_communities.members.resources.config import MemberResourceConfig
 from invenio_communities.members.services.service import MemberService
-from invenio_records_resources.resources.records.resource import RecordResource
+from invenio_records_resources.resources.records.resource import (
+    RecordResource as RecordResource,
+    request_data as request_data,
+    request_extra_args as request_extra_args,
+    request_search_args as request_search_args,
+    request_view_args as request_view_args,
+)
+from invenio_records_resources.resources.records.utils import search_preference as search_preference
 
 type _JSON = dict[str, Any]
 

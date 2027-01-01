@@ -1,6 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4e3244ba2607c275
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 11159c8b5d85653f
 from typing import Any
 
+from invenio_pidstore.errors import PIDAlreadyExists as PIDAlreadyExists
 from invenio_records_resources.records.api import Record
 
 class ModelPIDProvider:

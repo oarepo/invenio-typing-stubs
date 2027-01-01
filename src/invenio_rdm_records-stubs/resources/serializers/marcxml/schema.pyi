@@ -1,11 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6d66412128f1f2e4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 799fc903d56eb502
 from typing import Any
 
-from flask_resources.serializers import BaseSerializerSchema
+from flask_resources.serializers import BaseSerializerSchema as BaseSerializerSchema
+from invenio_base import invenio_url_for as invenio_url_for
+from invenio_i18n import get_locale as get_locale
+from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow.fields import Method
 from marshmallow.utils import _Missing
 
-from ..schemas import CommonFieldsMixin
+from ..schemas import CommonFieldsMixin as CommonFieldsMixin
+from ..ui.schema import current_default_locale as current_default_locale
+from ..utils import get_vocabulary_props as get_vocabulary_props
 
 type _JSON = dict[str, Any]
 

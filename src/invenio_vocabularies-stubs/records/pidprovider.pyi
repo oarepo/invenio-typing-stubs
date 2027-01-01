@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6637111092c90965
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 07202aa9bbb55320
 from typing import Any, Self
 from uuid import UUID
 
-from invenio_pidstore.providers.base import BaseProvider
+from invenio_pidstore.models import PIDStatus as PIDStatus
+from invenio_pidstore.providers.base import BaseProvider as BaseProvider
 from invenio_records_resources.records.api import Record
 from invenio_vocabularies.records.api import Vocabulary
 

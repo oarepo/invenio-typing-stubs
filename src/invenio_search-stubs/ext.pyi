@@ -1,11 +1,33 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a0814e8d8360ff4b
-from collections.abc import Callable, Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f5564b8babec9565
+from collections.abc import Callable, Iterator
 from typing import Any
 
 from _typeshed import Incomplete
 from flask.app import Flask
+from invenio_base.utils import entry_points as entry_points
 from opensearchpy.client import OpenSearch
 from werkzeug.utils import cached_property
+
+from . import config as config
+from .cli import index as index_cmd
+from .engine import (
+    ES as ES,
+    OS as OS,
+    SEARCH_DISTRIBUTION as SEARCH_DISTRIBUTION,
+    SearchEngine as SearchEngine,
+    dsl as dsl,
+    search as search,
+)
+from .errors import (
+    IndexAlreadyExistsError as IndexAlreadyExistsError,
+    NotAllowedMappingUpdate as NotAllowedMappingUpdate,
+)
+from .utils import (
+    build_alias_name as build_alias_name,
+    build_index_from_parts as build_index_from_parts,
+    build_index_name as build_index_name,
+    timestamp_suffix as timestamp_suffix,
+)
 
 class _SearchState(object):
     app: Flask
@@ -50,7 +72,7 @@ class _SearchState(object):
     def cluster_distribution(self) -> str: ...
     @property
     def active_aliases(self) -> dict[str, dict[str, Any]]: ...
-    def _get_indices(self, tree_or_filename: dict[str, Any]) -> Generator[str, None, None]: ...
+    def _get_indices(self, tree_or_filename: dict[str, Any]) -> Iterator[str]: ...
     def create_index(
         self,
         index: str,
@@ -63,7 +85,7 @@ class _SearchState(object):
     ) -> tuple[tuple[str, dict[str, bool | str] | None], tuple[str, dict[str, bool] | None]]: ...
     def create(
         self, ignore: list[int] | None = None, ignore_existing: bool = False, index_list: list[str] | None = None
-    ) -> Generator[tuple[str, dict[str, bool | str]], None, None]: ...
+    ) -> Iterator[tuple[str, dict[str, bool | str]]]: ...
     def update_mapping(self, index: str, check: bool = True) -> None: ...
     def _replace_prefix(self, template_path: str, body: str, enforce_prefix: bool) -> str: ...
     def _put_template(
@@ -74,16 +96,12 @@ class _SearchState(object):
         ignore: list[int] | None,
         enforce_prefix: bool = True,
     ) -> tuple[str, dict[str, bool]]: ...
-    def put_templates(self, ignore: list[int] | None = None) -> Generator[tuple[str, dict[str, bool]], None, None]: ...
-    def put_component_templates(
-        self, ignore: list[int] | None = None
-    ) -> Generator[tuple[str, dict[str, bool]], None, None]: ...
-    def put_index_templates(
-        self, ignore: list[int] | None = None
-    ) -> Generator[tuple[str, dict[str, bool]], None, None]: ...
+    def put_templates(self, ignore: list[int] | None = None) -> Iterator[tuple[str, dict[str, bool]]]: ...
+    def put_component_templates(self, ignore: list[int] | None = None) -> Iterator[tuple[str, dict[str, bool]]]: ...
+    def put_index_templates(self, ignore: list[int] | None = None) -> Iterator[tuple[str, dict[str, bool]]]: ...
     def delete(
         self, ignore: list[int] | None = None, index_list: list[str] | None = None
-    ) -> Generator[tuple[str, dict[str, bool]], None, None]: ...
+    ) -> Iterator[tuple[str, dict[str, bool]]]: ...
 
 class InvenioSearch(object):
     _clients: dict[Incomplete, Incomplete]

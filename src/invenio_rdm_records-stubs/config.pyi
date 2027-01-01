@@ -1,34 +1,48 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e58da7736dd542d7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4d65f948deda39fa
 from collections.abc import Callable
 from datetime import timedelta
 from re import Match
 from typing import Any
 
+import idutils as idutils
+import invenio_rdm_records.services.communities.moderation as communities_moderation
 from flask_babel.speaklater import LazyString
+from invenio_access.permissions import system_permission as system_permission
+from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.services.communities.moderation import UserModerationHandler as _UserModerationHandler
-from invenio_rdm_records.services.components.pids import validate_optional_doi
-from invenio_rdm_records.services.components.verified import UserModerationHandler
+from invenio_rdm_records.services.components.pids import validate_optional_doi as validate_optional_doi
+from invenio_rdm_records.services.components.verified import UserModerationHandler as UserModerationHandler
 from invenio_rdm_records.services.pids.providers.crossref import CrossrefPIDProvider
 from invenio_rdm_records.services.pids.providers.datacite import DataCitePIDProvider
 from invenio_rdm_records.services.pids.providers.external import ExternalPIDProvider
 from invenio_rdm_records.services.pids.providers.oai import OAIPIDProvider
 from invenio_rdm_records.services.request_policies import BasePolicy
-from invenio_rdm_records.services.review.policy import NewRecordVersionReviewPolicy
+from invenio_rdm_records.services.review.policy import NewRecordVersionReviewPolicy as NewRecordVersionReviewPolicy
 from invenio_records_resources.services.custom_fields.base import BaseCF
-from invenio_records_resources.services.files.extractors.zip import ZipExtractor
+from invenio_records_resources.services.files.extractors.zip import ZipExtractor as ZipExtractor
+from invenio_records_resources.services.records.queryparser import QueryParser as QueryParser
+from invenio_records_resources.services.records.queryparser.transformer import (
+    RestrictedTerm as RestrictedTerm,
+    RestrictedTermValue as RestrictedTermValue,
+    SearchFieldTransformer as SearchFieldTransformer,
+)
 
-from . import tokens
-from .requests.community_inclusion import CommunityInclusion
-from .requests.community_submission import CommunitySubmission
-from .services.config import lock_edit_published_files
-from .services.permissions import RDMRecordPermissionPolicy
+from . import tokens as tokens
+from .requests.community_inclusion import CommunityInclusion as CommunityInclusion
+from .requests.community_submission import CommunitySubmission as CommunitySubmission
+from .resources.serializers import DataCite45JSONSerializer as DataCite45JSONSerializer
+from .services import facets as facets
+from .services.config import lock_edit_published_files as lock_edit_published_files
+from .services.permissions import RDMRecordPermissionPolicy as RDMRecordPermissionPolicy
+from .services.pids import providers as providers
+from .services.queryparser import word_internal_notes as word_internal_notes
 from .services.request_policies import (
-    FileModificationAdminPolicy,
-    FileModificationPolicyEvaluator,
-    GracePeriodPolicy,
-    QuotaIncreasePolicyEvaluator,
-    RDMRecordDeletionPolicy,
-    RequestDeletionPolicy,
+    FileModificationAdminPolicy as FileModificationAdminPolicy,
+    FileModificationPolicyEvaluator as FileModificationPolicyEvaluator,
+    GracePeriodPolicy as GracePeriodPolicy,
+    QuotaIncreasePolicyEvaluator as QuotaIncreasePolicyEvaluator,
+    RDMRecordDeletionPolicy as RDMRecordDeletionPolicy,
+    RequestDeletionPolicy as RequestDeletionPolicy,
 )
 
 RDM_RECORDS_USER_FIXTURE_PASSWORDS: dict[str, None]

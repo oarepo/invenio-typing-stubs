@@ -1,14 +1,25 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5deab0da55e0bf6b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b45cad9301828601
 from collections.abc import Callable
 from typing import Any, NoReturn
 
 from _typeshed import Incomplete
 from flask.wrappers import Response as _Response
-from flask_resources import Resource
+from flask_resources import (
+    JSONDeserializer as JSONDeserializer,
+    RequestBodyParser as RequestBodyParser,
+    Resource as Resource,
+    request_body_parser as request_body_parser,
+    request_parser as request_parser,
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
 from invenio_records_resources.resources.files.config import FileResourceConfig
 from invenio_records_resources.services.files.service import FileService
+from invenio_stats.proxies import current_stats as current_stats
 
-from ..errors import ErrorHandlersMixin
+from ..errors import ErrorHandlersMixin as ErrorHandlersMixin
+from .parser import RequestStreamParser as RequestStreamParser
 
 type _JSON = dict[str, Any]
 

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9f7b78fe365744a1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2b941c3e3b2eefb6
 from collections.abc import Callable
 from functools import partial
 from tempfile import SpooledTemporaryFile
@@ -10,7 +10,9 @@ from flask.typing import RouteCallable
 from flask.wrappers import Response
 from flask_principal import Denial
 from invenio_access.permissions import Permission
-from invenio_rest import ContentNegotiatedMethodView
+from invenio_db import db as db
+from invenio_rest import ContentNegotiatedMethodView as ContentNegotiatedMethodView
+from invenio_rest.errors import FieldError as FieldError
 from marshmallow.exceptions import ValidationError as _ValidationError
 from marshmallow.fields import UUID as _UUID, Integer, Raw
 from marshmallow.utils import _Missing
@@ -18,7 +20,26 @@ from webargs.flaskparser import FlaskParser as FlaskParserBase
 from werkzeug.datastructures.file_storage import FileStorage
 from werkzeug.wsgi import LimitedStream
 
-from .models import Bucket, MultipartObject, ObjectVersion
+from .errors import (
+    DuplicateTagError as DuplicateTagError,
+    ExhaustedStreamError as ExhaustedStreamError,
+    FileSizeError as FileSizeError,
+    InvalidTagError as InvalidTagError,
+    MissingQueryParameter as MissingQueryParameter,
+    MultipartInvalidChunkSize as MultipartInvalidChunkSize,
+    RESTUnprocessableEntity as RESTUnprocessableEntity,
+)
+from .models import (
+    Bucket as Bucket,
+    MultipartObject as MultipartObject,
+    ObjectVersion as ObjectVersion,
+    ObjectVersionTag as ObjectVersionTag,
+    Part as Part,
+)
+from .proxies import current_files_rest as current_files_rest, current_permission_factory as current_permission_factory
+from .serializer import json_serializer as json_serializer
+from .signals import file_deleted as file_deleted, file_downloaded as file_downloaded, file_uploaded as file_uploaded
+from .tasks import merge_multipartobject as merge_multipartobject, remove_file_data as remove_file_data
 
 class FlaskParser(FlaskParserBase):
     def handle_error(self, error: _ValidationError, *args: Any, **kwargs: Any) -> None: ...

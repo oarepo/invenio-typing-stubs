@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d3091f9d7947af4a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b4fecfebf815d004
 from collections.abc import Callable
 from typing import Any
 
@@ -6,8 +6,8 @@ from invenio_pidstore.models import PersistentIdentifier
 from invenio_records.api import Record
 from invenio_rest.serializer import MarshmalDict
 
-from .base import TransformerMixinInterface
-from .json import JSONSerializer
+from .base import TransformerMixinInterface as TransformerMixinInterface
+from .json import JSONSerializer as JSONSerializer
 
 class JSONLDTransformerMixin(TransformerMixinInterface):
     context: dict[str, dict[str, str]]

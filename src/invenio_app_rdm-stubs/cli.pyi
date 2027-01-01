@@ -1,6 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ded0be15c63dab28
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ecc6b1fba993a106
 import click
 from flask.cli import with_appcontext
+from invenio_access.permissions import system_identity as system_identity
+from invenio_records_resources.proxies import current_service_registry as current_service_registry
+
+from .fixtures import FixturesEngine as FixturesEngine, Pages as Pages
 
 @click.group()
 def rdm() -> None: ...

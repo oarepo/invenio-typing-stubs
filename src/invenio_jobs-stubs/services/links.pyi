@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f80b9eb4b07d7de3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8c6cecfef568b152
 from collections.abc import Callable
 from typing import Any
 from uuid import UUID
@@ -6,7 +6,7 @@ from uuid import UUID
 from flask_principal import Identity
 from invenio_jobs.api import AttrDict
 from invenio_jobs.models import Job, Run
-from invenio_records_resources.services import EndpointLink
+from invenio_records_resources.services import EndpointLink as EndpointLink
 
 class JobEndpointLink(EndpointLink):
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...

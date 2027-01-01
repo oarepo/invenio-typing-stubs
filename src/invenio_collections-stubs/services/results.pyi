@@ -1,11 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d87abf487f69b9fb
-from collections.abc import Generator, Iterator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. db6ad6612cf8e823
+from collections.abc import Iterator
 from typing import Any
 
 from flask_principal import Identity
 from invenio_collections.api import Collection, CollectionTree
 from invenio_records_resources.services.base.links import LinksTemplate
-from invenio_records_resources.services.base.results import ServiceItemResult, ServiceListResult
+from invenio_records_resources.services.base.results import (
+    ServiceItemResult as ServiceItemResult,
+    ServiceListResult as ServiceListResult,
+)
 from invenio_records_resources.services.records.results import RecordList
 from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
 from opensearch_dsl.query import Bool, QueryString
@@ -43,7 +46,7 @@ class CollectionList(ServiceListResult):
         links_item_tpl: LinksTemplate,
     ) -> None: ...
     def to_dict(self) -> _JSON: ...
-    def __iter__(self) -> Generator[CollectionItem, None, None]: ...
+    def __iter__(self) -> Iterator[CollectionItem]: ...
 
 class CollectionTreeItem(ServiceItemResult):
     _identity: Identity

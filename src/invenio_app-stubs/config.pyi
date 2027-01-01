@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a44a8efed26d826f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d4018277f0c316d2
 from collections.abc import Callable
 from typing import Any
 
-from invenio_app.limiter import set_rate_limit
+from invenio_app.limiter import set_rate_limit as set_rate_limit
 
 RATELIMIT_APPLICATION = set_rate_limit
 

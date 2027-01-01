@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2afb8c6278bd2e17
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8eb00c2e6fc088ac
 from typing import Any
 
 from invenio_pidstore.models import PersistentIdentifier
+from invenio_records_resources.records.api import PersistentIdentifierWrapper
 
 class PersistentIdentifierError(Exception): ...
 
@@ -20,10 +21,10 @@ class ResolverError(PersistentIdentifierError):
     def __init__(self, pid: PersistentIdentifier, *args: Any, **kwargs: Any) -> None: ...
 
 class PIDDeletedError(ResolverError):
-    record: dict | dict[str, str] | None
+    record: Any
 
     def __init__(
-        self, pid: PersistentIdentifier, record: dict | dict[str, str] | None, *args: Any, **kwargs: Any
+        self, pid: PersistentIdentifier | PersistentIdentifierWrapper, record: Any, *args: Any, **kwargs: Any
     ) -> None: ...
 
 class PIDMissingObjectError(ResolverError): ...

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 408cc7f7d50a2113
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 26a6928221405cb1
 from importlib.metadata import EntryPoint
 from typing import Any
 
@@ -9,8 +9,12 @@ from invenio_administration.views.base import (
     AdminResourceEditView,
     AdminResourceListView,
 )
+from invenio_base.utils import entry_points as entry_points
 
-from .admin import Administration
+from . import config as config
+from .admin import Administration as Administration
+from .error_handlers import register_administration_error_handlers as register_administration_error_handlers
+from .views.base import AdminResourceBaseView as AdminResourceBaseView, AdminView as AdminView
 
 class InvenioAdministration:
     entry_point_group: str
@@ -28,23 +32,9 @@ class InvenioAdministration:
         self, entry_point: EntryPoint
     ) -> type[AdminResourceCreateView | AdminResourceDetailView | AdminResourceEditView | AdminResourceListView]: ...
     def register_view(
-        self,
-        view_class: type[
-            AdminResourceCreateView | AdminResourceDetailView | AdminResourceEditView | AdminResourceListView
-        ],
-        extension_name: str,
-        app: Flask,
-        *args: Any,
-        **kwargs: Any,
+        self, view_class: type[AdminResourceBaseView], extension_name: str, app: Flask, *args: Any, **kwargs: Any
     ) -> None: ...
-    def register_resource(
-        self,
-        app: Flask,
-        view_class: type[
-            AdminResourceCreateView | AdminResourceDetailView | AdminResourceEditView | AdminResourceListView
-        ],
-        extension_name: str,
-    ) -> None: ...
+    def register_resource(self, app: Flask, view_class: type[AdminResourceBaseView], extension_name: str) -> None: ...
     @staticmethod
     def _extract_extension_name(entrypoint_path: str) -> str: ...
     @staticmethod

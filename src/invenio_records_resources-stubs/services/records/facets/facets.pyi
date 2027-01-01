@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b22d234774008ec9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2856d2d9f5106245
 from collections.abc import Callable, Mapping
 from re import Pattern
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_search.engine import dsl
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.aggs import DateHistogram, Terms
 from opensearch_dsl.query import Bool, Range, Term
 from opensearch_dsl.response.aggs import FieldBucket, FieldBucketData

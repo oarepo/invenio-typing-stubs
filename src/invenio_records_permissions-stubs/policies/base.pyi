@@ -1,29 +1,35 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 349a483e7e716632
-from typing import Any
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4a7d0d323981c53a
+from collections.abc import Iterator
+from typing import Any, Protocol
 
-from flask_principal import Need
-from invenio_access import Permission
-from invenio_records_permissions.generators import Generator, SameAs
+from invenio_access import Permission as Permission
+from invenio_access.permissions import superuser_access as superuser_access
+from invenio_records_permissions.generators import Generator
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Query
 
-type _Permission = list[Generator] | SameAs
+from ..generators import Disable as Disable
+
+class _Generators(Protocol):
+    def __iter__(self) -> Iterator[Generator]: ...
+    def __add__(self, other: Any, /) -> Any: ...
 
 class BasePermissionPolicy(Permission):
-    can_search: _Permission
-    can_create: _Permission
-    can_read: _Permission
-    can_update: _Permission
-    can_delete: _Permission
+    can_search: _Generators
+    can_create: _Generators
+    can_read: _Generators
+    can_update: _Generators
+    can_delete: _Generators
     action: str
     over: dict[str, Any]
 
     def __init__(self, action: str, **over: Any) -> None: ...
     @property
-    def generators(self) -> SameAs | list[Generator]: ...
+    def generators(self) -> _Generators: ...
     @property
-    def needs(self) -> set[Need | tuple]: ...
+    def needs(self) -> set[Any]: ...
     @property
-    def excludes(self) -> set[Need | tuple]: ...
+    def excludes(self) -> set[Any]: ...
     def _query_filters_superuser(
         self, filters: list[list[Query] | Query | None]
     ) -> list[list[Query] | Query | None]: ...

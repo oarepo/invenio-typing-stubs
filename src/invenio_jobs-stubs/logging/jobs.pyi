@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4a263ac8887f5aa3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 54a7b706659e1ffb
 import logging
 from _contextvars import ContextVar as _ContextVar
 from collections.abc import Callable, Generator
@@ -8,7 +8,12 @@ from typing import Any
 
 from _typeshed import Incomplete
 from flask.app import Flask
-from invenio_logging.ext import InvenioLoggingBase
+from invenio_jobs.services import JobLogEntrySchema as JobLogEntrySchema
+from invenio_logging.ext import InvenioLoggingBase as InvenioLoggingBase
+from invenio_search import current_search_client as current_search_client
+from invenio_search.utils import prefix_index as prefix_index
+
+from .. import config as config
 
 EMPTY_JOB_CTX: object
 job_context: _ContextVar

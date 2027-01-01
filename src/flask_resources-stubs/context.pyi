@@ -1,9 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2afa71a4511686f9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 02eec24c3623db64
 from types import TracebackType
 from typing import Any
 
 from _typeshed import Incomplete
-from flask_resources.errors import HTTPJSONException
 from flask_resources.resources import ResourceConfig
 from flask_resources.responses import ResponseHandler
 
@@ -25,9 +24,6 @@ class ResourceRequestCtx(object):
     def __init__(self, config: ResourceConfig | type[ResourceConfig]) -> None: ...
     def __enter__(self) -> None: ...
     def __exit__(
-        self,
-        type: type[Exception | RuntimeError | HTTPJSONException] | None,
-        value: Exception | RuntimeError | HTTPJSONException | None,
-        traceback: TracebackType | None,
+        self, type: type[Exception] | None, value: Exception | None, traceback: TracebackType | None
     ) -> None: ...
     def update(self, values: Incomplete) -> None: ...

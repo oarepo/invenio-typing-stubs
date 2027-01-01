@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fca1b023a2a37b32
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f1e1bccb5aab3701
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from datetime import datetime
@@ -7,18 +7,21 @@ from typing import Any
 
 from flask_sqlalchemy.model import Model
 from invenio_accounts.models import Domain, Role, User
+from invenio_accounts.proxies import current_datastore as current_datastore
+from invenio_accounts.utils import DomainStatus as DomainStatus
+from invenio_db import db as db
 
 class AggregateMetadata(ABC):
     _properties: Sequence[str]
     _set_properties: Sequence[str]
     _data: dict[str, Any] | None
 
-    def __init__(self, model_obj: Domain | Role | User | None = None, **kwargs: Any) -> None: ...
+    def __init__(self, model_obj: Model | None = None, **kwargs: Any) -> None: ...
     @property
     @abstractmethod
-    def model_obj(self) -> Domain | Role | User | None: ...
+    def model_obj(self) -> Any | None: ...
     def from_kwargs(self, kwargs: dict[str, Any]) -> None: ...
-    def from_model(self, model_obj: Domain | Role | User) -> None: ...
+    def from_model(self, model_obj: Model) -> None: ...
     def __getattr__(self, name: str) -> Any: ...
     def __setattr__(self, name: str, value: bool | Model | int | str | None) -> None: ...
     @property

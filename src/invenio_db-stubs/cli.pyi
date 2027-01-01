@@ -1,8 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 07cb19375567d139
+# Written by rpte-stubs. Put changes into stubs.toml, not here. df3d70ffbbfcdb10
 import click
 from click.core import Context, Option
 from flask.cli import with_appcontext
 from sqlalchemy.engine.url import URL
+
+from .proxies import current_db as current_db
+from .utils import (
+    create_alembic_version_table as create_alembic_version_table,
+    drop_alembic_version_table as drop_alembic_version_table,
+)
 
 def abort_if_false(ctx: Context, param: Option, value: bool) -> None: ...
 def render_url(url: URL) -> str: ...

@@ -1,11 +1,40 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1cafe8260d0fc186
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 64aac885ada0848b
 from pathlib import Path
 from typing import Optional
 
 from flask.cli import with_appcontext
 from rich_click import STRING, Path as ClickPath, group, option
 
-from .utils import convert_to_list, ensure_parent_directory
+from .translation_utilities.collect import (
+    collect_translations as collect_translations,
+    write_translations_to_json as write_translations_to_json,
+)
+from .translation_utilities.convert import po_to_i18next_json as po_to_i18next_json
+from .translation_utilities.discovery import (
+    find_all_packages_with_translations as find_all_packages_with_translations,
+    find_bundle_path as find_bundle_path,
+    find_bundle_po_file as find_bundle_po_file,
+    find_js_po_files as find_js_po_files,
+    find_package_path as find_package_path,
+    find_po_files as find_po_files,
+)
+from .translation_utilities.validate import (
+    validate_translations as validate_translations,
+    write_validation_report as write_validation_report,
+)
+from .utils import (
+    collect_js_package_translations as collect_js_package_translations,
+    convert_to_list as convert_to_list,
+    distribute_js_translations_from_directory as distribute_js_translations_from_directory,
+    ensure_parent_directory as ensure_parent_directory,
+    fetch_translations_from_transifex as fetch_translations_from_transifex,
+    has_translation_key as has_translation_key,
+    map_to_i18next_style as map_to_i18next_style,
+    merge_bundle_js_layers as merge_bundle_js_layers,
+    merge_instance_js_layers as merge_instance_js_layers,
+    update_po_file as update_po_file,
+    write_js_translation_outputs as write_js_translation_outputs,
+)
 
 @group()
 @with_appcontext

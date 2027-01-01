@@ -1,16 +1,34 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8b12b9a0fc3e7671
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1fd87f96c1f1676e
 from typing import Any
 
 from flask_principal import Identity
-from invenio_accounts.models import User
+from invenio_access import Permission as Permission, superuser_access as superuser_access
+from invenio_access.permissions import system_process as system_process
+from invenio_accounts.models import User as User
+from invenio_accounts.proxies import current_datastore as current_datastore
+from invenio_accounts.utils import default_reset_password_link_func as default_reset_password_link_func
+from invenio_db import db as db
 from invenio_db.uow import UnitOfWork
-from invenio_records_resources.services import RecordService
-from invenio_users_resources.services.results import AvatarResult
+from invenio_records_resources.resources.errors import PermissionDeniedError as PermissionDeniedError
+from invenio_records_resources.services import RecordService as RecordService
+from invenio_records_resources.services.uow import (
+    RecordCommitOp as RecordCommitOp,
+    TaskOp as TaskOp,
+    unit_of_work as unit_of_work,
+)
+from invenio_search.engine import dsl as dsl
+from invenio_users_resources.services.results import AvatarResult as AvatarResult
+from invenio_users_resources.services.schemas import GroupSchema as GroupSchema
 from invenio_users_resources.services.users.config import UsersServiceConfig
 from invenio_users_resources.services.users.results import UserItem, UserList
+from invenio_users_resources.services.users.tasks import (
+    execute_moderation_actions as execute_moderation_actions,
+    execute_reset_password_email as execute_reset_password_email,
+)
 from opensearch_dsl.query import Query
 
-from ...records.api import UserAggregate
+from ...records.api import GroupAggregate as GroupAggregate, UserAggregate as UserAggregate
+from .lock import ModerationMutex as ModerationMutex
 
 type _JSON = dict[str, Any]
 

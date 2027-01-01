@@ -1,10 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 75f9d6ddc45ff650
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 40e47e84e3f70999
 from collections.abc import Callable
 
+from _typeshed import Incomplete
 from flask_babel.speaklater import LazyString
 from flask_menu.menu import MenuNode
-from invenio_administration.views.base import AdminResourceListView
-from invenio_administration.views.dashboard import AdminDashboardView
+from invenio_administration.permissions import (
+    administration_dashboard_permission as administration_dashboard_permission,
+)
+from invenio_administration.views.base import AdminView
+from invenio_i18n import lazy_gettext as _
+from invenio_theme.proxies import current_theme_icons as current_theme_icons
 from werkzeug.local import LocalProxy
 
 class AdminMenu:
@@ -13,10 +18,12 @@ class AdminMenu:
     def __init__(self) -> None: ...
     @property
     def items(self) -> list[MenuItem]: ...
-    def register_menu_entries(self, flask_menu_instance: LocalProxy, menu_key: str = "admin_navigation") -> None: ...
-    def register_admin_entry(self, current_menu: LocalProxy, endpoint: str) -> None: ...
+    def register_menu_entries(
+        self, flask_menu_instance: MenuNode | LocalProxy, menu_key: str = "admin_navigation"
+    ) -> None: ...
+    def register_admin_entry(self, current_menu: Incomplete, endpoint: str) -> None: ...
     def add_menu_item(self, item: MenuItem, index: int | None = None) -> TypeError | None: ...
-    def add_view_to_menu(self, view: AdminResourceListView | AdminDashboardView, index: int | None = None) -> None: ...
+    def add_view_to_menu(self, view: AdminView, index: int | None = None) -> None: ...
     @staticmethod
     def default_active_when(self: MenuNode) -> bool: ...
     @staticmethod

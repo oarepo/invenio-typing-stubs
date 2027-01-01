@@ -1,30 +1,41 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 42b2a44b158a09fb
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c1fc2099aa3066da
 from collections import namedtuple
 from datetime import datetime
 from ipaddress import IPv4Address
 from typing import Any, Self, overload
 from uuid import UUID
 
-from invenio_accounts.models import Domain, Role, User
+from flask_sqlalchemy.model import Model
+from invenio_access import ActionRoles as ActionRoles, superuser_access as superuser_access
+from invenio_accounts.models import Domain as Domain, Role, User as User
+from invenio_accounts.proxies import current_datastore as current_datastore
+from invenio_db import db as db
+from invenio_i18n import gettext as _
 from invenio_records.api import Record as _Record
-from invenio_records.dumpers import SearchDumper, SearchDumperExt
-from invenio_records.systemfields import ModelField
-from invenio_records_resources.records.api import Record
-from invenio_records_resources.records.systemfields import IndexField
+from invenio_records.dumpers import SearchDumper as SearchDumper, SearchDumperExt as SearchDumperExt
+from invenio_records.dumpers.indexedat import IndexedAtDumperExt as IndexedAtDumperExt
+from invenio_records.systemfields import ModelField as ModelField
+from invenio_records_resources.records.api import Record as Record
+from invenio_records_resources.records.systemfields import IndexField as IndexField
 from jsonschema._format import FormatChecker
 from jsonschema.protocols import Validator
 
-from .models import DomainAggregateModel, GroupAggregateModel, UserAggregateModel
+from .dumpers import EmailFieldDumperExt as EmailFieldDumperExt
+from .models import (
+    DomainAggregateModel as DomainAggregateModel,
+    GroupAggregateModel as GroupAggregateModel,
+    UserAggregateModel as UserAggregateModel,
+)
 from .systemfields import (
-    AccountStatusField,
-    AccountVisibilityField,
-    DomainCategoryNameField,
-    DomainField,
-    DomainOrgField,
-    DomainStatusNameField,
-    IsNotNoneField,
-    UserIdentitiesField,
-    UserRolesField,
+    AccountStatusField as AccountStatusField,
+    AccountVisibilityField as AccountVisibilityField,
+    DomainCategoryNameField as DomainCategoryNameField,
+    DomainField as DomainField,
+    DomainOrgField as DomainOrgField,
+    DomainStatusNameField as DomainStatusNameField,
+    IsNotNoneField as IsNotNoneField,
+    UserIdentitiesField as UserIdentitiesField,
+    UserRolesField as UserRolesField,
 )
 
 type _JSON = dict[str, Any]
@@ -48,13 +59,13 @@ class GetRecordResolver(object):
 
 class BaseAggregate(Record):
     metadata: None
-    model: DomainAggregateModel | GroupAggregateModel | UserAggregateModel
+    model: Any
 
     def __getitem__(self, name: str) -> bool | datetime | dict[str, Any] | int | IPv4Address | str | None: ...
     def __repr__(self) -> str: ...
     def __unicode__(self) -> str: ...
     @classmethod
-    def from_model(cls, sa_model: Domain | Role | User) -> Self: ...
+    def from_model(cls, sa_model: Model) -> Self: ...
     def _validate(self, *args: Any, **kwargs: Any) -> None: ...
     def commit(self) -> Self: ...
 
@@ -62,7 +73,7 @@ def _validate_user_data(user_data: dict[str, str]) -> None: ...
 def _validate_group_data(data: dict[str, str | None]) -> None: ...
 
 class UserAggregate(BaseAggregate):
-    model_cls: type[UserAggregateModel]
+    model_cls: type[Any]
     dumper: SearchDumper
     index: IndexField
     id: ModelField
@@ -121,7 +132,7 @@ class UserAggregate(BaseAggregate):
     def get_record_by_email(cls, email: str) -> UserAggregate: ...
 
 class GroupAggregate(BaseAggregate):
-    model_cls: type[GroupAggregateModel]
+    model_cls: type[Any]
     dumper: SearchDumper
     index: IndexField
     id: ModelField
@@ -153,7 +164,7 @@ class OrgNameDumperExt(SearchDumperExt):
     def load(self, data: _JSON, record_cls: type[_Record]) -> None: ...
 
 class DomainAggregate(BaseAggregate):
-    model_cls: type[DomainAggregateModel]
+    model_cls: type[Any]
     dumper: SearchDumper
     index: IndexField
     pid: AggregatePID

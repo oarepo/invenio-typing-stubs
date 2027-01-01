@@ -1,10 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1847512b40e63f5b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d50ba82c4e5621ea
 from collections.abc import Sequence
 
 from flask_babel.speaklater import LazyString
 from flask_principal import IdentityContext
 from invenio_access.permissions import Permission
-from invenio_administration.views.base import AdminView
+from invenio_administration.permissions import (
+    administration_dashboard_permission as administration_dashboard_permission,
+)
+from invenio_administration.views.base import AdminView as AdminView
+from invenio_i18n import lazy_gettext as _
 
 class AdminDashboardView(AdminView):
     template: str

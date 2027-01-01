@@ -1,11 +1,22 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 19bef8078179da32
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 953d18102878d3ff
 from typing import Any
 
-from flask_resources import Resource
+from flask_resources import (
+    Resource as Resource,
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
 from invenio_banners.resources.config import BannerResourceConfig
 from invenio_banners.services.service import BannerService
+from invenio_records_resources.resources.records.resource import (
+    request_data as request_data,
+    request_headers as request_headers,
+    request_search_args as request_search_args,
+    request_view_args as request_view_args,
+)
 
-from .errors import ErrorHandlersMixin
+from .errors import ErrorHandlersMixin as ErrorHandlersMixin
 
 type _JSON = dict[str, Any]
 

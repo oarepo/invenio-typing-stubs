@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0a26e3e9508e024e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 47a21c065b0ea238
 from collections.abc import Callable
 from typing import Any
 
+import invenio_search as invenio_search
 from opensearch_dsl.query import Query
 
 OAISERVER_PAGE_SIZE: int

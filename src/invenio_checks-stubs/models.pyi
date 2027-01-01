@@ -1,15 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c177653541ab9d23
+# Written by rpte-stubs. Put changes into stubs.toml, not here. abd28ee1cd234129
 import enum
 from datetime import datetime
 from typing import Any
 from uuid import UUID
 
 from invenio_checks.base import Check
-from invenio_db import db
+from invenio_communities.communities.records.models import CommunityMetadata as CommunityMetadata
+from invenio_db import db as db
 from sqlalchemy.orm import validates
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.schema import Index, UniqueConstraint
 from sqlalchemy.sql.sqltypes import JSON as _JSON2
+
+from .proxies import current_checks_registry as current_checks_registry
 
 JSON: _JSON2
 

@@ -1,7 +1,36 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c4b3744eb8926e83
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 42b7db41540218e5
 import click
 from click.core import Context
 from flask.cli import with_appcontext
+from invenio_access.permissions import system_identity as system_identity
+from invenio_communities import current_communities as current_communities
+from invenio_records_resources.proxies import current_service_registry as current_service_registry
+from invenio_records_resources.services.custom_fields.errors import CustomFieldsException as CustomFieldsException
+from invenio_records_resources.services.custom_fields.mappings import Mapping as Mapping
+from invenio_records_resources.services.custom_fields.validate import validate_custom_fields as validate_custom_fields
+from invenio_search import current_search_client as current_search_client
+from invenio_search.engine import dsl as dsl, search as search
+from invenio_search.utils import build_alias_name as build_alias_name
+
+from .fixtures import FixturesEngine as FixturesEngine
+from .fixtures.demo import (
+    create_fake_community as create_fake_community,
+    create_fake_oai_set as create_fake_oai_set,
+    create_fake_record as create_fake_record,
+)
+from .fixtures.tasks import (
+    create_demo_community as create_demo_community,
+    create_demo_inclusion_requests as create_demo_inclusion_requests,
+    create_demo_invitation_requests as create_demo_invitation_requests,
+    create_demo_oaiset as create_demo_oaiset,
+    create_demo_record as create_demo_record,
+    get_authenticated_identity as get_authenticated_identity,
+)
+from .proxies import (
+    current_rdm_records as current_rdm_records,
+    current_rdm_records_service as current_rdm_records_service,
+)
+from .utils import get_or_create_user as get_or_create_user
 
 COMMUNITY_OWNER_EMAIL: str
 USER_EMAIL: str

@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4c2f62e26982f958
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 81c24252f9bd4cb8
+from collections.abc import Iterator
 from typing import Any
 from uuid import UUID
 
@@ -7,19 +7,20 @@ from celery.app.task import Task
 from celery.local import Proxy
 from invenio_db.uow import ModelCommitOp, ModelDeleteOp, Operation, UnitOfWork, unit_of_work
 from invenio_indexer.api import RecordIndexer
-from invenio_records_resources.records.api import FileRecord, Record
+from invenio_records.api import Record
+from invenio_records_resources.records.api import FileRecord, Record as _Record
 from opensearch_dsl.index import Index
+
+from ..tasks import send_change_notifications as send_change_notifications
 
 __all__ = ["ModelCommitOp", "ModelDeleteOp", "Operation", "UnitOfWork", "unit_of_work"]
 
 class RecordCommitOp(Operation):
-    _record: FileRecord | Record
+    _record: FileRecord | _Record
     _indexer: RecordIndexer | None
     _index_refresh: bool
 
-    def __init__(
-        self, record: FileRecord | Record, indexer: RecordIndexer | None = None, index_refresh: bool = False
-    ) -> None: ...
+    def __init__(self, record: Record, indexer: RecordIndexer | None = None, index_refresh: bool = False) -> None: ...
     def on_register(self, uow: UnitOfWork) -> None: ...
     def on_commit(self, uow: UnitOfWork) -> None: ...
 
@@ -27,22 +28,20 @@ class RecordIndexOp(RecordCommitOp):
     def on_register(self, uow: UnitOfWork) -> None: ...
 
 class RecordBulkIndexOp(Operation):
-    _records_iter: Generator[UUID | str, None, None]
+    _records_iter: Iterator[UUID | str]
     _indexer: RecordIndexer
 
-    def __init__(
-        self, records_iter: Generator[UUID | str, None, None], indexer: RecordIndexer | None = None
-    ) -> None: ...
+    def __init__(self, records_iter: Iterator[UUID | str], indexer: RecordIndexer | None = None) -> None: ...
     def on_post_commit(self, uow: UnitOfWork) -> None: ...
 
 class RecordDeleteOp(Operation):
-    _record: Record
+    _record: _Record
     _indexer: RecordIndexer
     _force: bool
     _index_refresh: bool
 
     def __init__(
-        self, record: Record, indexer: RecordIndexer | None = None, force: bool = False, index_refresh: bool = False
+        self, record: _Record, indexer: RecordIndexer | None = None, force: bool = False, index_refresh: bool = False
     ) -> None: ...
     def on_register(self, uow: UnitOfWork) -> None: ...
     def on_commit(self, uow: UnitOfWork) -> None: ...
@@ -83,7 +82,7 @@ class TaskRevokeOp(Operation):
 
 class ChangeNotificationOp(Operation):
     _record_type: str
-    _records: list[Record]
+    _records: list[_Record]
 
-    def __init__(self, record_type: str, records: list[Record]) -> None: ...
+    def __init__(self, record_type: str, records: list[_Record]) -> None: ...
     def on_post_commit(self, uow: UnitOfWork) -> None: ...

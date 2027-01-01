@@ -1,16 +1,22 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 30a3cfed0119cf67
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 473aae8489a92cd9
 from collections.abc import Sequence
 from typing import Any
 
 from flask_principal import Identity
-from invenio_records_resources.records.systemfields import PIDRelation
-from invenio_records_resources.services.custom_fields.base import BaseCF
+from invenio_records_resources.records.systemfields import (
+    PIDListRelation as PIDListRelation,
+    PIDRelation as PIDRelation,
+)
+from invenio_records_resources.services.custom_fields.base import BaseCF as BaseCF
 from invenio_vocabularies.contrib.subjects.schema import SubjectRelationSchema
 from invenio_vocabularies.records.systemfields.pid import VocabularyPIDFieldContext
 from marshmallow.fields import Nested
+from marshmallow.schema import Schema
 
-from ...resources.serializer import VocabularyL10NItemSchema
-from ...services.schema import VocabularyRelationSchema
+from ...proxies import current_service as current_service
+from ...records.api import Vocabulary as Vocabulary
+from ...resources.serializer import VocabularyL10NItemSchema as VocabularyL10NItemSchema
+from ...services.schema import VocabularyRelationSchema as VocabularyRelationSchema
 
 class VocabularyCF(BaseCF):
     field_keys: Sequence[str]
@@ -30,8 +36,8 @@ class VocabularyCF(BaseCF):
         multiple: bool = False,
         dump_options: bool = True,
         sort_by: str | None = None,
-        schema: type[SubjectRelationSchema | VocabularyRelationSchema] = ...,
-        ui_schema: type[SubjectRelationSchema | VocabularyL10NItemSchema] = ...,
+        schema: type[Schema] = ...,
+        ui_schema: type[Schema] = ...,
         **kwargs: Any,
     ) -> None: ...
     @property

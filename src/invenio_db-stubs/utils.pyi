@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ed3948e515caff27
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 59556a8190290e89
 from collections.abc import Generator
 from contextlib import contextmanager
 from functools import partial
@@ -7,13 +7,16 @@ from typing import Any
 from alembic.autogenerate.api import AutogenContext
 from flask_sqlalchemy.model import Model
 from flask_sqlalchemy.session import Session as _Session
-from invenio_db.shared import Session, SQLAlchemy, UTCDateTime
+from invenio_db.shared import Session, SQLAlchemy
 from sqlalchemy.engine.base import Engine
 from sqlalchemy.orm.session import ORMExecuteState, SessionTransaction
 from sqlalchemy.orm.unitofwork import UOWTransaction
-from sqlalchemy.sql.sqltypes import DateTime
+from sqlalchemy.sql.type_api import TypeEngine
 from sqlalchemy.sql.visitors import Visitable
 from sqlalchemy_continuum.manager import VersioningManager
+
+from .proxies import current_db as current_db
+from .shared import db as _db
 
 def rebuild_encrypted_properties(
     old_key: str, model: type[Model], properties: list[str], db: SQLAlchemy = ...
@@ -37,8 +40,8 @@ def has_table(engine: Engine, table: str) -> bool: ...
 def update_table_columns_column_type(
     table_name: str,
     column_name: str,
-    to_type: type[UTCDateTime | DateTime] | None = None,
-    existing_type: type[UTCDateTime | DateTime] | None = None,
+    to_type: type[TypeEngine] | None = None,
+    existing_type: type[TypeEngine] | None = None,
     existing_nullable: bool | None = None,
 ) -> None: ...
 

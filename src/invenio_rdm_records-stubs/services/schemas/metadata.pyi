@@ -1,9 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 83e8177359ecd738
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 839a0d9564b4ef8f
 from collections.abc import Callable
 from re import Match
 from typing import Any
 
 from flask_babel.speaklater import LazyString
+from invenio_i18n import lazy_gettext as _
+from invenio_vocabularies.contrib.affiliations.schema import AffiliationRelationSchema as AffiliationRelationSchema
+from invenio_vocabularies.contrib.awards.schema import AwardRelationSchema as AwardRelationSchema
+from invenio_vocabularies.contrib.funders.schema import FunderRelationSchema as FunderRelationSchema
+from invenio_vocabularies.contrib.subjects.schema import SubjectRelationSchema as SubjectRelationSchema
+from invenio_vocabularies.services.schema import VocabularyRelationSchema as VocabularySchema
 from marshmallow import Schema, post_load, validates, validates_schema
 from marshmallow.fields import Dict, Float, List, Nested, String
 from marshmallow.validate import URL, Length
@@ -18,7 +24,7 @@ from marshmallow_utils.fields.identifier import (
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 from marshmallow_utils.schemas import IdentifierSchema
 
-from .fields import SanitizedHTML
+from .fields import SanitizedHTML as SanitizedHTML
 
 record_personorg_schemes: dict[str, dict[str, Callable[[str], bool] | LazyString | str]]
 record_identifiers_schemes: dict[str, dict[str, Callable[[str], bool | Match | None] | LazyString | str]]

@@ -1,9 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6ad4674a1b0cf3c6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 04580c805be74cb3
 from _hashlib import HASH
 from io import IOBase
 from uuid import UUID
 
 from celery import shared_task
+from invenio_access.permissions import system_identity as system_identity
+from invenio_db import db as db
+from invenio_files_rest.models import FileInstance as FileInstance, ObjectVersion as ObjectVersion
+from invenio_files_rest.proxies import current_files_rest as current_files_rest
+
+from ...proxies import current_service_registry as current_service_registry
+from ...services.errors import FileKeyNotFoundError as FileKeyNotFoundError
+from ..errors import TransferException as TransferException
 
 def discard_failed_upload(file_instance_id: str | UUID, uri: str | None) -> None: ...
 @shared_task(ignore_result=True)

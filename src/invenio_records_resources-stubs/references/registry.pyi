@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 13642db716a384c7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a782a5f1072166a5
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from typing import Any, Literal, overload
 
 from flask_principal import Identity, Need
+from invenio_access.permissions import system_identity as system_identity, system_user_id as system_user_id
 from invenio_accounts.models import User
 from invenio_records_resources.records.api import Record
 from invenio_records_resources.references.entity_resolvers.base import EntityProxy, EntityResolver

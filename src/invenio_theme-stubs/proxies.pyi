@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6afe938bb37b5553
-from .icons import ThemeIcons
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4e1138254c89fa48
+from .icons import ThemeIcons as ThemeIcons
 
 current_theme_icons: ThemeIcons

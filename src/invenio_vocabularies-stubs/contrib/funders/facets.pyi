@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1175f80bb39e0f11
+# Written by rpte-stubs. Put changes into stubs.toml, not here. dc708d9efead39d3
 from typing import Any
 
-from ...services.facets import VocabularyLabels
+from ...services.facets import VocabularyLabels as VocabularyLabels, lazy_get_label as lazy_get_label
 
 class FundersLabels(VocabularyLabels):
     fields: tuple[str, ...]

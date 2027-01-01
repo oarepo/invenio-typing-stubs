@@ -1,9 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8ff5cb9e91452e59
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b9c928201c793527
 from typing import Any
 
 from flask_babel.speaklater import LazyString
 from flask_principal import Identity
-from flask_resources import BaseObjectSchema
+from flask_resources import BaseObjectSchema as BaseObjectSchema
+from idutils import detect_identifier_schemes as detect_identifier_schemes, to_url as to_url
+from invenio_communities.communities.schema import CommunityThemeSchema as CommunityThemeSchema
+from invenio_communities.proxies import current_communities as current_communities
+from invenio_i18n import get_locale as get_locale, lazy_gettext as _
+from invenio_records_resources.services.custom_fields import CustomFieldsSchemaUI as CustomFieldsSchemaUI
+from invenio_vocabularies.contrib.awards.serializer import AwardL10NItemSchema as AwardL10NItemSchema
+from invenio_vocabularies.contrib.funders.serializer import FunderL10NItemSchema as FunderL10NItemSchema
+from invenio_vocabularies.resources import VocabularyL10Schema as VocabularyL10Schema
 from marshmallow import Schema
 from marshmallow.fields import Boolean, Function, List, Method, Nested, String
 from marshmallow_utils.fields.babel import FormatEDTF as _FormatEDTF

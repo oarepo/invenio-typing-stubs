@@ -1,4 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f6e44a3ba96047aa
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2b31e24ea4e3443d
+from invenio_i18n import gettext as _
+
 class InvalidResource(Exception):
     def __init__(self, resource: str | None, view: str) -> None: ...
 

@@ -1,7 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0f37754b3ca3631c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c845e045235e57be
 from typing import Any
 
-from invenio_accounts.models import User
+from invenio_access.permissions import system_user_id as system_user_id
+from invenio_accounts.models import User as User
+from invenio_db import db as db
+from invenio_users_resources.services.schemas import SystemUserSchema as SystemUserSchema
 
 class Owner:
     _entity: dict[str, Any] | User | None

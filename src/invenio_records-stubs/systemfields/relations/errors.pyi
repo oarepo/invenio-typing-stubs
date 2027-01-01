@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 034d8f1c2a21ec14
-from ...errors import RecordsError
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 28bdc5ed962efb92
+from ...errors import RecordsError as RecordsError
 
 class RelationError(RecordsError): ...
 class InvalidRelationValue(RelationError): ...

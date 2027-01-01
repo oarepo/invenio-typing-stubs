@@ -1,16 +1,28 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 716dd7eea6b79c27
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d814bbf65e964348
 from typing import Any
 
 from _typeshed import Incomplete
 from flask_principal import Identity
 from flask_sqlalchemy.pagination import Pagination
+from invenio_db import db as db
 from invenio_db.uow import UnitOfWork
-from invenio_oaiserver.models import OAISet
+from invenio_i18n import lazy_gettext as _
+from invenio_oaiserver.models import OAISet as OAISet
+from invenio_oaiserver.percolator import _new_percolator as _new_percolator
 from invenio_rdm_records.oaiserver.services.config import OAIPMHServerServiceConfig
 from invenio_rdm_records.oaiserver.services.results import OAIMetadataFormatList, OAISetItem, OAISetList
-from invenio_records_resources.services import Service
-from invenio_records_resources.services.base import LinksTemplate
-from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
+from invenio_records_resources.services import Service as Service
+from invenio_records_resources.services.base import LinksTemplate as LinksTemplate
+from invenio_records_resources.services.base.utils import map_search_params as map_search_params
+from invenio_records_resources.services.records.schema import ServiceSchemaWrapper as ServiceSchemaWrapper
+from invenio_records_resources.services.uow import unit_of_work as unit_of_work
+
+from .errors import (
+    OAIPMHSetDoesNotExistError as OAIPMHSetDoesNotExistError,
+    OAIPMHSetNotEditable as OAIPMHSetNotEditable,
+    OAIPMHSetSpecAlreadyExistsError as OAIPMHSetSpecAlreadyExistsError,
+)
+from .uow import OAISetCommitOp as OAISetCommitOp, OAISetDeleteOp as OAISetDeleteOp
 
 type _JSON = dict[str, Any]
 

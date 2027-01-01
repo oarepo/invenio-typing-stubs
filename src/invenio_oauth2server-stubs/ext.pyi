@@ -1,14 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c19ad802c87381b5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7d31750b0e1be33f
 from collections.abc import Callable
 from typing import Any
 
+from _typeshed import Incomplete
 from flask.app import Flask
+from invenio_base.utils import entry_points as entry_points
+from invenio_i18n import LazyString as LazyString, lazy_gettext as _
+from invenio_rest.csrf import csrf as csrf
 from oauthlib.common import Request
 from werkzeug.datastructures.headers import EnvironHeaders
-from werkzeug.local import LocalProxy
 from werkzeug.utils import cached_property
 
-from .models import Scope
+from . import config as config
+from .models import OAuthUserProxy as OAuthUserProxy, Scope as Scope
+from .provider import oauth2 as oauth2
 
 class _OAuth2ServerState(object):
     app: Flask
@@ -32,7 +37,7 @@ class InvenioOAuth2Server(object):
     def init_config(self, app: Flask) -> None: ...
     def __getattr__(self, name: str) -> Any: ...
 
-def _get_uri_from_request(request: LocalProxy) -> str: ...
+def _get_uri_from_request(request: Incomplete) -> str: ...
 def extract_params() -> tuple[str, str, dict[str, str], dict[str, str]]: ...
 def verify_request(scopes: list[str]) -> tuple[bool, Request]: ...
 def verify_oauth_token_and_set_current_user() -> None: ...

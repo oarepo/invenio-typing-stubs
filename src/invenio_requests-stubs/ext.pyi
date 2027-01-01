@@ -1,19 +1,29 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fd32b79e3107a961
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 60a69bb4c9fb3bdf
 from typing import type_check_only
 
 from flask.app import Flask
+from invenio_base.utils import entry_points as entry_points
 from invenio_requests.services.schemas import RequestEventSchema, RequestSchema
 
-from .registry import TypeRegistry
-from .resources import RequestCommentsResource, RequestFilesResource, RequestsResource
+from . import config as config
+from .notifications.jinja import get_notification_user_name as get_notification_user_name
+from .registry import TypeRegistry as TypeRegistry
+from .resources import (
+    RequestCommentsResource as RequestCommentsResource,
+    RequestCommentsResourceConfig as RequestCommentsResourceConfig,
+    RequestFilesResource as RequestFilesResource,
+    RequestFilesResourceConfig as RequestFilesResourceConfig,
+    RequestsResource as RequestsResource,
+    RequestsResourceConfig as RequestsResourceConfig,
+)
 from .services import (
-    RequestEventsService,
-    RequestEventsServiceConfig,
-    RequestFilesService,
-    RequestFilesServiceConfig,
-    RequestsService,
-    RequestsServiceConfig,
-    UserModerationRequestService,
+    RequestEventsService as RequestEventsService,
+    RequestEventsServiceConfig as RequestEventsServiceConfig,
+    RequestFilesService as RequestFilesService,
+    RequestFilesServiceConfig as RequestFilesServiceConfig,
+    RequestsService as RequestsService,
+    RequestsServiceConfig as RequestsServiceConfig,
+    UserModerationRequestService as UserModerationRequestService,
 )
 
 @type_check_only

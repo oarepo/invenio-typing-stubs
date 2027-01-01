@@ -1,11 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a6032e0325495684
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fa888af077f66b43
 from typing import Any
 
-from flask_resources.serializers import BaseSerializerSchema
+from flask_resources.serializers import BaseSerializerSchema as BaseSerializerSchema
+from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow import post_dump
 from marshmallow.fields import Method, String
 
-from ..schemas import CommonFieldsMixin
+from ..schemas import CommonFieldsMixin as CommonFieldsMixin
+from .schema_formats import BibTexFormatter as BibTexFormatter
 
 type _JSON = dict[str, Any]
 

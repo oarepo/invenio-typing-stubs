@@ -1,13 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. de2ad5142ddd68f6
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 372d8bfa97691ca9
+from collections.abc import Iterator
 from typing import Any
-from uuid import UUID
 
 from flask_principal import Identity
+from invenio_db import db as db
 from invenio_db.uow import UnitOfWork
 from invenio_indexer.api import RecordIndexer
+from invenio_pidstore.errors import PIDDoesNotExistError as PIDDoesNotExistError
+from invenio_records.errors import RecordsError as RecordsError
+from invenio_records_permissions.api import permission_filter as permission_filter
 from invenio_records_resources.records.api import Record
 from invenio_records_resources.services.base.config import ServiceConfig
+from invenio_records_resources.services.errors import (
+    PermissionDeniedError as PermissionDeniedError,
+    RecordPermissionDeniedError as RecordPermissionDeniedError,
+)
 from invenio_records_resources.services.records.components.base import ServiceComponent
 from invenio_records_resources.services.records.config import RecordServiceConfig, SearchOptions
 from invenio_records_resources.services.records.results import (
@@ -17,12 +24,21 @@ from invenio_records_resources.services.records.results import (
     RecordItem,
     RecordList,
 )
+from invenio_search import current_search_client as current_search_client
 from invenio_search.api import RecordsSearchV2
-from opensearch_dsl.query import Bool, MatchAll, Query, Term, Terms
+from invenio_search.engine import dsl as dsl
+from opensearch_dsl.query import Query, Terms
 from opensearch_dsl.response import Response
 
-from ..base import LinksTemplate, Service
-from .schema import ServiceSchemaWrapper
+from ..base import LinksTemplate as LinksTemplate, Service as Service
+from ..errors import RevisionIdMismatchError as RevisionIdMismatchError
+from ..uow import (
+    RecordBulkIndexOp as RecordBulkIndexOp,
+    RecordCommitOp as RecordCommitOp,
+    RecordDeleteOp as RecordDeleteOp,
+    unit_of_work as unit_of_work,
+)
+from .schema import ServiceSchemaWrapper as ServiceSchemaWrapper
 
 type _JSON = dict[str, Any]
 
@@ -39,7 +55,7 @@ class RecordService(Service, RecordIndexerMixin):
     @property
     def schema(self) -> ServiceSchemaWrapper: ...
     @property
-    def components(self) -> Generator[ServiceComponent, None, None]: ...
+    def components(self) -> Iterator[ServiceComponent]: ...
     @property
     def record_cls(self) -> Any: ...
     @property
@@ -102,7 +118,7 @@ class RecordService(Service, RecordIndexerMixin):
         identity: Identity,
         params: _JSON | None = None,
         search_preference: str | None = None,
-        search_query: Bool | Terms | None = None,
+        search_query: Query | None = None,
         extra_filter: Terms | None = None,
         **kwargs: Any,
     ) -> bool: ...
@@ -120,23 +136,18 @@ class RecordService(Service, RecordIndexerMixin):
         **kwargs: Any,
     ) -> RecordItem: ...
     def read(
-        self,
-        identity: Identity,
-        id_: str | tuple[str, str] | UUID,
-        expand: bool = False,
-        action: str = "read",
-        **kwargs: Any,
+        self, identity: Identity, id_: Any, expand: bool = False, action: str = "read", **kwargs: Any
     ) -> RecordItem: ...
-    def exists(self, identity: Identity, id_: str, **kwargs: Any) -> bool: ...
+    def exists(self, identity: Identity, id_: Any, **kwargs: Any) -> bool: ...
     def _read_many(
         self,
         identity: Identity,
-        search_query: Bool | MatchAll,
+        search_query: Query,
         fields: list[str] | None = None,
         max_records: int = 150,
         record_cls: type[Record] | None = None,
         search_opts: type[SearchOptions] | None = None,
-        extra_filter: Bool | Term | None = None,
+        extra_filter: Query | None = None,
         preference: str | None = None,
         sort: str | None = None,
         **kwargs: Any,
@@ -148,7 +159,7 @@ class RecordService(Service, RecordIndexerMixin):
     def update(
         self,
         identity: Identity,
-        id_: str | tuple[str, str] | UUID,
+        id_: Any,
         data: _JSON,
         revision_id: int | None = None,
         uow: UnitOfWork | None = None,
@@ -156,12 +167,7 @@ class RecordService(Service, RecordIndexerMixin):
         **kwargs: Any,
     ) -> RecordItem: ...
     def delete(
-        self,
-        identity: Identity,
-        id_: str | tuple[str, str],
-        revision_id: int | None = None,
-        uow: UnitOfWork | None = None,
-        **kwargs: Any,
+        self, identity: Identity, id_: Any, revision_id: int | None = None, uow: UnitOfWork | None = None, **kwargs: Any
     ) -> bool: ...
     def rebuild_index(self, identity: Identity, uow: UnitOfWork | None = None) -> bool: ...
     def on_relation_update(

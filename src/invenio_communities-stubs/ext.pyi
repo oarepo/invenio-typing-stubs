@@ -1,11 +1,40 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d45d0860f381d941
+# Written by rpte-stubs. Put changes into stubs.toml, not here. edc4a1c3b52c800a
 from flask.app import Flask
+from flask_principal import identity_loaded as identity_loaded
+from invenio_accounts.signals import datastore_post_commit as datastore_post_commit
+from invenio_base.utils import load_or_import_from_config as load_or_import_from_config
 from invenio_communities.cache.redis import IdentityRedisCache
-from invenio_communities.communities import CommunityResource, CommunityService
-from invenio_communities.members import MemberResource
-from invenio_communities.subcommunities import SubCommunityResource, SubCommunityService
+from invenio_communities.communities import (
+    CommunityFileServiceConfig as CommunityFileServiceConfig,
+    CommunityResource as CommunityResource,
+    CommunityResourceConfig as CommunityResourceConfig,
+    CommunityService as CommunityService,
+    CommunityServiceConfig as CommunityServiceConfig,
+)
+from invenio_communities.members import (
+    MemberResource as MemberResource,
+    MemberResourceConfig as MemberResourceConfig,
+    MemberService as MemberService,
+    MemberServiceConfig as MemberServiceConfig,
+)
+from invenio_communities.subcommunities import (
+    SubCommunityResource as SubCommunityResource,
+    SubCommunityResourceConfig as SubCommunityResourceConfig,
+    SubCommunityService as SubCommunityService,
+    SubCommunityServiceConfig as SubCommunityServiceConfig,
+)
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.services import FileService as FileService
 
-from .roles import RoleRegistry
+from . import config as config
+from .cache.cache import IdentityCache as IdentityCache
+from .roles import RoleRegistry as RoleRegistry
+from .utils import load_community_needs as load_community_needs, on_datastore_post_commit as on_datastore_post_commit
+from .views.ui import (
+    _has_about_page_content as _has_about_page_content,
+    _has_curation_policy_page_content as _has_curation_policy_page_content,
+    _show_create_community_link as _show_create_community_link,
+)
 
 class InvenioCommunities(object):
     roles_registry: RoleRegistry

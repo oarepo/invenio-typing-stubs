@@ -1,9 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1d9b97154a2d7d68
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8f226529fcb7c96f
 from collections.abc import Mapping
 
 from flask_resources.responses import ResponseHandler
-from invenio_records_resources.resources import RecordResourceConfig, SearchRequestArgsSchema
-from invenio_records_resources.services.base.config import ConfiguratorMixin
+from invenio_records_resources.resources import (
+    RecordResourceConfig as RecordResourceConfig,
+    SearchRequestArgsSchema as SearchRequestArgsSchema,
+)
+from invenio_records_resources.services.base.config import ConfiguratorMixin as ConfiguratorMixin
 from marshmallow.fields import UUID, Field, String
 
 class AuditLogSearchRequestArgsSchema(SearchRequestArgsSchema):
@@ -14,9 +17,9 @@ class AuditLogSearchRequestArgsSchema(SearchRequestArgsSchema):
     action: String
 
 class AuditLogResourceConfig(RecordResourceConfig, ConfiguratorMixin):
-    blueprint_name: str
-    url_prefix: str
-    routes: dict[str, str]
+    blueprint_name: str | None
+    url_prefix: str | None
+    routes: Mapping[str, str]
     request_view_args: Mapping[str, Field]
     request_search_args: type[AuditLogSearchRequestArgsSchema]
-    response_handlers: dict[str, ResponseHandler]
+    response_handlers: Mapping[str, ResponseHandler]

@@ -1,16 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 879365a54d14aeac
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4885172ebb1f1a6f
 from _io import BytesIO
-from collections.abc import Callable, Generator
+from collections.abc import Iterator, Mapping
 from io import IOBase
-from re import Match
 from tarfile import TarFile
-from typing import Any, Never
+from typing import Any
 from zipfile import ZipFile
 
-from flask_babel.speaklater import LazyString
+from idutils import normalize_ror as normalize_ror
+from invenio_vocabularies.contrib.common.utils import (
+    DOIFileFetchError as DOIFileFetchError,
+    fetch_doi_file as fetch_doi_file,
+)
 from invenio_vocabularies.datastreams.datastreams import StreamEntry
-from invenio_vocabularies.datastreams.readers import BaseReader
-from invenio_vocabularies.datastreams.transformers import BaseTransformer
+from invenio_vocabularies.datastreams.errors import ReaderError as ReaderError, TransformerError as TransformerError
+from invenio_vocabularies.datastreams.readers import BaseReader as BaseReader
+from invenio_vocabularies.datastreams.transformers import BaseTransformer as BaseTransformer
 from invenio_vocabularies.datastreams.writers import BaseWriter
 
 ROR_DATA_DUMP_DOI: str
@@ -21,21 +25,21 @@ class RORHTTPReader(BaseReader):
     def __init__(
         self, origin: str | None = None, mode: str = "r", since: str | None = None, *args: Any, **kwargs: Any
     ) -> None: ...
-    def _iter(self, fp: bytes | str | IOBase | TarFile | ZipFile, *args: Any, **kwargs: Any) -> Never: ...
+    def _iter(self, fp: Any, *args: Any, **kwargs: Any) -> Any: ...
     def read(
         self, item: bytes | str | IOBase | TarFile | ZipFile | None = None, *args: Any, **kwargs: Any
-    ) -> Generator[BytesIO, None, None]: ...
+    ) -> Iterator[BytesIO]: ...
 
 VOCABULARIES_DATASTREAM_READERS: dict[str, type[RORHTTPReader]]
 
 class RORTransformer(BaseTransformer):
-    vocab_schemes: dict[str, dict[str, Callable[[str], bool | Match[str] | None] | LazyString]]
+    vocab_schemes: Mapping[str, Any] | None
     funder_fundref_doi_prefix: str | None
 
     def __init__(
         self,
         *args: Any,
-        vocab_schemes: dict[str, dict[str, Callable[[str], bool | Match[str] | None] | LazyString]] | None = None,
+        vocab_schemes: Mapping[str, Any] | None = None,
         funder_fundref_doi_prefix: str | None = None,
         **kwargs: Any,
     ) -> None: ...

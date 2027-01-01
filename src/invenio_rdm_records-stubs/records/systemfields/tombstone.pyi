@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dff6e1e9ac499e5a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c7a5e8528c71d157
 from typing import Any, Self, overload
 
 from invenio_rdm_records.records.api import RDMRecord
-from invenio_records.systemfields import SystemField
+from invenio_records.systemfields import SystemField as SystemField
+from invenio_requests.resolvers.registry import ResolverRegistry as ResolverRegistry
 from invenio_users_resources.entity_resolvers import UserProxy
 
 class Tombstone:
@@ -59,4 +60,4 @@ class TombstoneField(SystemField):
     def __set__(self, record: RDMRecord, value: dict[str, Any] | None) -> None: ...
     def set_obj(self, record: RDMRecord, value: dict[str, Any] | None) -> None: ...
     def __delete__(self, record: RDMRecord) -> None: ...
-    def pre_commit(self, record: RDMRecord) -> None: ...
+    def pre_commit(self, record: Any) -> None: ...

@@ -1,20 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2e265ea42ad16a19
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0d01b203d477aad0
 from typing import Any
 
 from flask_principal import Identity
+from invenio_access.permissions import system_user_id as system_user_id
 from invenio_records_resources.references.entity_resolvers.base import EntityProxy
-from invenio_records_resources.references.entity_resolvers.records import RecordProxy
-from invenio_records_resources.services.base.service import Service
-from invenio_records_resources.services.records.results import ExpandableField
+from invenio_records_resources.services.records.results import ExpandableField as ExpandableField
 from invenio_records_resources.services.records.service import RecordService
-from invenio_users_resources.entity_resolvers import UserProxy
+
+from ..resolvers.registry import ResolverRegistry as ResolverRegistry
 
 class EntityResolverExpandableField(ExpandableField):
-    entity_proxy: RecordProxy | UserProxy | None
+    entity_proxy: EntityProxy
 
     def ghost_record(self, value: dict[str, str]) -> dict[str, Any]: ...
     def system_record(self) -> dict[str, Any]: ...
-    def get_value_service(self, value: dict[str, str]) -> tuple[str, Service]: ...
+    def get_value_service(self, value: dict[str, str]) -> tuple[Any, Any]: ...
     def pick(self, identity: Identity, resolved_rec: dict[str, Any]) -> dict[str, Any]: ...
 
 class MultiEntityResolverExpandableField(ExpandableField):

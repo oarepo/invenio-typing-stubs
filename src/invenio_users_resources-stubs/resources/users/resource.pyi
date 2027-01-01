@@ -1,11 +1,29 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3823c07d04f5d904
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ff83c86bb02f4220
 from collections.abc import Callable
 from typing import Any
 
 from flask.wrappers import Response
-from invenio_records_resources.resources import RecordResource
+from flask_resources import (
+    HTTPJSONException as HTTPJSONException,
+    create_error_handler as create_error_handler,
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
+from invenio_records_resources.resources import RecordResource as RecordResource
+from invenio_records_resources.resources.records.resource import (
+    request_data as request_data,
+    request_extra_args as request_extra_args,
+    request_search_args as request_search_args,
+    request_view_args as request_view_args,
+)
+from invenio_records_resources.resources.records.utils import search_preference as search_preference
+from invenio_records_resources.services.errors import PermissionDeniedError as PermissionDeniedError
 from invenio_users_resources.resources.users.config import UsersResourceConfig
 from invenio_users_resources.services.users.service import UsersService
+
+from .config import UserGroupsActionSchema as UserGroupsActionSchema
+from .errors import UserNotFoundError as UserNotFoundError
 
 type _JSON = dict[str, Any]
 

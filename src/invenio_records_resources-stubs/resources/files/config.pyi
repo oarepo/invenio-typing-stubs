@@ -1,11 +1,21 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f3041317476a9321
-from collections.abc import Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0e64a36fadbe85d6
+from collections.abc import Callable, Mapping
 from typing import Any
 
-from flask_resources import ResourceConfig
+from flask_resources import (
+    HTTPJSONException as HTTPJSONException,
+    ResourceConfig as ResourceConfig,
+    create_error_handler as create_error_handler,
+)
+
+from ...services.errors import (
+    InvalidFileContentError as InvalidFileContentError,
+    NoExtractorFoundError as NoExtractorFoundError,
+    TransferException as TransferException,
+)
 
 class FileResourceConfig(ResourceConfig):
     blueprint_name: str | None
-    url_prefix: str
-    routes: dict[str, str]
+    url_prefix: str | None
+    routes: Mapping[str, str]
     error_handlers: dict[type[Exception], Callable[..., Any]]

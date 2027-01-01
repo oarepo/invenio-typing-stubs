@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6a47b39bc68de5b6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 87218e8ff87ab10b
 from typing import Any
 
-from invenio_users_resources.entity_resolvers import UserResolver
+from invenio_records.dictutils import dict_lookup as dict_lookup, dict_set as dict_set
+from invenio_users_resources.entity_resolvers import UserResolver as UserResolver
 
 class UserContext(object):
     key: str

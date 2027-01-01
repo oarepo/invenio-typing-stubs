@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8e106d4f7f980515
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ddb19131231e245d
 from typing import Self, overload
 
+from invenio_access.permissions import system_user_id as system_user_id
 from invenio_rdm_records.records.api import RDMParent
-from invenio_records_resources.records.systemfields.calculated import CalculatedField
+from invenio_records_resources.records.systemfields.calculated import CalculatedField as CalculatedField
 
 class IsVerifiedField(CalculatedField):
     def __init__(self, key: str | None = None) -> None: ...

@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3091db4914908d60
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 59d79fe1f3f085aa
 from functools import partial
 
 from _typeshed import Incomplete
 from flask.wrappers import Response
+from invenio_files_rest.helpers import sanitize_mimetype as sanitize_mimetype
 
 def redirect_stream(
     s3_url_builder: partial[Incomplete],

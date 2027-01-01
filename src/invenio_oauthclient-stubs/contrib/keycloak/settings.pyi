@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2c8c560eed597b51
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4b98823aa6fed085
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_oauthclient.contrib.settings import OAuthSettingsHelper
+from invenio_oauthclient.contrib.settings import OAuthSettingsHelper as OAuthSettingsHelper
 
 class KeycloakSettingsHelper(OAuthSettingsHelper):
     _realm_url: str

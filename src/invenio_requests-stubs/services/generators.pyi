@@ -1,13 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b9625590cabca3f9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a6249d3a8424916f
 from collections.abc import Collection
 from typing import Any
 
 from flask_principal import Identity
-from invenio_records_permissions.generators import ConditionalGenerator, Generator
+from invenio_records_permissions.generators import ConditionalGenerator as ConditionalGenerator, Generator as Generator
+from invenio_records_resources.references import EntityGrant as EntityGrant
+from invenio_requests.customizations.event_types import LogEventType as LogEventType
+from invenio_requests.proxies import current_requests as current_requests
 from invenio_requests.records.api import Request, RequestEvent
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Query
 
-type _Needs = Collection[tuple[Any, ...]]
+type _Needs = Collection[Any]
 
 class Status(Generator):
     _statuses: list[str]

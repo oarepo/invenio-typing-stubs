@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 68b768b31e8f8b0d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f5f63f24bd26983d
 from collections.abc import Callable
 from typing import Any
 
@@ -6,6 +6,14 @@ from _typeshed import Incomplete
 from flask.app import Flask
 from invenio_records.api import Record
 from werkzeug.utils import cached_property
+
+from . import config as config
+from .utils import (
+    build_default_endpoint_prefixes as build_default_endpoint_prefixes,
+    load_or_import_from_config as load_or_import_from_config,
+    obj_or_import_string as obj_or_import_string,
+)
+from .views import create_blueprint as create_blueprint
 
 class _RecordRESTState(object):
     app: Flask

@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. bc3d8e39e3541159
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 32d309ac1911d27c
 from typing import Any
 
 from flask_principal import Identity
-from invenio_records_resources.services.records.params.sort import SortParam
+from invenio_records_resources.services.records.params.sort import SortParam as SortParam
 from invenio_search.api import RecordsSearchV2
 
 type _JSON = dict[str, Any]

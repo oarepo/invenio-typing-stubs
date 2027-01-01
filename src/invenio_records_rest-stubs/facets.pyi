@@ -1,7 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9b703febde9e6713
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 34cdf02d5c46d71d
 from collections.abc import Callable
 from typing import Any
 
+from invenio_records_rest.utils import make_comma_list_a_list as make_comma_list_a_list
+from invenio_rest.errors import FieldError as FieldError, RESTValidationError as RESTValidationError
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Bool, Query, Range, Terms
 from opensearch_dsl.search import Search
 from werkzeug.datastructures.structures import MultiDict as _MultiDict

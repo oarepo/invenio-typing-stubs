@@ -1,24 +1,50 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. da41fecb8f1c3eb0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1765eb0576e30e95
 from collections.abc import Callable, Mapping, Sequence
 from functools import partial
 from typing import Any
 
 from _typeshed import Incomplete
+from invenio_i18n import gettext as _
 from invenio_jobs.services.results import AppLogsList, Item, JobItem, JobList, List
-from invenio_records_resources.records.systemfields import IndexField
-from invenio_records_resources.services import EndpointLink
-from invenio_records_resources.services.base import ServiceConfig
+from invenio_records_permissions.policies.base import BasePermissionPolicy
+from invenio_records_resources.records.systemfields import IndexField as IndexField
+from invenio_records_resources.services import (
+    EndpointLink as EndpointLink,
+    pagination_endpoint_links as pagination_endpoint_links,
+)
+from invenio_records_resources.services.base import ServiceConfig as ServiceConfig
 from invenio_records_resources.services.base.components import BaseServiceComponent
-from invenio_records_resources.services.base.config import ConfiguratorMixin, FromConfig
+from invenio_records_resources.services.base.config import (
+    ConfiguratorMixin as ConfiguratorMixin,
+    FromConfig as FromConfig,
+)
 from invenio_records_resources.services.base.links import ConditionalLink, ExternalLink
 from invenio_records_resources.services.records.config import SearchOptions as SearchOptionsBase
 from marshmallow.schema import Schema
 from sqlalchemy.sql._typing import _ColumnExpressionOrStrLabelArgument
 from sqlalchemy.sql.elements import UnaryExpression
 
-from ..models import Job, Run, Task
+from ..models import Job as Job, Run as Run, Task as Task
+from . import results as results
+from .links import (
+    JobEndpointLink as JobEndpointLink,
+    RunEndpointLink as RunEndpointLink,
+    vars_func_set_querystring as vars_func_set_querystring,
+)
+from .permissions import (
+    JobLogsPermissionPolicy as JobLogsPermissionPolicy,
+    JobPermissionPolicy as JobPermissionPolicy,
+    RunPermissionPolicy as RunPermissionPolicy,
+    TasksPermissionPolicy as TasksPermissionPolicy,
+)
+from .schema import (
+    JobLogEntrySchema as JobLogEntrySchema,
+    JobSchema as JobSchema,
+    RunSchema as RunSchema,
+    TaskSchema as TaskSchema,
+)
 
-type _Link = ExternalLink | EndpointLink | ConditionalLink
+type _Link = ExternalLink | EndpointLink | ConditionalLink | Any
 type _Links = Mapping[str, _Link]
 
 class TasksSearchOptions(SearchOptionsBase):
@@ -31,10 +57,10 @@ class TasksSearchOptions(SearchOptionsBase):
 class TasksServiceConfig(ServiceConfig, ConfiguratorMixin):
     service_id: str
     record_cls: type[Task]
-    search: type[TasksSearchOptions]
+    search: type[SearchOptionsBase]
     schema: type[Schema] | None
     argument_item_cls: type[Item]
-    permission_policy_cls: FromConfig
+    permission_policy_cls: type[BasePermissionPolicy]
     result_list_cls: type[List]
     links_item: _Links
     links_search: _Links
@@ -51,9 +77,9 @@ class JobSearchOptions(SearchOptionsBase):
 class JobsServiceConfig(ServiceConfig, ConfiguratorMixin):
     service_id: str
     record_cls: type[Job]
-    search: type[JobSearchOptions]
+    search: type[SearchOptionsBase]
     schema: type[Schema] | None
-    permission_policy_cls: FromConfig
+    permission_policy_cls: type[BasePermissionPolicy]
     result_item_cls: type[JobItem]
     result_list_cls: type[JobList]
     links_item: _Links
@@ -71,9 +97,9 @@ class RunSearchOptions(SearchOptionsBase):
 class RunsServiceConfig(ServiceConfig, ConfiguratorMixin):
     service_id: str
     record_cls: type[Run]
-    search: type[RunSearchOptions]
+    search: type[SearchOptionsBase]
     schema: type[Schema] | None
-    permission_policy_cls: FromConfig
+    permission_policy_cls: type[BasePermissionPolicy]
     result_item_cls: type[Item]
     result_list_cls: type[List]
     links_item: _Links
@@ -93,8 +119,8 @@ class JobLog:
 
 class JobLogServiceConfig(ServiceConfig, ConfiguratorMixin):
     service_id: str
-    permission_policy_cls: FromConfig
-    search: type[JobLogSearchOptions]
+    permission_policy_cls: type[BasePermissionPolicy]
+    search: type[SearchOptionsBase]
     schema: type[Schema] | None
     components: Sequence[type[BaseServiceComponent]]
     links_item: _Links

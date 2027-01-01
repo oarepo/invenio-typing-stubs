@@ -1,46 +1,74 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4733cfd96a8aaa7e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0acd932f28e900c3
 from typing import type_check_only
 
 from flask.app import Flask as _Flask
 from flask.blueprints import Blueprint as _Blueprint
-from flask_principal import Identity, identity_loaded
-from invenio_collections.resources.resource import CollectionsResource
-from invenio_collections.services.service import CollectionsService
+from flask_principal import Identity, identity_loaded as identity_loaded
+from invenio_collections.resources.resource import CollectionsResource as CollectionsResource
+from invenio_collections.services.config import CollectionServiceConfig as CollectionServiceConfig
+from invenio_collections.services.service import CollectionsService as CollectionsService
 from invenio_files_rest.app import Flask
-from invenio_records_resources.resources.files import FileResource
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.resources.files import FileResource as FileResource
 
-from .oaiserver.resources.resources import OAIPMHServerResource
-from .oaiserver.services.config import OAIPMHServerServiceConfig
-from .oaiserver.services.services import OAIPMHServerService
+from . import config as config
+from .oaiserver.resources.config import OAIPMHServerResourceConfig as OAIPMHServerResourceConfig
+from .oaiserver.resources.resources import OAIPMHServerResource as OAIPMHServerResource
+from .oaiserver.services.config import OAIPMHServerServiceConfig as OAIPMHServerServiceConfig
+from .oaiserver.services.services import OAIPMHServerService as OAIPMHServerService
 from .resources import (
-    IIIFResource,
-    RDMCommunityRecordsResource,
-    RDMGrantsAccessResource,
-    RDMParentGrantsResource,
-    RDMParentRecordLinksResource,
-    RDMRecordResource,
+    IIIFResource as IIIFResource,
+    IIIFResourceConfig as IIIFResourceConfig,
+    RDMCollectionsResourceConfig as RDMCollectionsResourceConfig,
+    RDMCommunityRecordsResource as RDMCommunityRecordsResource,
+    RDMCommunityRecordsResourceConfig as RDMCommunityRecordsResourceConfig,
+    RDMDraftFilesResourceConfig as RDMDraftFilesResourceConfig,
+    RDMGrantGroupAccessResourceConfig as RDMGrantGroupAccessResourceConfig,
+    RDMGrantsAccessResource as RDMGrantsAccessResource,
+    RDMGrantUserAccessResourceConfig as RDMGrantUserAccessResourceConfig,
+    RDMParentGrantsResource as RDMParentGrantsResource,
+    RDMParentGrantsResourceConfig as RDMParentGrantsResourceConfig,
+    RDMParentRecordLinksResource as RDMParentRecordLinksResource,
+    RDMParentRecordLinksResourceConfig as RDMParentRecordLinksResourceConfig,
+    RDMRecordCommunitiesResourceConfig as RDMRecordCommunitiesResourceConfig,
+    RDMRecordFilesResourceConfig as RDMRecordFilesResourceConfig,
+    RDMRecordRequestsResourceConfig as RDMRecordRequestsResourceConfig,
+    RDMRecordResource as RDMRecordResource,
+    RDMRecordResourceConfig as RDMRecordResourceConfig,
 )
-from .resources.resources import RDMRecordCommunitiesResource, RDMRecordRequestsResource
+from .resources.config import (
+    RDMDraftMediaFilesResourceConfig as RDMDraftMediaFilesResourceConfig,
+    RDMRecordMediaFilesResourceConfig as RDMRecordMediaFilesResourceConfig,
+)
+from .resources.resources import (
+    RDMRecordCommunitiesResource as RDMRecordCommunitiesResource,
+    RDMRecordRequestsResource as RDMRecordRequestsResource,
+)
 from .services import (
-    CommunityRecordsService,
-    IIIFService,
-    RDMCommunityRecordsConfig,
-    RDMFileDraftServiceConfig,
-    RDMFileRecordServiceConfig,
-    RDMRecordCommunitiesConfig,
-    RDMRecordRequestsConfig,
-    RDMRecordService,
-    RDMRecordServiceConfig,
-    RecordRequestsService,
+    CommunityRecordsService as CommunityRecordsService,
+    IIIFService as IIIFService,
+    RDMCommunityRecordsConfig as RDMCommunityRecordsConfig,
+    RDMFileDraftServiceConfig as RDMFileDraftServiceConfig,
+    RDMFileRecordServiceConfig as RDMFileRecordServiceConfig,
+    RDMRecordCommunitiesConfig as RDMRecordCommunitiesConfig,
+    RDMRecordRequestsConfig as RDMRecordRequestsConfig,
+    RDMRecordService as RDMRecordService,
+    RDMRecordServiceConfig as RDMRecordServiceConfig,
+    RecordAccessService as RecordAccessService,
+    RecordRequestsService as RecordRequestsService,
 )
-from .services.communities.service import RecordCommunitiesService
-from .services.community_inclusion.service import CommunityInclusionService
+from .services.communities.service import RecordCommunitiesService as RecordCommunitiesService
+from .services.community_inclusion.service import CommunityInclusionService as CommunityInclusionService
 from .services.config import (
-    RDMMediaFileDraftServiceConfig,
-    RDMMediaFileRecordServiceConfig,
-    RDMRecordMediaFilesServiceConfig,
+    RDMMediaFileDraftServiceConfig as RDMMediaFileDraftServiceConfig,
+    RDMMediaFileRecordServiceConfig as RDMMediaFileRecordServiceConfig,
+    RDMRecordMediaFilesServiceConfig as RDMRecordMediaFilesServiceConfig,
 )
-from .services.storage.service import StorageService
+from .services.files import RDMFileService as RDMFileService
+from .services.pids import PIDManager as PIDManager, PIDsService as PIDsService
+from .services.review.service import ReviewService as ReviewService
+from .services.storage.service import StorageService as StorageService
+from .utils import verify_token as verify_token
 
 @identity_loaded.connect
 def on_identity_loaded(_: Flask, identity: Identity) -> None: ...

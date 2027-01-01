@@ -1,21 +1,22 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dc9a9f16b5449655
-from collections.abc import Callable, Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f7ffd42eb7c9f3b8
+from collections.abc import Iterator
 from functools import partial
 from typing import Any, Self
 
-from _typeshed import Incomplete
 from flask.app import Flask
-from flask_resources.responses import ResponseHandler
-from invenio_records_permissions.policies import BasePermissionPolicy
-from invenio_records_resources.records.api import Record
-from invenio_records_resources.services.base.components import BaseServiceComponent
+from invenio_base.utils import load_or_import_from_config as load_or_import_from_config
+from invenio_records_permissions.policies import BasePermissionPolicy as BasePermissionPolicy
 from invenio_records_resources.services.records.components.files import BaseRecordFilesComponent
 from invenio_records_resources.services.records.config import RecordServiceConfig, SearchOptions
 from invenio_records_resources.services.records.facets.facets import DateFacet, TermsFacet
 from invenio_records_resources.services.records.queryparser.query import QueryParser
-from marshmallow.schema import Schema
 
-from .results import ServiceBulkItemResult, ServiceBulkListResult, ServiceItemResult, ServiceListResult
+from .results import (
+    ServiceBulkItemResult as ServiceBulkItemResult,
+    ServiceBulkListResult as ServiceBulkListResult,
+    ServiceItemResult as ServiceItemResult,
+    ServiceListResult as ServiceListResult,
+)
 
 class ServiceConfig:
     service_id: str | None
@@ -45,18 +46,7 @@ class FromConfig:
     def __init__(self, config_key: str, default: Any = None, import_string: bool = False) -> None: ...
     def __get__(self, obj: Any, objtype: type[ConfiguratorMixin] | None = None) -> Any: ...
     def __set_name__(self, owner: type[ConfiguratorMixin], name: str) -> None: ...
-    def __set__(
-        self,
-        obj: ConfiguratorMixin,
-        value: bool
-        | Callable[..., Incomplete]
-        | dict[str | type[Exception], Callable[..., Incomplete] | ResponseHandler | str]
-        | int
-        | list[Incomplete | type[BaseServiceComponent]]
-        | set[str]
-        | type[Incomplete | BasePermissionPolicy | Record | Schema]
-        | None,
-    ) -> None: ...
+    def __set__(self, obj: ConfiguratorMixin, value: Any | None) -> None: ...
     def __new__(cls, config_key: str, default: Any = None, import_string: bool = False) -> Any: ...
 
 class OptionsSelector:
@@ -65,7 +55,7 @@ class OptionsSelector:
     selected_options: list[str]
 
     def __init__(self, available_options: dict[str, dict[str, Any]], selected_options: list[str]) -> None: ...
-    def __iter__(self) -> Generator[tuple[str, dict[str, Any]], None, None]: ...
+    def __iter__(self) -> Iterator[tuple[str, dict[str, Any]]]: ...
     def map_option(self, key: str, option: dict[str, Any]) -> tuple[str, dict[str, Any]]: ...
     def __call__(self) -> Self: ...
 

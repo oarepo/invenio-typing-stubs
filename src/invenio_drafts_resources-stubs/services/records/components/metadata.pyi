@@ -1,11 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a6e9b7f4899ab74c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cfc679972c176ff5
 from typing import Any
 
 from flask_principal import Identity
 from invenio_drafts_resources.records.api import Draft
 from invenio_drafts_resources.services.records.service import RecordService
 from invenio_records_resources.records.api import Record
-from invenio_records_resources.services.records.components import MetadataComponent
+from invenio_records_resources.services.records.components import MetadataComponent as MetadataComponent
 
 type _JSON = dict[str, Any]
 

@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f9ba87553908126b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fb7a381e76e6ed23
 from flask_principal import Identity
-from invenio_drafts_resources.services.records.components import ServiceComponent
+from invenio_drafts_resources.services.records.components import ServiceComponent as ServiceComponent
 from invenio_rdm_records.records.api import RDMDraft, RDMRecord
 from invenio_rdm_records.services.review.service import ReviewService
 from invenio_rdm_records.services.services import RDMRecordService

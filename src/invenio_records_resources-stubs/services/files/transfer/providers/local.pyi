@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c92848a846d805d8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e08347464b94a7f5
 from werkzeug.wsgi import LimitedStream
 
-from ..base import Transfer
+from ....errors import TransferException as TransferException
+from ..base import Transfer as Transfer
+from ..constants import LOCAL_TRANSFER_TYPE as LOCAL_TRANSFER_TYPE
 
 class LocalTransfer(Transfer):
     transfer_type: str

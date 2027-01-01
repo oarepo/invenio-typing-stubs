@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dc183911cebf4d71
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a1f48a0f7b923e73
+from collections.abc import Iterator
 from typing import Any
 
 from flask_principal import Identity
@@ -12,6 +12,8 @@ from invenio_records_resources.services.files.components.multipart import FileMu
 from invenio_records_resources.services.files.components.processor import FileProcessorComponent
 from invenio_records_resources.services.records.results import RecordBulkList
 
+from ..errors import PermissionDeniedError as PermissionDeniedError
+
 class Service:
     config: ServiceConfig | type[ServiceConfig]
 
@@ -22,10 +24,8 @@ class Service:
     @property
     def components(
         self,
-    ) -> Generator[
-        FileContentComponent | FileMetadataComponent | FileMultipartContentComponent | FileProcessorComponent,
-        None,
-        None,
+    ) -> Iterator[
+        FileContentComponent | FileMetadataComponent | FileMultipartContentComponent | FileProcessorComponent
     ]: ...
     def run_components(self, action: str, *args: Any, **kwargs: Any) -> None: ...
     @property

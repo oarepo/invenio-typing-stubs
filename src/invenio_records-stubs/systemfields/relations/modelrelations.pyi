@@ -1,15 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e81440e262517cb6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ac8329a26857d887
 from typing import Any
 from uuid import UUID
 
 from flask_sqlalchemy.model import Model
 from invenio_records.api import Record
 
-from .relations import RelationBase
-from .results import RelationResult
+from .errors import InvalidRelationValue as InvalidRelationValue
+from .relations import RelationBase as RelationBase
+from .results import RelationResult as RelationResult
 
 class ModelRelationResult(RelationResult):
-    def _lookup_id(self) -> int | str | UUID | None: ...
+    def _lookup_id(self) -> Any: ...
     def validate(self) -> bool: ...
     def dereference(self, keys: list[str] | None = None, attrs: list[str] | None = None) -> dict[str, Any] | None: ...
     def clean(self, keys: list[str] | None = None, attrs: list[str] | None = None) -> None: ...

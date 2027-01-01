@@ -1,14 +1,25 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. bfdeb27734ccf1a8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 31740c58cac48610
 from collections.abc import Sequence
 
 from flask_principal import Identity
-from invenio_notifications.models import Notification
-from invenio_notifications.services.builders import NotificationBuilder
+from invenio_communities.notifications.generators import CommunityMembersRecipient as CommunityMembersRecipient
+from invenio_notifications.models import Notification as Notification
+from invenio_notifications.registry import EntityResolverRegistry as EntityResolverRegistry
+from invenio_notifications.services.builders import NotificationBuilder as NotificationBuilder
 from invenio_notifications.services.filters import RecipientFilter
+from invenio_notifications.services.generators import (
+    EntityResolve as EntityResolve,
+    UserEmailBackend as UserEmailBackend,
+)
 from invenio_notifications.services.generators.backends import RecipientBackendGenerator
 from invenio_notifications.services.generators.context import ContextGenerator
 from invenio_notifications.services.generators.recipients import RecipientGenerator
+from invenio_requests.notifications.filters import UserRecipientFilter as UserRecipientFilter
 from invenio_requests.records.api import Request, RequestEvent
+from invenio_users_resources.notifications.filters import (
+    UserPreferencesRecipientFilter as UserPreferencesRecipientFilter,
+)
+from invenio_users_resources.notifications.generators import UserRecipient as UserRecipient
 
 class BaseNotificationBuilder(NotificationBuilder):
     context: Sequence[ContextGenerator]

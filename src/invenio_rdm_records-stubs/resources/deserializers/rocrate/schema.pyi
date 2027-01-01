@@ -1,12 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 68bbeab915228f36
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 72cb6bee0f90f7df
 from typing import Any
 
 from flask_babel.speaklater import LazyString
+from invenio_i18n import lazy_gettext as _
 from marshmallow import Schema, pre_load
 from marshmallow.fields import Constant, Method
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 
-from ....services.schemas.fields import SanitizedHTML
+from ....services.schemas.fields import SanitizedHTML as SanitizedHTML
 
 def _list_value(lst: list[dict[str, Any] | str] | None) -> dict[str, Any] | str | None: ...
 

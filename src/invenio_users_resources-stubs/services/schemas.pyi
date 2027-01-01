@@ -1,8 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 47bb98cee0dc4a56
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ac5ea87069f3f402
 from typing import Any
 
-from invenio_accounts.utils import DomainStatus
-from invenio_records_resources.services.records.schema import BaseGhostSchema, BaseRecordSchema
+from invenio_access.permissions import system_user_id as system_user_id
+from invenio_accounts.models import DomainCategory as DomainCategory
+from invenio_accounts.profiles.schemas import (
+    validate_locale as validate_locale,
+    validate_timezone as validate_timezone,
+    validate_visibility as validate_visibility,
+)
+from invenio_accounts.utils import DomainStatus as DomainStatus
+from invenio_i18n import gettext as _t, lazy_gettext as _
+from invenio_records_resources.services.records.schema import (
+    BaseGhostSchema as BaseGhostSchema,
+    BaseRecordSchema as BaseRecordSchema,
+)
 from invenio_users_resources.records.api import UserAggregate
 from marshmallow import Schema, post_load, pre_load, validates_schema
 from marshmallow.fields import Boolean, Constant, Dict, Email, Integer, List, Method, Nested, String

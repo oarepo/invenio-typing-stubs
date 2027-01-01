@@ -1,5 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ae0ed7f19780459a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 040c99d9cd726ffc
 from typing import Any
+
+from invenio_rdm_records.records.api import RDMDraft as RDMDraft
+from invenio_records.dictutils import dict_set as dict_set
 
 class LogChangesContext(object):
     def __call__(self, data: dict[str, Any], **kwargs: Any) -> None: ...

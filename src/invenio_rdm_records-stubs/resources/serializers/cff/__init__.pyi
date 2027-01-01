@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f0bcb25090f41bc3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e3e39794abed4601
 from collections.abc import Callable
 
 from _typeshed import Incomplete
-from flask_resources import MarshmallowSerializer
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import SimpleSerializer as SimpleSerializer
 
 from .schema import CFFSchema as CFFSchema
 

@@ -1,10 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4d2b25a6cf490ad9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 89323ff53fce2c17
 from typing import Self, overload
 
-from invenio_communities.records.records.systemfields import CommunitiesField
-from invenio_drafts_resources.records import Draft, Record
+from invenio_access.permissions import system_user_id as system_user_id
+from invenio_communities.records.records.systemfields import CommunitiesField as CommunitiesField
+from invenio_db import db as db
+from invenio_drafts_resources.records import Draft as Draft, Record as Record
 from invenio_drafts_resources.records.api import ParentRecord as ParentRecordBase
 from invenio_drafts_resources.records.systemfields.parent import ParentField
+from invenio_drafts_resources.services.records.components.media_files import (
+    MediaFilesAttrConfig as MediaFilesAttrConfig,
+)
+from invenio_pidstore.models import PIDStatus as PIDStatus
 from invenio_rdm_records.records.models import (
     RDMDraftMetadata,
     RDMFileDraftMetadata,
@@ -15,24 +21,59 @@ from invenio_rdm_records.records.models import (
     RDMRecordMetadata,
     RDMVersionsState,
 )
-from invenio_records.systemfields import ConstantField, DictField, ModelField
-from invenio_records.systemfields.relatedmodelfield import RelatedModelFieldContext
-from invenio_records.systemfields.relations import MultiRelationsField
-from invenio_records_resources.records.api import FileRecord
-from invenio_records_resources.records.systemfields import FilesField, IndexField, PIDStatusCheckField
-from invenio_requests.records.systemfields.relatedrecord import AttrProxy, RelatedRecord
-
-from .dumpers import SearchDumper
-from .systemfields import (
-    HasDraftCheckField,
-    IsVerifiedField,
-    ParentRecordAccessField,
-    RecordAccessField,
-    RecordDeletionStatusField,
-    RecordStatisticsField,
-    TombstoneField,
+from invenio_rdm_records.records.systemfields.deletion_status import (
+    RecordDeletionStatusEnum as RecordDeletionStatusEnum,
 )
-from .systemfields.draft_status import DraftStatus
+from invenio_rdm_records.services.errors import ReviewStateError as ReviewStateError
+from invenio_records.dumpers.relations import RelationDumperExt as RelationDumperExt
+from invenio_records.systemfields import (
+    ConstantField as ConstantField,
+    DictField as DictField,
+    ModelField as ModelField,
+)
+from invenio_records.systemfields.relatedmodelfield import RelatedModelFieldContext
+from invenio_records.systemfields.relations import MultiRelationsField as MultiRelationsField
+from invenio_records_resources.records.api import FileRecord as FileRecord
+from invenio_records_resources.records.dumpers import CustomFieldsDumperExt as CustomFieldsDumperExt
+from invenio_records_resources.records.systemfields import (
+    FilesField as FilesField,
+    IndexField as IndexField,
+    PIDListRelation as PIDListRelation,
+    PIDNestedListRelation as PIDNestedListRelation,
+    PIDRelation as PIDRelation,
+    PIDStatusCheckField as PIDStatusCheckField,
+)
+from invenio_requests.records.api import Request as Request
+from invenio_requests.records.dumpers import CalculatedFieldDumperExt as CalculatedFieldDumperExt
+from invenio_requests.records.systemfields.relatedrecord import AttrProxy, RelatedRecord as RelatedRecord
+from invenio_vocabularies.contrib.affiliations.api import Affiliation as Affiliation
+from invenio_vocabularies.contrib.awards.api import Award as Award
+from invenio_vocabularies.contrib.funders.api import Funder as Funder
+from invenio_vocabularies.contrib.subjects.api import Subject as Subject
+from invenio_vocabularies.records.api import Vocabulary as Vocabulary
+from invenio_vocabularies.records.systemfields.relations import CustomFieldsRelation as CustomFieldsRelation
+
+from . import models as models
+from .dumpers import (
+    CombinedSubjectsDumperExt as CombinedSubjectsDumperExt,
+    EDTFDumperExt as EDTFDumperExt,
+    EDTFListDumperExt as EDTFListDumperExt,
+    GrantTokensDumperExt as GrantTokensDumperExt,
+    SearchDumper as SearchDumper,
+    StatisticsDumperExt as StatisticsDumperExt,
+    SubjectHierarchyDumperExt as SubjectHierarchyDumperExt,
+)
+from .systemfields import (
+    HasDraftCheckField as HasDraftCheckField,
+    IsVerifiedField as IsVerifiedField,
+    ParentRecordAccessField as ParentRecordAccessField,
+    RecordAccessField as RecordAccessField,
+    RecordDeletionStatusField as RecordDeletionStatusField,
+    RecordStatisticsField as RecordStatisticsField,
+    TombstoneField as TombstoneField,
+)
+from .systemfields.access.protection import Visibility as Visibility
+from .systemfields.draft_status import DraftStatus as DraftStatus
 
 class _RDMParentField(ParentField):
     @overload

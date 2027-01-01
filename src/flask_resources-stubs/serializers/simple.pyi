@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ce872de735e1037a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 29de101e0bf3d4b6
 from collections.abc import Callable
 from typing import Any
 
 from _typeshed import Incomplete
 
-from .base import BaseSerializer
+from .base import BaseSerializer as BaseSerializer
 
 class SimpleSerializer(BaseSerializer):
     _encoder: Callable[..., Incomplete]

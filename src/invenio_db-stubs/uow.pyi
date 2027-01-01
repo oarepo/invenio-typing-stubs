@@ -1,12 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ea6c3c23b90c706f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a2757c8abdcd41f1
 from collections.abc import Callable
 from types import TracebackType
 from typing import Any, Self, TypeVar
 
 from flask_sqlalchemy.model import Model
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm.exc import StaleDataError
 from sqlalchemy.orm.scoping import scoped_session
+
+from .shared import db as db
 
 _Method = TypeVar("_Method", bound=Callable[..., Any])
 
@@ -38,16 +38,13 @@ class UnitOfWork:
     def __init__(self, session: scoped_session | None = None) -> None: ...
     def __enter__(self) -> Self: ...
     def __exit__(
-        self,
-        exc_type: type[Exception | RuntimeError | IntegrityError | StaleDataError] | None,
-        exc_value: Exception | RuntimeError | IntegrityError | StaleDataError | None,
-        traceback: TracebackType | None,
+        self, exc_type: type[Exception] | None, exc_value: Exception | None, traceback: TracebackType | None
     ) -> None: ...
     @property
     def session(self) -> scoped_session: ...
     def _mark_dirty(self) -> None: ...
     def commit(self) -> None: ...
-    def rollback(self, exception: Exception | RuntimeError | IntegrityError | StaleDataError | None = None) -> None: ...
+    def rollback(self, exception: Exception | None = None) -> None: ...
     def register(self, op: Operation) -> None: ...
 
 def unit_of_work(**kwargs: Any) -> Callable[[_Method], _Method]: ...

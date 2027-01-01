@@ -1,13 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4f0e73b8e54ca602
-from collections.abc import Callable, Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2a75e01e6412cfb3
+from collections.abc import Callable, Iterator
 from types import ModuleType
 from typing import Any
 
 from _typeshed import Incomplete
 from flask.app import Flask
+from invenio_base.utils import entry_points as entry_points
 from invenio_pidstore.models import PersistentIdentifier
 from invenio_records.api import Record
 from werkzeug.utils import cached_property
+
+from . import config as config
+from .views import blueprint as blueprint
 
 def obj_or_import_string(value: Any, default: Any | None = None) -> Any: ...
 def load_or_import_from_config(key: str, app: Flask | None = None, default: Any | None = None) -> Any: ...
@@ -38,10 +42,8 @@ class _InvenioPreviewerState(object):
     def js_bundles(self) -> list[str]: ...
     def register_previewer(self, name: str, previewer: ModuleType) -> None: ...
     def load_entry_point_group(self, entry_point_group: str) -> None: ...
-    def iter_previewers(self, previewers: list[str] | None = None) -> Generator[ModuleType, None, None]: ...
-    def iter_container_item_previewers(
-        self, previewers: list[str] | None = None
-    ) -> Generator[ModuleType, None, None]: ...
+    def iter_previewers(self, previewers: list[str] | None = None) -> Iterator[ModuleType]: ...
+    def iter_container_item_previewers(self, previewers: list[str] | None = None) -> Iterator[ModuleType]: ...
 
 class InvenioPreviewer(object):
     _state: _InvenioPreviewerState

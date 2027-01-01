@@ -1,14 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ca56438743e4eabd
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cf27c8785a8dfa1a
 from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
-from invenio_rest.serializer import BaseSchema
+from _typeshed import Incomplete
+from invenio_i18n import gettext as _
+from invenio_rest.serializer import BaseSchema as BaseSchema
 from marshmallow import validates_schema
 from marshmallow.fields import DateTime as _DateTime, String
-from werkzeug.local import LocalProxy
 
-from .resumption_token import ResumptionTokenSchema
+from .resumption_token import ResumptionTokenSchema as ResumptionTokenSchema
 
 def validate_metadata_prefix(value: str, **kwargs: Any) -> None: ...
 
@@ -58,4 +59,4 @@ class ResumptionVerbs(Verbs):
     class ListSets(OAISchema, ResumptionTokenSchema): ...
 
 def check_extra_params_in_request(verb: OAISchema) -> None: ...
-def make_request_validator(request: LocalProxy) -> OAISchema: ...
+def make_request_validator(request: Incomplete) -> OAISchema: ...

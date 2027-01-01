@@ -1,14 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 43e2516eac030faf
+# Written by rpte-stubs. Put changes into stubs.toml, not here. edf0388cd60e0227
+from io import IOBase
 from typing import Any
 
 from flask_principal import Identity
 from invenio_records_resources.records.api import FileRecord, Record
 from invenio_records_resources.services.files.service import FileService
 from invenio_records_resources.services.records.service import RecordService
-from urllib3.response import HTTPResponse
-from werkzeug.wsgi import LimitedStream
 
-from ...base.components import BaseServiceComponent
+from ...base.components import BaseServiceComponent as BaseServiceComponent
 
 type _JSON = dict[str, Any]
 
@@ -30,13 +29,7 @@ class FileServiceComponent(BaseServiceComponent):
     ) -> None: ...
     def delete_all_files(self, identity: Identity, id_: str, record: Record, results: list[FileRecord]) -> None: ...
     def set_file_content(
-        self,
-        identity: Identity,
-        id_: str,
-        file_key: str,
-        stream: HTTPResponse | LimitedStream,
-        content_length: int | None,
-        record: Record,
+        self, identity: Identity, id_: str, file_key: str, stream: IOBase, content_length: int | None, record: Record
     ) -> None: ...
     def get_file_content(self, identity: Identity, id_: str, file_key: str, record: Record) -> None: ...
     def get_file_transfer_metadata(

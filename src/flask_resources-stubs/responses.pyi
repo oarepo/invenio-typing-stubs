@@ -1,12 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5b49be8cca451358
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c19695f0a1a5d36a
 from collections.abc import Callable
 from typing import Any
 
 from _typeshed import Incomplete
 from flask.wrappers import Response as _Response
-from flask_resources.serializers.base import MarshmallowSerializer
+from flask_resources.serializers.base import BaseSerializer, MarshmallowSerializer
 from flask_resources.serializers.csv import CSVSerializer
 from flask_resources.serializers.json import JSONSerializer
+
+from .context import resource_requestctx as resource_requestctx
 
 type _JSON = dict[str, Any]
 
@@ -16,11 +18,7 @@ class ResponseHandler:
     serializer: MarshmallowSerializer | CSVSerializer | JSONSerializer
     headers: Callable[..., Incomplete] | None
 
-    def __init__(
-        self,
-        serializer: MarshmallowSerializer | CSVSerializer | JSONSerializer,
-        headers: Callable[..., Incomplete] | None = None,
-    ) -> None: ...
+    def __init__(self, serializer: BaseSerializer, headers: Callable[..., Incomplete] | None = None) -> None: ...
     def make_headers(
         self, obj_or_list: _JSON | list[_JSON] | None, code: int, many: bool = False
     ) -> dict[str, str]: ...

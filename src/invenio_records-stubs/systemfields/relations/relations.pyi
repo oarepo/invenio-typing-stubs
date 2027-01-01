@@ -1,9 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 92cfb28284839a3f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 80fdbf2336d07cab
 from typing import Any
 
+from invenio_db import db as db
 from invenio_records.api import Record
 
-from .results import RelationListResult, RelationNestedListResult, RelationResult
+from ...dictutils import dict_lookup as dict_lookup, parse_lookup_key as parse_lookup_key
+from .errors import InvalidRelationValue as InvalidRelationValue
+from .results import (
+    RelationListResult as RelationListResult,
+    RelationNestedListResult as RelationNestedListResult,
+    RelationResult as RelationResult,
+)
 
 class RelationBase:
     result_cls: type[RelationResult]

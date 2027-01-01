@@ -1,10 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 997e1687ec25954f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3bf266754a8354c4
 from collections.abc import Mapping
 from functools import partial
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_administration.views.base import AdminResourceCreateView, AdminResourceDetailView, AdminResourceListView
+from invenio_administration.views.base import (
+    AdminResourceCreateView as AdminResourceCreateView,
+    AdminResourceDetailView as AdminResourceDetailView,
+    AdminResourceListView as AdminResourceListView,
+)
+from invenio_i18n import lazy_gettext as _
+from invenio_search_ui.searchconfig import search_app_config as search_app_config
+
+from .permissions import can_access_user_administration as can_access_user_administration
 
 USERS_ITEM_LIST: dict[str, dict[str, LazyString | int | str]]
 USERS_ITEM_DETAIL: dict[str, dict[str, LazyString | int]]

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5c5532cb6deff59b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7c5cfd03030f3922
 from collections.abc import Callable
 from re import Match
 from typing import Any
@@ -6,8 +6,8 @@ from typing import Any
 from flask_babel.speaklater import LazyString
 from invenio_vocabularies.datastreams.readers import BaseReader
 
-from ...datastreams.writers import ServiceWriter
-from ..common.ror.datastreams import RORTransformer
+from ...datastreams.writers import ServiceWriter as ServiceWriter
+from ..common.ror.datastreams import RORTransformer as RORTransformer
 
 class FundersServiceWriter(ServiceWriter):
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...

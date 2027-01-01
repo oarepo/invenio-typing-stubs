@@ -1,9 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fe6168811ef6c09b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0cc5b91f152c23d7
 from _typeshed import Incomplete
 from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask_login import login_required
 from invenio_rdm_records.records.api import RDMDraft, RDMRecord
+from invenio_records_resources.services.files.transfer import constants as constants
+
+from .proxies import current_rdm_records_storage_service as current_rdm_records_storage_service
 
 blueprint: _Blueprint
 

@@ -1,15 +1,25 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dd1053022ba8bb22
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b4d1ed2cc0341329
 from collections.abc import Callable
 from typing import Any
 
 from _typeshed import Incomplete
-from flask_resources import Resource, route as route
+from flask_resources import (
+    Resource as Resource,
+    from_conf as from_conf,
+    request_body_parser as request_body_parser,
+    request_parser as request_parser,
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
 from flask_resources.resources import ResourceConfig
 from invenio_records_resources.resources.records.config import RecordResourceConfig
-from invenio_records_resources.services.files.service import FileService
+from invenio_records_resources.services.base.service import Service
 from invenio_records_resources.services.records.service import RecordService
+from invenio_stats.proxies import current_stats as current_stats
 
-from ..errors import ErrorHandlersMixin
+from ..errors import ErrorHandlersMixin as ErrorHandlersMixin
+from .utils import search_preference as search_preference
 
 type _JSON = dict[str, Any]
 
@@ -24,9 +34,7 @@ class RecordResource(ErrorHandlersMixin, Resource):
     service: RecordService
     config: type[RecordResourceConfig]  # type: ignore
 
-    def __init__(
-        self, config: RecordResourceConfig | type[ResourceConfig], service: FileService | RecordService
-    ) -> None: ...
+    def __init__(self, config: RecordResourceConfig | type[ResourceConfig], service: Service) -> None: ...
     def create_url_rules(self) -> list[_JSON]: ...
     def search(self) -> tuple[_JSON, int]: ...
     def create(self) -> tuple[_JSON, int]: ...

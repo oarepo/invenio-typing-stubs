@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cbf6f19d1ad6daf6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9ff56a017ca911d0
 from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask.wrappers import Response
-from invenio_pidstore.errors import PIDDeletedError
-from invenio_records_resources.services.errors import PermissionDeniedError
+from invenio_pidstore.errors import PIDDeletedError as PIDDeletedError, PIDDoesNotExistError as PIDDoesNotExistError
+from invenio_records_resources.services.errors import PermissionDeniedError as PermissionDeniedError
 
 def not_found_error(error: Exception) -> tuple[str, int]: ...
 def record_tombstone_error(error: PIDDeletedError) -> tuple[str, int]: ...

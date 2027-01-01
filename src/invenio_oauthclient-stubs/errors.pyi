@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5feaf76b5d33af2f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 29faa1e7c5262889
 from typing import Any
 
 from flask_babel.speaklater import LazyString
@@ -18,7 +18,7 @@ class OAuthResponseError(OAuthError):
     def __init__(
         self,
         message: LazyString | str,
-        remote: OAuthRemoteApp,
+        remote: OAuthRemoteApp | None,
         response: dict[str, str] | OAuthRemoteApp | OAuthResponse | None,
     ) -> None: ...
 

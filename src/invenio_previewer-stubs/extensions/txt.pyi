@@ -1,6 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6155b7e8b6f0b9ae
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d0564107aabb0171
 from invenio_app_rdm.records_ui.views.records import PreviewFile as _PreviewFile
+from invenio_db.utils import read_only_session as read_only_session
 from invenio_previewer.api import PreviewFile
+
+from ..proxies import current_previewer as current_previewer
+from ..utils import detect_encoding as detect_encoding
 
 previewable_extensions: list[str]
 max_bytes: int

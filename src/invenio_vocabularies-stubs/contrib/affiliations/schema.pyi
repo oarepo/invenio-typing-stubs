@@ -1,10 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a2dca048aed9aa3c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1a1dd2b2fb9b5b87
+from invenio_i18n import lazy_gettext as _
 from marshmallow.fields import List
 from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 from marshmallow_utils.fields.url import URL as _URL
 
-from ...services.schema import BaseVocabularySchema, ContribVocabularyRelationSchema, ModePIDFieldVocabularyMixin
+from ...services.schema import (
+    BaseVocabularySchema as BaseVocabularySchema,
+    ContribVocabularyRelationSchema as ContribVocabularyRelationSchema,
+    ModePIDFieldVocabularyMixin as ModePIDFieldVocabularyMixin,
+)
+from .config import affiliation_schemes as affiliation_schemes
 
 class AffiliationSchema(BaseVocabularySchema, ModePIDFieldVocabularyMixin):
     acronym: _SanitizedUnicode

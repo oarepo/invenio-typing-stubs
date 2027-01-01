@@ -1,13 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2881d346cce0e98b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c0b665835173a439
 from typing import Any
 
 from flask_principal import Identity
+from invenio_files_rest.errors import InvalidKeyError as InvalidKeyError
 from invenio_files_rest.models import Bucket
+from invenio_i18n import gettext as _
 from invenio_records_resources.records.api import Record
 from invenio_records_resources.records.systemfields.files.manager import FilesManager
+from invenio_records_resources.services.base.config import _make_cls as _make_cls
 from invenio_records_resources.services.records.service import RecordService
 
-from .base import ServiceComponent
+from .base import ServiceComponent as ServiceComponent
 
 type _JSON = dict[str, Any]
 
@@ -30,7 +33,7 @@ class FileConfigMixin:
     def get_record_bucket_id(self, record: Record) -> Bucket | None: ...
 
 class BaseRecordFilesComponent(FileConfigMixin, ServiceComponent):
-    service: RecordService  # type: ignore
+    service: RecordService
 
     def __init__(self, service: RecordService) -> None: ...
     def _validate_files_enabled(self, record: Record, enabled: bool) -> None: ...

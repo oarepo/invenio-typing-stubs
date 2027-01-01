@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. bcf6a186ee0b5cdf
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ebe791db89b489d8
 from typing import Any
 
-from invenio_drafts_resources.services.records.schema import ParentSchema
+from invenio_drafts_resources.services.records.schema import ParentSchema as ParentSchema
+from invenio_i18n import lazy_gettext as _
+from invenio_requests.services.schemas import GenericRequestSchema as GenericRequestSchema
 from marshmallow import pre_load
 from marshmallow.fields import Boolean, Dict, Nested
 from marshmallow_utils.fields.nestedattr import NestedAttribute as _NestedAttribute

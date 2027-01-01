@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4320293461eaf0bd
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9d274e69cd162e36
 import json
 from collections.abc import Callable
 from typing import Any
@@ -6,7 +6,7 @@ from typing import Any
 from _typeshed import Incomplete
 from speaklater import _LazyString
 
-from .base import BaseSerializer
+from .base import BaseSerializer as BaseSerializer, MarshmallowSerializer as MarshmallowSerializer
 
 type _JSON = dict[str, Any]
 

@@ -1,6 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c416184468db871a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. aa37be4f6b106184
 from flask_principal import Need
-from invenio_access.permissions import Permission
+from invenio_access import action_factory as action_factory
+from invenio_access.permissions import Permission as Permission
 
 administration_access_action: Need
 administration_permission: Permission

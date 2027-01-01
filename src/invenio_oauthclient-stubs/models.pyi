@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b41de3011e94f90f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ff37de5294efcf2
 from datetime import datetime
 from typing import Any
 
-from invenio_accounts.models import User, UserIdentity
-from invenio_db import db
+from invenio_accounts.models import User as User, UserIdentity
+from invenio_db import db as db
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.schema import UniqueConstraint
 

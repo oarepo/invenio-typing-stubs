@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d4e62139819e0adb
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 48a1c05856d39b3f
+from collections.abc import Iterator
 from json.encoder import JSONEncoder
 from zoneinfo import ZoneInfo
 
@@ -7,6 +7,15 @@ from _typeshed import Incomplete
 from babel.core import Locale as _Locale
 from flask.app import Flask
 from flask_babel import Babel
+
+from . import config as config
+from .jinja2 import (
+    filter_language_name as filter_language_name,
+    filter_language_name_local as filter_language_name_local,
+    filter_to_user_timezone as filter_to_user_timezone,
+    filter_to_utc as filter_to_utc,
+)
+from .selectors import get_locale as get_locale, get_timezone as get_timezone
 
 current_i18n: InvenioI18N
 
@@ -35,7 +44,7 @@ class InvenioI18N(object):
     ) -> None: ...
     def init_config(self, app: Flask) -> None: ...
     def get_translation_directories(self, app: Flask) -> list[str]: ...
-    def iter_languages(self) -> Generator[tuple[str, str], None, None]: ...
+    def iter_languages(self) -> Iterator[tuple[str, str]]: ...
     def get_languages(self) -> list[tuple[str, str]]: ...
     def get_locales(self) -> list[_Locale]: ...
     def is_locale_available(self, locale: str | None) -> bool: ...

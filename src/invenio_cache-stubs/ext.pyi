@@ -1,8 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3654f93d799e7d69
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 163b7bec3255a0e9
 from collections.abc import Callable
 
 from flask.app import Flask
 from flask_caching import Cache
+
+from . import config as config
+from ._compat import string_types as string_types
 
 class InvenioCache(object):
     cache: Cache

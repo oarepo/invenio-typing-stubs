@@ -1,6 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d0bae874f677d49c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e7d0e353c5e328db
 from collections.abc import Callable
 
+from invenio_requests.proxies import current_requests as current_requests
 from werkzeug.wrappers.response import Response
 
 def pass_request(

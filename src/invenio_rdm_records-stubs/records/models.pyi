@@ -1,20 +1,28 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9d05dceee2a8a7b0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1f2e9445ef1a1dad
 from typing import Any
 from uuid import UUID
 
 from _typeshed import Incomplete
-from invenio_db import db
-from invenio_drafts_resources.records import DraftMetadataBase, ParentRecordMixin, ParentRecordStateMixin
-from invenio_files_rest.models import Bucket
+from invenio_access.permissions import system_user_id as system_user_id
+from invenio_accounts.models import User as User
+from invenio_communities.communities.records.models import CommunityMetadata as CommunityMetadata
+from invenio_db import db as db
+from invenio_drafts_resources.records import (
+    DraftMetadataBase as DraftMetadataBase,
+    ParentRecordMixin as ParentRecordMixin,
+    ParentRecordStateMixin as ParentRecordStateMixin,
+)
+from invenio_files_rest.models import Bucket as Bucket
 from invenio_records.models import RecordMetadataBase as OriginalRecordMetadataBase
-from invenio_records_resources.records import FileRecordModelMixin
-from invenio_requests.records.models import RequestMetadata
+from invenio_records_resources.records import FileRecordModelMixin as FileRecordModelMixin
+from invenio_requests.records.models import RequestMetadata as RequestMetadata
 from sqlalchemy.engine.default import DefaultExecutionContext
 from sqlalchemy.ext.declarative import declared_attr
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.schema import Column
 
-from .systemfields.deletion_status import RecordDeletionStatusEnum
+from ..utils import very_simple_deepcopy as very_simple_deepcopy
+from .systemfields.deletion_status import RecordDeletionStatusEnum as RecordDeletionStatusEnum
 
 type _JSON = dict[str, Any]
 

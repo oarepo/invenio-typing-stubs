@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ac37987908da9540
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cf3e3d5ee9148e24
 from collections.abc import Callable
 from logging import Logger
 from typing import Any
@@ -6,8 +6,17 @@ from typing import Any
 from alembic.runtime.migration import MigrationContext, MigrationStep
 from flask.app import Flask
 from flask_alembic import Alembic
+from invenio_base.utils import entry_points as entry_points, obj_or_import_string as obj_or_import_string
 from invenio_db.shared import SQLAlchemy
 from sqlalchemy_continuum.manager import VersioningManager
+
+from .cli import db as db_cmd
+from .shared import db as db
+from .utils import (
+    _track_writes as _track_writes,
+    alembic_render_item as alembic_render_item,
+    versioning_models_registered as versioning_models_registered,
+)
 
 logger: Logger
 

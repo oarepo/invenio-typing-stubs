@@ -1,13 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 89e68328391d8606
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 49d26627b776164b
 from collections.abc import Callable
 from typing import Any
 
 from _typeshed import Incomplete
 from flask.wrappers import Response
-from invenio_files_rest.storage import PyFSFileStorage
+from invenio_files_rest.errors import StorageError as StorageError
+from invenio_files_rest.storage import PyFSFileStorage as PyFSFileStorage, pyfs_storage_factory as pyfs_storage_factory
 from s3fs.core import S3FileSystem
 
-from .multipart_client import MultipartS3File
+from .helpers import redirect_stream as redirect_stream
+from .multipart_client import MultipartS3File as MultipartS3File
 
 def set_blocksize(f: Callable[..., Incomplete]) -> Callable[..., Incomplete]: ...
 

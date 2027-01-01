@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d76c4fa2c27cebb7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9f4c25bf6b63ad1b
 from enum import Enum, unique
-from typing import Self, overload
+from typing import Any, Self, overload
 
 from _typeshed import Incomplete
 from invenio_communities.communities.records.api import Community
-from invenio_records.systemfields import SystemField
+from invenio_records.systemfields import SystemField as SystemField
 
 class AccessEnumMixin:
     @classmethod
@@ -108,4 +108,4 @@ class CommunityAccessField(SystemField):
     @overload
     def __get__(self, record: Community, owner: type[Community] | None = ...) -> CommunityAccess: ...
     def __set__(self, record: Community, obj: dict[str, str] | CommunityAccess) -> None: ...
-    def pre_commit(self, record: Community) -> None: ...
+    def pre_commit(self, record: Any) -> None: ...

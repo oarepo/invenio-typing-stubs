@@ -1,11 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7263cb6c787d0f85
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1bb4205d33742e39
 from datetime import datetime
 from typing import Any
 
 from flask_sqlalchemy.pagination import QueryPagination
-from invenio_db import db
+from invenio_db import db as db
 from sqlalchemy.orm.attributes import InstrumentedAttribute
-from sqlalchemy.sql.elements import BinaryExpression, BooleanClauseList
+from sqlalchemy.sql.elements import OperatorExpression
+
+from ..resources.errors import BannerNotExistsError as BannerNotExistsError
 
 class BannerModel(db.Model, db.Timestamp):
     __tablename__: str
@@ -29,7 +31,7 @@ class BannerModel(db.Model, db.Timestamp):
     def get_active(cls, url_path: str) -> list[BannerModel]: ...
     @classmethod
     def search(
-        cls, search_params: dict[str, Any], filters: list[BinaryExpression | BooleanClauseList] | None = None
+        cls, search_params: dict[str, Any], filters: list[OperatorExpression] | None = None
     ) -> QueryPagination: ...
     @classmethod
     def disable_expired(cls) -> None: ...

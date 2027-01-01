@@ -1,15 +1,21 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f703b6a7834bea6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fd3da4da9710d0e1
 from typing import Any
 
 from flask_principal import Identity
+from invenio_db.uow import ModelCommitOp as ModelCommitOp
+from invenio_files_rest import current_files_rest as current_files_rest
+from invenio_files_rest.models import FileInstance as FileInstance, ObjectVersion as ObjectVersion
 from invenio_files_rest.storage.pyfs import PyFSFileStorage
 from invenio_records_resources.records.api import FileRecord, Record
 from marshmallow.fields import Integer
-from urllib3.response import HTTPResponse
 from werkzeug.wsgi import LimitedStream
 
-from ...schema import BaseTransferSchema
-from ..base import Transfer
+from ....errors import TransferException as TransferException
+from ....uow import RecordCommitOp as RecordCommitOp, TaskOp as TaskOp
+from ...schema import BaseTransferSchema as BaseTransferSchema
+from ...tasks import recompute_multipart_checksum_task as recompute_multipart_checksum_task
+from ..base import Transfer as Transfer, TransferStatus as TransferStatus
+from ..constants import LOCAL_TRANSFER_TYPE as LOCAL_TRANSFER_TYPE, MULTIPART_TRANSFER_TYPE as MULTIPART_TRANSFER_TYPE
 
 class MultipartStorageExt:
     _storage: PyFSFileStorage
@@ -35,7 +41,7 @@ class MultipartTransfer(Transfer):
         parts: Integer
 
     def init_file(self, record: Record, file_metadata: dict[str, Any], **kwargs: Any) -> FileRecord: ...
-    def set_file_content(self, stream: HTTPResponse | LimitedStream, content_length: int | None) -> None: ...
+    def set_file_content(self, stream: Any, content_length: int | None) -> None: ...
     def set_file_multipart_content(self, part: int, stream: LimitedStream, content_length: int) -> None: ...
     def commit_file(self) -> None: ...
     def delete_file(self) -> None: ...

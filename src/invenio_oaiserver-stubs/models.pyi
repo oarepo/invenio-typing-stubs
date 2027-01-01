@@ -1,7 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5129480dadc50e40
-from invenio_db import db
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c4c9f1115940e1cf
+from invenio_db import db as db
+from invenio_i18n import lazy_gettext as _
 from sqlalchemy.orm import validates
 from sqlalchemy.orm.attributes import InstrumentedAttribute
+
+from .errors import OAISetSpecUpdateError as OAISetSpecUpdateError
 
 class OAISet(db.Model, db.Timestamp):
     __tablename__: str

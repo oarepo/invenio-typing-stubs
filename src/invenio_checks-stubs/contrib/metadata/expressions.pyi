@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8967bcb1dceed0a5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d87255acc875602c
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
 from flask_babel.speaklater import LazyString
 from invenio_drafts_resources.records.api import Draft, Record
+from invenio_i18n import gettext as _, lazy_gettext as _l
+from invenio_records.systemfields.relations.results import RelationResult as RelationResult
 
 @dataclass
 class ExpressionResult:
@@ -13,7 +15,7 @@ class ExpressionResult:
     message: Optional[str] = field(default=None)
 
 class Expression:
-    def evaluate(self, record: Draft | Record | dict[str, Any]) -> ExpressionResult: ...
+    def evaluate(self, record: Any) -> ExpressionResult: ...
 
 class FieldExpression(Expression):
     FIELD_MISSING: LazyString
@@ -64,8 +66,6 @@ class ListExpression(Expression):
     path: str
     predicate: ComparisonExpression | FieldExpression
 
-    def __init__(
-        self, operator: str, path: str, predicate: ComparisonExpression | FieldExpression | None = None
-    ) -> None: ...
+    def __init__(self, operator: str, path: str, predicate: Expression | None = None) -> None: ...
     def evaluate(self, record: Draft | Record) -> ExpressionResult: ...
     def _get_nested_field(self, obj: Draft | Record, path: str) -> list[dict[str, Any]]: ...

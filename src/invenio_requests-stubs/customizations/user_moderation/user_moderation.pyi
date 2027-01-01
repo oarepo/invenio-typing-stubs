@@ -1,11 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5446beceacceacd7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b4a65e1b0029c580
 from collections.abc import Mapping, Sequence
 
 from flask_babel.speaklater import LazyString
 from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
-from invenio_requests.customizations import RequestType, actions
+from invenio_i18n import lazy_gettext as _
+from invenio_requests.customizations import RequestType as RequestType, actions as actions
 from invenio_requests.customizations.actions import RequestAction
+from invenio_users_resources.proxies import current_users_service as current_users_service
 
 class DeclineUserAction(actions.DeclineAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...

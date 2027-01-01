@@ -1,13 +1,23 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 47be626d57012ce8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d45588ed34de4162
 from logging import Logger
 from typing import Any
 from uuid import UUID
 
-from invenio_accounts.models import User
+from invenio_access.permissions import system_identity as system_identity
+from invenio_accounts.models import User as User
+from invenio_db import db as db
+from invenio_files_rest.models import Bucket as Bucket
 from invenio_rdm_records.records.api import RDMDraft, RDMRecord
-from invenio_rdm_records.records.models import RDMDraftMetadata, RDMRecordMetadata, RDMUserQuota
+from invenio_rdm_records.records.models import (
+    RDMDraftMetadata as RDMDraftMetadata,
+    RDMRecordMetadata as RDMRecordMetadata,
+    RDMRecordQuota as RDMRecordQuota,
+    RDMUserQuota as RDMUserQuota,
+)
 from invenio_rdm_records.services.results import RDMRecordList
 from invenio_rdm_records.services.services import RDMRecordService
+from invenio_records.models import RecordMetadataBase
+from invenio_search.engine import dsl as dsl
 
 logger: Logger
 
@@ -18,9 +28,7 @@ class StorageService:
     def _user_quota(self, user: int | None = None) -> RDMUserQuota | None: ...
     def default_quota(self, user: int | None = None) -> int: ...
     def record_draft_quota_size(self, record: RDMDraft, user_id: int) -> int: ...
-    def _get_max_bucket_size(
-        self, parent_id: UUID, metadata_model: type[RDMDraftMetadata | RDMRecordMetadata]
-    ) -> int: ...
+    def _get_max_bucket_size(self, parent_id: UUID, metadata_model: type[RecordMetadataBase]) -> int: ...
     def record_draft_used_quota(self, record: RDMDraft) -> int: ...
     def additional_storage(self, user_id: int, record: RDMDraft) -> int: ...
     def min_additional_quota_value(self, user_id: int, record: RDMDraft | None = None) -> int: ...

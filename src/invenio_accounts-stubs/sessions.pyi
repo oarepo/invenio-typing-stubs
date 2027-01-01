@@ -1,13 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e9e8484eeb9c9bd3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7831a5502ad556aa
+from _typeshed import Incomplete
 from flask.app import Flask
 from invenio_accounts.models import User
+from invenio_db import db as db
+from invenio_rest.csrf import reset_token as reset_token
 from simplekv.memory.redisstore import RedisStore
 from werkzeug.local import LocalProxy
+
+from .geolocation import ip2country as ip2country
+from .models import SessionActivity as SessionActivity
+from .proxies import current_accounts as current_accounts
 
 _sessionstore: LocalProxy
 
 def _extract_info_from_useragent(user_agent: str) -> dict[str, str | None]: ...
-def add_session(session: LocalProxy | None = None) -> None: ...
+def add_session(session: Incomplete | None = None) -> None: ...
 def login_listener(app: Flask, user: User) -> None: ...
 def logout_listener(app: Flask, user: User) -> None: ...
 def csrf_token_reset(app: Flask, user: User) -> None: ...

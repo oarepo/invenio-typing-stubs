@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9fe76770bd1f45d2
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 896db1c93a6edc26
 from typing import Any
 
+from invenio_i18n import get_locale as get_locale, gettext as _
 from marshmallow import fields
 
-from ....records.systemfields.access.field.record import AccessStatusEnum
+from ....records.systemfields.access.field.record import AccessStatusEnum as AccessStatusEnum
 
 class UIAccessStatus(object):
     access_status: AccessStatusEnum

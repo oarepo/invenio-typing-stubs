@@ -1,11 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a98817f8c2a6584f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 55be493e930056d1
 from typing import Any
 
 from flask_principal import Identity
+from invenio_files_rest.errors import FileSizeError as FileSizeError
 from invenio_records_resources.records.api import Record
 from invenio_records_resources.services.files.service import FileService
 
-from .base import FileServiceComponent
+from ....proxies import current_transfer_registry as current_transfer_registry
+from ...errors import FilesCountExceededException as FilesCountExceededException
+from ...uow import RecordCommitOp as RecordCommitOp
+from .base import FileServiceComponent as FileServiceComponent
 
 type _JSON = dict[str, Any]
 

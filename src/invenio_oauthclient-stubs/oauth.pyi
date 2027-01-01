@@ -1,11 +1,22 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f1562d0d431dc561
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f0710f898e0108da
+from collections.abc import Mapping
 from typing import Any
 
 from flask.wrappers import Response
 from flask_security.core import _SecurityState
 from flask_security.forms import ConfirmRegisterForm
 from invenio_accounts.datastore import SessionAwareSQLAlchemyUserDatastore
-from invenio_accounts.models import User
+from invenio_accounts.models import User as User
+from invenio_accounts.utils import register_user as register_user
+
+from .models import RemoteAccount as RemoteAccount, RemoteToken as RemoteToken, UserIdentity as UserIdentity
+from .utils import (
+    fill_form as fill_form,
+    filter_user_info as filter_user_info,
+    patch_dictionary as patch_dictionary,
+    remove_csrf_tokens as remove_csrf_tokens,
+    remove_none_values as remove_none_values,
+)
 
 _security: _SecurityState
 _datastore: SessionAwareSQLAlchemyUserDatastore
@@ -24,5 +35,5 @@ def oauth_register(
     precedence_mask: dict[str, Any] | None = None,
     signup_options: dict[str, bool] = ...,
 ) -> User | None: ...
-def oauth_link_external_id(user: User, external_id: dict[str, str] | None = None) -> None: ...
+def oauth_link_external_id(user: User, external_id: Mapping[str, Any] | None = None) -> None: ...
 def oauth_unlink_external_id(external_id: dict[str, str]) -> None: ...

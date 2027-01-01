@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 28bb0155ec8ea54d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5ac37311e789f656
 from typing import Any
 
 from flask_principal import Identity
+from invenio_i18n import gettext as _
 from invenio_search.api import RecordsSearchV2
 
-from .base import ParamInterpreter
+from .base import ParamInterpreter as ParamInterpreter
 
 type _JSON = dict[str, Any]
 

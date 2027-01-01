@@ -1,12 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1e6ea125d77ac6fe
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6c1bc4c182d973c4
 from typing import Any, Self
 from uuid import UUID
 
 from flask_sqlalchemy.query import Query
-from invenio_db import db
+from invenio_db import db as db
+from invenio_i18n import gettext as _
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.orm.collections import InstrumentedList
 from sqlalchemy.sql.schema import UniqueConstraint as _UniqueConstraint
+
+from .errors import DuplicateSlugError as DuplicateSlugError
 
 class CollectionTree(db.Model, db.Timestamp):
     __tablename__: str

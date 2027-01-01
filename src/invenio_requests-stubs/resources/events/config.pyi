@@ -1,20 +1,31 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 70f5edca8ee97366
-from collections.abc import Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f814669d9822e90d
+from collections.abc import Callable, Mapping
 from typing import Any
 
+from flask_resources import HTTPJSONException as HTTPJSONException, create_error_handler as create_error_handler
 from flask_resources.responses import ResponseHandler
-from invenio_records_resources.resources import RecordResourceConfig, SearchRequestArgsSchema
+from invenio_records_resources.resources import (
+    RecordResourceConfig as RecordResourceConfig,
+    SearchRequestArgsSchema as SearchRequestArgsSchema,
+)
 from marshmallow.fields import UUID, String
+
+from ...errors import (
+    ChildrenNotSupportedError as ChildrenNotSupportedError,
+    NestedChildrenNotAllowedError as NestedChildrenNotAllowedError,
+    RequestEventPermissionError as RequestEventPermissionError,
+    RequestLockedError as RequestLockedError,
+)
 
 class RequestCommentsSearchRequestArgsSchema(SearchRequestArgsSchema):
     focus_event_id: UUID
 
 class RequestCommentsResourceConfig(RecordResourceConfig):
-    blueprint_name: str
-    url_prefix: str
-    routes: dict[str, str]
+    blueprint_name: str | None
+    url_prefix: str | None
+    routes: Mapping[str, str]
     request_list_view_args: dict[str, String]
     request_item_view_args: dict[str, String]
     request_search_args: type[RequestCommentsSearchRequestArgsSchema]
-    response_handlers: dict[str, ResponseHandler]
+    response_handlers: Mapping[str, ResponseHandler]
     error_handlers: dict[type[Exception], Callable[..., Any]]

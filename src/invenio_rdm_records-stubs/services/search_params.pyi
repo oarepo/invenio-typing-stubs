@@ -1,9 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a30949ca5b30f32d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ddcec430dfeb400
 from typing import Any
 
 from flask_principal import Identity
-from invenio_records_resources.services.records.params.base import ParamInterpreter
+from invenio_access.permissions import authenticated_user as authenticated_user
+from invenio_rdm_records.records.systemfields.deletion_status import (
+    RecordDeletionStatusEnum as RecordDeletionStatusEnum,
+)
+from invenio_rdm_records.services.generators import AccessGrant as AccessGrant
+from invenio_records_resources.services.records.params.base import ParamInterpreter as ParamInterpreter
 from invenio_search.api import RecordsSearchV2
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Terms
 
 type _JSON = dict[str, Any]

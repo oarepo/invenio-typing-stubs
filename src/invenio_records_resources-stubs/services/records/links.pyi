@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. bcbcd76f43bf72a8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 99d4fad659e7fdd6
 from typing import Any
 
 from flask_principal import Identity
 from invenio_records_resources.records.api import Record
 
-from ..base import EndpointLink, Link
+from ..base import EndpointLink as EndpointLink, Link as Link
 
 class RecordLink(Link):
     @staticmethod

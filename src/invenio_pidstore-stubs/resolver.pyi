@@ -1,8 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 40478eec905333d3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 616603fa50d5ebf5
 from collections.abc import Callable
 from uuid import UUID
 
-from .models import PersistentIdentifier
+from .errors import (
+    PIDDeletedError as PIDDeletedError,
+    PIDMissingObjectError as PIDMissingObjectError,
+    PIDRedirectedError as PIDRedirectedError,
+    PIDUnregistered as PIDUnregistered,
+)
+from .models import PersistentIdentifier as PersistentIdentifier
 
 class Resolver:
     pid_type: str

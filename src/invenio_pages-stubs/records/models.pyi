@@ -1,14 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b2fb85737ef3e5f8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 43df4df1123e27b3
 from builtins import list as _list
 from typing import Any
 
 from _typeshed import Incomplete
 from flask_sqlalchemy.pagination import QueryPagination
-from invenio_db import db
+from invenio_db import db as db
 from sqlalchemy.orm import validates
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.elements import BooleanClauseList
 from sqlalchemy.sql.schema import UniqueConstraint
+
+from .errors import PageNotCreatedError as PageNotCreatedError, PageNotFoundError as PageNotFoundError
 
 class PageModel(db.Model, db.Timestamp):
     __versioned__: dict[str, Incomplete]

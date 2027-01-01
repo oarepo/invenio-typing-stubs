@@ -1,8 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d8d5ed2f57b444a4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 04de1fed08d803e9
 from typing import Any
 
 from flask_principal import Identity
-from invenio_records_resources.services.records.components import ServiceComponent
+from invenio_accounts.models import DomainOrg as DomainOrg
+from invenio_db import db as db
+from invenio_records_resources.services.records.components import ServiceComponent as ServiceComponent
 from invenio_users_resources.records.api import DomainAggregate
 from invenio_users_resources.services.domains.service import DomainsService
 

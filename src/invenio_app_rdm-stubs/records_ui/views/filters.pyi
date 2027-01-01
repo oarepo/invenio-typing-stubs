@@ -1,11 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3ca77c65ef746be3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. aeb553aba254b279
 from typing import Any
 
+import idutils as idutils
 from flask_babel.speaklater import LazyString
+from invenio_base.utils import obj_or_import_string as obj_or_import_string
+from invenio_i18n import get_locale as get_locale
+from invenio_previewer.views import is_previewable as is_previewable
 from invenio_rdm_records.records.api import RDMRecord
-from invenio_records_files.api import FileObject
+from invenio_records_files.api import FileObject as FileObject
+from invenio_records_permissions.policies import get_record_permission_policy as get_record_permission_policy
 from invenio_records_resources.records.systemfields.files.manager import FilesManager
 from jinja2.runtime import Undefined
+
+from ..previewer.iiif_simple import previewable_extensions as image_extensions
 
 def make_files_preview_compatible(files: FilesManager) -> list[dict[str, int | str]]: ...
 def select_preview_file(files: list[dict[str, Any]], default_preview: Undefined | None = None) -> dict[str, Any]: ...

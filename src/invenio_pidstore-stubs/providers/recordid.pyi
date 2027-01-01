@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dc999ca40ddda90e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d345686a9bf6e24b
 from typing import Any
 from uuid import UUID
 
-from ..models import PIDStatus
-from .base import BaseProvider
+from ..models import PIDStatus as PIDStatus, RecordIdentifier as RecordIdentifier
+from .base import BaseProvider as BaseProvider
 
 class RecordIdProvider(BaseProvider):
     pid_type: str
@@ -12,5 +12,5 @@ class RecordIdProvider(BaseProvider):
 
     @classmethod
     def create(
-        cls, object_type: str | None = None, object_uuid: UUID | None = None, **kwargs: Any
+        cls, object_type: str | None = None, object_uuid: str | UUID | None = None, **kwargs: Any
     ) -> RecordIdProvider: ...

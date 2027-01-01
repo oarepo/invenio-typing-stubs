@@ -1,10 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 910ed0f07a855bcd
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. abf500f2a09e2461
+from collections.abc import Iterator
 from typing import Any, type_check_only
 
-from invenio_search import RecordsSearch
+from invenio_oaiserver.errors import OAINoRecordsMatchError as OAINoRecordsMatchError
+from invenio_search import RecordsSearch as RecordsSearch, current_search_client as current_search_client
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Exists, QueryString
 from werkzeug.utils import cached_property
+
+from . import current_oaiserver as current_oaiserver
 
 def query_string_parser(search_pattern: str) -> QueryString: ...
 
@@ -26,6 +30,6 @@ class _Pagination(object):
     @cached_property
     def next_num(self) -> int: ...
     @property
-    def items(self) -> Generator[dict[str, Any], None, None]: ...
+    def items(self) -> Iterator[dict[str, Any]]: ...
 
 def get_records(**kwargs: Any) -> _Pagination: ...

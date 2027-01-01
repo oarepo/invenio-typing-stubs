@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ede7987ea2b5403
-from collections.abc import Callable, Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3ae23bd02c3fd037
+from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
 
 from kombu.compat import Consumer
@@ -29,4 +29,4 @@ class Queue(object):
     @contextmanager
     def create_consumer(self) -> Generator[Consumer, None, None]: ...
     def publish(self, events: list[dict[str, bool | int | str | None]]) -> None: ...
-    def consume(self, payload: bool = True) -> Generator[dict[str, bool | str | None], None, None]: ...
+    def consume(self, payload: bool = True) -> Iterator[dict[str, bool | str | None]]: ...

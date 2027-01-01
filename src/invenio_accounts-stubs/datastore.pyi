@@ -1,9 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 964ce7e8aadd0ec3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e383edb0375caa83
 from typing import Any
 
 from flask_security import SQLAlchemyUserDatastore
+from flask_sqlalchemy.model import Model
+from invenio_db import db as db
 
-from .models import Domain, Role, User
+from .models import Domain as Domain, Role as Role, User as User
+from .proxies import current_db_change_history as current_db_change_history
+from .sessions import delete_user_sessions as delete_user_sessions
+from .signals import datastore_post_commit as datastore_post_commit, datastore_pre_commit as datastore_pre_commit
 
 class SessionAwareSQLAlchemyUserDatastore(SQLAlchemyUserDatastore):
     def verify_user(self, user: User) -> bool: ...
@@ -12,7 +17,7 @@ class SessionAwareSQLAlchemyUserDatastore(SQLAlchemyUserDatastore):
     def deactivate_user(self, user: User) -> bool: ...
     def commit(self) -> None: ...
     def mark_changed(
-        self, sid: int, uid: int | None = None, rid: str | None = None, model: Domain | Role | User | None = None
+        self, sid: int, uid: int | None = None, rid: str | None = None, model: Model | None = None
     ) -> None: ...
     def update_role(self, role: Role) -> Role: ...
     def create_role(self, **kwargs: Any) -> Role: ...

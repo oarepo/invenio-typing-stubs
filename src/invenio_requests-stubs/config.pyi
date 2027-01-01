@@ -1,15 +1,21 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cd67e3c9b1fd0c48
+# Written by rpte-stubs. Put changes into stubs.toml, not here. aa5a469b3cf64a05
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
 from invenio_requests.customizations.request_types import RequestType
+from invenio_requests.services.requests import facets as facets
 from invenio_requests.services.requests.components import (
-    RequestCommentFileCleanupComponent,
-    RequestCommentFileValidationComponent,
+    RequestCommentFileCleanupComponent as RequestCommentFileCleanupComponent,
+    RequestCommentFileValidationComponent as RequestCommentFileValidationComponent,
 )
-from invenio_users_resources.entity_resolvers import GroupResolver, UserResolver
+from invenio_users_resources.entity_resolvers import GroupResolver as GroupResolver, UserResolver as UserResolver
 
-from .customizations import CommentEventType, LogEventType, ReviewersUpdatedType
-from .services.permissions import PermissionPolicy
+from .customizations import (
+    CommentEventType as CommentEventType,
+    LogEventType as LogEventType,
+    ReviewersUpdatedType as ReviewersUpdatedType,
+)
+from .services.permissions import PermissionPolicy as PermissionPolicy
 
 REQUESTS_PERMISSION_POLICY = PermissionPolicy
 

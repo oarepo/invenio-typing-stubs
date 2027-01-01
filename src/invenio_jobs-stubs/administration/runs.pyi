@@ -1,9 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1e18bcc1223d6580
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5e9520c7331fc804
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from invenio_administration.views.base import AdminResourceListView
-from invenio_jobs.administration.jobs import JobsAdminMixin
+from invenio_administration.views.base import AdminResourceListView as AdminResourceListView
+from invenio_i18n import lazy_gettext as _
+from invenio_jobs.administration.jobs import JobsAdminMixin as JobsAdminMixin
+from invenio_jobs.proxies import (
+    current_jobs_logs_service as current_jobs_logs_service,
+    current_runs_service as current_runs_service,
+)
 
 class RunsDetailsView(JobsAdminMixin, AdminResourceListView):
     url: str

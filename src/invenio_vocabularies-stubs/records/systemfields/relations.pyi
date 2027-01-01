@@ -1,10 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 972645a88d58f89f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d7112af2ab0d6eb1
 from typing import Any
 
 from invenio_records.api import Record
-from invenio_records.systemfields import RelationsField
+from invenio_records.systemfields import RelationsField as RelationsField
 from invenio_records_resources.records.systemfields.relations import PIDRelation
 from werkzeug.utils import cached_property
+
+from ..api import Vocabulary as Vocabulary
 
 class CustomFieldsRelation(RelationsField):
     _fields_var: str

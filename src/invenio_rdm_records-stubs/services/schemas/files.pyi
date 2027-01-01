@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 49c7397c7eb805e1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ae5dfa47b78edc87
 from typing import Any
 
 from invenio_rdm_records.records.api import RDMFileDraft, RDMFileRecord
 from invenio_records_resources.records.systemfields.files.manager import FilesManager
+from invenio_vocabularies.services.schema import VocabularyRelationSchema as VocabularySchema
 from marshmallow import Schema, pre_load
 from marshmallow.fields import Boolean, Dict, Integer, List, Nested, String
 from marshmallow.utils import _Missing

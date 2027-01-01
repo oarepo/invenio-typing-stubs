@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a04b8edde02232b7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b60ff99c67102b41
 from typing import Any
 
-from invenio_records_resources.services.custom_fields import BaseCF
+from idutils import is_isbn as is_isbn
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.services.custom_fields import BaseCF as BaseCF
 from marshmallow.fields import Nested
 
 class ImprintCF(BaseCF):

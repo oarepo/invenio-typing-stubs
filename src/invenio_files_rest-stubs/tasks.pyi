@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b34e40d81c3cdc4f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c0ddc4768788a798
 from collections.abc import Callable
 from logging import Logger
 from uuid import UUID
@@ -6,8 +6,16 @@ from uuid import UUID
 from _typeshed import Incomplete
 from celery import shared_task
 from flask_sqlalchemy.query import Query
+from invenio_db import db as db
 
-from .models import FileInstance
+from .models import (
+    FileInstance as FileInstance,
+    Location as Location,
+    MultipartObject as MultipartObject,
+    ObjectVersion as ObjectVersion,
+)
+from .signals import file_uploaded as file_uploaded
+from .utils import obj_or_import_string as obj_or_import_string
 
 logger: Logger
 

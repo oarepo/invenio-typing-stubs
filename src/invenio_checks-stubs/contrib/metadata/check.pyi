@@ -1,15 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a54d214c2662a1bb
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ccc3514fde6b650d
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, ClassVar, Dict, List, Self
 
 from flask_babel.speaklater import LazyString
-from invenio_checks.base import Check, CheckResult as CheckResult
+from invenio_checks.base import Check as Check, CheckResult as CheckResult
 from invenio_checks.contrib.metadata.rules import Rule
-from invenio_checks.models import CheckConfig, CheckRun
+from invenio_checks.models import CheckConfig as CheckConfig, CheckRun
+from invenio_checks.utils import translate_field as translate_field
 from invenio_drafts_resources.records.api import Draft, Record
+from invenio_i18n import gettext as _, lazy_gettext as _l
 
-from .rules import RuleResult
+from .rules import RuleParser as RuleParser, RuleResult as RuleResult
 
 type _JSON = dict[str, Any]
 
@@ -24,8 +26,8 @@ class MetadataCheckResult(CheckResult):
 
 class MetadataCheck(Check):
     id: str
-    title: LazyString
-    description: LazyString
+    title: str | LazyString
+    description: str | LazyString
     sort_order: int
     sync: bool
 
@@ -37,8 +39,8 @@ class MetadataCheck(Check):
 
 class MetadataCheckConfig:
     id: str
-    title: str
-    description: str
+    title: str | LazyString
+    description: str | LazyString
     rules: list[Rule]
 
     def __init__(self, id: str, title: str, description: str, rules: list[Rule] | None = None) -> None: ...

@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4b037b50e48b0f37
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e951e672e9fbe867
 from collections.abc import Callable
 
 from flask.app import Flask
 from flask.blueprints import Blueprint
 from flask_babel.speaklater import LazyString
+from invenio_i18n import lazy_gettext as _
+from invenio_theme import views as theme_views
 from werkzeug.exceptions import Forbidden, InternalServerError, NotFound, TooManyRequests, Unauthorized
 
 _ERROR_CONTENT: dict[int, dict[str, LazyString]]

@@ -1,10 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 58b97f2b6252213a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8aa6e7a50b0d56b1
 from typing import Any
 
 from flask_babel.speaklater import LazyString
 from flask_login import login_required
 from flask_principal import Identity
 from invenio_communities.communities.services.results import CommunityItem
+from invenio_communities.proxies import current_communities as current_communities
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.services.errors import PermissionDeniedError as PermissionDeniedError
+from invenio_vocabularies.proxies import current_service as vocabulary_service
+
+from ..communities.resources.ui_schema import TypesSchema as TypesSchema
+from ..errors import LogoNotFoundError as LogoNotFoundError
+from .decorators import pass_community as pass_community
+from .template_loader import CommunityThemeChoiceJinjaLoader as CommunityThemeChoiceJinjaLoader
 
 type _JSON = dict[str, Any]
 

@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 948ecfaed2651ce7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 04e6fb03846f391b
 from typing import Any
 
 from flask_webpackext import WebpackBundle as WebpackBundle
 from flask_webpackext.bundle import WebpackBundle as _WebpackBundle
 from flask_webpackext.manifest import JinjaManifest, JinjaManifestLoader
 from flask_webpackext.project import WebpackBundleProject as _WebpackBundleProject
+from invenio_base.utils import obj_or_import_string as obj_or_import_string
 from markupsafe import Markup
 from pywebpack import ManifestEntry
 

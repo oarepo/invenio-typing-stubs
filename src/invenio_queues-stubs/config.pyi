@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5e4899d255191664
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3b763a13c086b8ce
 from kombu.entity import Exchange
 
-from .utils import get_connection_pool
+from .utils import get_connection_pool as get_connection_pool
 
 QUEUES_BROKER_URL: str | None
 

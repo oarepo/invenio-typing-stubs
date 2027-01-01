@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2aff18a9ea8c0e49
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a2efd1f58ecc7b43
 from typing import Self, overload
 
-from invenio_records_resources.records.systemfields.calculated import CalculatedField
+from invenio_records_resources.records.systemfields.calculated import CalculatedField as CalculatedField
 from invenio_requests.records.api import Request
 
-from ...customizations import RequestState
+from ...customizations import RequestState as RequestState
 
 class RequestStateCalculatedField(CalculatedField):
     _expected_state: RequestState

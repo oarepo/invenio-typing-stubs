@@ -1,5 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2184823044ca83f6
-from flask_resources import MarshmallowSerializer
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5d8db1be5d4c194b
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import JSONSerializer as JSONSerializer, SimpleSerializer as SimpleSerializer
 
 from .schema import (
     FAIRSignpostingProfileLvl2Schema as FAIRSignpostingProfileLvl2Schema,

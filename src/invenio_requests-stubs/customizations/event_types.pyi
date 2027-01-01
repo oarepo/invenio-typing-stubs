@@ -1,11 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 659a22e2754b0330
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1f7fd35d9b81fd09
 from collections.abc import Callable
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
 from invenio_requests.services.schemas import RequestEventSchema
 from marshmallow import Schema
 from marshmallow.fields import Field, List, String
 from marshmallow_utils import fields as utils_fields
+
+from ..proxies import current_requests as current_requests
 
 def is_uuid(value: str) -> None: ...
 

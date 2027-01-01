@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3d3e4edf58ce5e4a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c92f05047cc5bbcd
 from types import SimpleNamespace
 from typing import Any
 
@@ -6,7 +6,8 @@ from _typeshed import Incomplete
 from flask.app import Flask
 from sentry_sdk.transport import HttpTransport
 
-from .ext import InvenioLoggingBase
+from . import config as config
+from .ext import InvenioLoggingBase as InvenioLoggingBase
 
 class InvenioLoggingSentry(InvenioLoggingBase):
     def init_app(self, app: Flask) -> None: ...

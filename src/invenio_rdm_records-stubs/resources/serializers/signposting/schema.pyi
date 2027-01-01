@@ -1,9 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8298935296ebd1ba
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 52171931b7c0dbc2
 from typing import Any
 
+import idutils as idutils
+from invenio_base import invenio_url_for as invenio_url_for
 from marshmallow import Schema, post_dump
 from marshmallow.fields import Method
 from marshmallow.utils import _Missing
+
+from ..utils import get_vocabulary_props as get_vocabulary_props
 
 type _JSON = dict[str, Any]
 

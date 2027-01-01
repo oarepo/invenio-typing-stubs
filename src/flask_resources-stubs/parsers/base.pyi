@@ -1,10 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0967072c3ff54bfb
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 088c1a9398acfebd
 from typing import Any
 from uuid import UUID
 
 from marshmallow.fields import Field
 from marshmallow.schema import Schema
 from werkzeug.datastructures.structures import ImmutableMultiDict
+
+from .schema import MultiDictSchema as MultiDictSchema
 
 class RequestParser:
     _unknown: str

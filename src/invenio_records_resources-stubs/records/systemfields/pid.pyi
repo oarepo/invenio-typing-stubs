@@ -1,19 +1,25 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 193174be16c4e2bf
-from typing import overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4fd93b3051189f40
+from typing import Any, overload
 
-from invenio_pidstore.models import PersistentIdentifier
+from invenio_db import db as db
+from invenio_pidstore.errors import PIDDoesNotExistError as PIDDoesNotExistError
+from invenio_pidstore.models import PersistentIdentifier as PersistentIdentifier
 from invenio_pidstore.providers.base import BaseProvider
-from invenio_pidstore.resolver import Resolver
+from invenio_pidstore.resolver import Resolver as Resolver
 from invenio_records.api import Record as _Record
-from invenio_records.systemfields import ModelField, RelatedModelField, RelatedModelFieldContext
+from invenio_records.systemfields import (
+    ModelField as ModelField,
+    RelatedModelField as RelatedModelField,
+    RelatedModelFieldContext as RelatedModelFieldContext,
+)
 from invenio_records_resources.records.api import Record
 
-from ..api import PersistentIdentifierWrapper
-from ..providers import ModelPIDProvider
-from ..resolver import ModelResolver
+from ..api import PersistentIdentifierWrapper as PersistentIdentifierWrapper
+from ..providers import ModelPIDProvider as ModelPIDProvider
+from ..resolver import ModelResolver as ModelResolver
 
 class PIDFieldContext(RelatedModelFieldContext):
-    def resolve(self, pid_value: str, registered_only: bool = True, with_deleted: bool = False) -> Record: ...
+    def resolve(self, pid_value: str, registered_only: bool = True, with_deleted: bool = False) -> Any: ...
 
 class PIDField(RelatedModelField):
     _provider: type[BaseProvider]
@@ -34,8 +40,8 @@ class PIDField(RelatedModelField):
     ) -> None: ...
     def create(self, record: Record) -> PersistentIdentifier: ...
     def delete(self, record: Record) -> None: ...
-    def post_create(self, record: Record) -> None: ...
-    def post_delete(self, record: Record, force: bool = False) -> None: ...
+    def post_create(self, record: Any) -> None: ...
+    def post_delete(self, record: Any, force: bool = False) -> None: ...
     @staticmethod
     def load_obj(field: PIDField, record: Record) -> PersistentIdentifier | None: ...
     @staticmethod
@@ -46,7 +52,7 @@ class PIDField(RelatedModelField):
     def __get__(self, record: object, owner: type | None = None) -> PersistentIdentifier: ...  # type: ignore
 
 class ModelPIDFieldContext(PIDFieldContext):
-    def resolve(self, pid_value: str, registered_only: bool = True) -> Record: ...
+    def resolve(self, pid_value: str, registered_only: bool = True) -> Any: ...
     def create(self, record: Record) -> None: ...
     def session_merge(self, record: _Record) -> None: ...
 

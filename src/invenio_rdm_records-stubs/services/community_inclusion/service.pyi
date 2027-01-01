@@ -1,13 +1,24 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fe836b51ce632a60
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 657105020d3d4c9f
 from typing import Any
 
 from flask_principal import Identity
+from invenio_access.permissions import system_identity as system_identity
+from invenio_communities import current_communities as current_communities
 from invenio_communities.communities.records.api import Community
 from invenio_db.uow import UnitOfWork
-from invenio_rdm_records.records.api import RDMDraft, RDMRecord
+from invenio_drafts_resources.records.api import Draft, Record
+from invenio_i18n import gettext as _
+from invenio_requests import (
+    current_events_service as current_events_service,
+    current_requests_service as current_requests_service,
+)
+from invenio_requests.customizations.event_types import CommentEventType as CommentEventType
 from invenio_requests.records.api import Request
 from invenio_requests.records.systemfields.relatedrecord import AttrProxy
 from invenio_requests.services.requests.results import RequestItem
+
+from ...requests.community_inclusion import CommunityInclusion as CommunityInclusion
+from ...requests.community_submission import CommunitySubmission as CommunitySubmission
 
 type _JSON = dict[str, Any]
 
@@ -17,7 +28,7 @@ class CommunityInclusionService:
     def submit(
         self,
         identity: Identity,
-        record: RDMDraft | RDMRecord,
+        record: Draft | Record,
         community: Community,
         request: Request | AttrProxy,
         data: _JSON,

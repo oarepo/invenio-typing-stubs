@@ -1,12 +1,25 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0d9a61c56d6e56c1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 64bd4eacdfa0ae6c
 from collections.abc import Iterable
 from datetime import datetime
 from re import Pattern
 from typing import Any
 
 from flask_sqlalchemy.pagination import QueryPagination
+from invenio_oaiserver.percolator import sets_search_all as sets_search_all
 from invenio_oaiserver.query import _Pagination
 from lxml.etree import _Element, _ElementTree
+
+from .models import OAISet as OAISet
+from .provider import OAIIDProvider as OAIIDProvider
+from .proxies import current_oaiserver as current_oaiserver
+from .query import get_records as get_records
+from .resumption_token import serialize as serialize
+from .utils import (
+    about_serializer as about_serializer,
+    datetime_to_datestamp as datetime_to_datestamp,
+    sanitize_unicode as sanitize_unicode,
+    serializer as serializer,
+)
 
 NS_OAIPMH: str
 NS_OAIPMH_XSD: str

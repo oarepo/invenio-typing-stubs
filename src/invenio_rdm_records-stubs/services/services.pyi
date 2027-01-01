@@ -1,22 +1,53 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9ad209e2a7f9e346
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 80399c8a39f751c8
 from typing import Any, Never
 
 from flask_principal import Identity
+from flask_sqlalchemy.model import Model
+from invenio_access.permissions import system_identity as system_identity, system_user_id as system_user_id
+from invenio_accounts.models import User as User
+from invenio_db import db as db
 from invenio_db.uow import UnitOfWork
-from invenio_drafts_resources.services.records import RecordService
-from invenio_rdm_records.records.models import RDMRecordQuota, RDMUserQuota
+from invenio_drafts_resources.resources.records.errors import DraftNotCreatedError as DraftNotCreatedError
+from invenio_drafts_resources.services.records import RecordService as RecordService
+from invenio_drafts_resources.services.records.uow import ParentRecordCommitOp as ParentRecordCommitOp
+from invenio_i18n import lazy_gettext as _
+from invenio_rdm_records.records.models import RDMRecordQuota as RDMRecordQuota, RDMUserQuota as RDMUserQuota
+from invenio_rdm_records.requests.file_modification import FileModification as FileModification
+from invenio_rdm_records.requests.quota_increase import QuotaIncrease as QuotaIncrease
+from invenio_rdm_records.requests.record_deletion import RecordDeletion as RecordDeletion
 from invenio_rdm_records.services.access.service import RecordAccessService
 from invenio_rdm_records.services.config import RDMRecordServiceConfig
 from invenio_rdm_records.services.files.service import RDMFileService
 from invenio_rdm_records.services.pids.service import PIDsService
+from invenio_rdm_records.services.pids.tasks import register_or_update_pid as register_or_update_pid
 from invenio_rdm_records.services.results import RDMDraftItem, RDMRecordItem, RDMRecordList, RDMRecordRevisionsList
 from invenio_rdm_records.services.review.service import ReviewService
-from invenio_records_resources.services import ServiceSchemaWrapper
+from invenio_records_resources.services import (
+    LinksTemplate as LinksTemplate,
+    ServiceSchemaWrapper as ServiceSchemaWrapper,
+)
+from invenio_records_resources.services.errors import PermissionDeniedError as PermissionDeniedError
+from invenio_records_resources.services.uow import (
+    RecordCommitOp as RecordCommitOp,
+    RecordIndexDeleteOp as RecordIndexDeleteOp,
+    RecordIndexOp as RecordIndexOp,
+    TaskOp as TaskOp,
+    unit_of_work as unit_of_work,
+)
+from invenio_requests.proxies import current_requests_service as requests_service
 from invenio_requests.services.requests.results import RequestItem
-from invenio_requests.services.results import EntityResolverExpandableField
+from invenio_requests.services.results import EntityResolverExpandableField as EntityResolverExpandableField
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Query
 
-from .results import ParentCommunitiesExpandableField
+from ..records.systemfields.deletion_status import RecordDeletionStatusEnum as RecordDeletionStatusEnum
+from .errors import (
+    CommunityRequiredError as CommunityRequiredError,
+    DeletionStatusException as DeletionStatusException,
+    EmbargoNotLiftedError as EmbargoNotLiftedError,
+    RecordDeletedException as RecordDeletedException,
+)
+from .results import ParentCommunitiesExpandableField as ParentCommunitiesExpandableField
 
 type _JSON = dict[str, Any]
 
@@ -137,9 +168,7 @@ class RDMRecordService(RecordService):
         uow: UnitOfWork | None = None,
         expand: bool = False,
     ) -> RDMDraftItem: ...
-    def _update_quota(
-        self, record: RDMRecordQuota | RDMUserQuota, quota_size: int, max_file_size: int, notes: str | None = None
-    ) -> None: ...
+    def _update_quota(self, record: Model, quota_size: int, max_file_size: int, notes: str | None = None) -> None: ...
     def set_quota(
         self, identity: Identity, id_: str, data: _JSON, files_attr: str = "files", uow: UnitOfWork | None = None
     ) -> bool: ...

@@ -1,14 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 04ef31b54aec4e36
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f8182392ae2717d9
 from _io import BufferedReader, BytesIO
 
 from _typeshed import Incomplete
 from flask_principal import Identity
+from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.services.files.service import RDMFileService
 from invenio_rdm_records.services.results import RDMDraftItem, RDMRecordItem
 from invenio_rdm_records.services.services import RDMRecordService
-from invenio_records_resources.services import Service
+from invenio_records_resources.services import Service as Service
 from invenio_records_resources.services.base.config import ServiceConfig
 from invenio_records_resources.services.files.results import FileItem
+
+from ..errors import IdentifierShapeException as IdentifierShapeException
 
 HAS_IMAGEMAGICK: bool
 HAS_VIPS: bool

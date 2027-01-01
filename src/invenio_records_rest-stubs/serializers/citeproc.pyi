@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5d81601a040f5b89
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0955f99457b98627
 from collections.abc import Callable
 from typing import Any
 
@@ -7,6 +7,8 @@ from invenio_pidstore.models import PersistentIdentifier
 from invenio_records.api import Record
 from invenio_records_rest.serializers.base import SerializerMixinInterface
 from marshmallow.fields import String
+
+from ..errors import StyleNotFoundRESTError as StyleNotFoundRESTError
 
 class CiteprocSerializer(object):
     _default_style: str

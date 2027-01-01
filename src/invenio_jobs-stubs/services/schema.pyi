@@ -1,11 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a6912286875eff6e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c146d03315173d47
 from builtins import type as _type
 from inspect import Parameter
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
 from invenio_jobs.api import AttrDict
-from invenio_jobs.jobs import PredefinedArgsSchema
 from invenio_users_resources.records.api import UserAggregate
+from invenio_users_resources.services import schemas as user_schemas
 from invenio_users_resources.services.schemas import SystemUserSchema, UserSchema as _UserSchema
 from marshmallow import Schema, post_load, pre_dump, pre_load
 from marshmallow.fields import (
@@ -23,12 +24,16 @@ from marshmallow.fields import (
     Raw,
     String,
 )
+from marshmallow.schema import Schema as _Schema
 from marshmallow.validate import Length
 from marshmallow_oneofschema import OneOfSchema
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
 from marshmallow_utils.permissions import FieldPermissionsMixin
 from opensearch_dsl.response.hit import Hit
+
+from ..models import RunStatusEnum as RunStatusEnum, Task as Task
+from ..proxies import current_jobs as current_jobs
 
 def _not_blank(**kwargs: Any) -> Length: ...
 
@@ -74,7 +79,7 @@ class ScheduleSchema(OneOfSchema):
 class JobArgumentsSchema(OneOfSchema):
     type_field_remove: bool
     type_field: str
-    type_schemas: dict[str, _type[PredefinedArgsSchema | CustomArgsSchema]]
+    type_schemas: dict[str, _type[_Schema]]
 
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     def get_obj_type(self, obj: dict[str, dict[str, list[dict[str, Any]]]]) -> str: ...

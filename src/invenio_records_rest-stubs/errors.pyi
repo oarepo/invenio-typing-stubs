@@ -1,9 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. aca733915d6da121
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5c5be619d5c33fef
 from typing import Any
 
-from invenio_pidstore.errors import PIDDeletedError, PIDDoesNotExistError, PIDMissingObjectError, PIDRedirectedError
+from invenio_i18n import gettext as _
+from invenio_pidstore.errors import (
+    PersistentIdentifierError,
+    PIDDeletedError,
+    PIDDoesNotExistError,
+    PIDMissingObjectError,
+    PIDRedirectedError,
+)
 from invenio_pidstore.models import PersistentIdentifier
-from invenio_rest.errors import RESTException, RESTValidationError
+from invenio_rest.errors import (
+    FieldError as FieldError,
+    RESTException as RESTException,
+    RESTValidationError as RESTValidationError,
+)
 from jsonschema.exceptions import ValidationError
 
 class SearchPaginationRESTError(RESTException):
@@ -24,11 +35,7 @@ class StyleNotFoundRESTError(RESTException):
 class PIDRESTException(RESTException):
     pid_error: PIDDeletedError | PIDDoesNotExistError | PIDMissingObjectError | PIDRedirectedError
 
-    def __init__(
-        self,
-        pid_error: PIDDeletedError | PIDDoesNotExistError | PIDMissingObjectError | PIDRedirectedError | None = None,
-        **kwargs: Any,
-    ) -> None: ...
+    def __init__(self, pid_error: PersistentIdentifierError | None = None, **kwargs: Any) -> None: ...
 
 class PIDDoesNotExistRESTError(PIDRESTException):
     code: int

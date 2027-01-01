@@ -1,13 +1,23 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 604f1c9102e9a108
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6177d6f723207155
 from typing import Any
 
 from flask_principal import Identity
+from invenio_accounts.models import Role as Role
+from invenio_db import db as db
 from invenio_db.uow import UnitOfWork
-from invenio_records_resources.services import RecordService
+from invenio_records_resources.resources.errors import PermissionDeniedError as PermissionDeniedError
+from invenio_records_resources.services import RecordService as RecordService
+from invenio_records_resources.services.uow import (
+    RecordCommitOp as RecordCommitOp,
+    RecordIndexDeleteOp as RecordIndexDeleteOp,
+    unit_of_work as unit_of_work,
+)
 from invenio_users_resources.services.groups.config import GroupsServiceConfig
 from invenio_users_resources.services.groups.results import GroupItem
 
-from ..results import AvatarResult
+from ...records.api import GroupAggregate as GroupAggregate
+from ...resources.groups.errors import GroupValidationError as GroupValidationError
+from ..results import AvatarResult as AvatarResult
 
 type _JSON = dict[str, Any]
 

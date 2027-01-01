@@ -1,11 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e70938961f3bc664
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 55ef8174547ba15b
 from collections.abc import Callable
-from typing import overload
+from typing import Any, overload
 
 from flask_sqlalchemy.model import Model
+from invenio_db import db as db
 from invenio_records.api import Record
 
-from .base import SystemField, SystemFieldContext
+from .base import SystemField as SystemField, SystemFieldContext as SystemFieldContext
 
 class RelatedModelFieldContext(SystemFieldContext):
     def session_merge(self, record: Record) -> None: ...
@@ -26,7 +27,7 @@ class RelatedModelField(SystemField):
         dump: Callable[[RelatedModelField, Record, Model | Record], None] | None = None,
         context_cls: type[RelatedModelFieldContext] | None = None,
     ) -> None: ...
-    def pre_commit(self, record: Record) -> None: ...
+    def pre_commit(self, record: Any) -> None: ...
     def obj(self, record: Record) -> Model | Record | None: ...
     def set_obj(self, record: Record, obj: Model | Record) -> None: ...
     @overload

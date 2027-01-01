@@ -1,4 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f44767913eda2c83
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e76eb8a1855c719c
+from invenio_db import db as db
+from invenio_files_rest.models import ObjectVersion as ObjectVersion
 from invenio_records.models import RecordMetadataBase
 from sqlalchemy.ext.declarative import declared_attr
 from sqlalchemy.orm.attributes import InstrumentedAttribute

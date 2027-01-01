@@ -1,9 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 00acad60be387f6e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6aa0861b6a806e0a
 from collections.abc import Callable
 
 from _typeshed import Incomplete
 from flask.app import Flask
 from invenio_records.api import Record
+
+from . import config as config
+from .utils import obj_or_import_string as obj_or_import_string
 
 class _RecordUIState:
     app: Flask

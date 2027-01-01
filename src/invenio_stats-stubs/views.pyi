@@ -1,10 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 993cae2c9df9f917
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a971d80e3b02f40b
 from typing import Any
 
 from flask.blueprints import Blueprint as _Blueprint
 from flask.typing import RouteCallable
 from flask.wrappers import Response
-from invenio_rest.views import ContentNegotiatedMethodView
+from invenio_i18n import gettext as _
+from invenio_rest.views import ContentNegotiatedMethodView as ContentNegotiatedMethodView
+from invenio_search.engine import search as search
+
+from .errors import InvalidRequestInputError as InvalidRequestInputError, UnknownQueryError as UnknownQueryError
+from .proxies import current_stats as current_stats
+from .utils import current_user as current_user
 
 blueprint: _Blueprint
 

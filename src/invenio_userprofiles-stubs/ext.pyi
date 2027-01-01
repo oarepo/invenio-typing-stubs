@@ -1,5 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 78a0a792e95b29e7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 495500d5cddab031
 from flask.app import Flask
+from invenio_i18n import LazyString as LazyString, lazy_gettext as _
+from invenio_theme.proxies import current_theme_icons as current_theme_icons
+
+from . import config as config
+from .api import current_userprofile as current_userprofile
+from .forms import (
+    confirm_register_form_factory as confirm_register_form_factory,
+    register_form_factory as register_form_factory,
+)
 
 class InvenioUserProfiles(object):
     def __init__(self, app: Flask | None = None) -> None: ...

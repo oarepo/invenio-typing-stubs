@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d460189f719e7dc9
-from invenio_assets.webpack import WebpackThemeBundle
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1367095f6f6fce90
+from invenio_assets.webpack import WebpackThemeBundle as WebpackThemeBundle
 
 theme: WebpackThemeBundle

@@ -1,8 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5b874d87e5a16ac6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 61deda4162578d54
 from typing import Any
 
 import click
 from flask.cli import with_appcontext
+from invenio_access.permissions import system_identity as system_identity
+from invenio_pidstore.errors import PIDDeletedError as PIDDeletedError, PIDDoesNotExistError as PIDDoesNotExistError
+
+from .datastreams import DataStreamFactory as DataStreamFactory
+from .factories import get_vocabulary_config as get_vocabulary_config
 
 @click.group()
 def vocabularies() -> None: ...

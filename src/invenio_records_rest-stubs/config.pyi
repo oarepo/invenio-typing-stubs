@@ -1,11 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8a0ccc50682e575b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7e523051a7847750
 from collections.abc import Callable
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
+from invenio_indexer.api import RecordIndexer as RecordIndexer
+from invenio_search import RecordsSearch as RecordsSearch
 from opensearchpy.exceptions import RequestError
 from werkzeug.wrappers.response import Response
 
-from .utils import allow_all, check_search, deny_all
+from .facets import terms_filter as terms_filter
+from .utils import allow_all as allow_all, check_search as check_search, deny_all as deny_all
 
 RECORDS_REST_ENDPOINTS: dict[str, dict[str, Any]]
 RECORDS_REST_DEFAULT_LOADERS: dict[str, Callable[[], Any | None]]

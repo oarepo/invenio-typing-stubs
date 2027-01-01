@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7caedde92b839a00
+# Written by rpte-stubs. Put changes into stubs.toml, not here. aaf715442edfac74
 from collections import defaultdict
 from collections.abc import Callable, KeysView
 from functools import partial
@@ -10,16 +10,40 @@ from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask.views import MethodView
 from flask.wrappers import Response as _Response
-from invenio_indexer.api import RecordIndexer
+from invenio_db import db as db
+from invenio_i18n import gettext as _
+from invenio_indexer.api import RecordIndexer as RecordIndexer
+from invenio_pidstore import current_pidstore as current_pidstore
 from invenio_pidstore.fetchers import FetchedPID
-from invenio_pidstore.models import PersistentIdentifier
-from invenio_records.api import Record
-from invenio_rest import ContentNegotiatedMethodView
-from invenio_search import RecordsSearch
+from invenio_pidstore.models import PersistentIdentifier as PersistentIdentifier
+from invenio_records.api import Record as Record
+from invenio_rest import ContentNegotiatedMethodView as ContentNegotiatedMethodView
+from invenio_rest.decorators import require_content_types as require_content_types
+from invenio_search import RecordsSearch as RecordsSearch
+from invenio_search.engine import search as search_engine
 from opensearch_dsl.query import Query
 from opensearchpy.exceptions import RequestError
 from werkzeug.datastructures.structures import MultiDict
 from werkzeug.wrappers.response import Response
+
+from ._compat import wrap_links_factory as wrap_links_factory
+from .errors import (
+    InvalidDataRESTError as InvalidDataRESTError,
+    InvalidQueryRESTError as InvalidQueryRESTError,
+    JSONSchemaValidationError as JSONSchemaValidationError,
+    PatchJSONFailureRESTError as PatchJSONFailureRESTError,
+    PIDResolveRESTError as PIDResolveRESTError,
+    RecordConflictRESTError as RecordConflictRESTError,
+    SearchPaginationRESTError as SearchPaginationRESTError,
+    SuggestMissingContextRESTError as SuggestMissingContextRESTError,
+    SuggestNoCompletionsRESTError as SuggestNoCompletionsRESTError,
+    UnhandledSearchError as UnhandledSearchError,
+    UnsupportedMediaRESTError as UnsupportedMediaRESTError,
+)
+from .links import default_links_factory as default_links_factory
+from .proxies import current_records_rest as current_records_rest
+from .query import es_search_factory as es_search_factory
+from .utils import obj_or_import_string as obj_or_import_string
 
 def search_query_parsing_exception_handler(error: RequestError) -> Response: ...
 def create_error_handlers(blueprint: _Blueprint, error_handlers_registry: defaultdict | None = None) -> _Blueprint: ...

@@ -1,12 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 09e1639b5f79224c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bb7ce64215d81427
 from typing import Any
 
+from invenio_i18n import get_locale as get_locale
 from marshmallow import fields, pre_load
 from marshmallow.fields import Dict, List
 from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 
-from ...services.schema import BaseVocabularySchema, ContribVocabularyRelationSchema
+from ...services.schema import (
+    BaseVocabularySchema as BaseVocabularySchema,
+    ContribVocabularyRelationSchema as ContribVocabularyRelationSchema,
+    i18n_strings as i18n_strings,
+)
+from .config import subject_schemes as subject_schemes
 
 class StringOrListOfStrings(fields.Raw):
     def _deserialize(self, value: Any, attr: str | None, data: Any, **kwargs: Any) -> str: ...

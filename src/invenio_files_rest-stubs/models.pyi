@@ -1,17 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ee31138adafc438d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f6f56138c99b1108
 import sys
-from _io import BufferedReader, BytesIO
+from _io import BytesIO, _IOBase
 from collections.abc import Callable
 from datetime import datetime
 from io import IOBase
 from re import Pattern
-from tempfile import SpooledTemporaryFile
-from typing import Any, Self
+from typing import Any, BinaryIO, Self
 from uuid import UUID
 
 from flask.wrappers import Response
 from flask_sqlalchemy.query import Query
-from invenio_db import db
+from invenio_db import db as db
 from invenio_files_rest.limiters import FileSizeLimit
 from invenio_files_rest.storage.pyfs import PyFSFileStorage
 from sqlalchemy.ext.hybrid import hybrid_property
@@ -19,7 +18,23 @@ from sqlalchemy.orm import validates
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.ddl import DDL
 from sqlalchemy.sql.schema import UniqueConstraint
-from werkzeug.wsgi import LimitedStream
+
+from .errors import (
+    BucketLockedError as BucketLockedError,
+    FileInstanceAlreadySetError as FileInstanceAlreadySetError,
+    FileInstanceUnreadableError as FileInstanceUnreadableError,
+    FileSizeError as FileSizeError,
+    InvalidKeyError as InvalidKeyError,
+    InvalidOperationError as InvalidOperationError,
+    MultipartAlreadyCompleted as MultipartAlreadyCompleted,
+    MultipartInvalidChunkSize as MultipartInvalidChunkSize,
+    MultipartInvalidPartNumber as MultipartInvalidPartNumber,
+    MultipartInvalidSize as MultipartInvalidSize,
+    MultipartMissingParts as MultipartMissingParts,
+    MultipartNotCompleted as MultipartNotCompleted,
+)
+from .proxies import current_files_rest as current_files_rest
+from .utils import guess_mimetype as guess_mimetype
 
 type _JSON = dict[str, Any]
 
@@ -208,7 +223,7 @@ class FileInstance(db.Model, db.Timestamp):
     def init_contents(self, size: int = 0, **kwargs: Any) -> None: ...
     def update_contents(
         self,
-        stream: BytesIO | SpooledTemporaryFile | LimitedStream,
+        stream: _IOBase,
         seek: int = 0,
         size: int | None = None,
         chunk_size: int | None = None,
@@ -217,7 +232,7 @@ class FileInstance(db.Model, db.Timestamp):
     ) -> tuple[int, str]: ...
     def set_contents(
         self,
-        stream: BufferedReader | IOBase,
+        stream: _IOBase,
         chunk_size: int | None = None,
         size: int | None = None,
         size_limit: FileSizeLimit | None = None,
@@ -282,7 +297,7 @@ class ObjectVersion(db.Model, db.Timestamp):
     def deleted(self) -> bool: ...
     def set_contents(
         self,
-        stream: BufferedReader | IOBase,
+        stream: _IOBase,
         chunk_size: int | None = None,
         size: int | None = None,
         size_limit: FileSizeLimit | None = None,
@@ -301,10 +316,10 @@ class ObjectVersion(db.Model, db.Timestamp):
     @classmethod
     def create(
         cls,
-        bucket: Bucket,
+        bucket: Bucket | UUID | str,
         key: str,
-        _file_id: UUID | None = None,
-        stream: BufferedReader | None = None,
+        _file_id: UUID | str | None = None,
+        stream: IOBase | BinaryIO | None = None,
         mimetype: str | None = None,
         version_id: str | UUID | None = None,
         **kwargs: Any,
@@ -406,11 +421,7 @@ class Part(db.Model, db.Timestamp):
     def query_by_multipart(cls, multipart: MultipartObject) -> Query: ...
     @classmethod
     def count(cls, mp: MultipartObject) -> int: ...
-    def set_contents(
-        self,
-        stream: BytesIO | SpooledTemporaryFile | LimitedStream,
-        progress_callback: Callable[[int, int], object] | None = None,
-    ) -> Self: ...
+    def set_contents(self, stream: _IOBase, progress_callback: Callable[[int, int], object] | None = None) -> Self: ...
 
 __all__ = (
     "Bucket",

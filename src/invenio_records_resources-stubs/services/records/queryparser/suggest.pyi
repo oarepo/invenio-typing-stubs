@@ -1,13 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 29a5348471633b70
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 721d504b727cd6d5
 from functools import partial
 from typing import Any, Self
 
 from flask_principal import Identity
-from invenio_records_resources.services.records.queryparser.transformer import SearchFieldTransformer
+from invenio_search.engine import dsl as dsl
+from luqum.visitor import TreeTransformer
 from opensearch_dsl.query import Bool, MultiMatch
-from werkzeug.local import LocalProxy
 
-from .query import QueryParser
+from .query import QueryParser as QueryParser
 
 class SuggestQueryParser(QueryParser):
     def __init__(
@@ -29,10 +29,10 @@ class CompositeSuggestQueryParser(QueryParser):
     @classmethod
     def factory(
         cls,
-        tree_transformer_cls: type[SearchFieldTransformer] | None = None,
+        tree_transformer_cls: type[TreeTransformer] | None = None,
         clauses: list[dict[str, Any]] | None = None,
         filter_field: str | None = None,
-        **extra_params: dict[str, str] | list[str | LocalProxy],
+        **extra_params: Any,
     ) -> partial[Self]: ...
     def parse(self, query_str: str) -> Bool: ...
     def extract_subtypes(self, query_str: str) -> tuple[list[str], str]: ...

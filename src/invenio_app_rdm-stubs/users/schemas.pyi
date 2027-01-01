@@ -1,5 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. df6ef4b5a4268517
-from invenio_users_resources.services.schemas import UserPreferencesSchema, UserSchema
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9648e486efff1a4c
+from invenio_users_resources.services.schemas import (
+    NotificationPreferences as NotificationPreferences,
+    UserPreferencesSchema as UserPreferencesSchema,
+    UserSchema as UserSchema,
+)
 from marshmallow.fields import Nested
 
 class UserPreferencesNotificationsSchema(UserPreferencesSchema):

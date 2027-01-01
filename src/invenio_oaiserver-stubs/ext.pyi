@@ -1,14 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7859ab6d96b797e7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 20e4fd05fb15f631
 from collections.abc import Callable
 from typing import Any
 from uuid import UUID
 
 from _typeshed import Incomplete
 from flask.app import Flask
+from invenio_base.utils import obj_or_import_string as obj_or_import_string
 from invenio_pidstore.fetchers import FetchedPID
 from invenio_records.api import Record
 from invenio_search.api import RecordsSearch
 from opensearch_dsl.query import Query
+
+from . import config as config
 
 class _AppState(object):
     app: Flask

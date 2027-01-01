@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ac7558850a1bd2e5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2977b77b86d27117
 from typing import Any, Self, overload
 
-from invenio_records.systemfields import ModelField
+from invenio_records.systemfields import ModelField as ModelField
 from invenio_requests.records.api import Request
 
 class IdentityField(ModelField):

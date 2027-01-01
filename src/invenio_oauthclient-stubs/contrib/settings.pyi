@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b4f2a2ac09177067
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2c791106b5b05bad
 from collections.abc import Callable
 from typing import Any
 
 from flask_babel.speaklater import LazyString
 from werkzeug import cached_property
+
+type _JSON = dict[str, Any]
 
 class OAuthSettingsHelper:
     _remote_app: dict[str, Any] | None
@@ -25,8 +27,8 @@ class OAuthSettingsHelper:
         access_token_method: str = "POST",
         request_token_params: dict[str, str] | None = None,
         request_token_url: str | None = None,
-        precedence_mask: dict[str, bool] | None = None,
-        signup_options: dict[str, bool] | None = None,
+        precedence_mask: _JSON | None = None,
+        signup_options: _JSON | None = None,
         logout_url: str | None = None,
         hide_when: bool | Callable[[], bool] = False,
         link_only: bool = False,

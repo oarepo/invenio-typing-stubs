@@ -1,7 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 364315efb541c888
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 68df467b3de63f35
+from invenio_vocabularies.resources import L10NString as L10NString
 from marshmallow import Schema
 from marshmallow.fields import List, Nested, String
 from marshmallow_utils.fields.babel import BabelGettextDictField
+
+from ..subjects.schema import SubjectRelationSchema as SubjectRelationSchema
+from .schema import AwardOrganizationRelationSchema as AwardOrganizationRelationSchema
 
 class IdentifierSchema(Schema):
     identifier: String

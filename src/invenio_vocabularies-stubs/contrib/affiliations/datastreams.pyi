@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f1d51864adbc3458
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 73ee098580c86e5a
 from collections.abc import Callable
 from re import Match
 from typing import Any
@@ -6,10 +6,12 @@ from typing import Any
 from flask_babel.speaklater import LazyString
 from invenio_vocabularies.datastreams.readers import BaseReader
 
-from ...datastreams import StreamEntry
-from ...datastreams.transformers import BaseTransformer
-from ...datastreams.writers import ServiceWriter
-from ..common.ror.datastreams import RORTransformer
+from ...datastreams import StreamEntry as StreamEntry
+from ...datastreams.errors import TransformerError as TransformerError
+from ...datastreams.transformers import BaseTransformer as BaseTransformer
+from ...datastreams.writers import ServiceWriter as ServiceWriter
+from ..affiliations.config import affiliation_edmo_country_mappings as affiliation_edmo_country_mappings
+from ..common.ror.datastreams import RORTransformer as RORTransformer
 
 class AffiliationsServiceWriter(ServiceWriter):
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...

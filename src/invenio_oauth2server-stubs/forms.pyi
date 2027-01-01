@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a59bfb871f5aa6de
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 14515a7aa5eda8a5
 from typing import Any
 
 from flask_wtf import FlaskForm as Form
+from invenio_i18n import lazy_gettext as _
 from markupsafe import Markup
 from werkzeug.local import LocalProxy
 from wtforms import fields
@@ -9,7 +10,9 @@ from wtforms.fields.choices import SelectMultipleField
 from wtforms.fields.core import UnboundField
 from wtforms_alchemy import model_form_factory
 
-from .models import Client
+from .models import Client as Client
+from .theme.semantic.form_styling import SelectSUI as SelectSUI
+from .validators import URLValidator as URLValidator, validate_redirect_uri as validate_redirect_uri
 
 def scopes_multi_checkbox(field: SelectMultipleField, **kwargs: Any) -> Markup: ...
 

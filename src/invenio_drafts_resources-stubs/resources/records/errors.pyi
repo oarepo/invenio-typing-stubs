@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2ed0f08a97177ff7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ca952ec473041bc
 from typing import Any
 
-from flask_resources.errors import HTTPJSONException
-from invenio_pidstore.errors import PIDDoesNotExistError
+from flask_resources.errors import HTTPJSONException as HTTPJSONException
+from invenio_i18n import gettext as _
+from invenio_pidstore.errors import PIDDoesNotExistError as PIDDoesNotExistError
 
 class RedirectException(HTTPJSONException):
     code: int

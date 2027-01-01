@@ -1,10 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6b627077f8ce3e22
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 22be932a53f67323
 from typing import Any, Self
 
-from invenio_records.systemfields import ModelField
+from invenio_db import db as db
+from invenio_records.systemfields import ModelField as ModelField
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Bool, QueryString
 from werkzeug.utils import cached_property
 
+from .errors import CollectionNotFound as CollectionNotFound, CollectionTreeNotFound as CollectionTreeNotFound
 from .models import Collection as CollectionModel, CollectionTree as CollectionTreeModel
 
 class Collection:

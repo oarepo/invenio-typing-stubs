@@ -1,12 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f70aa4e54b57b6a3
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 05ecbc876c5c033a
+from collections.abc import Iterator
 from typing import Any
 
 from flask_principal import Identity
 from invenio_audit_logs.records.api import AuditLog
 from invenio_audit_logs.services.service import AuditLogService
 from invenio_records_resources.services.base.links import LinksTemplate
-from invenio_records_resources.services.records.results import RecordItem, RecordList
+from invenio_records_resources.services.records.results import RecordItem as RecordItem, RecordList as RecordList
 
 type _JSON = dict[str, Any]
 
@@ -37,5 +37,5 @@ class AuditLogList(RecordList):
     @property
     def total(self) -> int: ...
     @property
-    def hits(self) -> Generator[_JSON, None, None]: ...
+    def hits(self) -> Iterator[_JSON]: ...
     def to_dict(self) -> _JSON: ...

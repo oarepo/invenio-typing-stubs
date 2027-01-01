@@ -1,11 +1,26 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0224a832c84f76ed
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 619889c24c2e5983
 from collections.abc import Callable
 from typing import Any
 
 from _typeshed import Incomplete
-from invenio_records_resources.resources import RecordResource
+from flask_resources import (
+    from_conf as from_conf,
+    request_body_parser as request_body_parser,
+    request_parser as request_parser,
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
+from invenio_records_resources.resources import RecordResource as RecordResource
+from invenio_records_resources.resources.records.resource import (
+    request_extra_args as request_extra_args,
+    request_headers as request_headers,
+)
+from invenio_records_resources.resources.records.utils import search_preference as search_preference
 from invenio_requests.resources.events.config import RequestCommentsResourceConfig
 from invenio_requests.services.events.service import RequestEventsService
+
+from ...customizations.event_types import CommentEventType as CommentEventType
 
 type _JSON = dict[str, Any]
 

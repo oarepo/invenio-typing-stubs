@@ -1,8 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3acc6976e4dcb8e6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 71c18ece749ede79
+from invenio_db import db as db
+from invenio_pidstore.errors import PIDDoesNotExistError as PIDDoesNotExistError
 from invenio_pidstore.models import PersistentIdentifier
 from invenio_records_resources.records.api import Record
-from invenio_records_resources.records.systemfields.pid import PIDFieldContext
+from invenio_records_resources.records.systemfields.pid import PIDFieldContext as PIDFieldContext
 from invenio_vocabularies.records.api import Vocabulary
+from invenio_vocabularies.records.models import VocabularyType as VocabularyType
 
 class BaseVocabularyPIDFieldContext(PIDFieldContext):
     def create(self, record: Record) -> PersistentIdentifier: ...

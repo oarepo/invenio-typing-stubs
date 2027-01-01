@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 35d0300ac2fa3f49
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 31a9f2716e121afd
 from _typeshed import Incomplete
 from flask_admin.contrib.sqla import ModelView
+from invenio_i18n import gettext as _
 
-from .models import OAISet
+from .models import OAISet as OAISet
 
 class OAISetModelView(ModelView):
     filter_converter: Incomplete

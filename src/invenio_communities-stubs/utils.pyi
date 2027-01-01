@@ -1,8 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8cdf7b5a12dad2df
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 94d8f6a759dce5b4
 from decimal import Decimal
 
-from flask_principal import Identity
+from flask_principal import Identity as Identity
+from invenio_accounts.models import Role as Role
+from invenio_accounts.proxies import current_db_change_history as current_db_change_history
 from sqlalchemy.orm.scoping import scoped_session
+
+from .generators import CommunityRoleNeed as CommunityRoleNeed
+from .proxies import current_communities as current_communities, current_identities_cache as current_identities_cache
 
 IDENTITY_KEY: str
 

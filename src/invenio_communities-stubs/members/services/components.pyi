@@ -1,11 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9677fe4d979cb969
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b0e09176acfa4090
 from typing import Any
 
-from flask_principal import Identity
+from flask_principal import Identity as Identity
+from invenio_accounts.models import Role as Role
 from invenio_communities.communities.records.api import Community
-from invenio_communities.members.records.api import Member
+from invenio_communities.members.records.api import Member, MemberMixin as MemberMixin
 from invenio_communities.members.services.service import MemberService
-from invenio_records_resources.services.records.components import ServiceComponent
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.services.records.components import ServiceComponent as ServiceComponent
+
+from ...proxies import current_identities_cache as current_identities_cache
+from ...utils import (
+    on_group_membership_change as on_group_membership_change,
+    on_user_membership_change as on_user_membership_change,
+)
 
 type _JSON = dict[str, Any]
 

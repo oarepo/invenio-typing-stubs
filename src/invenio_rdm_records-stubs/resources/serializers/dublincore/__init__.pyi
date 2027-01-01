@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7cefe8a0b91a6c9b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ad039e94a122f92b
 from collections.abc import Callable
 
 from _typeshed import Incomplete
-from flask_resources import MarshmallowSerializer
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import JSONSerializer as JSONSerializer, SimpleSerializer as SimpleSerializer
 
 from ....contrib.journal.processors import JournalDublinCoreDumper as JournalDublinCoreDumper
 from ....contrib.meeting.processors import MeetingDublinCoreDumper as MeetingDublinCoreDumper

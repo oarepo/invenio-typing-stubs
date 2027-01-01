@@ -1,11 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ea997bac2e2ab2a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. eb68ae1ecf2ff1af
 from typing import Any
 
 from datacite.client import DataCiteMDSClient as _DataCiteMDSClient
 from invenio_pidstore.models import PersistentIdentifier
 
-from ..models import PIDStatus
-from .base import BaseProvider
+from ..models import PIDStatus as PIDStatus, logger as logger
+from .base import BaseProvider as BaseProvider
 
 class DataCiteProvider(BaseProvider):
     pid_type: str

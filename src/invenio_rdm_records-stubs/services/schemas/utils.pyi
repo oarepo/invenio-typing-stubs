@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 59523020d37517d9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8bac5914019c284b
 from collections.abc import Callable
 from typing import Any
 
@@ -24,4 +24,4 @@ def dump_empty(
     | TZDateTime
     | IdentifierSchema
     | type[_Schema],
-) -> dict[str, Any] | list[dict[str, Any] | None] | None: ...
+) -> Any: ...

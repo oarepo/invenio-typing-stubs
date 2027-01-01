@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1d3275b5200aba53
-from invenio_vocabularies.services.schema import VocabularyRelationSchema
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 82290d4a1f16f455
+from invenio_vocabularies.services.schema import VocabularyRelationSchema as VocabularyRelationSchema
 from marshmallow import Schema
 from marshmallow.fields import Boolean, Nested, String
 from marshmallow_utils.fields.isodate import ISODateString as _ISODateString

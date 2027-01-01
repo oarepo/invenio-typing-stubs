@@ -1,13 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ac3ac15225a58b07
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 93d229792deb9e11
 from typing import Any
 
 from flask.app import Flask
 from flask_oauthlib.client import OAuthRemoteApp
-from flask_principal import Identity
+from flask_principal import Identity, RoleNeed as RoleNeed
 from flask_security.core import _SecurityState
 from flask_security.forms import ConfirmRegisterForm
-from invenio_base.jws import TimedJSONWebSignatureSerializer
+from invenio_base.jws import TimedJSONWebSignatureSerializer as TimedJSONWebSignatureSerializer
+from invenio_db.utils import rebuild_encrypted_properties as rebuild_encrypted_properties
 from wtforms.fields.form import FormField
+
+from .models import RemoteToken as RemoteToken
 
 _security: _SecurityState
 serializer: TimedJSONWebSignatureSerializer

@@ -1,14 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 310f97eff5772115
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c84d26e5f4bac7d1
 from datetime import datetime
 from uuid import UUID
 
-from invenio_db import db
-from invenio_files_rest.models import Bucket
-from invenio_records.models import RecordMetadataBase
-from invenio_records_resources.records import FileRecordModelMixin
+from invenio_db import db as db
+from invenio_files_rest.models import Bucket as Bucket
+from invenio_records.models import RecordMetadataBase as RecordMetadataBase
+from invenio_records_resources.records import FileRecordModelMixin as FileRecordModelMixin
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 
-from .systemfields.deletion_status import CommunityDeletionStatusEnum
+from .systemfields.deletion_status import CommunityDeletionStatusEnum as CommunityDeletionStatusEnum
 
 class CommunityMetadata(db.Model, RecordMetadataBase):
     __tablename__: str

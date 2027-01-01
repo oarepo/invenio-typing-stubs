@@ -1,22 +1,53 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 90760c9179be8f5c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 27b2e834b5d7ca2d
 from datetime import datetime
 from typing import Any
 
 from flask_babel.speaklater import LazyString
 from flask_principal import Identity
+from invenio_access.permissions import authenticated_user as authenticated_user, system_identity as system_identity
+from invenio_audit_logs.services.uow import AuditLogOp as AuditLogOp
+from invenio_base import invenio_url_for as invenio_url_for
 from invenio_db.uow import UnitOfWork
-from invenio_drafts_resources.services.records import RecordService
+from invenio_drafts_resources.services.records import RecordService as RecordService
+from invenio_drafts_resources.services.records.uow import ParentRecordCommitOp as ParentRecordCommitOp
+from invenio_i18n import lazy_gettext as _
+from invenio_notifications.services.uow import NotificationOp as NotificationOp
+from invenio_rdm_records.auditlog.actions import (
+    RDMDraftAccessSettingsAuditLog as RDMDraftAccessSettingsAuditLog,
+    RDMDraftGrantAuditLog as RDMDraftGrantAuditLog,
+    RDMDraftSecretLinkAuditLog as RDMDraftSecretLinkAuditLog,
+    RDMRecordAccessSettingsAuditLog as RDMRecordAccessSettingsAuditLog,
+    RDMRecordGrantAuditLog as RDMRecordGrantAuditLog,
+    RDMRecordSecretLinkAuditLog as RDMRecordSecretLinkAuditLog,
+)
+from invenio_rdm_records.notifications.builders import (
+    GrantUserAccessNotificationBuilder as GrantUserAccessNotificationBuilder,
+    GuestAccessRequestTokenCreateNotificationBuilder as GuestAccessRequestTokenCreateNotificationBuilder,
+)
 from invenio_rdm_records.records.api import RDMParent, RDMRecord
 from invenio_rdm_records.records.systemfields.access.grants import Grant
 from invenio_rdm_records.secret_links.models import SecretLink
 from invenio_rdm_records.services.config import RDMRecordServiceConfig
 from invenio_rdm_records.services.result_items import GrantItem, GrantList, SecretLinkItem, SecretLinkList
 from invenio_rdm_records.services.results import RDMDraftItem, RDMRecordItem
-from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
+from invenio_records_resources.services.errors import PermissionDeniedError as PermissionDeniedError
+from invenio_records_resources.services.records.schema import ServiceSchemaWrapper as ServiceSchemaWrapper
+from invenio_records_resources.services.uow import RecordCommitOp as RecordCommitOp, unit_of_work as unit_of_work
+from invenio_requests.proxies import current_requests_service as current_requests_service
 from invenio_requests.services.requests.results import RequestItem
+from invenio_search.engine import dsl as dsl
+from invenio_users_resources.proxies import current_user_resources as current_user_resources
 from marshmallow.schema import Schema
 
-from ..results import GrantSubjectExpandableField
+from ...requests.access import (
+    AccessRequestToken as AccessRequestToken,
+    GuestAccessRequest as GuestAccessRequest,
+    UserAccessRequest as UserAccessRequest,
+)
+from ...secret_links.errors import InvalidPermissionLevelError as InvalidPermissionLevelError
+from ..decorators import groups_enabled as groups_enabled
+from ..errors import AccessRequestExistsError as AccessRequestExistsError, GrantExistsError as GrantExistsError
+from ..results import GrantSubjectExpandableField as GrantSubjectExpandableField
 
 type _JSON = dict[str, Any]
 

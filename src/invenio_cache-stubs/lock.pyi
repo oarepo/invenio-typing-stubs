@@ -1,8 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a5186f221cf2fb2c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6e0d24a49d39f7b7
 from datetime import datetime
 from typing import Any, Self
 
-from werkzeug.local import LocalProxy
+from _typeshed import Incomplete
+from invenio_cache.errors import (
+    LockAcquireFailed as LockAcquireFailed,
+    LockReleaseFailed as LockReleaseFailed,
+    LockRenewPermissionDenied as LockRenewPermissionDenied,
+)
+from invenio_cache.proxies import current_cache as current_cache
 
 class Lock:
     lock_id: str
@@ -19,10 +25,10 @@ class Lock:
     def __repr__(self) -> str: ...
 
 class CachedMutex(Lock):
-    _cache: LocalProxy
+    _cache: Incomplete
 
-    def acquire(self, timeout: LocalProxy) -> bool: ...
+    def acquire(self, timeout: Incomplete) -> bool: ...
     def release(self) -> bool: ...
     def exists(self) -> bool: ...
     def _has_permission(self) -> bool: ...
-    def acquire_or_renew(self, timeout: LocalProxy) -> bool: ...
+    def acquire_or_renew(self, timeout: Incomplete) -> bool: ...

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 46902b7aa120df1a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0cd3bb64bc3b4eba
 from collections.abc import Callable
 from pathlib import Path
 from typing import NoReturn
@@ -7,6 +7,10 @@ from click import group, option, pass_context
 from click.core import Context
 from click.decorators import FC
 from flask.cli import FlaskGroup, with_appcontext
+from invenio_base.app import create_cli as create_cli
+
+from .factory import create_app as create_app
+from .rpc import RPCServer as RPCServer, ServerStop as ServerStop, send_request as send_request
 
 cli: FlaskGroup
 

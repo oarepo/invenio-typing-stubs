@@ -1,6 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e1930bc3ce4f873a
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ec392af7b1f5d866
+from collections.abc import Iterator
 from typing import Any
+
+from invenio_access.permissions import system_identity as system_identity
+from invenio_requests.records.api import RequestEventFormat as RequestEventFormat
 
 class CachedVocabularies:
     _resource_type_ids: list[str]
@@ -10,7 +13,7 @@ class CachedVocabularies:
     _description_type_ids: list[str]
 
     @classmethod
-    def _read_vocabulary(cls, vocabulary: str) -> Generator[dict[str, Any], None, None]: ...
+    def _read_vocabulary(cls, vocabulary: str) -> Iterator[dict[str, Any]]: ...
     @classmethod
     def fake_resource_type(cls) -> dict[str, str]: ...
     @classmethod

@@ -1,13 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1c7ab970bbbb357f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e2ac1db5b72c77e4
 from abc import ABC
 from datetime import datetime
 from typing import Any
 
 from celery.app.task import Task
 from flask_babel.speaklater import LazyString
+from invenio_i18n import gettext as _
 from invenio_jobs.models import Job
 from marshmallow import Schema
 from marshmallow.fields import String
+from marshmallow.schema import Schema as _Schema
 from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
 
 class PredefinedArgsSchema(Schema):
@@ -19,7 +21,7 @@ class JobType(ABC):
     title: LazyString | str | None
     description: LazyString | str | None
     task: Task | None
-    arguments_schema: type[PredefinedArgsSchema]
+    arguments_schema: type[_Schema]
 
     @classmethod
     def create(

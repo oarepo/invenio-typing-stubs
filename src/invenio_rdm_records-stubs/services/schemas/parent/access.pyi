@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1e30749c8f618104
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d3899c0d652ebf22
 from marshmallow import Schema
 from marshmallow.fields import Boolean, Constant, Email, Integer, List, Nested, String
 from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
@@ -6,7 +6,7 @@ from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _Sanit
 from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
 from marshmallow_utils.permissions import FieldPermissionsMixin
 
-from ..fields import SanitizedHTML
+from ..fields import SanitizedHTML as SanitizedHTML
 
 class GrantSubject(Schema):
     id: String

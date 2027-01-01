@@ -1,4 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 574c02c8115f228e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ca52a21c3133baa4
+from invenio_vocabularies.resources import L10NString as L10NString
 from marshmallow import Schema
 from marshmallow.fields import Dict, List, String
 from marshmallow_utils.fields.babel import BabelGettextDictField

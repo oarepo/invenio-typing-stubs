@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 169c85a70271f154
-from collections.abc import Generator, Iterator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 31ee237626c7f052
+from collections.abc import Iterator
 from typing import Any
 
 from _typeshed import Incomplete
@@ -8,8 +8,11 @@ from invenio_rdm_records.records.systemfields.access.grants import Grant, Grants
 from invenio_rdm_records.secret_links.models import SecretLink
 from invenio_rdm_records.services.access.service import RecordAccessService
 from invenio_rdm_records.services.results import GrantSubjectExpandableField
-from invenio_records_resources.services.base.results import ServiceItemResult, ServiceListResult
-from invenio_records_resources.services.records.results import FieldsResolver
+from invenio_records_resources.services.base.results import (
+    ServiceItemResult as ServiceItemResult,
+    ServiceListResult as ServiceListResult,
+)
+from invenio_records_resources.services.records.results import FieldsResolver as FieldsResolver
 from marshmallow.schema import Schema
 
 type _JSON = dict[str, Any]
@@ -53,7 +56,7 @@ class SecretLinkList(ServiceListResult):
     def __len__(self) -> int: ...
     def __iter__(self) -> Iterator[dict[str, str]]: ...
     @property
-    def results(self) -> Generator[dict[str, str], None, None]: ...
+    def results(self) -> Iterator[dict[str, str]]: ...
     def to_dict(self) -> _JSON: ...
 
 class GrantItem(ServiceItemResult):
@@ -95,5 +98,5 @@ class GrantList(ServiceListResult):
     def __len__(self) -> int: ...
     def __iter__(self) -> Iterator[dict[str, Any]]: ...
     @property
-    def results(self) -> Generator[dict[str, Any], None, None]: ...
+    def results(self) -> Iterator[dict[str, Any]]: ...
     def to_dict(self) -> _JSON: ...

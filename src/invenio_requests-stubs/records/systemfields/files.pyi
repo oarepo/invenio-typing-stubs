@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 03aca105e6977c7c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 224515c5f01a9b00
 from typing import Any
 
-from invenio_records_resources.records.systemfields.files.field import FilesField
+from invenio_records_resources.records.systemfields.files.field import FilesField as FilesField
 from invenio_requests.records.api import Request
 
 class RequestFilesField(FilesField):

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3a86aa96dade8d4f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3dbe8cebb79d5af8
 from collections.abc import Callable
 from typing import Any
 
@@ -30,7 +30,7 @@ class PermissionDenied(RuntimeError): ...
 class Identity(object):
     id: int | str | None
     auth_type: Incomplete | None
-    provides: set[Need | tuple]
+    provides: set[Any]
 
     def __init__(self, id: int | str | None, auth_type: Incomplete | None = None) -> None: ...
     def can(self, permission: Permission) -> bool: ...
@@ -52,10 +52,10 @@ class IdentityContext(object):
     def __exit__(self, *args: Incomplete | None) -> bool: ...
 
 class Permission(object):
-    needs: set[tuple[Any, ...]]
-    excludes: set[tuple[Any, ...]]
+    needs: set[Any]
+    excludes: set[Any]
 
-    def __init__(self, *needs: Incomplete) -> None: ...
+    def __init__(self, *needs: Any) -> None: ...
     def _bool(self) -> bool: ...
     def __nonzero__(self) -> Incomplete: ...
     def __bool__(self) -> bool: ...
@@ -73,8 +73,8 @@ class Permission(object):
     def can(self) -> bool: ...
 
 class Denial(Permission):
-    excludes: set[tuple[Any, ...]]
-    needs: set[tuple[Any, ...]]
+    excludes: set[Any]
+    needs: set[Any]
 
     def __init__(self, *excludes: Need) -> None: ...
 

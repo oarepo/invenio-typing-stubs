@@ -1,14 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8bb81b27c27ca94e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b05c6a473ca9568d
 from collections.abc import Mapping
 from typing import Any
 
 from flask_babel.speaklater import LazyString
 from invenio_administration.views.base import (
-    AdminResourceCreateView,
-    AdminResourceDetailView,
-    AdminResourceEditView,
-    AdminResourceListView,
+    AdminResourceCreateView as AdminResourceCreateView,
+    AdminResourceDetailView as AdminResourceDetailView,
+    AdminResourceEditView as AdminResourceEditView,
+    AdminResourceListView as AdminResourceListView,
 )
+from invenio_i18n import lazy_gettext as _
 
 class BannerListView(AdminResourceListView):
     api_endpoint: str

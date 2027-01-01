@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e0a2ddf91be8469c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9981bedf465cc17a
 from typing import Any
 
 from _typeshed import Incomplete
 
-from .base import BaseSerializer
+from .base import BaseSerializer as BaseSerializer
 
 class Line(object):
     _line: Incomplete | None

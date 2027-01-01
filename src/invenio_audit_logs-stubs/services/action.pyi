@@ -1,15 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1bbe017345e1cee6
-from collections.abc import Callable, Mapping
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a37dbd1f05f91af1
+from collections.abc import Mapping
 from typing import Any
 
 from flask_babel.speaklater import LazyString
 from flask_principal import Identity
 from marshmallow.fields import Field
 
-from .schema import AuditLogSchema
+from .schema import AuditLogSchema as AuditLogSchema, MetadataSchema as MetadataSchema
 
 class AuditLogAction:
-    context: list[Callable[..., None]]
+    context: list[Any]
     id: str | None
     resource_type: str | None
     metadata_schema: Mapping[str, Field] | None

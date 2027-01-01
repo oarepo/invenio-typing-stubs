@@ -1,8 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 96ac968a5691245c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. deaac6e3ee8e9ae4
 from typing import Any
 
 from flask.wrappers import Response
-from invenio_records_resources.resources import RecordResource
+from flask_resources import (
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
+from invenio_records_resources.resources import RecordResource as RecordResource
+from invenio_records_resources.resources.records.resource import (
+    request_data as request_data,
+    request_search_args as request_search_args,
+    request_view_args as request_view_args,
+)
+from invenio_records_resources.resources.records.utils import search_preference as search_preference
 from invenio_users_resources.resources.groups.config import GroupsResourceConfig
 from invenio_users_resources.services.groups.service import GroupsService
 

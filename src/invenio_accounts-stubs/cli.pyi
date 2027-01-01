@@ -1,10 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5836a2a934b9c313
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b17199401a3645a8
 from collections.abc import Callable
 from typing import Any
 
 import click
 from flask.cli import with_appcontext
 from invenio_accounts.datastore import SessionAwareSQLAlchemyUserDatastore
+from invenio_db import db as db
+
+from .models import DomainCategory as DomainCategory
 
 _datastore: SessionAwareSQLAlchemyUserDatastore
 

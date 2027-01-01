@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4e234a6da70a296d
-from invenio_drafts_resources.resources.records.args import SearchRequestArgsSchema
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9e81971c574ac6df
+from invenio_drafts_resources.resources.records.args import SearchRequestArgsSchema as SearchRequestArgsSchema
 from marshmallow.fields import Boolean, String
 
 class RDMSearchRequestArgsSchema(SearchRequestArgsSchema):

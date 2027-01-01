@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 43cb292e1d26538b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 085c57b7912df1b3
 from datetime import timedelta
 
 from flask_babel.speaklater import LazyString
+from invenio_i18n import gettext as _t, lazy_gettext as _
 
-from .profiles import UserPreferencesSchema, UserProfileSchema
-from .views import login
+from .profiles import UserPreferencesSchema as UserPreferencesSchema, UserProfileSchema as UserProfileSchema
+from .views import login as login
 
 ACCOUNTS: bool
 ACCOUNTS_RETENTION_PERIOD: timedelta

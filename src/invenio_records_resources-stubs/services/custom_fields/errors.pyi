@@ -1,5 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f5cab234ec2b068d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c3763641762686ff
 from abc import abstractmethod
+
+from invenio_i18n import gettext as _
 
 class CustomFieldsException(Exception):
     @property

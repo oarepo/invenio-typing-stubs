@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b30623c8c6e9bfa6
-from .models import UserProfileProxy
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 12a33fd6baa77c4a
+from .models import UserProfileProxy as UserProfileProxy
 
 def _get_current_userprofile() -> UserProfileProxy: ...
 

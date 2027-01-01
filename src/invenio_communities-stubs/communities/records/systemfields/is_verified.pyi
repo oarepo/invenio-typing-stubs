@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6527d7567dbdd3c6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 23cda085ad5dbee7
 from typing import Any, Self, overload
 
 from invenio_communities.communities.records.api import Community
-from invenio_records_resources.records.systemfields.calculated import CalculatedIndexedField
+from invenio_records_resources.records.systemfields.calculated import CalculatedIndexedField as CalculatedIndexedField
 
 class IsVerifiedField(CalculatedIndexedField):
     def __init__(self, key: str | None = None, **kwargs: Any) -> None: ...

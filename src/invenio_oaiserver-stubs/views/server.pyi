@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. adaf41b0947dfabc
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 133725acc9e1cb02
 from collections.abc import Callable
 
 from flask.blueprints import Blueprint as _Blueprint
 from flask.wrappers import Response
-from invenio_pidstore.errors import PIDDoesNotExistError
+from invenio_pidstore.errors import PIDDoesNotExistError as PIDDoesNotExistError
 from invenio_rest.serializer import MarshmalDict
 from itsdangerous import BadSignature
 from itsdangerous.exc import BadSignature as _BadSignature
@@ -12,7 +12,9 @@ from webargs._types import ArgMap
 from werkzeug.exceptions import UnprocessableEntity
 from werkzeug.local import LocalProxy
 
-from ..errors import OAINoRecordsMatchError
+from .. import response as xml
+from ..errors import OAINoRecordsMatchError as OAINoRecordsMatchError
+from ..verbs import make_request_validator as make_request_validator
 
 use_args: Callable[[ArgMap[LocalProxy]], Callable[[Callable[[MarshmalDict], Response]], Callable[..., Response]]]
 blueprint: _Blueprint

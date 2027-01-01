@@ -1,6 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 65aa08dde49d098a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a63059d68b26479f
 from flask.blueprints import Blueprint as _Blueprint
 from flask_login import login_required
+
+from ..models import RemoteAccount as RemoteAccount
+from ..proxies import current_oauthclient as current_oauthclient
 
 blueprint: _Blueprint
 

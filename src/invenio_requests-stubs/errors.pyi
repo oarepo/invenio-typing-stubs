@@ -1,19 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 63449f208a6a96ba
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ad1212829a0ba8c5
 from flask_babel.speaklater import LazyString
-from invenio_records_resources.services.errors import PermissionDeniedError
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.services.errors import PermissionDeniedError as PermissionDeniedError
 
 class ActionError(Exception):
     action: str
-    reason: str
+    reason: str | LazyString
 
-    def __init__(self, action: str, reason: str) -> None: ...
+    def __init__(self, action: str, reason: str | LazyString | None) -> None: ...
     def __str__(self) -> str: ...
 
 class NoSuchActionError(ActionError):
-    def __init__(self, action: str, reason: str | None = None) -> None: ...
+    def __init__(self, action: str, reason: str | LazyString | None = None) -> None: ...
 
 class CannotExecuteActionError(ActionError):
-    def __init__(self, action: str, reason: str | None = None) -> None: ...
+    def __init__(self, action: str, reason: str | LazyString | None = None) -> None: ...
 
 class RequestLockedError(PermissionDeniedError):
     _description: LazyString

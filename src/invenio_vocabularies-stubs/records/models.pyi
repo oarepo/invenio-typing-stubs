@@ -1,6 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dc2086be8d4583ce
-from invenio_db import db
-from invenio_records.models import RecordMetadataBase
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 48f973df28e270eb
+from invenio_db import db as db
+from invenio_i18n import gettext as _
+from invenio_records.models import RecordMetadataBase as RecordMetadataBase
 from invenio_records.systemfields.relatedmodelfield import RelatedModelField
 from invenio_vocabularies.records.api import Vocabulary
 from sqlalchemy.orm.attributes import InstrumentedAttribute

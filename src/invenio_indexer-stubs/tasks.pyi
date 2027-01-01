@@ -1,5 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f9fde7a0fee2926
+# Written by rpte-stubs. Put changes into stubs.toml, not here. dd27fd1fb15c894c
 from celery import shared_task
+
+from .api import RecordIndexer as RecordIndexer
+from .proxies import current_indexer_registry as current_indexer_registry
 
 @shared_task(ignore_result=True)
 def process_bulk_queue(

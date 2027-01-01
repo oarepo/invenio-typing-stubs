@@ -1,5 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 60efdd046e58fdc3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e5a062b8903e4f38
 from typing import Any
+
+from invenio_i18n import gettext as _
 
 class OAIPMHError(Exception):
     description: str

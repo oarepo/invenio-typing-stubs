@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fae7d05f058aa27a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6a4180f3108552bb
 from collections.abc import Callable
 from typing import Any
 
 from _typeshed import Incomplete
 from flask.wrappers import Response
-from invenio_oauthclient.utils import _create_registrationform
+from invenio_oauthclient.utils import _create_registrationform as _create_registrationform
 
 OAUTHCLIENT_REMOTE_APPS: dict[str, dict[str, Incomplete]]
 OAUTHCLIENT_SESSION_KEY_PREFIX: str
