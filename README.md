@@ -37,19 +37,7 @@ dev = [
 
 ### Automatic generation
 
-Copilot with GPT-5 was used to generate the stubs. The following
-prompt was used:
-
-```text
-There is a agent_helper command that will give you work. Please call the command as 
-`.venv/bin/python agent_helper.py invenio_communities`. 
-
-The output of the command are the instructions that you should do. 
-Read them carefully and execute them. 
-
-After that, continue calling the agent and processing the instructions 
-until it will tell you that all work has been done.
-```
+Copilot with GPT-5 was used to generate the stubs.
 
 ### Manual checks
 
@@ -65,6 +53,6 @@ Typing for SQL Alchemy mostly does not work with invenio_db.
 Checked with
 
 ```bash
-mypy --check-untyped-defs --ignore-missing-imports invenio_records_resources-stubs/
+ty check src
 ```
 

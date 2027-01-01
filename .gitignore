@@ -11,3 +11,4 @@ wheels/
 *-monkey
 .mypy_cache
 uv.lock
+.DS_Store

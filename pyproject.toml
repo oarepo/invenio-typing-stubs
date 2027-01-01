@@ -12,27 +12,22 @@ dependencies = [
 [project.optional-dependencies]
 tests = [
     "pytest>=8.4.2",
-    "mypy",
-    "pyright",
+    "ty",
     "types-lxml>=2025.8.25",
 ]
 dev = [
     "invenio-app-rdm[opensearch2,postgresql]>=14.0.0dev0",
     "invenio-s3",
-    "mypy",
-    "pyright",
+    "ty",
     "types-lxml>=2025.8.25",
-    "absolufy-imports",
 ]
 
 [dependency-groups]
 dev = [
     "invenio-app-rdm[opensearch2,postgresql]>=14.0.0dev0",
     "invenio-s3",
-    "mypy",
-    "pyright",
+    "ty",
     "types-lxml>=2025.8.25",
-    "absolufy-imports",
 ]
 
 
@@ -42,19 +37,38 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = [
-    "flask_principal-stubs",
-    "flask_resources-stubs",
-    "invenio_audit_logs-stubs",
-    "invenio_communities-stubs",
-    "invenio_db-stubs",
-    "invenio_drafts_resources-stubs",
-    "invenio_jsonschemas-stubs",
-    "invenio_pidstore-stubs",
-    "invenio_rdm_records-stubs",
-    "invenio_records_permissions-stubs",
-    "invenio_records_resources-stubs",
-    "invenio_records-stubs",
-    "invenio_requests-stubs",
-    "invenio_search-stubs",
-    "invenio_vocabularies-stubs",
+    "src/flask_principal-stubs",
+    "src/flask_resources-stubs",
+    "src/invenio_audit_logs-stubs",
+    "src/invenio_communities-stubs",
+    "src/invenio_db-stubs",
+    "src/invenio_drafts_resources-stubs",
+    "src/invenio_jsonschemas-stubs",
+    "src/invenio_pidstore-stubs",
+    "src/invenio_rdm_records-stubs",
+    "src/invenio_records_permissions-stubs",
+    "src/invenio_records_resources-stubs",
+    "src/invenio_records-stubs",
+    "src/invenio_requests-stubs",
+    "src/invenio_search-stubs",
+    "src/invenio_vocabularies-stubs",
+]
+
+[tool.ty.rules]
+# The stubs mirror upstream code, which does not follow the Liskov principle.
+incompatible-attribute-override = "ignore"
+incompatible-method-override = "ignore"
+incompatible-mutable-override = "ignore"
+incompatible-property-override = "ignore"
+lost-keyword-for-regular-parameter = "ignore"
+# "type: ignore" comments are kept for users running other type checkers.
+unused-type-ignore-comment = "ignore"
+
+[tool.ty.analysis]
+# Optional upstream dependencies, not installed in the dev environment.
+allowed-unresolved-imports = [
+    "flask_admin.**",
+    "invenio_admin.**",
+    "invenio_github.**",
+    "pydash.**",
 ]
