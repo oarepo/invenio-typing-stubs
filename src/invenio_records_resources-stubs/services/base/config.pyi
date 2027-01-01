@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f7ffd42eb7c9f3b8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0b91e0b126400d26
 from collections.abc import Iterator
 from functools import partial
 from typing import Any, Self
@@ -8,7 +8,7 @@ from invenio_base.utils import load_or_import_from_config as load_or_import_from
 from invenio_records_permissions.policies import BasePermissionPolicy as BasePermissionPolicy
 from invenio_records_resources.services.records.components.files import BaseRecordFilesComponent
 from invenio_records_resources.services.records.config import RecordServiceConfig, SearchOptions
-from invenio_records_resources.services.records.facets.facets import DateFacet, TermsFacet
+from invenio_records_resources.services.records.facets.facets import Facet
 from invenio_records_resources.services.records.queryparser.query import QueryParser
 
 from .results import (
@@ -91,7 +91,7 @@ class SearchConfig:
     @property
     def sort_default_no_query(self) -> str: ...
     @property
-    def facets(self) -> dict[str, DateFacet | TermsFacet]: ...
+    def facets(self) -> dict[str, Facet]: ...
     @property
     def query_parser_cls(self) -> partial[QueryParser] | None: ...
 
