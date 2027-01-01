@@ -1,12 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c35fec89cf9f3d1a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1a1ba20f75f41709
 from collections.abc import Mapping
 from functools import partial
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_administration.views.base import AdminResourceDetailView, AdminResourceListView
-from invenio_requests.customizations.user_moderation import UserModerationRequest
+from invenio_administration.views.base import (
+    AdminResourceDetailView as AdminResourceDetailView,
+    AdminResourceListView as AdminResourceListView,
+)
+from invenio_i18n import lazy_gettext as _
+from invenio_requests.customizations.user_moderation import UserModerationRequest as UserModerationRequest
 from invenio_requests.services.schemas import RequestSchema
+from invenio_search_ui.searchconfig import search_app_config as search_app_config
 
 class UserModerationListView(AdminResourceListView):
     api_endpoint: str

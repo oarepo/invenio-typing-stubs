@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4c493250d49ac33e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ba2bab52b0d1a33e
 from collections.abc import Mapping, Sequence
 from functools import partial
 from typing import Any
@@ -10,8 +10,21 @@ from flask_principal import IdentityContext
 from flask_resources.resources import Resource
 from invenio_access.permissions import Permission
 from invenio_administration.admin import Administration
+from invenio_administration.errors import (
+    InvalidActionsConfiguration as InvalidActionsConfiguration,
+    InvalidExtensionName as InvalidExtensionName,
+    InvalidResource as InvalidResource,
+    MissingDefaultGetView as MissingDefaultGetView,
+    MissingExtensionName as MissingExtensionName,
+    MissingResourceConfiguration as MissingResourceConfiguration,
+)
+from invenio_administration.marshmallow_utils import jsonify_schema as jsonify_schema
+from invenio_administration.permissions import administration_permission as administration_permission
+from invenio_base import invenio_url_for as invenio_url_for
+from invenio_i18n import lazy_gettext as _
 from invenio_records_resources.resources.errors import ErrorHandlersMixin
 from invenio_records_resources.services.records.facets.facets import Facet
+from invenio_search_ui.searchconfig import search_app_config as search_app_config
 from marshmallow.schema import Schema
 
 class AdminView(MethodView):
@@ -52,7 +65,7 @@ class AdminResourceBaseView(AdminView):
     display_edit: bool
     display_delete: bool
     resource_config: str | None
-    resource: Resource | ErrorHandlersMixin | None
+    resource: Any
     actions: dict[str, Mapping[str, Any]]
     schema: Schema | None
     api_endpoint: str | None

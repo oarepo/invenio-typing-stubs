@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. be2ca9bcdf84083e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 195e4537b380a760
 from functools import partial
 
-from invenio_access import Permission
+from flask_sqlalchemy.model import Model
+from invenio_access import Permission as Permission, action_factory as action_factory
 from invenio_access.permissions import _Need
 
-from .models import Bucket, MultipartObject, ObjectVersion
+from .models import Bucket as Bucket, MultipartObject as MultipartObject, ObjectVersion as ObjectVersion
 
 LocationUpdate: partial[_Need]
 BucketRead: partial[_Need]
@@ -30,4 +31,4 @@ multipart_read_all: _Need
 multipart_delete_all: _Need
 _action2need_map: dict[str, partial[_Need]]
 
-def permission_factory(obj: Bucket | MultipartObject | ObjectVersion | None, action: str) -> Permission: ...
+def permission_factory(obj: Model | None, action: str) -> Permission: ...

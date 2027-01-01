@@ -1,5 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0d5508a7fc3ef4a4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3546858054479c92
 from flask.app import Flask
+
+from . import config as config
 
 class InvenioCollections(object):
     def __init__(self, app: Flask | None = None) -> None: ...

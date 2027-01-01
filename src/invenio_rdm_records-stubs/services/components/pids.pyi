@@ -1,12 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7969f4b4b1639779
+# Written by rpte-stubs. Put changes into stubs.toml, not here. da8ff8feed1a585e
 from typing import Any
 
 from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
-from invenio_drafts_resources.services.records.components import ServiceComponent
+from invenio_drafts_resources.services.records.components import ServiceComponent as ServiceComponent
+from invenio_drafts_resources.services.records.uow import ParentRecordCommitOp as ParentRecordCommitOp
+from invenio_i18n import lazy_gettext as _
+from invenio_pidstore.errors import PIDDoesNotExistError as PIDDoesNotExistError
 from invenio_rdm_records.records.api import RDMDraft, RDMRecord
 from invenio_rdm_records.services.review.service import ReviewService
 from invenio_rdm_records.services.services import RDMRecordService
+from invenio_records_resources.services.uow import TaskOp as TaskOp
+
+from ..errors import ValidationErrorWithMessageAsList as ValidationErrorWithMessageAsList
+from ..pids.tasks import register_or_update_pid as register_or_update_pid
 
 type _JSON = dict[str, Any]
 

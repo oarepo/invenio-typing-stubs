@@ -1,9 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 791a8070d5da9556
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c339e9e1ea217a79
 from collections.abc import Iterator, Mapping
 from typing import Any, Self, overload
 
-from invenio_records.systemfields import SystemField
+from invenio_records.systemfields import SystemField as SystemField
 from invenio_records_resources.records.api import FileRecord
+
+from ..proxies import current_transfer_registry as current_transfer_registry
+
+type _JSON = dict[str, Any]
 
 class TransferFieldData(Mapping):
     _field: dict[str, Any]
@@ -14,7 +18,7 @@ class TransferFieldData(Mapping):
     @transfer_type.setter
     def transfer_type(self, value: str) -> None: ...
     def get(self, key: str, default: str | None = None) -> str | None: ...
-    def set(self, values: dict[str, str]) -> None: ...
+    def set(self, values: _JSON) -> None: ...
     def __iter__(self) -> Iterator[str]: ...
     def __len__(self) -> int: ...
     def __getitem__(self, key: str) -> dict[str, int] | str: ...

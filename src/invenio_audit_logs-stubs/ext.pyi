@@ -1,10 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e2f1d6f9a0eff518
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c40cc57da0fee499
 from flask.app import Flask
 from invenio_audit_logs.services.action import AuditLogAction
 from invenio_audit_logs.services.schema import AuditLogSchema
+from invenio_base.utils import entry_points as entry_points
 
-from .resources import AuditLogResource
-from .services import AuditLogService
+from . import config as config
+from .resources import AuditLogResource as AuditLogResource, AuditLogResourceConfig as AuditLogResourceConfig
+from .services import AuditLogService as AuditLogService, AuditLogServiceConfig as AuditLogServiceConfig
 
 class InvenioAuditLogs(object):
     audit_log_service: AuditLogService

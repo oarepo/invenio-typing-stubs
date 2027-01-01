@@ -1,16 +1,39 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 76f946ab752785e2
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 916aa5f58e102cd7
 from collections.abc import Callable
 from re import Match, Pattern
 from typing import Any
 
 from _typeshed import Incomplete
 from flask_babel.speaklater import LazyString
+from idutils import (
+    is_doi as is_doi,
+    is_gnd as is_gnd,
+    is_isni as is_isni,
+    is_orcid as is_orcid,
+    is_ror as is_ror,
+    is_url as is_url,
+)
+from invenio_i18n import lazy_gettext as _
 from invenio_vocabularies.datastreams.readers import BaseReader
 
-from .datastreams.transformers import XMLTransformer
-from .datastreams.writers import AsyncWriter, ServiceWriter, YamlWriter
-from .resources import VocabulariesResourceConfig
-from .services.config import VocabulariesServiceConfig
+from .datastreams.readers import (
+    CSVReader as CSVReader,
+    GzipReader as GzipReader,
+    JsonLinesReader as JsonLinesReader,
+    JsonReader as JsonReader,
+    OAIPMHReader as OAIPMHReader,
+    RDFReader as RDFReader,
+    SimpleHTTPReader as SimpleHTTPReader,
+    SPARQLReader as SPARQLReader,
+    TarReader as TarReader,
+    XMLReader as XMLReader,
+    YamlReader as YamlReader,
+    ZipReader as ZipReader,
+)
+from .datastreams.transformers import XMLTransformer as XMLTransformer
+from .datastreams.writers import AsyncWriter as AsyncWriter, ServiceWriter as ServiceWriter, YamlWriter as YamlWriter
+from .resources import VocabulariesResourceConfig as VocabulariesResourceConfig
+from .services.config import VocabulariesServiceConfig as VocabulariesServiceConfig
 
 VOCABULARIES_RESOURCE_CONFIG = VocabulariesResourceConfig
 VOCABULARIES_SERVICE_CONFIG = VocabulariesServiceConfig

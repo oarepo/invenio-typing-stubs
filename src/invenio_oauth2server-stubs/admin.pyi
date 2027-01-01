@@ -1,7 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b73996cbcc7fcc13
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0efc723055401dd1
 from typing import Any
 
 from flask_admin.contrib.sqla import ModelView
+from invenio_db import db as db
+
+from .models import Client as Client, Token as Token
 
 def _(x: str) -> str: ...
 

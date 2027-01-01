@@ -1,6 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fff70cfd8b3e3911
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1bd4911c4f8e1ca2
 from _typeshed import Incomplete
 from celery import shared_task
+from invenio_accounts.proxies import current_datastore as current_datastore
+from invenio_records_resources.services.uow import UnitOfWork as UnitOfWork
+from invenio_records_resources.tasks import send_change_notifications as send_change_notifications
+from invenio_search.engine import search as search
+from invenio_users_resources.services.users.lock import ModerationMutex as ModerationMutex
+
+from ...proxies import (
+    current_actions_registry as current_actions_registry,
+    current_users_service as current_users_service,
+)
+from ...records.api import UserAggregate as UserAggregate
 
 renewal_timeout: int
 

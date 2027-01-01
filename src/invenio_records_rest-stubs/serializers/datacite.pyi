@@ -1,14 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 464dc892eab1f5b1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 38ebebd3099ea155
 from collections.abc import Callable
 from types import ModuleType
 from typing import Any
 
 from invenio_pidstore.models import PersistentIdentifier
-from invenio_records.api import Record
+from invenio_records.api import Record as Record
 from lxml.etree import _Element
 
-from .base import PreprocessorMixin
-from .marshmallow import MarshmallowMixin
+from .base import PreprocessorMixin as PreprocessorMixin
+from .marshmallow import MarshmallowMixin as MarshmallowMixin
 
 class BaseDataCiteSerializer(MarshmallowMixin, PreprocessorMixin):
     schema: ModuleType | None
@@ -41,7 +41,7 @@ class OAIDataCiteSerializer(object):
 
     def __init__(
         self,
-        serializer: DataCite40Serializer | DataCite41Serializer | None = None,
+        serializer: BaseDataCiteSerializer | None = None,
         datacentre: str | None = None,
         is_reference_quality: str = "true",
     ) -> None: ...

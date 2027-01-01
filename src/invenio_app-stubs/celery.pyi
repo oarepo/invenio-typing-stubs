@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2bcd63d182c7e532
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ca4c6827b9a083c5
 import sys
 from collections.abc import Callable
 from typing import Never
@@ -6,6 +6,8 @@ from typing import Never
 from celery.app.base import Celery as _Celery
 from celery.beat import Service
 from celery.local import Proxy
+
+from .factory import create_ui as create_ui
 
 celery: Proxy
 

@@ -1,14 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ee59f60144541245
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 67641f8cf4c8c7a3
 from datetime import datetime
 from typing import Any, Self
 
+from _typeshed import Incomplete
 from flask_babel.speaklater import LazyString
-from invenio_accounts.models import User
-from invenio_db import db
+from invenio_accounts.models import User as User
+from invenio_db import db as db
+from invenio_i18n import lazy_gettext as _
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.schema import Index as _Index
 from sqlalchemy_utils.types.encrypted.encrypted_type import AesEngine
 from werkzeug.local import LocalProxy
+
+from .errors import ScopeDoesNotExists as ScopeDoesNotExists
+from .proxies import current_oauth2server as current_oauth2server
+from .validators import validate_redirect_uri as validate_redirect_uri, validate_scopes as validate_scopes
 
 def secret_key() -> bytes: ...
 
@@ -17,9 +23,9 @@ class NoneAesEngine(AesEngine):
     def decrypt(self, value: str) -> str: ...
 
 class OAuthUserProxy(object):
-    _user: LocalProxy
+    _user: Incomplete
 
-    def __init__(self, user: LocalProxy) -> None: ...
+    def __init__(self, user: Incomplete) -> None: ...
     def __getattr__(self, name: str) -> Any: ...
     def __getstate__(self) -> str: ...
     def __setstate__(self, state: str) -> None: ...

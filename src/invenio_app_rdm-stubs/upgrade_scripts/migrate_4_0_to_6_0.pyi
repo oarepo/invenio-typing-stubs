@@ -1,4 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 754fb7d22b20882c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ceb4055ecde81dc5
+from invenio_db import db as db
+from invenio_pidstore.models import PersistentIdentifier as PersistentIdentifier
+from invenio_rdm_records.records.api import RDMDraft as RDMDraft, RDMRecord as RDMRecord
+from invenio_vocabularies.records.api import Vocabulary as Vocabulary
+from invenio_vocabularies.records.models import VocabularyScheme as VocabularyScheme, VocabularyType as VocabularyType
+
 def migrate_vocabularies() -> None: ...
 def check_affiliations() -> None: ...
 def check_subjects() -> None: ...

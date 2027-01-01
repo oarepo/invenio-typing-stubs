@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e9594fd1caf7b8ea
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 92fd7c3ed34cd8ee
 from functools import partial
 from typing import Any, Self
 
 from flask_principal import Identity
-from invenio_records_resources.services.records.params import ParamInterpreter
+from invenio_records_resources.services.records.params import ParamInterpreter as ParamInterpreter
 from invenio_search.api import RecordsSearchV2
+from invenio_search.engine import dsl as dsl
 from invenio_users_resources.services.users.config import AdminUserSearchOptions
 
 type _JSON = dict[str, Any]

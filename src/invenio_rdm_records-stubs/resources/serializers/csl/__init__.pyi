@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a6cf2efeee22a6cd
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 801772d3cae83aea
 from collections.abc import Callable
 from typing import Any
 
-from flask_resources import MarshmallowSerializer
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import JSONSerializer as JSONSerializer
 from marshmallow.fields import String
 
 from ....contrib.imprint.processors import ImprintCSLDumper as ImprintCSLDumper

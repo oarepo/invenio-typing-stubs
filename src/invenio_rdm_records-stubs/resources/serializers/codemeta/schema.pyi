@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4179b6e19d5c447b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e78e9edca8e91df9
 from typing import Any
 
+from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow.fields import Method
 from marshmallow.utils import _Missing
 
-from ..schemaorg.schema import SchemaorgSchema
+from ..schemaorg.schema import SchemaorgSchema as SchemaorgSchema
 
 type _JSON = dict[str, Any]
 

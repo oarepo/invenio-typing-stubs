@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c19930821fd6c69f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8bbebe8c6db8116b
 from datetime import datetime
 
-from invenio_records.models import RecordMetadataBase
+from invenio_db import db as db
+from invenio_records.models import RecordMetadataBase as RecordMetadataBase
 from sqlalchemy.ext.declarative import declared_attr
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.orm.relationships import _RelationshipDeclared

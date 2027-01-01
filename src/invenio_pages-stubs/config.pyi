@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8afd121818b50662
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 755c985becdf1e99
 from typing import Any
 
 from _typeshed import Incomplete
+from invenio_i18n import lazy_gettext as _
 
 PAGES_DEFAULT_TEMPLATE: str
 PAGES_TEMPLATES: list[tuple[str, str]]

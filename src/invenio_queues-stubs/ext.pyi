@@ -1,12 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 19ab3ecabbb91008
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fd802f2e40c8e32e
 from collections.abc import Callable
 from typing import Any
 
 from flask.app import Flask
+from invenio_base.utils import entry_points as entry_points
 from kombu.connection import ConnectionPool
 from werkzeug.utils import cached_property
 
-from .queue import Queue
+from . import config as config
+from .errors import DuplicateQueueError as DuplicateQueueError
+from .queue import Queue as Queue
 
 class _InvenioQueuesState(object):
     app: Flask

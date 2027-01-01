@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f14360e0e41bf2ba
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8eec66aec2da9afb
 from datetime import timedelta
 from re import Pattern
 from typing import Any
@@ -8,8 +8,27 @@ from flask.blueprints import Blueprint as _Blueprint
 from flask.wrappers import Response
 from flask_babel import LazyString
 from flask_oauthlib.client import OAuthRemoteApp, OAuthResponse
-from flask_principal import Identity, identity_changed, identity_loaded
-from invenio_oauthclient.models import RemoteAccount, RemoteToken
+from flask_principal import (
+    AnonymousIdentity as AnonymousIdentity,
+    Identity,
+    RoleNeed as RoleNeed,
+    UserNeed as UserNeed,
+    identity_changed as identity_changed,
+    identity_loaded as identity_loaded,
+)
+from invenio_db import db as db
+from invenio_i18n import gettext as _, lazy_gettext as lazy_gettext
+from invenio_oauthclient.errors import OAuthCERNRejectedAccountError as OAuthCERNRejectedAccountError
+from invenio_oauthclient.handlers.rest import response_handler as response_handler
+from invenio_oauthclient.handlers.utils import (
+    require_more_than_one_external_account as require_more_than_one_external_account,
+)
+from invenio_oauthclient.models import RemoteAccount as RemoteAccount, RemoteToken
+from invenio_oauthclient.oauth import (
+    oauth_link_external_id as oauth_link_external_id,
+    oauth_unlink_external_id as oauth_unlink_external_id,
+)
+from invenio_oauthclient.proxies import current_oauthclient as current_oauthclient
 
 OAUTHCLIENT_CERN_HIDDEN_GROUPS: tuple[
     str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str

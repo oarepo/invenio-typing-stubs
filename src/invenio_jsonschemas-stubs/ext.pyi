@@ -1,13 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 416e1fb966687e81
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f4cbfd93f18e675
 from collections.abc import Callable, KeysView
 from functools import lru_cache
 from typing import Any
 
 from flask.app import Flask
+from invenio_base.utils import entry_points as entry_points
 from jsonref import JsonRef
 from jsonresolver.contrib.jsonref import _JsonLoader
 from werkzeug.routing.map import Map as _Map
 from werkzeug.utils import cached_property
+
+from . import config as config
+from .errors import JSONSchemaDuplicate as JSONSchemaDuplicate, JSONSchemaNotFound as JSONSchemaNotFound
+from .views import create_blueprint as create_blueprint
 
 class InvenioJSONSchemasState(object):
     app: Flask

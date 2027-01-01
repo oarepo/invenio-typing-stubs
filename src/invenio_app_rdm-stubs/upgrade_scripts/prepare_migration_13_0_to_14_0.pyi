@@ -1,6 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8d3612252e702105
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2c995fb7974ce2cd
 from collections.abc import Callable
 
+from invenio_app_rdm import __version__ as app_rdm_version
+from invenio_db import db as db
 from sqlalchemy.engine.base import Connection
 
 app_rdm_major_version: str

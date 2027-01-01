@@ -1,17 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9e7f02c9087463ff
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0ed8714b18f223cb
 from typing import Any
 
 from _typeshed import Incomplete
 from flask_babel.speaklater import LazyString
-from invenio_pidstore.models import PersistentIdentifier, PIDStatus
-from invenio_rdm_records.records.api import RDMDraft, RDMParent, RDMRecord
-from invenio_rdm_records.services.pids.providers.crossref import CrossrefClient
-from invenio_rdm_records.services.pids.providers.datacite import DataCiteClient
+from invenio_drafts_resources.records.api import Draft, Record
+from invenio_i18n import lazy_gettext as _
+from invenio_pidstore.errors import PIDAlreadyExists as PIDAlreadyExists, PIDDoesNotExistError as PIDDoesNotExistError
+from invenio_pidstore.models import PersistentIdentifier as PersistentIdentifier, PIDStatus as PIDStatus
+from invenio_rdm_records.records.api import RDMDraft, RDMRecord
 
 class PIDProvider:
     name: str
     label: LazyString | str
-    client: CrossrefClient | DataCiteClient | None
+    client: Any
     pid_type: str
     default_status: PIDStatus
     managed: bool
@@ -19,16 +20,16 @@ class PIDProvider:
     def __init__(
         self,
         name: str,
-        client: CrossrefClient | DataCiteClient | None = None,
+        client: Any = None,
         pid_type: str | None = None,
         default_status: PIDStatus = ...,
         managed: bool = True,
         label: LazyString | None = None,
         *kwargs: Incomplete,
     ) -> None: ...
-    def generate_id(self, record: RDMDraft | RDMParent | RDMRecord, **kwargs: Any) -> str: ...
+    def generate_id(self, record: Any, **kwargs: Any) -> str: ...
     @classmethod
-    def is_enabled(cls) -> bool | type[NotImplementedError]: ...
+    def is_enabled(cls) -> Any: ...
     def is_managed(self) -> bool: ...
     def can_modify(self, pid: PersistentIdentifier, **kwargs: Any) -> bool: ...
     def get(self, pid_value: str | None, pid_provider: str | None = None) -> PersistentIdentifier: ...
@@ -41,7 +42,7 @@ class PIDProvider:
     def restore(self, pid: PersistentIdentifier, **kwargs: Any) -> None: ...
     def delete(self, pid: PersistentIdentifier, soft_delete: bool = False, **kwargs: Any) -> bool | None: ...
     def validate(
-        self, record: RDMDraft | RDMRecord, identifier: str | None = None, provider: str | None = None, **kwargs: Any
+        self, record: Draft | Record, identifier: str | None = None, provider: str | None = None, **kwargs: Any
     ) -> tuple[bool, list[dict[str, Any]]]: ...
     def _insert_pid_type_error_msg(
         self, errors: list[dict[str, Any]], error_msg: LazyString | list[LazyString] | str

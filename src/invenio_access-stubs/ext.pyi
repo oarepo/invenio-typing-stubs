@@ -1,11 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 94c372c2fb52f475
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 87b5f08adf8b2a0a
 from typing import Any
 
 from flask.app import Flask
-from flask_principal import Need
+from flask_principal import Need, identity_loaded as identity_loaded
 from invenio_access.permissions import _P, _Need
+from invenio_base.utils import entry_points as entry_points
 from werkzeug.local import LocalProxy
 from werkzeug.utils import cached_property
+
+from . import config as config
+from .loaders import load_permissions_on_identity_loaded as load_permissions_on_identity_loaded
 
 class _AccessState:
     app: Flask

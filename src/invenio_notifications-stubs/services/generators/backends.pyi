@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8bdadac0eaad2528
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6842f181aaa86bc6
 from abc import ABC, abstractmethod
 
 from invenio_notifications.models import Notification, Recipient
+
+from ...backends.email import EmailNotificationBackend as EmailNotificationBackend
 
 class RecipientBackendGenerator(ABC):
     @abstractmethod

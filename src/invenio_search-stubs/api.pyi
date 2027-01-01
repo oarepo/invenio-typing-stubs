@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1e1ac37614dbeeff
+# Written by rpte-stubs. Put changes into stubs.toml, not here. aa0e1f5db0c68260
 from collections.abc import Callable, Iterable
 from typing import Any, Self
 from uuid import UUID
@@ -8,6 +8,8 @@ from opensearch_dsl.query import Query, Terms
 from werkzeug.local import LocalProxy
 
 from .engine import dsl as dsl
+from .proxies import current_search_client as current_search_client
+from .utils import build_alias_name as build_alias_name
 
 class DefaultFilter(object):
     query_parser: Callable[[Terms], Terms]

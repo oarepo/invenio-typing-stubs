@@ -1,15 +1,21 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d3a14ba934796f5c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 81043afc6ad35e65
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Any
 
 from flask_principal import Identity
+from invenio_access.permissions import system_identity as system_identity
+from invenio_pidstore.errors import PIDAlreadyExists as PIDAlreadyExists, PIDDoesNotExistError as PIDDoesNotExistError
+from invenio_records.systemfields.relations.errors import InvalidRelationValue as InvalidRelationValue
+from invenio_records_resources.proxies import current_service_registry as current_service_registry
 from invenio_records_resources.services.records.results import RecordItem
 from invenio_records_resources.services.records.service import RecordService
 from invenio_vocabularies.contrib.names.services import NamesService
 from invenio_vocabularies.contrib.subjects.services import SubjectsService
 
-from .datastreams import StreamEntry
+from .datastreams import StreamEntry as StreamEntry
+from .errors import WriterError as WriterError
+from .tasks import write_entry as write_entry, write_many_entry as write_many_entry
 
 class BaseWriter(ABC):
     is_async: bool

@@ -1,5 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cc07fd640e549268
-from invenio_rest.errors import RESTException
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d452766033d58b2b
+from invenio_i18n import _ as _
+from invenio_rest.errors import RESTException as RESTException
 
 class ResourceAccessTokenError(RESTException):
     code: int

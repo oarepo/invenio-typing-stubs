@@ -1,11 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 52d3a33684f5728c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c194fa80a63002d5
 from collections.abc import Callable
 from typing import Any
 
 from flask.wrappers import Response
 from flask_babel.speaklater import LazyString
-from flask_resources import Resource
-from invenio_drafts_resources.resources import RecordResource
+from flask_resources import (
+    Resource as Resource,
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
+from invenio_base import invenio_url_for as invenio_url_for
+from invenio_drafts_resources.resources import RecordResource as RecordResource
+from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.records.api import RDMParent
 from invenio_rdm_records.resources.config import (
     RDMCommunityRecordsResourceConfig,
@@ -21,7 +28,17 @@ from invenio_rdm_records.services.communities.service import RecordCommunitiesSe
 from invenio_rdm_records.services.community_records.service import CommunityRecordsService
 from invenio_rdm_records.services.requests.service import RecordRequestsService
 from invenio_rdm_records.services.services import RDMRecordService
-from invenio_records_resources.resources.errors import ErrorHandlersMixin
+from invenio_records_resources.resources.errors import ErrorHandlersMixin as ErrorHandlersMixin
+from invenio_records_resources.resources.records.resource import (
+    request_data as request_data,
+    request_extra_args as request_extra_args,
+    request_headers as request_headers,
+    request_read_args as request_read_args,
+    request_search_args as request_search_args,
+    request_view_args as request_view_args,
+)
+from invenio_records_resources.resources.records.utils import search_preference as search_preference
+from invenio_stats import current_stats as current_stats
 
 type _JSON = dict[str, Any]
 

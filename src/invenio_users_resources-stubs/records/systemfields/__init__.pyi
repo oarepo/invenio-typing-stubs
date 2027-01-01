@@ -1,8 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 49603b86fcf51d38
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 96d10cf49ff16930
 from typing import Any, Self, overload
 
+from invenio_accounts.models import DomainOrg as DomainOrg, UserIdentity as UserIdentity
+from invenio_accounts.proxies import current_datastore as current_datastore
+from invenio_accounts.utils import DomainStatus as DomainStatus
+from invenio_db import db as db
 from invenio_records.dumpers.search import SearchDumper
-from invenio_records_resources.records.systemfields.calculated import CalculatedField
+from invenio_records_resources.records.systemfields.calculated import CalculatedField as CalculatedField
 from invenio_users_resources.records.api import DomainAggregate, UserAggregate
 
 type _JSON = dict[str, Any]
@@ -11,12 +15,8 @@ class CalculatedIndexedField(CalculatedField):
     _index: bool
 
     def __init__(self, key: str | None = None, use_cache: bool = False, index: bool = False) -> None: ...
-    def pre_dump(
-        self, record: DomainAggregate | UserAggregate, data: Any, dumper: SearchDumper | None = None
-    ) -> None: ...
-    def post_load(
-        self, record: DomainAggregate | UserAggregate, data: Any, loader: SearchDumper | None = None
-    ) -> None: ...
+    def pre_dump(self, record: Any, data: Any, dumper: SearchDumper | None = None) -> None: ...
+    def post_load(self, record: Any, data: Any, loader: SearchDumper | None = None) -> None: ...
 
 class AccountStatusField(CalculatedIndexedField):
     def calculate(self, user_record: UserAggregate) -> str: ...

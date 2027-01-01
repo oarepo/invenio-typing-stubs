@@ -1,6 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ae42e983b2384e0f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cf7dda334ce083df
 import click
 from flask.cli import with_appcontext
+
+from .proxies import current_assets as current_assets
 
 __all__ = ("collect",)
 

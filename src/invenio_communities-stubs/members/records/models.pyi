@@ -1,13 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 737616e4e445e72e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1e5eb98d0d755e86
 from typing import Self
 from uuid import UUID
 
 from flask_sqlalchemy.query import Query
-from invenio_db import db
-from invenio_records.models import RecordMetadataBase
+from invenio_accounts.models import Role as Role, User as User
+from invenio_db import db as db
+from invenio_records.models import RecordMetadataBase as RecordMetadataBase
+from invenio_requests.records.models import RequestMetadata as RequestMetadata
 from sqlalchemy.ext.declarative import declared_attr
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.schema import CheckConstraint as _CheckConstraint, Column, Index as _Index
+
+from ...communities.records.models import CommunityMetadata as CommunityMetadata
 
 class BaseMemberModel(RecordMetadataBase):
     id: InstrumentedAttribute[UUID]

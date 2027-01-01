@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ba08c77be2b784eb
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7dcac94f497d1751
 from datetime import datetime
 from typing import Any, Self, overload
 
 from invenio_communities.communities.records.api import Community
-from invenio_records.systemfields import SystemField
+from invenio_records.systemfields import SystemField as SystemField
+from invenio_requests.resolvers.registry import ResolverRegistry as ResolverRegistry
 from invenio_users_resources.entity_resolvers import UserProxy
 
 class Tombstone:
@@ -50,4 +51,4 @@ class TombstoneField(SystemField):
     @overload
     def __get__(self, record: Community, owner: type[Community] | None = ...) -> Tombstone | None: ...
     def __set__(self, record: Community, value: dict[str, Any] | None) -> None: ...
-    def pre_commit(self, record: Community) -> None: ...
+    def pre_commit(self, record: Any) -> None: ...

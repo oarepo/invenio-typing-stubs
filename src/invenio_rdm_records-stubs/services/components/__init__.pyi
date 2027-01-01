@@ -1,4 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cd0df0302d8d1450
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b148da40ff6f2f12
+from invenio_checks.components import ChecksComponent as ChecksComponent
+from invenio_drafts_resources.services.records.components import (
+    DraftMediaFilesComponent as DraftMediaFilesComponent,
+    PIDComponent as PIDComponent,
+    RelationsComponent as RelationsComponent,
+)
 from invenio_records_resources.services.records.components.base import ServiceComponent
 
 from .access import AccessComponent

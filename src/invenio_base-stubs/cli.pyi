@@ -1,6 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6704f555208f556f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e679c3bc2c1840a7
 import click
 from flask.cli import with_appcontext
+
+from .utils import entry_points as entry_points
 
 @click.group()
 def instance() -> None: ...

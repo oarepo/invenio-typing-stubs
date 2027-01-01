@@ -1,15 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3e530538d79edb40
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ef871bd34a0ab24e
+from collections.abc import Iterator
 from typing import Any
 
 from flask_principal import Identity
 from invenio_records_resources.services.base.links import LinksTemplate
 from invenio_records_resources.services.records.facets.response import FacetsResponse
-from invenio_records_resources.services.records.results import MultiFieldsResolver, RecordItem, RecordList
+from invenio_records_resources.services.records.results import (
+    ExpandableField,
+    MultiFieldsResolver as MultiFieldsResolver,
+    RecordItem as RecordItem,
+    RecordList as RecordList,
+)
 from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
 from invenio_requests.records.api import Request
 from invenio_requests.services.requests.service import RequestsService
-from invenio_requests.services.results import EntityResolverExpandableField, MultiEntityResolverExpandableField
 from opensearch_dsl.response.hit import Hit
 from werkzeug.local import LocalProxy
 
@@ -33,7 +37,7 @@ class RequestItem(RecordItem):
         errors: list[dict[str, Any]] | None = None,
         links_tpl: LinksTemplate | None = None,
         schema: ServiceSchemaWrapper | None = None,
-        expandable_fields: list[EntityResolverExpandableField | MultiEntityResolverExpandableField] | None = None,
+        expandable_fields: list[ExpandableField] | None = None,
         expand: bool = False,
     ) -> None: ...
     @property
@@ -54,7 +58,7 @@ class RequestItem(RecordItem):
 
 class RequestList(RecordList):
     _identity: Identity
-    _results: Generator[Hit, None, None] | FacetsResponse
+    _results: Iterator[Hit] | FacetsResponse
     _service: RequestsService | LocalProxy
     _params: dict[str, Any]
     _links_tpl: LinksTemplate | None
@@ -66,13 +70,13 @@ class RequestList(RecordList):
         self,
         service: RequestsService | LocalProxy,
         identity: Identity,
-        results: Generator[Hit, None, None] | FacetsResponse,
+        results: Iterator[Hit] | FacetsResponse,
         params: _JSON | None = None,
         links_tpl: LinksTemplate | None = None,
         links_item_tpl: LinksTemplate | None = None,
-        expandable_fields: list[EntityResolverExpandableField | MultiEntityResolverExpandableField] | None = None,
+        expandable_fields: list[ExpandableField] | None = None,
         expand: bool = False,
     ) -> None: ...
     @property
-    def hits(self) -> Generator[_JSON, None, None]: ...
+    def hits(self) -> Iterator[_JSON]: ...
     def to_dict(self) -> _JSON: ...

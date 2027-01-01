@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 735c32d7e6ae3774
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e65571b4477f48c7
 from datetime import datetime
 from typing import Any
 
 from flask_sqlalchemy import SQLAlchemy as FlaskSQLAlchemy
-from flask_sqlalchemy.model import Model
+from flask_sqlalchemy.model import Model as _Model
 from flask_sqlalchemy.session import Session as BaseSession
 from sqlalchemy import event
 from sqlalchemy.dialects.postgresql.psycopg2 import PGDialect_psycopg2
@@ -13,6 +13,9 @@ from sqlalchemy.orm.mapper import Mapper
 from sqlalchemy.sql.schema import MetaData as _MetaData
 from sqlalchemy.sql.sqltypes import DateTime as _DateTime
 from sqlalchemy.types import TypeDecorator
+
+class _Database(SQLAlchemy):
+    class Timestamp(Timestamp): ...
 
 NAMING_CONVENTION: dict
 metadata: _MetaData
@@ -29,12 +32,14 @@ class Timestamp:
     updated: InstrumentedAttribute[datetime]
 
 @event.listens_for(Timestamp, "before_update", propagate=True)
-def timestamp_before_update(mapper: Mapper, connection: Connection, target: Model) -> None: ...
+def timestamp_before_update(mapper: Mapper, connection: Connection, target: _Model) -> None: ...
 
 class SQLAlchemy(FlaskSQLAlchemy):
     def __getattr__(self, name: str) -> Any: ...
+    @property
+    def Model(self) -> Any: ...
 
 class Session(BaseSession):
     def get_bind(self, *args: Any, **kwargs: Any) -> Engine: ...
 
-db: SQLAlchemy
+db: _Database

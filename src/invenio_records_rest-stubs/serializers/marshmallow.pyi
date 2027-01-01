@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 226f8af2a6453b2c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. edd58b434a9621eb
 from collections.abc import Callable
 from typing import Any
 
@@ -6,7 +6,8 @@ from invenio_pidstore.models import PersistentIdentifier
 from invenio_records.api import Record
 from invenio_rest.serializer import BaseSchema, MarshmalDict
 
-from .base import TransformerMixinInterface
+from ..schemas import RecordSchemaJSONV1 as RecordSchemaJSONV1
+from .base import TransformerMixinInterface as TransformerMixinInterface
 
 class MarshmallowMixin(TransformerMixinInterface):
     schema_class: type[BaseSchema]

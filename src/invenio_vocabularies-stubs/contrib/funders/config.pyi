@@ -1,14 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b3ff487cf4b243e9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6eaae62bbbe035fa
 from collections.abc import Callable, Mapping
 from functools import partial
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_records_resources.services import SearchOptions
-from invenio_records_resources.services.records.components import DataComponent
+from invenio_i18n import get_locale as get_locale, lazy_gettext as _
+from invenio_records_resources.services import SearchOptions as SearchOptions
+from invenio_records_resources.services.records.components import DataComponent as DataComponent
+from invenio_records_resources.services.records.queryparser import (
+    CompositeSuggestQueryParser as CompositeSuggestQueryParser,
+)
 from invenio_records_resources.services.records.queryparser.query import QueryParser
 
-from ...services.components import ModelPIDComponent
+from ...services.components import ModelPIDComponent as ModelPIDComponent
 
 type _QueryParser = type[QueryParser] | partial[Any]
 

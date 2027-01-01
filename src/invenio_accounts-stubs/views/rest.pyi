@@ -1,17 +1,36 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9573b7012cfa170c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 14704ca2f4b8f296
 from collections.abc import Callable
 from typing import Any, NoReturn
 
+from _typeshed import Incomplete
 from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask.views import MethodView
 from flask.wrappers import Request, Response
-from invenio_accounts.models import Role, User
+from invenio_accounts.models import Role, SessionActivity as SessionActivity, User
+from invenio_accounts.sessions import delete_session as delete_session
+from invenio_db import db as db
+from invenio_i18n import gettext as _
+from invenio_rest.errors import FieldError as FieldError, RESTValidationError as RESTValidationError
 from marshmallow.exceptions import ValidationError as _ValidationError
 from marshmallow.fields import Email, String
 from webargs._types import ArgMap
 from webargs.flaskparser import FlaskParser as FlaskParserBase
 from werkzeug.local import LocalProxy
+
+from ..limiter import (
+    enforce_login_limit as enforce_login_limit,
+    enforce_send_confirmation_limit as enforce_send_confirmation_limit,
+)
+from ..proxies import current_datastore as current_datastore, current_security as current_security
+from ..utils import (
+    change_user_password as change_user_password,
+    default_confirmation_link_func as default_confirmation_link_func,
+    default_reset_password_link_func as default_reset_password_link_func,
+    obj_or_import_string as obj_or_import_string,
+    register_user as register_user,
+    validate_domain as validate_domain,
+)
 
 def user_already_authenticated(f: Callable[..., Response]) -> Callable[..., Response]: ...
 def role_to_dict(role: Role) -> dict[str, str | None]: ...
@@ -47,7 +66,7 @@ class LoginView(MethodView, UserViewMixin):
 class UserInfoView(MethodView):
     decorators: list[Callable[[Callable[..., Response]], Callable[..., Response]]]
 
-    def success_response(self, user: LocalProxy) -> Response: ...
+    def success_response(self, user: Incomplete) -> Response: ...
     def get(self) -> Response: ...
 
 class LogoutView(MethodView):

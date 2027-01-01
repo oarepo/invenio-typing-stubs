@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b66de2035393615a
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 45a642ae8d684f8b
+from collections.abc import Iterator
 from typing import Any
 
 from flask_principal import Identity
 from invenio_records_resources.services.base.links import LinksTemplate
-from invenio_records_resources.services.records.results import RecordItem, RecordList
+from invenio_records_resources.services.records.results import RecordItem as RecordItem, RecordList as RecordList
 from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
 from invenio_users_resources.records.api import UserAggregate
 from invenio_users_resources.services.users.service import UsersService
@@ -49,5 +49,5 @@ class UserItem(RecordItem):
 
 class UserList(RecordList):
     @property
-    def hits(self) -> Generator[_JSON, None, None]: ...
+    def hits(self) -> Iterator[_JSON]: ...
     def to_dict(self) -> _JSON: ...

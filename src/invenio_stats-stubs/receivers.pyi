@@ -1,8 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d2ea8d1b2e25cb31
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cc6bc752e4621f1d
 from collections.abc import Callable
 from typing import Any
 
 from flask.app import Flask
+from invenio_base.utils import obj_or_import_string as obj_or_import_string
+
+from .proxies import current_stats as current_stats
 
 class EventEmitter(object):
     name: str

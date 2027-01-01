@@ -1,5 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 87a9a52f237818e9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4a422b37545b9c7d
 from flask.app import Flask
+
+from . import config as config
 
 class InvenioSearchUI(object):
     def __init__(self, app: Flask | None = None) -> None: ...

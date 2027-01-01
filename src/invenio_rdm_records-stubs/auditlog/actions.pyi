@@ -1,17 +1,27 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 78f4a0ebcbc24d23
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 46c2e2054425ed6b
 from collections.abc import Mapping
+from typing import Any
 
 import marshmallow as ma
 from flask_babel.speaklater import LazyString
-from invenio_drafts_resources.auditlog.actions import BaseAuditLog
-from invenio_drafts_resources.auditlog.context import RequestContext, UserContext
+from invenio_audit_logs.services.schema import ResourceSchema as ResourceSchema
+from invenio_drafts_resources.auditlog.actions import BaseAuditLog as BaseAuditLog
+from invenio_i18n import lazy_gettext as _
+from invenio_rdm_records.services.schemas.parent.access import (
+    AccessSettingsSchema as AccessSettingsSchema,
+    Grant as Grant,
+)
 from marshmallow.fields import Field, String
 
-from .context import FileContext, LogChangesContext, ResourceDataContext
+from .context import (
+    FileContext as FileContext,
+    LogChangesContext as LogChangesContext,
+    ResourceDataContext as ResourceDataContext,
+)
 
 class ParentBaseAuditLog(BaseAuditLog):
     resource_type: str
-    context: list[RequestContext | UserContext | LogChangesContext | ResourceDataContext]
+    context: list[Any]
     metadata_schema: Mapping[str, Field]
 
 class RDMRecordGrantAuditLog(ParentBaseAuditLog):
@@ -50,7 +60,7 @@ class RDMDraftAccessSettingsAuditLog(RDMRecordAccessSettingsAuditLog):
 
 class FileCreateAuditLog(BaseAuditLog):
     resource_type: str
-    context: list[RequestContext | UserContext | FileContext]
+    context: list[Any]
     id: str
     message_template: LazyString
     metadata_schema: Mapping[str, Field]

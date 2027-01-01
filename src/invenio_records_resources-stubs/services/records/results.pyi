@@ -1,14 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cd816df6b1cba91b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ff224fea4f756535
 from abc import ABC, abstractmethod
-from collections.abc import Generator, Iterator
+from collections.abc import Iterator
 from typing import Any
 
 from flask_principal import Identity
 from flask_sqlalchemy.model import Model
 from flask_sqlalchemy.pagination import QueryPagination
+from invenio_access.permissions import system_user_id as system_user_id
+from invenio_records.dictutils import dict_lookup as dict_lookup, dict_merge as dict_merge, dict_set as dict_set
 from invenio_records_resources.records.api import FileRecord, Record
 from invenio_records_resources.services.base.links import LinksTemplate, NestedLinks
-from invenio_records_resources.services.base.results import ServiceBulkItemResult, ServiceBulkListResult
+from invenio_records_resources.services.base.results import (
+    ServiceBulkItemResult as ServiceBulkItemResult,
+    ServiceBulkListResult as ServiceBulkListResult,
+)
 from invenio_records_resources.services.base.service import Service
 from invenio_records_resources.services.files.service import FileService
 from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
@@ -16,8 +21,8 @@ from invenio_records_resources.services.records.service import RecordService
 from opensearch_dsl.response import Response
 from opensearch_dsl.response.hit import Hit
 
-from ...pagination import Pagination
-from ..base import ServiceItemResult, ServiceListResult
+from ...pagination import Pagination as Pagination
+from ..base import ServiceItemResult as ServiceItemResult, ServiceListResult as ServiceListResult
 
 type _JSON = dict[str, Any]
 
@@ -34,7 +39,7 @@ class RecordItem(ServiceItemResult):
 
     def __init__(
         self,
-        service: FileService | RecordService,
+        service: Service,
         identity: Identity,
         record: dict | Model | FileRecord | Record,
         errors: list[dict[str, Any]] | None = None,
@@ -60,7 +65,7 @@ class RecordItem(ServiceItemResult):
 
 class RecordList(ServiceListResult):
     _identity: Identity
-    _results: Generator[Hit, None, None] | QueryPagination | list[Hit] | Response
+    _results: Any
     _service: RecordService
     _schema: ServiceSchemaWrapper
     _params: dict[str, Any] | None
@@ -74,7 +79,7 @@ class RecordList(ServiceListResult):
         self,
         service: RecordService,
         identity: Identity,
-        results: Generator[Hit, None, None] | QueryPagination | list[Hit] | Response,
+        results: Iterator[Hit] | QueryPagination | list[Hit] | Response,
         params: _JSON | None = None,
         links_tpl: LinksTemplate | None = None,
         links_item_tpl: LinksTemplate | None = None,
@@ -84,13 +89,13 @@ class RecordList(ServiceListResult):
         expand: bool = False,
     ) -> None: ...
     def __len__(self) -> int: ...
-    def __iter__(self) -> Generator[dict[str, Any], None, None]: ...
+    def __iter__(self) -> Iterator[dict[str, Any]]: ...
     @property
     def total(self) -> int: ...
     @property
     def aggregations(self) -> dict[str, dict[str, Any]] | None: ...
     @property
-    def hits(self) -> Generator[_JSON, None, None]: ...
+    def hits(self) -> Iterator[_JSON]: ...
     @property
     def pagination(self) -> Pagination: ...
     def to_dict(self) -> _JSON: ...
@@ -129,21 +134,17 @@ class ExpandableField(ABC):
     @property
     def field_name(self) -> str: ...
     @abstractmethod
-    def get_value_service(
-        self, value: str | dict[str, str] | list[dict[str, str]]
-    ) -> tuple[str, Service] | list[tuple[str, Service]]: ...
+    def get_value_service(self, value: Any) -> Any: ...
     @abstractmethod
     def ghost_record(self, value: dict[str, str]) -> dict[str, Any]: ...
     @abstractmethod
-    def system_record(self) -> dict[str, Any] | list[dict[str, Any]]: ...
+    def system_record(self) -> Any: ...
     def has(self, service: Service, value: str) -> bool: ...
     def add_service_value(self, service: Service, value: str) -> None: ...
     def add_dereferenced_record(self, service: Service, value: str, resolved_rec: dict[str, Any] | None) -> None: ...
     def get_dereferenced_record(self, service: Service, value: str) -> dict[str, Any]: ...
     @abstractmethod
-    def pick(
-        self, identity: Identity, resolved_rec: dict[str, Any] | list[dict[str, Any]]
-    ) -> dict[str, Any] | list[dict[str, Any]] | None: ...
+    def pick(self, identity: Identity, resolved_rec: Any) -> Any | None: ...
 
 class FieldsResolver:
     _fields: list[ExpandableField] | None

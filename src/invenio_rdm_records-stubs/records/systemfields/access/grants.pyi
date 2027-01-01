@@ -1,9 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9dc373a09d05a8a5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fcc06388d195bc02
 from collections.abc import Iterable
 from typing import Any
 
-from flask_principal import Need
-from invenio_accounts.models import Role, User
+from flask_principal import Need, RoleNeed as RoleNeed, UserNeed as UserNeed
+from flask_sqlalchemy.model import Model
+from invenio_access.permissions import SystemRoleNeed as SystemRoleNeed
+from invenio_access.proxies import current_access as current_access
+from invenio_accounts.models import Role as Role, User as User
+from invenio_accounts.proxies import current_datastore as current_datastore
+from invenio_db import db as db
 
 type _JSON = dict[str, Any]
 
@@ -18,7 +23,7 @@ class Grant:
         self,
         permission: str,
         origin: str | None,
-        subject: Role | User | None = None,
+        subject: Model | None = None,
         subject_type: str | None = None,
         subject_id: int | str | None = None,
     ) -> None: ...

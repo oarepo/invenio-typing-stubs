@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ff74a13cf0c5eb5a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b6e64c0fec39c438
 from typing import Any
 
 from _typeshed import Incomplete
@@ -6,12 +6,15 @@ from flask_admin.actions import action
 from flask_admin.contrib.sqla import ModelView
 from flask_babel.speaklater import LazyString
 from invenio_accounts.datastore import SessionAwareSQLAlchemyUserDatastore
-from invenio_i18n import lazy_gettext
+from invenio_db import db as db
+from invenio_i18n import gettext as _, lazy_gettext as lazy_gettext
 from sqlalchemy.orm.attributes import InstrumentedAttribute, QueryableAttribute
 from wtforms.fields.core import UnboundField
 from wtforms.form import Form
 
-from .models import Role, SessionActivity, User, UserIdentity
+from .cli import commit as commit
+from .models import Role as Role, SessionActivity as SessionActivity, User as User, UserIdentity as UserIdentity
+from .sessions import delete_session as delete_session
 
 type _JSON = dict[str, Any]
 

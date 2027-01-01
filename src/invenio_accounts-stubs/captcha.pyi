@@ -1,11 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5023d0b7fac33b2c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2c883c1a9c62aae5
 from collections.abc import Callable, Sequence
 from typing import Any
 
 from altcha.v2 import Challenge
 from flask.app import Flask
 from flask.wrappers import Response
-from flask_security.forms import ConfirmRegisterForm, ForgotPasswordForm, SendConfirmationForm
+from flask_security.forms import Form as _Form
+from invenio_i18n import gettext as _
 from markupsafe import Markup
 from wtforms import Field
 from wtforms.form import Form
@@ -32,4 +33,4 @@ class AltchaField(Field):
     ) -> None: ...
     def _value(self) -> str: ...
     def process_formdata(self, valuelist: list[str]) -> None: ...
-    def pre_validate(self, form: ConfirmRegisterForm | ForgotPasswordForm | SendConfirmationForm) -> None: ...
+    def pre_validate(self, form: _Form) -> None: ...

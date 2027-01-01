@@ -1,14 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b493cb9f3e3fc8b5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 482f723b1f24f243
 from typing import Any
 
 from _typeshed import Incomplete
 from invenio_communities.members.records.api import Member
+from invenio_i18n import lazy_gettext as _
+from invenio_users_resources.proxies import (
+    current_groups_service as current_groups_service,
+    current_users_service as current_users_service,
+)
 from marshmallow import Schema, validates_schema
 from marshmallow.fields import Boolean, Integer, List, Method, Nested, String
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
 
-from .fields import RoleField
+from .fields import RoleField as RoleField
 
 class MemberEntitySchema(Schema):
     type: String

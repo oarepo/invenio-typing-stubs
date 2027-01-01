@@ -1,27 +1,45 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d36762cd53696a5d
-from invenio_records_permissions import RecordPermissionPolicy
-from invenio_records_permissions.generators import Generator, SameAs
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b60dfb6728eb4737
+from invenio_administration.generators import Administration as Administration
+from invenio_records_permissions import RecordPermissionPolicy as RecordPermissionPolicy
+from invenio_records_permissions.generators import (
+    AnyUser as AnyUser,
+    AuthenticatedUser as AuthenticatedUser,
+    Disable as Disable,
+    IfConfig as IfConfig,
+    SameAs as SameAs,
+    SystemProcess as SystemProcess,
+    SystemProcessWithoutSuperUser as SystemProcessWithoutSuperUser,
+)
+from invenio_records_permissions.policies.base import _Generators
 
-type _Permission = list[Generator] | SameAs
+from .generators import (
+    Commenter as Commenter,
+    Creator as Creator,
+    IfLocked as IfLocked,
+    Receiver as Receiver,
+    Reviewers as Reviewers,
+    Status as Status,
+    Topic as Topic,
+)
 
 class PermissionPolicy(RecordPermissionPolicy):
-    can_create: _Permission
-    can_search: _Permission
-    can_search_user_requests: _Permission
-    can_read: _Permission
-    can_update: _Permission
-    can_manage_access_options: _Permission
-    can_action_delete: _Permission
-    can_action_submit: _Permission
-    can_action_cancel: _Permission
-    can_action_expire: _Permission
-    can_action_accept: _Permission
-    can_action_decline: _Permission
-    can_lock_request: _Permission
-    can_update_comment: _Permission
-    can_delete_comment: _Permission
-    can_create_comment: _Permission
-    can_reply_comment: _Permission
-    can_unused: _Permission
-    can_manage_files: _Permission
-    can_read_files: _Permission
+    can_create: _Generators
+    can_search: _Generators
+    can_search_user_requests: _Generators
+    can_read: _Generators
+    can_update: _Generators
+    can_manage_access_options: _Generators
+    can_action_delete: _Generators
+    can_action_submit: _Generators
+    can_action_cancel: _Generators
+    can_action_expire: _Generators
+    can_action_accept: _Generators
+    can_action_decline: _Generators
+    can_lock_request: _Generators
+    can_update_comment: _Generators
+    can_delete_comment: _Generators
+    can_create_comment: _Generators
+    can_reply_comment: _Generators
+    can_unused: _Generators
+    can_manage_files: _Generators
+    can_read_files: _Generators

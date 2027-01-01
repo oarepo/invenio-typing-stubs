@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c4501e4086ce0ae1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 37d1ee56d551fec2
 from invenio_records_resources.records.api import FileRecord
 
-from .base import FileProcessor
+from .base import FileProcessor as FileProcessor
 
 HAS_IMAGEMAGICK: bool
 HAS_VIPS: bool

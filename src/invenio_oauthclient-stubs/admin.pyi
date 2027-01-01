@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0d54c40b7ef34f18
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 425b6d40142cc625
 from flask_admin.contrib.sqla import ModelView
 from invenio_accounts.admin import user_identity_adminview
+from invenio_i18n import gettext as _
 
-from .models import RemoteAccount, RemoteToken
+from .models import RemoteAccount as RemoteAccount, RemoteToken as RemoteToken
 
 class RemoteAccountView(ModelView):
     can_view_details: bool

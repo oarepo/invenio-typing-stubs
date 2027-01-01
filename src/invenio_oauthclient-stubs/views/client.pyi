@@ -1,8 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2e6aecf4a079b6ca
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 63fc0bb227d04c1b
 from typing import Any
 
 from flask.blueprints import Blueprint as _Blueprint
 from flask.wrappers import Response
+from invenio_accounts.views import login as base_login
+from invenio_db import db as db
+
+from .._compat import _create_identifier as _create_identifier
+from ..errors import OAuthRemoteNotFound as OAuthRemoteNotFound
+from ..handlers import set_session_next_url as set_session_next_url
+from ..handlers.rest import response_handler as response_handler
+from ..proxies import current_oauthclient as current_oauthclient
+from ..utils import get_safe_redirect_target as get_safe_redirect_target, serializer as serializer
 
 blueprint: _Blueprint
 rest_blueprint: _Blueprint

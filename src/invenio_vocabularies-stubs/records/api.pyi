@@ -1,15 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f0d127057919dfab
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 92fd9f194409cf40
 from builtins import type as _type
 from typing import overload
 
 from invenio_pidstore.models import PersistentIdentifier
-from invenio_records.dumpers import SearchDumper
-from invenio_records.systemfields import ConstantField, RelatedModelField
-from invenio_records_resources.records.api import Record
-from invenio_records_resources.records.systemfields import IndexField, PIDField
+from invenio_records.dumpers import SearchDumper as SearchDumper
+from invenio_records.dumpers.indexedat import IndexedAtDumperExt as IndexedAtDumperExt
+from invenio_records.systemfields import ConstantField as ConstantField, RelatedModelField as RelatedModelField
+from invenio_records_resources.records.api import Record as Record
+from invenio_records_resources.records.systemfields import IndexField as IndexField, PIDField as PIDField
 
-from .models import VocabularyMetadata
-from .systemfields import VocabularyPIDFieldContext
+from .models import VocabularyMetadata as VocabularyMetadata, VocabularyType as VocabularyType
+from .pidprovider import VocabularyIdProvider as VocabularyIdProvider
+from .systemfields import VocabularyPIDFieldContext as VocabularyPIDFieldContext
 
 class _VocabularyPIDField(PIDField):
     @overload

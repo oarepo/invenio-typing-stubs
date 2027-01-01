@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 27ecb97953b0b2a0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2b7aa7ac655005d7
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from typing import Any
@@ -25,7 +25,7 @@ class NotificationBuilder(ABC):
     def build_recipients(cls, notification: Notification) -> dict[str, Recipient]: ...
     @classmethod
     def filter_recipients(
-        cls, notification: Notification, recipients: dict[str, Recipient]
+        cls, notification: Notification, recipients: dict[Any, Recipient]
     ) -> dict[str, Recipient]: ...
     @classmethod
     def build_recipient_backends(cls, notification: Notification, recipient: Recipient) -> list[str]: ...

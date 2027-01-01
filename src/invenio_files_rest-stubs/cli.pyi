@@ -1,7 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dc9cd77e11f156c6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4ec546d75150d7f4
 import click
 from click_default_group import DefaultGroup
 from flask.cli import with_appcontext
+from invenio_db import db as db
+
+from .models import Location as Location
 
 @click.group()
 def files() -> None: ...

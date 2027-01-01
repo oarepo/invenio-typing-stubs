@@ -1,11 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 88d3206d078f5134
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1fcec09089f1867b
 from _io import BufferedReader
 from zipfile import ZipFile, ZipInfo
 
 from invenio_records_resources.records.api import FileRecord
 from invenio_records_resources.services.files.extractors.reply_stream import ReplyStream
 
-from .base import FileProcessor
+from ...errors import InvalidZipException as InvalidZipException
+from .base import FileProcessor as FileProcessor
 
 def open_zip_checked(fp: ReplyStream | RecordingStream) -> ZipFile: ...
 

@@ -1,12 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9fb634c7d315f0bf
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b65649732156bbd0
 from typing import Any
 
 from flask.app import Flask
+from invenio_db import db as db
 from invenio_files_rest.app import Flask as _Flask
 from jinja2.sandbox import SandboxedEnvironment
 
-from .resources import PageResource
-from .services import PageService
+from . import config as config
+from .records.models import PageModel as Page
+from .resources import PageResource as PageResource, PageResourceConfig as PageResourceConfig
+from .services import PageService as PageService, PageServiceConfig as PageServiceConfig
+from .views import add_url_rule as add_url_rule, handle_not_found as handle_not_found, render_page as render_page
 
 class InvenioPages(object):
     _jinja_env: SandboxedEnvironment | None

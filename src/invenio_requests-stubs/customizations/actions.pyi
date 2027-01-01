@@ -1,10 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 99701ea633e09a57
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4b54794b738d93f9
 from collections.abc import Sequence
 
 from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
 from invenio_requests.customizations.event_types import EventType
 from invenio_requests.records.api import Request
+
+from ..errors import NoSuchActionError as NoSuchActionError
+from ..proxies import current_events_service as current_events_service
+from .event_types import LogEventType as LogEventType
 
 class RequestAction:
     status_from: Sequence[str] | None

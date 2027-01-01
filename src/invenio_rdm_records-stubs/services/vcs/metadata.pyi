@@ -1,11 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cee34275fa025842
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b53b70de666ea02b
 from typing import TYPE_CHECKING
 
 from _typeshed import Incomplete
 from flask_babel.speaklater import LazyString
+from invenio_i18n import _ as _
 
 if TYPE_CHECKING:
-    from invenio_rdm_records.services.vcs.release import RDMVCSRelease
+    from invenio_rdm_records.services.vcs.release import RDMVCSRelease as RDMVCSRelease
 
 class RDMReleaseMetadata(object):
     rdm_release: RDMVCSRelease

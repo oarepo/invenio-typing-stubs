@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c7fda6cceb928d5f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2a66d0d5583c465b
 from collections.abc import Callable
 from typing import Any
 
-from invenio_rest.errors import RESTValidationError
+from invenio_rest.errors import RESTValidationError as RESTValidationError
 from invenio_rest.serializer import BaseSchema, MarshmalDict
+
+from ..utils import marshmallow_major_version as marshmallow_major_version
 
 def _flatten_marshmallow_errors(
     errors: dict[int | str, Any], parents: tuple[int | str, ...] = ...

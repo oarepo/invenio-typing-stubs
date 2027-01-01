@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fc6e4347494fd7c8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2963308af3cb3cad
 import enum
 from collections.abc import Callable
 from typing import Any
@@ -6,8 +6,13 @@ from typing import Any
 from flask.app import Flask
 from flask.wrappers import Response
 from invenio_accounts.models import User
+from invenio_db import db as db
+from invenio_i18n import gettext as _
 from wtforms.fields.core import Field
 from wtforms.form import BaseForm
+
+from .errors import JWTDecodeError as JWTDecodeError, JWTExpiredToken as JWTExpiredToken
+from .proxies import current_datastore as current_datastore, current_security as current_security
 
 class DomainStatus(enum.Enum):
     new = 1

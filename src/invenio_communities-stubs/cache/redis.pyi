@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d3d229abff6a9282
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2abc86e8570705b1
 from datetime import timedelta
 
 from cachelib.redis import RedisCache as _RedisCache
 from flask.app import Flask
-from invenio_communities.cache.cache import IdentityCache
+from invenio_communities.cache.cache import IdentityCache as IdentityCache
 from redis.client import Redis
 
 class IdentityRedisCache(IdentityCache):

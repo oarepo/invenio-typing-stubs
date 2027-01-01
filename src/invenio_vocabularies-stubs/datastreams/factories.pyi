@@ -1,23 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 79033a34e3014fe7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 479d69e6c00d4600
 from typing import Any
 
 from invenio_vocabularies.contrib.affiliations.datastreams import (
-    AffiliationsRORTransformer,
-    AffiliationsServiceWriter,
     EDMOOrganizationTransformer,
     OpenAIREOrganizationTransformer,
 )
 from invenio_vocabularies.contrib.awards.datastreams import (
-    AwardsServiceWriter,
     CORDISProjectHTTPReader,
     CORDISProjectTransformer,
     OpenAIREProjectTransformer,
 )
 from invenio_vocabularies.contrib.common.openaire.datastreams import OpenAIREHTTPReader
 from invenio_vocabularies.contrib.common.ror.datastreams import RORHTTPReader, RORTransformer
-from invenio_vocabularies.contrib.funders.datastreams import FundersRORTransformer, FundersServiceWriter
-from invenio_vocabularies.contrib.names.datastreams import NamesServiceWriter, OrcidDataSyncReader, OrcidTransformer
-from invenio_vocabularies.contrib.subjects.datastreams import SubjectsServiceWriter
+from invenio_vocabularies.contrib.names.datastreams import OrcidDataSyncReader, OrcidTransformer
 from invenio_vocabularies.contrib.subjects.euroscivoc.datastreams import EuroSciVocSubjectsTransformer
 from invenio_vocabularies.contrib.subjects.gemet.datastreams import GEMETSubjectsTransformer
 from invenio_vocabularies.contrib.subjects.mesh.datastreams import MeshSubjectsTransformer
@@ -39,7 +34,8 @@ from invenio_vocabularies.datastreams.readers import (
 from invenio_vocabularies.datastreams.transformers import XMLTransformer
 from invenio_vocabularies.datastreams.writers import AsyncWriter, ServiceWriter, YamlWriter
 
-from .datastreams import DataStream
+from .datastreams import DataStream as DataStream
+from .errors import FactoryError as FactoryError
 
 class OptionsConfigMixin:
     CONFIG_VAR: str | None
@@ -87,30 +83,7 @@ class Factory:
     FACTORY_NAME: str | None
 
     @classmethod
-    def create(
-        cls, config: dict[str, Any]
-    ) -> (
-        AffiliationsRORTransformer
-        | AffiliationsServiceWriter
-        | EDMOOrganizationTransformer
-        | AwardsServiceWriter
-        | OpenAIREProjectTransformer
-        | FundersRORTransformer
-        | FundersServiceWriter
-        | NamesServiceWriter
-        | OrcidTransformer
-        | SubjectsServiceWriter
-        | EuroSciVocSubjectsTransformer
-        | JsonLinesReader
-        | JsonReader
-        | RDFReader
-        | SPARQLReader
-        | SimpleHTTPReader
-        | XMLReader
-        | YamlReader
-        | AsyncWriter
-        | YamlWriter
-    ): ...
+    def create(cls, config: dict[str, Any]) -> Any: ...
 
 class WriterFactory(Factory, OptionsConfigMixin):
     FACTORY_NAME: str

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d3469027a26a94ad
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 01d3b28b6297d9dc
 from abc import ABC, abstractmethod
 from collections.abc import Callable
 from typing import Any
@@ -6,6 +6,9 @@ from typing import Any
 from flask.app import Flask as _Flask
 from werkzeug.routing.converters import BaseConverter
 from werkzeug.routing.map import Map as _Map
+
+from ..utils import entry_points as iter_entry_points
+from .proxies import current_app_map_adapter as current_app_map_adapter, other_app_map_adapter as other_app_map_adapter
 
 class InvenioUrlsBuilder(ABC):
     @abstractmethod

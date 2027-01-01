@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9917ea6252dde4de
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 50516adead12f024
 from collections.abc import Iterator
 from typing import Any, Mapping
 
@@ -10,6 +10,8 @@ from marshmallow_oneofschema import OneOfSchema
 from marshmallow_utils.fields.generated import GenMethod as _GenMethod
 from marshmallow_utils.fields.links import Links as _Links2
 from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
+
+from ...proxies import current_transfer_registry as current_transfer_registry
 
 class BaseTransferSchema(Schema):
     type_: String

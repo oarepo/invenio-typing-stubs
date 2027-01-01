@@ -1,13 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0bb39878c394b09e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2818de320e98c20d
 from collections.abc import Callable
 from typing import Any
 
 from flask_principal import Identity
+from invenio_access.permissions import system_identity as system_identity
 from invenio_db.uow import UnitOfWork
-from invenio_drafts_resources.services.records.components import ServiceComponent
+from invenio_drafts_resources.services.records.components import ServiceComponent as ServiceComponent
 from invenio_rdm_records.records.api import RDMDraft, RDMRecord
 from invenio_rdm_records.services.review.service import ReviewService
 from invenio_rdm_records.services.services import RDMRecordService
+from invenio_records_resources.services.uow import TaskOp as TaskOp
+from invenio_requests.tasks import request_moderation as request_moderation
 
 class BaseHandler:
     def update_draft(

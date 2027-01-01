@@ -1,4 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 47b308c0a47f9962
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a78ec32548527846
+from invenio_records.dictutils import dict_lookup as dict_lookup
 from invenio_records_resources.records.systemfields.relations import PIDRelation
 
 class RecordRelationLabels:

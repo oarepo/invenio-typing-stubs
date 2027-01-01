@@ -1,4 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c8e5b175d34ef169
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 92304338aae1b723
+from invenio_i18n import gettext as _
+
 class SecretLinkError(Exception): ...
 
 class InvalidPermissionLevelError(SecretLinkError):

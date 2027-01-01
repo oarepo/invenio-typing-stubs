@@ -1,14 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e0764502b31cf9c5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f5a7d906cab07053
 from typing import Any
 
-from flask_resources.serializers import BaseSerializerSchema
+from flask_resources.serializers import BaseSerializerSchema as BaseSerializerSchema
+from idutils import to_url as to_url
+from invenio_i18n import lazy_gettext as _
+from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow import Schema
 from marshmallow.fields import List, Method, String
 from marshmallow.utils import _Missing
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 
-from ....services.schemas.fields import SanitizedHTML
-from ..schemas import CommonFieldsMixin
+from ....services.schemas.fields import SanitizedHTML as SanitizedHTML
+from ..schemas import CommonFieldsMixin as CommonFieldsMixin
+from ..utils import convert_size as convert_size, get_vocabulary_props as get_vocabulary_props
 
 type _JSON = dict[str, Any]
 

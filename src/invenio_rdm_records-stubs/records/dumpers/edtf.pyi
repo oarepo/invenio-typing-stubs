@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1946076514e2ed7a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 55bd45c38c50a3ca
 from time import struct_time
 from typing import Any
 
 from invenio_records.api import Record
-from invenio_records.dumpers import SearchDumperExt
+from invenio_records.dictutils import dict_lookup as dict_lookup, parse_lookup_key as parse_lookup_key
+from invenio_records.dumpers import SearchDumperExt as SearchDumperExt
 
 type _JSON = dict[str, Any]
 

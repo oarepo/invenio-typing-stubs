@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d37396b9cecc7ec4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 67c1a01e5ef1d4c4
 from typing import Any
 
-from invenio_rest.errors import RESTException
+from invenio_i18n import gettext as _
+from invenio_rest.errors import RESTException as RESTException
 
 class DuplicateEventError(Exception): ...
 class UnknownEventError(Exception): ...

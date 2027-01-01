@@ -1,7 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5f0daa79bfff9712
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ad48c7f4adde53cc
 from typing import Any
 
-from invenio_drafts_resources.services.records.schema import RecordSchema
+from invenio_drafts_resources.services.records.schema import RecordSchema as RecordSchema
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.services.custom_fields import CustomFieldsSchema as CustomFieldsSchema
+from invenio_requests.services.schemas import GenericRequestSchema as GenericRequestSchema
 from marshmallow import Schema
 from marshmallow.fields import Boolean, Dict, Integer, List, Nested, String
 from marshmallow_utils.fields.edtfdatestring import EDTFDateTimeString as _EDTFDateTimeString
@@ -9,8 +12,17 @@ from marshmallow_utils.fields.nestedattr import NestedAttribute as _NestedAttrib
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 from marshmallow_utils.permissions import FieldPermissionsMixin
 
-from .fields import SanitizedHTML
-from .review import CleanReviewMixin
+from .access import AccessSchema as AccessSchema
+from .fields import SanitizedHTML as SanitizedHTML
+from .files import FilesSchema as FilesSchema
+from .metadata import MetadataSchema as MetadataSchema
+from .parent import RDMParentSchema as RDMParentSchema
+from .parent.access import Agent as Agent
+from .pids import PIDSchema as PIDSchema
+from .review import CleanReviewMixin as CleanReviewMixin
+from .stats import StatsSchema as StatsSchema
+from .tombstone import DeletionStatusSchema as DeletionStatusSchema, TombstoneSchema as TombstoneSchema
+from .versions import VersionsSchema as VersionsSchema
 
 def validate_scheme(scheme: str) -> None: ...
 

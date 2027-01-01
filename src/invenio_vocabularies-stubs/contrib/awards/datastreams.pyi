@@ -1,14 +1,26 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 306acd55d81d4e40
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d97acb3d50d0eccf
+from collections.abc import Iterator
 from io import BytesIO
-from typing import Any, NoReturn
+from typing import Any
 
 from _typeshed import Incomplete
+from idutils import is_doi as is_doi
+from invenio_access.permissions import system_identity as system_identity
+from invenio_i18n import lazy_gettext as _
+from invenio_vocabularies.contrib.common.utils import (
+    DOIFileFetchError as DOIFileFetchError,
+    fetch_doi_file as fetch_doi_file,
+)
 from invenio_vocabularies.datastreams.datastreams import StreamEntry
 
-from ...datastreams.readers import BaseReader
-from ...datastreams.transformers import BaseTransformer
-from ...datastreams.writers import ServiceWriter
+from ...datastreams.errors import ReaderError as ReaderError, TransformerError as TransformerError
+from ...datastreams.readers import BaseReader as BaseReader
+from ...datastreams.transformers import BaseTransformer as BaseTransformer
+from ...datastreams.writers import ServiceWriter as ServiceWriter
+from .config import (
+    awards_ec_ror_id as awards_ec_ror_id,
+    awards_openaire_funders_mapping as awards_openaire_funders_mapping,
+)
 
 class AwardsServiceWriter(ServiceWriter):
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
@@ -18,8 +30,8 @@ class OpenAIREProjectTransformer(BaseTransformer):
     def apply(self, stream_entry: StreamEntry, **kwargs: Any) -> StreamEntry: ...
 
 class CORDISProjectHTTPReader(BaseReader):
-    def _iter(self, fp: Incomplete, *args: Any, **kwargs: Any) -> NoReturn: ...
-    def read(self, item: None = None, *args: Any, **kwargs: Any) -> Generator[BytesIO, None, None]: ...
+    def _iter(self, fp: Incomplete, *args: Any, **kwargs: Any) -> Any: ...
+    def read(self, item: None = None, *args: Any, **kwargs: Any) -> Iterator[BytesIO]: ...
 
 class CORDISProjectTransformer(BaseTransformer):
     pic_mapping_params: dict[str, Any]

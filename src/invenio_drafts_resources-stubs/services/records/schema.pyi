@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e135c40ea7520879
-from invenio_records_resources.services.records.schema import BaseRecordSchema
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 57b087225677f52a
+from invenio_records_resources.services.records.schema import BaseRecordSchema as BaseRecordSchema
 from marshmallow import Schema
 from marshmallow.fields import Boolean, Integer, String
 from marshmallow_utils.fields.nestedattr import NestedAttribute as _NestedAttribute

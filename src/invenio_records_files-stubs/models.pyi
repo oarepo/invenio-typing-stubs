@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 81a6140c3bb3652e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2713168b177c9cf9
 from uuid import UUID
 
-from invenio_db import db
-from invenio_files_rest.models import Bucket
-from invenio_records.models import RecordMetadata
+from invenio_db import db as db
+from invenio_files_rest.models import Bucket as Bucket
+from invenio_records.models import RecordMetadata as RecordMetadata
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 
 class RecordsBuckets(db.Model):

@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3cb38de22479e546
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4ae0ad5ea64a5356
 from _io import BufferedReader
-from collections.abc import Generator, ValuesView
+from collections.abc import Iterator, ValuesView
 from contextlib import _GeneratorContextManager
 from functools import cached_property
 from typing import Any
@@ -12,8 +12,9 @@ from invenio_records_resources.services.base.links import LinksTemplate
 from invenio_records_resources.services.files.extractors.zip import ZipFileProxy
 from invenio_records_resources.services.files.service import FileService
 
-from ..base import ServiceItemResult, ServiceListResult
-from ..records.results import RecordItem
+from ...proxies import current_transfer_registry as current_transfer_registry
+from ..base import ServiceItemResult as ServiceItemResult, ServiceListResult as ServiceListResult
+from ..records.results import RecordItem as RecordItem
 
 type _JSON = dict[str, Any]
 
@@ -58,7 +59,7 @@ class FileList(ServiceListResult):
         links_item_tpl: LinksTemplate | None = None,
     ) -> None: ...
     @property
-    def entries(self) -> Generator[dict[str, Any], None, None]: ...
+    def entries(self) -> Iterator[dict[str, Any]]: ...
     def to_dict(self) -> _JSON: ...
 
 class ContainerListResult(ServiceListResult):
@@ -76,9 +77,9 @@ class ContainerListResult(ServiceListResult):
     ) -> None: ...
     def _expand_links(self, container_item_metadata: dict[str, int | str]) -> None: ...
     @cached_property
-    def entries(self) -> Generator[dict[str, Any], None, None]: ...
+    def entries(self) -> Iterator[dict[str, Any]]: ...
     @cached_property
-    def directories(self) -> Generator[dict[str, Any], None, None]: ...
+    def directories(self) -> Iterator[dict[str, Any]]: ...
     def to_dict(self) -> _JSON: ...
 
 class ContainerItemResult(ServiceItemResult):

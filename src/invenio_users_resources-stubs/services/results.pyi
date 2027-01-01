@@ -1,13 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ba223cdcd7bfd0ee
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f0161f6c37484d3
 from _io import BytesIO as _BytesIO
 from datetime import datetime
 
-from invenio_users_resources.records.api import GroupAggregate, UserAggregate
+from invenio_users_resources.records.api import BaseAggregate, GroupAggregate, UserAggregate
 
 class AvatarResult:
     _obj: GroupAggregate | UserAggregate
 
-    def __init__(self, user_or_group: GroupAggregate | UserAggregate) -> None: ...
+    def __init__(self, user_or_group: BaseAggregate) -> None: ...
     @property
     def bytes_io(self) -> _BytesIO: ...
     @property

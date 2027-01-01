@@ -1,7 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e3b3656a8628635b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 43898d67ddb1fa1d
 from flask.app import Flask
+from invenio_app import talisman as talisman
+from invenio_i18n import lazy_gettext as _
 
-from .administration.moderation.resources import AdministrationModerationRequestsResource
+from .administration.moderation.resources import (
+    AdministrationModerationRequestsResource as AdministrationModerationRequestsResource,
+    AdministrationModerationRequestsResourceConfig as AdministrationModerationRequestsResourceConfig,
+)
+from .communities_ui.views.ui import _show_browse_page as _show_browse_page
 
 class MultiProfiler:
     app: Flask

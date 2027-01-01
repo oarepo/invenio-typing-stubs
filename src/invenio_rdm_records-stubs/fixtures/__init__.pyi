@@ -1,5 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8682210e2a0b8a67
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ded1f0b390a51a57
 from flask_principal import Identity
+from invenio_communities.fixtures.tasks import create_demo_community as create_demo_community
 
 from .communities import CommunitiesFixture as CommunitiesFixture
 from .records import RecordsFixture as RecordsFixture

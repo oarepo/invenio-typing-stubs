@@ -1,11 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d81b163b438f8f84
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4e2d8f6227fe9365
 from collections.abc import Generator
 from contextlib import contextmanager
 
+from invenio_db import db as db
 from invenio_db.uow import UnitOfWork
 from invenio_rdm_records.records.api import RDMDraft, RDMFileRecord, RDMMediaFileRecord, RDMRecord
-from invenio_rdm_records.records.processors.base import RecordFilesProcessor
+from invenio_rdm_records.records.processors.base import RecordFilesProcessor as RecordFilesProcessor
+from invenio_rdm_records.services.iiif.storage import tiles_storage as tiles_storage
+from invenio_rdm_records.services.iiif.tasks import (
+    cleanup_tiles_file as cleanup_tiles_file,
+    generate_tiles as generate_tiles,
+)
 from invenio_records_resources.records.systemfields.files.manager import FilesManager
+from invenio_records_resources.services.uow import TaskOp as TaskOp
 
 class TilesProcessor(RecordFilesProcessor):
     @property

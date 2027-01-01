@@ -1,12 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e4cee94e1fd87238
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1f2d6b7886e4bda2
 from collections.abc import Callable
 from typing import Any
 from uuid import UUID
 
 from flask.app import Flask
+from invenio_base.utils import entry_points as entry_points
 from invenio_pidstore.fetchers import FetchedPID
 
-from .models import PersistentIdentifier
+from . import config as config
+from .cli import pid as cmd
+from .errors import PIDDoesNotExistError as PIDDoesNotExistError
+from .models import PersistentIdentifier as PersistentIdentifier, logger as logger
 
 def pid_exists(value: str, pidtype: str | None = None) -> bool: ...
 

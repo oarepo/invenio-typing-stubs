@@ -1,6 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6d9af6d88b05d3e9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f15a04b523cd2891
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
 from marshmallow import Schema, validates_schema
 from marshmallow.fields import Dict, List, Nested
 from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
@@ -8,7 +9,16 @@ from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 from marshmallow_utils.fields.url import URL as _URL
 
-from ...services.schema import BaseVocabularySchema, ContribVocabularyRelationSchema, ModePIDFieldVocabularyMixin
+from ...services.schema import (
+    BaseVocabularySchema as BaseVocabularySchema,
+    ContribVocabularyRelationSchema as ContribVocabularyRelationSchema,
+    ModePIDFieldVocabularyMixin as ModePIDFieldVocabularyMixin,
+    i18n_strings as i18n_strings,
+)
+from ..affiliations.config import affiliation_schemes as affiliation_schemes
+from ..funders.schema import FunderRelationSchema as FunderRelationSchema
+from ..subjects.schema import SubjectRelationSchema as SubjectRelationSchema
+from .config import award_schemes as award_schemes
 
 class AwardOrganizationRelationSchema(ContribVocabularyRelationSchema):
     class Meta:

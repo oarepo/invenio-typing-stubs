@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8a1833e8a14b1379
-from abc import ABC, abstractproperty
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e58bfc4a84ed7b55
+from abc import ABC, abstractmethod
 from collections.abc import Callable
 from typing import Any
 
@@ -7,16 +7,18 @@ from invenio_records_resources.records.api import Record
 from marshmallow.fields import Field
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode
 
+from .errors import CustomFieldsInvalidArgument as CustomFieldsInvalidArgument
+
 class BaseCF(ABC):
     name: str
     _field_args: dict[str, Any]
 
     def __init__(self, name: str, field_args: dict[str, Any] | None = None) -> None: ...
     @property
-    @abstractproperty
+    @abstractmethod
     def mapping(self) -> dict[str, Any]: ...
     @property
-    @abstractproperty
+    @abstractmethod
     def field(self) -> Field: ...
     @property
     def ui_field(self) -> SanitizedUnicode: ...
@@ -27,7 +29,7 @@ class BaseListCF(BaseCF):
     _multiple: bool
     _field_cls: type[SanitizedUnicode]
 
-    def __init__(self, name: str, field_cls: type[SanitizedUnicode], multiple: bool = False, **kwargs: Any) -> None: ...
+    def __init__(self, name: str, field_cls: type[Field], multiple: bool = False, **kwargs: Any) -> None: ...
     @property
     def field(self) -> Field: ...
 

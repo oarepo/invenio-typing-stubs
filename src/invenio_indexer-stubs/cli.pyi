@@ -1,12 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 189352ac7b682b8f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3716509570af46b5
 from collections.abc import Callable
 from typing import Any
 
 import click
 from click.core import Context, Group, Option
 from flask.cli import with_appcontext
-from invenio_search.cli import index
+from invenio_pidstore.models import PersistentIdentifier as PersistentIdentifier, PIDStatus as PIDStatus
+from invenio_search.cli import index as index
 from kombu.entity import Queue
+
+from .api import RecordIndexer as RecordIndexer
+from .proxies import current_indexer_registry as current_indexer_registry
+from .tasks import process_bulk_queue as process_bulk_queue
 
 def abort_if_false(ctx: Context, param: Option, value: bool) -> None: ...
 def resultcallback(group: Group) -> Callable[[Callable[..., Any]], Callable[..., Any]]: ...

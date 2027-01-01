@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. da606b963f6a1376
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4976fe740f85eba8
 from typing import Any
 
-from flask_resources import JSONDeserializer
+from flask_resources import JSONDeserializer as JSONDeserializer
+from invenio_i18n import lazy_gettext as _
 
 from ..errors import DeserializerError as DeserializerError
 from .schema import ROCrateSchema as ROCrateSchema

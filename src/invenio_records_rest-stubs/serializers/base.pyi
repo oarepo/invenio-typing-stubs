@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c9a5f0178732d00d
-from collections.abc import Callable, Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 99a89c2a909d9df9
+from collections.abc import Callable
 from typing import Any
 
 from invenio_pidstore.models import PersistentIdentifier
@@ -13,7 +13,7 @@ class SerializerMixinInterface(object):
         record: Record,
         links_factory: Callable[..., dict[str, str]] | None = None,
         **kwargs: Any,
-    ) -> str | Generator[str, None, None]: ...
+    ) -> Any: ...
     def serialize_search(
         self,
         pid_fetcher: Callable[[str, dict[str, Any]], PersistentIdentifier],
@@ -21,7 +21,7 @@ class SerializerMixinInterface(object):
         links: dict[str, str] | None = None,
         item_links_factory: Callable[..., dict[str, str]] | None = None,
         **kwargs: Any,
-    ) -> str | Generator[str, None, None]: ...
+    ) -> Any: ...
     def serialize_oaipmh(self, pid: PersistentIdentifier, record: dict[str, Any]) -> _Element: ...
 
 class TransformerMixinInterface(object):

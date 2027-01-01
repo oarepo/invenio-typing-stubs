@@ -1,15 +1,31 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 713abb8b1b2203b3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 80a6305264cfcb4d
 from collections.abc import Callable
 from typing import Any
 from uuid import UUID
 
 from flask.app import Flask
+from invenio_pidstore.errors import (
+    PIDDeletedError as PIDDeletedError,
+    PIDDoesNotExistError as PIDDoesNotExistError,
+    PIDMissingObjectError as PIDMissingObjectError,
+    PIDRedirectedError as PIDRedirectedError,
+    PIDUnregistered as PIDUnregistered,
+)
 from invenio_pidstore.models import PersistentIdentifier
-from invenio_pidstore.resolver import Resolver
-from invenio_records.api import Record
+from invenio_pidstore.resolver import Resolver as Resolver
+from invenio_records.api import Record as Record
 from werkzeug.routing import BaseConverter, PathConverter
 from werkzeug.routing.map import Map
 from werkzeug.utils import cached_property
+
+from .errors import (
+    PIDDeletedRESTError as PIDDeletedRESTError,
+    PIDDoesNotExistRESTError as PIDDoesNotExistRESTError,
+    PIDMissingObjectRESTError as PIDMissingObjectRESTError,
+    PIDRedirectedRESTError as PIDRedirectedRESTError,
+    PIDUnregisteredRESTError as PIDUnregisteredRESTError,
+)
+from .proxies import current_records_rest as current_records_rest
 
 marshmallow_major_version: int
 

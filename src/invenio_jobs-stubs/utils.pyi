@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8b2bc56bb86704df
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fd79a457f513b181
 from collections.abc import Callable, Mapping
 from datetime import datetime
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
 from invenio_jobs.models import Job, Run
+from invenio_mail.tasks import send_email as send_email
 from jinja2.sandbox import SandboxedEnvironment
 
 jinja_env: SandboxedEnvironment

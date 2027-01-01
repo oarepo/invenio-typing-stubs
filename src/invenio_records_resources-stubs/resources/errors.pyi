@@ -1,14 +1,38 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e1652faf7daca3e4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 43ae2d7a526bc8ec
 from collections.abc import Callable
 from typing import Any
 
 from flask import Response
 from flask_babel.speaklater import LazyString
-from flask_resources import HTTPJSONException
-from invenio_pidstore.errors import PIDRedirectedError
+from flask_resources import HTTPJSONException as HTTPJSONException, create_error_handler as create_error_handler
+from invenio_i18n import lazy_gettext as _
+from invenio_pidstore.errors import (
+    PIDAlreadyExists as PIDAlreadyExists,
+    PIDDeletedError as PIDDeletedError,
+    PIDDoesNotExistError as PIDDoesNotExistError,
+    PIDRedirectedError as PIDRedirectedError,
+    PIDUnregistered as PIDUnregistered,
+)
+from invenio_records.systemfields.relations import (
+    InvalidCheckValue as InvalidCheckValue,
+    InvalidRelationValue as InvalidRelationValue,
+)
+from invenio_search.engine import search as search
 from opensearchpy.exceptions import RequestError
 
-from ..services.errors import PermissionDeniedError as PermissionDeniedError, ValidationErrorGroup
+from ..errors import validation_error_to_list_errors as validation_error_to_list_errors
+from ..services.errors import (
+    ArchiveDownloadTooLargeException as ArchiveDownloadTooLargeException,
+    FacetNotFoundError as FacetNotFoundError,
+    FailedFileUploadException as FailedFileUploadException,
+    FileKeyNotFoundError as FileKeyNotFoundError,
+    FilesCountExceededException as FilesCountExceededException,
+    PermissionDeniedError as PermissionDeniedError,
+    QuerystringValidationError as QuerystringValidationError,
+    RecordPermissionDeniedError as RecordPermissionDeniedError,
+    RevisionIdMismatchError as RevisionIdMismatchError,
+    ValidationErrorGroup as ValidationErrorGroup,
+)
 
 class HTTPJSONValidationException(HTTPJSONException):
     description: LazyString

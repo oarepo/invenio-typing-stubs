@@ -1,12 +1,31 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 08116ae90902f183
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 54f449a02a1fe1d2
 from collections.abc import Callable
 from typing import Any
 
 from _typeshed import Incomplete
 from flask.wrappers import Response
+from flask_resources import (
+    from_conf as from_conf,
+    request_parser as request_parser,
+    resource_requestctx as resource_requestctx,
+    response_handler as response_handler,
+    route as route,
+)
 from invenio_communities.communities.resources.config import CommunityResourceConfig
 from invenio_communities.communities.services.service import CommunityService
-from invenio_records_resources.resources.records.resource import RecordResource
+from invenio_communities.errors import LogoFileNotFoundError as LogoFileNotFoundError
+from invenio_communities.proxies import current_communities as current_communities
+from invenio_files_rest.errors import StorageError as StorageError
+from invenio_records_resources.resources.files.resource import request_stream as request_stream
+from invenio_records_resources.resources.records.resource import (
+    RecordResource as RecordResource,
+    request_data as request_data,
+    request_extra_args as request_extra_args,
+    request_headers as request_headers,
+    request_search_args as request_search_args,
+    request_view_args as request_view_args,
+)
+from invenio_records_resources.resources.records.utils import search_preference as search_preference
 
 type _JSON = dict[str, Any]
 

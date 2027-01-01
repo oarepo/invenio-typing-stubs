@@ -1,12 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c6c170ab1f1189af
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bd4bbf5a2fb14136
 from functools import partial
 from typing import Any, Self
 
 from flask_principal import Identity
-from invenio_records_resources.services.records.params import FilterParam, ParamInterpreter
+from invenio_records_resources.references import EntityGrant as EntityGrant
+from invenio_records_resources.services.records.params import (
+    FilterParam as FilterParam,
+    ParamInterpreter as ParamInterpreter,
+)
 from invenio_requests.services.requests.config import RequestSearchOptions
 from invenio_search.api import RecordsSearchV2
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Bool
+
+from ...resolvers.registry import ResolverRegistry as ResolverRegistry
 
 type _JSON = dict[str, Any]
 

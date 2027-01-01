@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6c17ed92dec5e6d8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bd1befb06a25ba07
 from _io import BytesIO
 from dataclasses import dataclass
 from io import IOBase
@@ -6,23 +6,26 @@ from typing import Any, Optional, Type, Union
 from uuid import UUID
 
 from flask_principal import Identity
-from invenio_db.uow import UnitOfWork
-from invenio_files_rest.limiters import FileSizeLimit
-from invenio_files_rest.models import FileInstance
-from invenio_files_rest.storage import FileStorage
+from invenio_db import db as db
+from invenio_db.uow import ModelCommitOp as ModelCommitOp, UnitOfWork as UnitOfWork
+from invenio_files_rest.errors import FileSizeError as FileSizeError
+from invenio_files_rest.limiters import FileSizeLimit as FileSizeLimit
+from invenio_files_rest.models import Bucket as Bucket, FileInstance as FileInstance, ObjectVersion as ObjectVersion
+from invenio_files_rest.storage import FileStorage as FileStorage
 from invenio_records_resources.records.api import FileRecord, Record
 from invenio_records_resources.services.files.service import FileService
-from invenio_records_resources.services.files.transfer.providers.multipart import MultipartTransfer
-from invenio_records_resources.services.files.transfer.providers.remote import RemoteTransfer
+from invenio_records_resources.services.files.transfer.base import Transfer
 from sqlalchemy.exc import OperationalError
-from urllib3.response import HTTPResponse
-from werkzeug.wsgi import LimitedStream
 
-from ...records.models import FileRecordModelMixin
-from ..errors import TransferException
-from ..uow import Operation
-from .transfer.providers.fetch import FetchTransfer
-from .transfer.providers.local import LocalTransfer
+from ...records.models import FileRecordModelMixin as FileRecordModelMixin
+from ..errors import FailedFileUploadException as FailedFileUploadException, TransferException as TransferException
+from ..uow import Operation as Operation, RecordCommitOp as RecordCommitOp
+from .components import FileContentComponent as FileContentComponent
+from .components.base import FileServiceComponent as FileServiceComponent
+from .tasks import cleanup_failed_upload as cleanup_failed_upload, discard_failed_upload as discard_failed_upload
+from .transfer import FETCH_TRANSFER_TYPE as FETCH_TRANSFER_TYPE, LOCAL_TRANSFER_TYPE as LOCAL_TRANSFER_TYPE
+from .transfer.providers.fetch import FetchTransfer as FetchTransfer
+from .transfer.providers.local import LocalTransfer as LocalTransfer
 
 STAGED_UPLOAD_MARKER: str
 
@@ -58,11 +61,7 @@ class FileUpload:
 
     def __init__(self, service: FileService) -> None: ...
     def init(
-        self,
-        transfer: FetchTransfer | LocalTransfer | MultipartTransfer,
-        record: Record,
-        file_metadata: dict[str, Any],
-        uow: UnitOfWork,
+        self, transfer: Transfer, record: Record, file_metadata: dict[str, Any], uow: UnitOfWork
     ) -> FileRecord: ...
     def set_content(
         self,
@@ -70,7 +69,7 @@ class FileUpload:
         id_: str,
         record: Record,
         file_key: str,
-        stream: HTTPResponse | LimitedStream,
+        stream: IOBase,
         content_length: int | None,
         uow: UnitOfWork | None = None,
         expected_file_record_id: UUID | None = None,
@@ -92,7 +91,7 @@ class FileUpload:
         id_: str,
         file_key: str,
         record: Record,
-        stream: HTTPResponse | LimitedStream,
+        stream: IOBase,
         content_length: int | None,
         uow: UnitOfWork | None = None,
         expected_file_record_id: UUID | None = None,
@@ -104,15 +103,15 @@ class FileUpload:
         self, identity: Identity, id_: str, record: Record, uow: UnitOfWork | None = None
     ) -> list[FileRecord]: ...
     def uses_staged_upload(self, file_record: FileRecord) -> bool: ...
-    def _supports_staged_upload(self, transfer: FetchTransfer | LocalTransfer | MultipartTransfer) -> bool: ...
-    def _supports_staged_contract(self, transfer_cls: type[FetchTransfer | LocalTransfer | RemoteTransfer]) -> bool: ...
+    def _supports_staged_upload(self, transfer: Transfer) -> bool: ...
+    def _supports_staged_contract(self, transfer_cls: type[Transfer]) -> bool: ...
     def _set_content_in_uow(
         self,
         identity: Identity,
         id_: str,
         file_key: str,
         record: Record,
-        stream: HTTPResponse | LimitedStream,
+        stream: IOBase,
         content_length: int | None,
         *,
         uow: UnitOfWork,

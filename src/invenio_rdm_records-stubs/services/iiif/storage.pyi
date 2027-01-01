@@ -1,10 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ce22fcafd8d389ca
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 617db7b364051307
 from io import BufferedIOBase, BufferedReader
 from pathlib import Path
 from typing import Any, Union
 
-from invenio_rdm_records.records.api import RDMRecord
-from invenio_rdm_records.services.iiif.converter import ImageConverter, PyVIPSImageConverter
+from invenio_rdm_records.records.api import RDMRecord as RDMRecord
+from invenio_rdm_records.services.iiif.converter import (
+    ImageConverter as ImageConverter,
+    PyVIPSImageConverter as PyVIPSImageConverter,
+)
 
 class TilesStorage:
     def __init__(self, *, converter: Union[ImageConverter, dict]) -> None: ...

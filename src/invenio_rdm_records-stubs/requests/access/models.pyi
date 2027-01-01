@@ -1,11 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 17cc2d27536fc676
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3d187a03205ec18a
 from datetime import date, datetime, timedelta
 from typing import Any
 from uuid import UUID
 
 from flask_principal import Need
-from invenio_db import db
+from invenio_db import db as db
 from sqlalchemy.orm.attributes import InstrumentedAttribute
+
+from .permissions import AccessRequestTokenNeed as AccessRequestTokenNeed
 
 type _JSON = dict[str, Any]
 

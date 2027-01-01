@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 16905818a267160a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ba415f01d5dd8c0
 from typing import Any
 from uuid import UUID
 
-from flask_resources.parsers import MultiDictSchema
+from flask_resources.parsers import MultiDictSchema as MultiDictSchema
 from marshmallow import post_load, validates
 from marshmallow.fields import Integer, String
 from werkzeug.datastructures.structures import ImmutableMultiDict

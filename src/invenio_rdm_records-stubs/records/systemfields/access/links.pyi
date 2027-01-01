@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e102089a074dd73d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e90180d8e00194c6
 from collections.abc import Iterable
 from datetime import datetime
 
 from flask_principal import Need
+from invenio_db import db as db
 
-from ....secret_links.models import SecretLink
+from ....secret_links.models import SecretLink as SecretLink
 
 class Link:
     _entity: SecretLink | None

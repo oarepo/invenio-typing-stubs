@@ -1,9 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a3d541521d6c987d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d5bfb60a006fc7b9
+from invenio_i18n import lazy_gettext as _
 from marshmallow.fields import List
 from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
 
-from ...services.schema import BaseVocabularySchema, ContribVocabularyRelationSchema, ModePIDFieldVocabularyMixin
+from ...services.schema import (
+    BaseVocabularySchema as BaseVocabularySchema,
+    ContribVocabularyRelationSchema as ContribVocabularyRelationSchema,
+    ModePIDFieldVocabularyMixin as ModePIDFieldVocabularyMixin,
+)
+from .config import funder_schemes as funder_schemes
 
 class FunderRelationSchema(ContribVocabularyRelationSchema):
     ftf_name: str

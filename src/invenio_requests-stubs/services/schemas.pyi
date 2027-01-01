@@ -1,13 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2b27aa5eba233ece
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c03ed108f2a26aca
 from typing import Any
 
-from invenio_records_resources.services.records.schema import BaseRecordSchema
+from invenio_records_resources.services.records.schema import BaseRecordSchema as BaseRecordSchema
+from invenio_requests.proxies import current_requests as current_requests
 from invenio_requests.records.api import RequestEvent
 from marshmallow import Schema, fields
 from marshmallow.fields import UUID, Boolean, Dict, Integer, List, Method, Nested, String
 from marshmallow_utils.fields.links import Links as _Links2
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode
 from marshmallow_utils.fields.tzdatetime import TZDateTime
+
+from ..customizations.event_types import CommentEventType as CommentEventType, EventType as EventType
 
 class EventTypeMarshmallowField(fields.Str):
     def _serialize(self, value: Any, attr: str | None, data: RequestEvent, **kwargs: Any) -> str: ...

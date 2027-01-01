@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 177a0d72e593e578
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 229c50ab432e36fc
 from collections.abc import Callable
 from typing import Any
 
 from _typeshed import Incomplete
-from flask_resources import MarshmallowSerializer
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import JSONSerializer as JSONSerializer
 
 from .schema import (
     IIIFCanvasV2Schema as IIIFCanvasV2Schema,

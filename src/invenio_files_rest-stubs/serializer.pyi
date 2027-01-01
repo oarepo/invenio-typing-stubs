@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c4ce3cbb4c446766
-from collections.abc import Generator, Iterable, Mapping
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 46b1c92644bb941f
+from collections.abc import Iterable, Iterator, Mapping
 from typing import Any
 
 from celery.result import ResultBase
@@ -11,7 +11,8 @@ from marshmallow.fields import UUID, Boolean, DateTime, Integer, Method, String
 from marshmallow.utils import _Missing
 from werkzeug.datastructures import Headers
 
-from .models import Bucket as Bucket, MultipartObject, ObjectVersion as ObjectVersion, Part
+from .errors import FilesException as FilesException
+from .models import Bucket as Bucket, MultipartObject as MultipartObject, ObjectVersion as ObjectVersion, Part as Part
 
 class BaseSchema(InvenioRestBaseSchema):
     created: DateTime
@@ -73,20 +74,19 @@ serializer_mapping: dict[
 ]
 
 def schema_from_context(
-    context: dict[str, bool | Model | str | type[Bucket | MultipartObject | ObjectVersion | Part]],
-    serializer_mapping: dict[str | type[Bucket | MultipartObject | ObjectVersion | Part], type[BaseSchema]],
+    context: dict[str, bool | Model | str | type[Model]], serializer_mapping: dict[str | type[Model], type[BaseSchema]]
 ) -> tuple[type[BaseSchema], bool]: ...
 def _format_args() -> dict[str, Any]: ...
 def wait_for_taskresult(
     task_result: ResultBase, content: str, interval: float, max_rounds: int
-) -> Generator[str | bytes, None, None]: ...
+) -> Iterator[str | bytes]: ...
 def json_serializer(
-    data: dict[str, str] | Model | list[MultipartObject | ObjectVersion | Part] | str | None = None,
+    data: dict[str, str] | Model | list[Model] | str | None = None,
     code: int = 200,
     headers: Mapping[str, str] | Iterable[tuple[str, str]] | Headers | None = None,
-    context: dict[str, bool | Model | str | type[Bucket | MultipartObject | ObjectVersion | Part]] | None = None,
+    context: dict[str, bool | Model | str | type[Model]] | None = None,
     etag: str | None = None,
     task_result: ResultBase | None = None,
-    serializer_mapping: dict[str | type[Bucket | MultipartObject | ObjectVersion | Part], type[BaseSchema]] = ...,
+    serializer_mapping: dict[str | type[Model], type[BaseSchema]] = ...,
     view_name: str | None = None,
 ) -> Response: ...

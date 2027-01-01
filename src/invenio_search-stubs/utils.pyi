@@ -1,6 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fd81a4e28a9a98f2
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 586685dbdb894931
 from flask.app import Flask
 from werkzeug.local import LocalProxy
+
+from .proxies import current_search as current_search
 
 def timestamp_suffix() -> str: ...
 def prefix_index(index: str | LocalProxy, prefix: str | None = None, app: Flask | None = None) -> str: ...

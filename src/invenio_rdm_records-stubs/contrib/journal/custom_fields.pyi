@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2c99cbabaf522f9e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a9b2e3bfe1a00be2
 from typing import Any
 
-from invenio_records_resources.services.custom_fields import BaseCF
+from idutils import is_issn as is_issn
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.services.custom_fields import BaseCF as BaseCF
 from marshmallow.fields import Nested
 
 class JournalCF(BaseCF):

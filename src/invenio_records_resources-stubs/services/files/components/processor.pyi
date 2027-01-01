@@ -1,9 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 85124ae4470a8808
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e095889c4b628c71
 from flask_principal import Identity
 from invenio_records_resources.records.api import FileRecord, Record
 from invenio_records_resources.services.files.service import FileService
 
-from .base import FileServiceComponent
+from ....proxies import current_service_registry as current_service_registry
+from ....tasks import extract_file_metadata as extract_file_metadata
+from ...uow import TaskOp as TaskOp
+from ..processors import ProcessorRunner as ProcessorRunner
+from .base import FileServiceComponent as FileServiceComponent
 
 class FileProcessorComponent(FileServiceComponent):
     service: FileService  # type: ignore

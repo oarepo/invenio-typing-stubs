@@ -1,6 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8d0d5042c7f3d6e4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e2126e4c11c74d02
 import click
 from flask.cli import with_appcontext
+
+from .proxies import current_queues as current_queues
 
 @click.group(chain=True)
 def queues() -> None: ...

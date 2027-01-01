@@ -1,23 +1,43 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 31a4fe2df73517d8
-from typing import Any, Never
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 25e99ddec503395f
+from typing import Any
 from uuid import UUID
 
 from flask_principal import Identity
+from invenio_access.permissions import system_user_id as system_user_id
+from invenio_db import db as db
 from invenio_db.uow import UnitOfWork
 from invenio_jobs.jobs import PredefinedArgsSchema
+from invenio_jobs.logging.jobs import EMPTY_JOB_CTX as EMPTY_JOB_CTX, with_job_context as with_job_context
 from invenio_jobs.services.config import JobLogServiceConfig, JobsServiceConfig, RunsServiceConfig, TasksServiceConfig
 from invenio_jobs.services.results import AppLogsList, Item, JobItem, JobList, List
-from invenio_records_resources.services.records import RecordService
+from invenio_jobs.tasks import execute_run as execute_run
+from invenio_jobs.utils import send_run_notification as send_run_notification
+from invenio_records_resources.services.base import LinksTemplate as LinksTemplate
+from invenio_records_resources.services.base.utils import map_search_params as map_search_params
+from invenio_records_resources.services.records import RecordService as RecordService
 from invenio_records_resources.services.records.config import RecordServiceConfig
+from invenio_records_resources.services.uow import (
+    ModelCommitOp as ModelCommitOp,
+    ModelDeleteOp as ModelDeleteOp,
+    TaskOp as TaskOp,
+    TaskRevokeOp as TaskRevokeOp,
+    unit_of_work as unit_of_work,
+)
 
-from ..models import Job, Run
+from ..api import AttrDict as AttrDict
+from ..models import Job as Job, Run as Run, RunStatusEnum as RunStatusEnum, Task as Task
+from .errors import (
+    JobNotFoundError as JobNotFoundError,
+    RunNotFoundError as RunNotFoundError,
+    RunStatusChangeError as RunStatusChangeError,
+)
 
 type _JSON = dict[str, Any]
 
 class BaseService(RecordService):
     config: RecordServiceConfig | type[RecordServiceConfig]
 
-    def rebuild_index(self, identity: Identity, uow: UnitOfWork | None = None) -> Never: ...
+    def rebuild_index(self, identity: Identity, uow: UnitOfWork | None = None) -> Any: ...
 
 class TasksService(BaseService):
     config: TasksServiceConfig  # type: ignore

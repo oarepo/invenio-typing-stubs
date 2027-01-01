@@ -1,6 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a57043a0e416c1db
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ad3480d5f58b8308
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
 from marshmallow import Schema, post_load, pre_load
 from marshmallow.fields import Nested, String
 

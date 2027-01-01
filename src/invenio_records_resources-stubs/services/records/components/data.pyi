@@ -1,16 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7474592214bf4f97
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6c96b2f990efec9c
 from typing import Any
 
 from flask_principal import Identity
 from invenio_records_resources.records.api import Record
 from invenio_records_resources.services.records.service import RecordService
 
-from .base import ServiceComponent
+from .base import ServiceComponent as ServiceComponent
 
 type _JSON = dict[str, Any]
 
 class DataComponent(ServiceComponent):
-    service: RecordService  # type: ignore
+    service: RecordService
 
     def create(
         self,

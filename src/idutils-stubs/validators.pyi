@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 93a23da11d1ec646
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 11266515fd8d7466
 from re import Match
 
 from .utils import *
+from .utils import _convert_x_to_10 as _convert_x_to_10
 
 def is_isbn(val: str) -> bool: ...
 def is_issn(val: str) -> bool: ...

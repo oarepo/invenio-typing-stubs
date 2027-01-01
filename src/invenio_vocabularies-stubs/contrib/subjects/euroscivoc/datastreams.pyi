@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 32766395db194205
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ab586a6a48fafe57
 from typing import Any
 
-from invenio_vocabularies.datastreams.transformers import RDFTransformer
+from invenio_vocabularies.datastreams.transformers import RDFTransformer as RDFTransformer
 from rdflib.graph import Graph
 from rdflib.term import URIRef
+
+from ..config import euroscivoc_file_url as euroscivoc_file_url
 
 class EuroSciVocSubjectsTransformer(RDFTransformer):
     def _get_notation(self, subject: URIRef, rdf_graph: Graph) -> str: ...

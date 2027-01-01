@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6a6cdb490dab9edd
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a7f3a742f810e629
 from collections.abc import Mapping
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_administration.views.base import AdminResourceListView
+from invenio_administration.views.base import AdminResourceListView as AdminResourceListView
+from invenio_i18n import lazy_gettext as _
 
 class AuditLogListView(AdminResourceListView):
     api_endpoint: str

@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 77d978fe5e0d3b2f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 023adb92698f9efb
 from functools import partial
 from typing import Self
 
 from flask_principal import Identity
-from invenio_records_resources.services.records.params import SuggestQueryParser
+from invenio_records_resources.services.records.params import SuggestQueryParser as SuggestQueryParser
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Bool, MultiMatch
 
 class FilteredSuggestQueryParser(SuggestQueryParser):

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 00b10e2f9379832d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 54c2881b213054c5
 import sys
 from _io import TextIOWrapper
 from collections.abc import Callable
@@ -6,6 +6,9 @@ from collections.abc import Callable
 import click
 from click.core import Context, Option
 from flask.cli import with_appcontext
+
+from .engine import SEARCH_DISTRIBUTION as SEARCH_DISTRIBUTION, search as search
+from .proxies import current_search as current_search, current_search_client as current_search_client
 
 def abort_if_false(ctx: Context, param: Option, value: bool) -> None: ...
 def search_version_check(f: Callable[..., None]) -> Callable[..., None]: ...

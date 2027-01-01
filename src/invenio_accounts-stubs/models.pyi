@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5aeef5e07eac2fbf
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ddbd6ff2d8f2a61
 from datetime import datetime
 from ipaddress import IPv4Address
 from typing import Any
@@ -6,7 +6,7 @@ from typing import Any
 from flask_security import RoleMixin, UserMixin
 from flask_sqlalchemy.query import Query
 from flask_sqlalchemy.table import _Table
-from invenio_db import db
+from invenio_db import db as db
 from sqlalchemy.ext.hybrid import Comparator, hybrid_property
 from sqlalchemy.orm import validates
 from sqlalchemy.orm.attributes import InstrumentedAttribute
@@ -15,8 +15,16 @@ from sqlalchemy.sql.elements import BinaryExpression
 from sqlalchemy.sql.schema import Index
 from sqlalchemy.sql.sqltypes import JSON
 
-from .profiles import UserPreferenceDict, UserProfileDict
-from .utils import DomainStatus as DomainStatus
+from .errors import AlreadyLinkedError as AlreadyLinkedError
+from .profiles import UserPreferenceDict as UserPreferenceDict, UserProfileDict as UserProfileDict
+from .utils import (
+    DomainStatus as DomainStatus,
+    sanitize_full_name as sanitize_full_name,
+    split_emailaddr as split_emailaddr,
+    validate_username as validate_username,
+)
+
+type _JSON = dict[str, Any]
 
 json_field: JSON
 userrole: _Table
@@ -35,11 +43,11 @@ class Role(db.Model, db.Timestamp, RoleMixin):
 
     def __init__(self, **kwargs: Any) -> None: ...
     @hybrid_property
-    def id(self) -> InstrumentedAttribute | str: ...
+    def id(self) -> str: ...
     @id.setter
     def id(self, value: str) -> None: ...
     @hybrid_property
-    def name(self) -> InstrumentedAttribute | str: ...
+    def name(self) -> str: ...
     @name.setter
     def name(self, value: str) -> None: ...
     def __str__(self) -> str: ...
@@ -74,11 +82,11 @@ class User(db.Model, db.Timestamp, UserMixin):
     @email.setter
     def email(self, email: str) -> None: ...
     @hybrid_property
-    def user_profile(self) -> UserProfileDict: ...
+    def user_profile(self) -> _JSON: ...
     @user_profile.setter
     def user_profile(self, value: dict[str, str]) -> None: ...
     @hybrid_property
-    def preferences(self) -> UserPreferenceDict: ...
+    def preferences(self) -> _JSON: ...
     @preferences.setter
     def preferences(self, value: dict[str, str]) -> None: ...
     def _get_login_info_attr(self, attr_name: str) -> datetime | int | IPv4Address | None: ...

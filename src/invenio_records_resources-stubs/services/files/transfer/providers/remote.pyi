@@ -1,13 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 63401fc87674b064
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a59e7a52d63bf99e
 from typing import Any
 
 from flask.wrappers import Response
+from invenio_files_rest.models import FileInstance as FileInstance, ObjectVersion as ObjectVersion
 from invenio_records_resources.records.api import FileRecord, Record
 from marshmallow import validates
 from marshmallow.fields import String
 
-from ...schema import BaseTransferSchema
-from ..base import Transfer
+from ...schema import BaseTransferSchema as BaseTransferSchema
+from ..base import Transfer as Transfer, TransferStatus as TransferStatus
+from ..constants import REMOTE_TRANSFER_TYPE as REMOTE_TRANSFER_TYPE
 
 class RemoteTransferBase(Transfer):
     class Schema(BaseTransferSchema):

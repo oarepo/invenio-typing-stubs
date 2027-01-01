@@ -1,5 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. af7cec7bd71196c3
-from flask_resources import MarshmallowSerializer
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6befc2d30b9f8cfc
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import JSONSerializer as JSONSerializer
 
 from .schema import GeoJSONSchema as GeoJSONSchema
 

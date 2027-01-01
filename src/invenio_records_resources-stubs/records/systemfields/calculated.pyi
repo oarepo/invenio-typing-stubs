@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1d668068d490c8c9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 26c6ab292fcbda1b
 import abc
 from datetime import datetime
 from typing import Any, Self, overload
 
 from invenio_records.dumpers.search import SearchDumper
-from invenio_records.systemfields import SystemField
+from invenio_records.systemfields import SystemField as SystemField
 from invenio_records_resources.records.api import Record
 
 class CalculatedField(SystemField, abc.ABC):
@@ -26,13 +26,11 @@ class CalculatedField(SystemField, abc.ABC):
         value: bool | datetime | dict[str, bool | int | str | None] | Record | list[str] | str | None,
     ) -> None: ...
     @abc.abstractmethod
-    def calculate(
-        self, record: Record
-    ) -> bool | datetime | dict[str, bool | int | str | None] | Record | list[str] | str | None: ...
+    def calculate(self, record: Record) -> Any | None: ...
 
 class CalculatedIndexedField(CalculatedField):
     _index: bool
 
     def __init__(self, key: str | None = None, use_cache: bool = False, index: bool = False) -> None: ...
-    def pre_dump(self, record: Record, data: Any, dumper: SearchDumper | None = None) -> None: ...
-    def post_load(self, record: Record, data: Any, loader: SearchDumper | None = None) -> None: ...
+    def pre_dump(self, record: Any, data: Any, dumper: SearchDumper | None = None) -> None: ...
+    def post_load(self, record: Any, data: Any, loader: SearchDumper | None = None) -> None: ...

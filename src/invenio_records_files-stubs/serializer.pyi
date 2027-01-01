@@ -1,7 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9ebb18c83f7b9749
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 41214ad500b4a6ae
 from typing import Any
 
-from invenio_files_rest.serializer import Bucket, BucketSchema, ObjectVersion, ObjectVersionSchema
+from invenio_files_rest.serializer import (
+    Bucket as Bucket,
+    BucketSchema as BucketSchema,
+    ObjectVersion as ObjectVersion,
+    ObjectVersionSchema as ObjectVersionSchema,
+)
 from marshmallow import post_dump
 
 class RecordObjectVersionSchema(ObjectVersionSchema):

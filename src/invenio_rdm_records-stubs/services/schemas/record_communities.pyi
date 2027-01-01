@@ -1,4 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0f3c19a6b7282fe5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a5844ffd3da0d9e6
+from invenio_i18n import lazy_gettext as _
+from invenio_requests.customizations import CommentEventType as CommentEventType
 from marshmallow import Schema, validates
 from marshmallow.fields import Boolean, List, Nested, String
 

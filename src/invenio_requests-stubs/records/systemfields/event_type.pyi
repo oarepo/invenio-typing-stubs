@@ -1,16 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cb67aedc9e2fef58
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1e6fac2cbccac73b
 from typing import Any, Self, overload
 
-from invenio_records.systemfields import ModelField
+from invenio_records.systemfields import ModelField as ModelField
 from invenio_requests.customizations.event_types import CommentEventType, LogEventType
 from invenio_requests.records.api import RequestEvent
 from invenio_requests.records.models import RequestEventModel
 
+from ...customizations import EventType as EventType
+from ...proxies import current_event_type_registry as current_event_type_registry
+
 class EventTypeField(ModelField):
     @staticmethod
-    def get_instance(
-        value: LogEventType | str | type[CommentEventType | LogEventType],
-    ) -> CommentEventType | LogEventType: ...
+    def get_instance(value: LogEventType | str | type[EventType]) -> CommentEventType | LogEventType: ...
     def _set(self, model: RequestEventModel, value: LogEventType | type[CommentEventType]) -> None: ...
     def set_obj(self, instance: RequestEvent, obj: LogEventType) -> None: ...
     def __set__(self, record: RequestEvent, value: type[LogEventType]) -> None: ...
@@ -21,6 +22,4 @@ class EventTypeField(ModelField):
     def __get__(
         self, record: RequestEvent, owner: type[RequestEvent] | None = ...
     ) -> CommentEventType | LogEventType: ...
-    def pre_init(
-        self, record: RequestEvent, data: Any, model: RequestEventModel | None = None, **kwargs: Any
-    ) -> None: ...
+    def pre_init(self, record: Any, data: Any, model: RequestEventModel | None = None, **kwargs: Any) -> None: ...

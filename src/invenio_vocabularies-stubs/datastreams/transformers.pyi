@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 55f476089050bf8d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b48c90c60a7b7f95
 from abc import ABC, abstractmethod
 from typing import Any
 
@@ -9,6 +9,7 @@ from rdflib.namespace import Namespace
 from rdflib.term import URIRef
 
 from .errors import TransformerError as TransformerError
+from .xml import etree_to_dict as etree_to_dict
 
 class BaseTransformer(ABC):
     @abstractmethod

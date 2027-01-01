@@ -1,10 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6972f7268307ca8e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. eac295045a260985
 from invenio_audit_logs.records.models import AuditLog as _AuditLog
 from invenio_audit_logs.records.systemfields.action import ActionField
-from invenio_records.dumpers import SearchDumper
-from invenio_records.systemfields import DictField, ModelField
-from invenio_records_resources.records.api import Record
-from invenio_records_resources.records.systemfields import IndexField
+from invenio_records.dumpers import SearchDumper as SearchDumper
+from invenio_records.systemfields import DictField as DictField, ModelField as ModelField
+from invenio_records_resources.records.api import Record as Record
+from invenio_records_resources.records.systemfields import IndexField as IndexField
+
+from . import models as models, systemfields as systemfields
 
 class AuditLog(Record):
     model_cls: type[_AuditLog]

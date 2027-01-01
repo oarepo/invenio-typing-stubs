@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4c0fb819d775eeb9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1078d203bc6277da
 from collections.abc import Callable
 from typing import Any
 
@@ -6,10 +6,19 @@ from _typeshed import Incomplete
 from flask_admin.actions import action
 from flask_admin.contrib.sqla import ModelView
 from flask_wtf.form import FlaskForm as _FlaskForm
+from invenio_db import db as db
 from markupsafe import Markup
 from wtforms.fields.core import Field
 
-from .models import Bucket, FileInstance, Location, MultipartObject, ObjectVersion
+from .models import (
+    Bucket as Bucket,
+    FileInstance as FileInstance,
+    Location as Location,
+    MultipartObject as MultipartObject,
+    ObjectVersion as ObjectVersion,
+    slug_pattern as slug_pattern,
+)
+from .tasks import verify_checksum as verify_checksum
 
 type _JSON = dict[str, Any]
 

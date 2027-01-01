@@ -1,14 +1,26 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 54ebb01e0afbb565
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 16b8196bdd2237db
 from typing import Any, Self
 from uuid import UUID
 
 from flask_principal import Identity
-from invenio_records.dumpers import SearchDumper
-from invenio_records.systemfields import ModelField, RelationsField
-from invenio_records_resources.records.api import Record
-from invenio_records_resources.records.systemfields import IndexField
+from invenio_accounts.models import Role as Role, User as User
+from invenio_db import db as db
+from invenio_records.dumpers import SearchDumper as SearchDumper
+from invenio_records.dumpers.indexedat import IndexedAtDumperExt as IndexedAtDumperExt
+from invenio_records.dumpers.relations import RelationDumperExt as RelationDumperExt
+from invenio_records.systemfields import (
+    ModelField as ModelField,
+    ModelRelation as ModelRelation,
+    RelationsField as RelationsField,
+)
+from invenio_records_resources.records.api import Record as Record
+from invenio_records_resources.records.systemfields import IndexField as IndexField
+from invenio_requests.records.api import Request as Request
+from invenio_users_resources.records.api import GroupAggregate as GroupAggregate, UserAggregate as UserAggregate
 
-from .models import ArchivedMemberRequestModel, MemberModel
+from ..errors import InvalidMemberError as InvalidMemberError
+from .dumpers import RequestTypeDumperExt as RequestTypeDumperExt
+from .models import ArchivedMemberRequestModel as ArchivedMemberRequestModel, MemberModel as MemberModel
 
 relations_dumper: SearchDumper
 

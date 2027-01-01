@@ -1,12 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0e948149a62a0b73
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6d1aa8d4f82d4d96
 from datetime import date
 from typing import Any
 
 from flask_principal import Identity
 from invenio_banners.services.config import BannerServiceConfig
 from invenio_banners.services.results import BannerItem, BannerList
-from invenio_db.uow import UnitOfWork
-from invenio_records_resources.services import RecordService
+from invenio_db.uow import UnitOfWork, unit_of_work as unit_of_work
+from invenio_records_resources.services import RecordService as RecordService
+from invenio_records_resources.services.base import LinksTemplate as LinksTemplate
+from invenio_records_resources.services.base.utils import map_search_params as map_search_params
+
+from ..records.models import BannerModel as BannerModel
+from ..utils import strtobool as strtobool
 
 type _JSON = dict[str, Any]
 

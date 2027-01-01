@@ -1,14 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cb86f58fa2da6fa7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 89f201c5bfa23f9c
 import enum
 from datetime import datetime, timedelta
 from typing import Any, Never, Self
 from uuid import UUID
 
 from celery.schedules import crontab
-from invenio_accounts.models import User
-from invenio_db import db
+from flask_sqlalchemy.model import Model
+from invenio_accounts.models import User as User
+from invenio_db import db as db
 from invenio_jobs.jobs import JobType
-from invenio_users_resources.records import UserAggregate
+from invenio_jobs.proxies import current_jobs as current_jobs
+from invenio_jobs.utils import job_arg_json_dumper as job_arg_json_dumper
+from invenio_users_resources.records import UserAggregate as UserAggregate
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.orm.dynamic import AppenderQuery
 from sqlalchemy.sql.schema import Index
@@ -17,7 +20,7 @@ from werkzeug.utils import cached_property
 
 JSON: _JSON2
 
-def _dump_dict(model: Job | Run) -> dict[str, Any]: ...
+def _dump_dict(model: Model) -> dict[str, Any]: ...
 def _split_task_arguments(
     task_arguments: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[dict[str, dict[str, Any]], None]: ...

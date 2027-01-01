@@ -1,14 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c13409765b292969
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4765503f0fe6fbe3
 from collections.abc import Mapping
 from typing import Any
 
 from flask_babel.speaklater import LazyString
 from invenio_administration.views.base import (
-    AdminResourceCreateView,
-    AdminResourceDetailView,
-    AdminResourceEditView,
-    AdminResourceListView,
+    AdminResourceCreateView as AdminResourceCreateView,
+    AdminResourceDetailView as AdminResourceDetailView,
+    AdminResourceEditView as AdminResourceEditView,
+    AdminResourceListView as AdminResourceListView,
 )
+from invenio_i18n import lazy_gettext as _
+
+from ..users.permissions import can_access_user_administration as can_access_user_administration
 
 class RoleAdminMixin:
     resource_config: str

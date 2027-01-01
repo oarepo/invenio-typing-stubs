@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3c3b951598c26f69
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8dccc38d81f7165a
 from collections.abc import Callable
 from typing import Any
 
@@ -6,9 +6,19 @@ from _typeshed import Incomplete
 from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask.wrappers import Response
+from invenio_pidstore.errors import (
+    PIDDeletedError as PIDDeletedError,
+    PIDDoesNotExistError as PIDDoesNotExistError,
+    PIDMissingObjectError as PIDMissingObjectError,
+    PIDRedirectedError as PIDRedirectedError,
+    PIDUnregistered as PIDUnregistered,
+)
 from invenio_pidstore.models import PersistentIdentifier
-from invenio_pidstore.resolver import Resolver
-from invenio_records.api import Record
+from invenio_pidstore.resolver import Resolver as Resolver
+from invenio_records.api import Record as Record
+
+from .signals import record_viewed as record_viewed
+from .utils import obj_or_import_string as obj_or_import_string
 
 current_permission_factory: Callable[..., Incomplete]
 

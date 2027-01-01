@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9fc05e619392b7f4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d229f18554c0ae75
 from flask_principal import Identity
 from invenio_records_resources.records.api import FileRecord
 
-from ..base import EndpointLink, Link
+from ..base import EndpointLink as EndpointLink, Link as Link
 
 class FileLink(Link):
     @staticmethod

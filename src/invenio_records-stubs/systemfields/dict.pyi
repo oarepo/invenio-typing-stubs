@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 11961ba511497166
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a06a5bc7c0643ff4
 from typing import Any, Self, overload
 
 from invenio_records.api import Record
 
-from ..dictutils import clear_none
-from .base import SystemField
+from ..dictutils import clear_none as clear_none, dict_lookup as dict_lookup
+from .base import SystemField as SystemField
 
 class DictField(SystemField):
     clear_none: bool

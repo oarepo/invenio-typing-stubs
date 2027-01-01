@@ -1,5 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a5334ea936fa8f66
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5a2e1e8d1a7cbbb6
 from typing import Any
+
+from flask_resources import resource_requestctx as resource_requestctx
 
 type _JSON = dict[str, Any]
 

@@ -1,18 +1,44 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c4373bc44012f6b7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f965eeedb406b561
 from datetime import timedelta
-from typing import Any, Never
+from typing import Any
 from uuid import UUID
 
 from flask_principal import Identity
+from invenio_audit_logs.services import AuditLogOp as AuditLogOp
+from invenio_db import db as db
+from invenio_drafts_resources.auditlog.actions import (
+    DraftCreateAuditLog as DraftCreateAuditLog,
+    DraftDeleteAuditLog as DraftDeleteAuditLog,
+    DraftEditAuditLog as DraftEditAuditLog,
+    DraftNewVersionAuditLog as DraftNewVersionAuditLog,
+    RecordPublishAuditLog as RecordPublishAuditLog,
+)
 from invenio_drafts_resources.records.api import Draft, ParentRecord, Record
 from invenio_drafts_resources.services.records.config import RecordServiceConfig
+from invenio_i18n import gettext as _
 from invenio_indexer.api import RecordIndexer
-from invenio_records_resources.services import RecordService as RecordServiceBase, ServiceSchemaWrapper
+from invenio_pidstore.errors import PIDDoesNotExistError as PIDDoesNotExistError
+from invenio_records_resources.services import (
+    LinksTemplate as LinksTemplate,
+    RecordService as RecordServiceBase,
+    ServiceSchemaWrapper as ServiceSchemaWrapper,
+)
 from invenio_records_resources.services.files.results import FileList
 from invenio_records_resources.services.files.service import FileService
 from invenio_records_resources.services.records.results import RecordItem, RecordList
-from invenio_records_resources.services.uow import UnitOfWork
+from invenio_records_resources.services.uow import (
+    RecordBulkIndexOp as RecordBulkIndexOp,
+    RecordCommitOp as RecordCommitOp,
+    RecordDeleteOp as RecordDeleteOp,
+    RecordIndexOp as RecordIndexOp,
+    UnitOfWork as UnitOfWork,
+    unit_of_work as unit_of_work,
+)
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Bool, Term
+
+from ...resources.records.errors import DraftNotCreatedError as DraftNotCreatedError
+from .uow import ParentRecordCommitOp as ParentRecordCommitOp
 
 type _JSON = dict[str, Any]
 
@@ -37,7 +63,7 @@ class RecordService(RecordServiceBase):
     def draft_cls(self) -> type[Draft]: ...
     @property
     def draft_indexer(self) -> RecordIndexer: ...
-    def update(self, *args: Any, **kwargs: Any) -> Never: ...
+    def update(self, *args: Any, **kwargs: Any) -> Any: ...
     def search_drafts(
         self,
         identity: Identity,

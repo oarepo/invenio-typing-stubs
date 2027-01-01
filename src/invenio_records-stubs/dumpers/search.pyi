@@ -1,14 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5b7b81d87b31cfa2
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e9cd584a5b0d8a1f
+from collections.abc import Iterator
 from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from flask_sqlalchemy.model import Model
+from invenio_db import db as db
 from invenio_records.api import Record
+from invenio_records.models import RecordMetadataBase
 
-from ..systemfields.model import ModelField
-from .base import Dumper
+from ..systemfields.model import ModelField as ModelField
+from .base import Dumper as Dumper
 
 type _JSON = dict[str, Any]
 
@@ -26,7 +27,9 @@ class SearchDumper(Dumper):
         model_fields: dict[str, tuple[str, type[datetime | int | str | UUID]]] | None = None,
     ) -> None: ...
     @staticmethod
-    def _sa_type(model_cls: type[Model], model_field_name: str) -> type[bool | datetime | int | str | UUID]: ...
+    def _sa_type(
+        model_cls: type[RecordMetadataBase], model_field_name: str
+    ) -> type[bool | datetime | int | str | UUID]: ...
     @staticmethod
     def _serialize(
         value: Any, dump_type: type[bool | datetime | dict | int | str | UUID]
@@ -52,6 +55,6 @@ class SearchDumper(Dumper):
         dump_type: type[bool | datetime | dict | int | str | UUID] | None,
     ) -> bool | datetime | dict[str, Any] | int | str | UUID | None: ...
     @staticmethod
-    def _iter_modelfields(record_cls: type[Record]) -> Generator[ModelField, None, None]: ...
+    def _iter_modelfields(record_cls: type[Record]) -> Iterator[ModelField]: ...
     def dump(self, record: Record, data: _JSON) -> dict[str, Any]: ...
     def load(self, dump_data: dict[str, Any], record_cls: type[Record]) -> Record: ...

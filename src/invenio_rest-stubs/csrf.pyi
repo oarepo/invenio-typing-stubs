@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9469860e20236a81
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 45fcbfc6ab9bdf85
 from collections.abc import Callable
 from typing import NoReturn
 from urllib.parse import ParseResult
@@ -7,7 +7,7 @@ from _typeshed import Incomplete
 from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask.wrappers import Response
-from invenio_base.jws import TimedJSONWebSignatureSerializer
+from invenio_base.jws import TimedJSONWebSignatureSerializer as TimedJSONWebSignatureSerializer
 
 REASON_NO_REFERER: str
 REASON_BAD_REFERER: str

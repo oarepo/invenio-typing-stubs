@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9ab98c65d2c3d64d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 71ddb70fba63f9b7
 from collections.abc import Callable, Sequence
 from types import MethodType
 from typing import Any
@@ -11,6 +11,11 @@ from invenio_base.urls.builders import InvenioUrlsBuilder
 from werkzeug.middleware.dispatcher import DispatcherMiddleware
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.routing.converters import BaseConverter
+
+from .signals import app_created as app_created, app_loaded as app_loaded
+from .urls.builders import NoOpInvenioUrlsBuilder as NoOpInvenioUrlsBuilder
+from .urls.helpers import invenio_url_for as invenio_url_for
+from .utils import entry_points as iter_entry_points
 
 type _BlueprintOrFactory = Blueprint | Callable[[_Flask], Blueprint]
 

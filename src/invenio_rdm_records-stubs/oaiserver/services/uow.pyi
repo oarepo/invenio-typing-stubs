@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9ab6aaee222d63f0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. daa6b559245d4bd9
+from invenio_db import db as db
 from invenio_db.uow import UnitOfWork
 from invenio_oaiserver.models import OAISet
-from invenio_records_resources.services.uow import Operation
+from invenio_records_resources.services.uow import Operation as Operation
 
 class OAISetCommitOp(Operation):
     _oai_set: OAISet

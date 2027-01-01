@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 07dbe5ca8e7c0cbb
-from collections.abc import Generator, Iterator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0ae886fa04027978
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Any
+
+from invenio_i18n import lazy_gettext as _
 
 @dataclass(frozen=True)
 class Role:
@@ -29,5 +31,5 @@ class RoleRegistry:
     def roles(self) -> list[Role]: ...
     @property
     def owner_role(self) -> Role: ...
-    def can(self, action: str) -> Generator[Role, None, None]: ...
+    def can(self, action: str) -> Iterator[Role]: ...
     def manager_roles(self, role_name: str) -> list[Role]: ...

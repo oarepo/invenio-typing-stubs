@@ -1,10 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a221cf804266204c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7fda705b4dbd65ef
 from typing import Any
 
 from celery.app.base import Celery
 from celery.signals import import_modules
 from celery.utils.dispatch.signal import Signal
 from flask.app import Flask
+from invenio_base.utils import entry_points as entry_points
+
+from . import config as config
 
 class InvenioCelery(object):
     celery: Celery | None

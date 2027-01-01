@@ -1,23 +1,43 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 004c1b0fcfe46114
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 39f69bf8f98fdd73
 from collections.abc import Mapping, Sequence
 from functools import partial
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
 from invenio_indexer.api import RecordIndexer
-from invenio_records_resources.services import RecordServiceConfig, SearchOptions
+from invenio_records_permissions.policies.base import BasePermissionPolicy
+from invenio_records_resources.services import (
+    RecordServiceConfig as RecordServiceConfig,
+    SearchOptions as SearchOptions,
+)
 from invenio_records_resources.services.base.components import BaseServiceComponent
-from invenio_records_resources.services.base.config import ConfiguratorMixin, FromConfig
+from invenio_records_resources.services.base.config import (
+    ConfiguratorMixin as ConfiguratorMixin,
+    FromConfig as FromConfig,
+)
 from invenio_records_resources.services.base.links import ConditionalLink, EndpointLink, ExternalLink
+from invenio_records_resources.services.records.components import MetadataComponent as MetadataComponent
 from invenio_records_resources.services.records.facets.facets import Facet
-from invenio_records_resources.services.records.queryparser import QueryParser
+from invenio_records_resources.services.records.links import pagination_endpoint_links as pagination_endpoint_links
+from invenio_records_resources.services.records.queryparser import (
+    QueryParser as QueryParser,
+    SearchFieldTransformer as SearchFieldTransformer,
+)
 from marshmallow.schema import Schema
 
-from ...communities.records.api import Community
-from ..records import Member
-from ..records.api import ArchivedMemberRequest
-from . import facets
+from ...communities.records.api import Community as Community
+from ...permissions import CommunityPermissionPolicy as CommunityPermissionPolicy
+from ..records import Member as Member
+from ..records.api import ArchivedMemberRequest as ArchivedMemberRequest
+from . import facets as facets
+from .components import CommunityMemberCachingComponent as CommunityMemberCachingComponent
+from .links import (
+    MemberRequestActionsEndpointLinks as MemberRequestActionsEndpointLinks,
+    MemberRequestCommunityDashboardEndpointLink as MemberRequestCommunityDashboardEndpointLink,
+)
+from .schemas import MemberEntitySchema as MemberEntitySchema
 
-type _Link = ExternalLink | EndpointLink | ConditionalLink
+type _Link = ExternalLink | EndpointLink | ConditionalLink | Any
 type _Links = Mapping[str, _Link]
 type _QueryParser = type[QueryParser] | partial[Any]
 
@@ -50,8 +70,8 @@ class MemberServiceConfig(RecordServiceConfig, ConfiguratorMixin):
     archive_cls: type[ArchivedMemberRequest]
     archive_indexer_cls: type[RecordIndexer]
     archive_indexer_queue_name: str
-    permission_policy_cls: FromConfig
-    search: type[MemberSearchOptions]
+    permission_policy_cls: type[BasePermissionPolicy]
+    search: type[SearchOptions]
     search_public: type[PublicSearchOptions]
     search_invitations: type[InvitationsSearchOptions]
     links_item: _Links

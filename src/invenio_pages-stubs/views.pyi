@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5b07db8f8612e0dc
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a3cb60a4b1f1f5ae
 from collections.abc import Awaitable, Callable
 from typing import Any
 
@@ -6,7 +6,12 @@ from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask.typing import ResponseReturnValue
 from flask.wrappers import Response
+from invenio_db import db as db
+from invenio_i18n import get_locale as get_locale
 from werkzeug.exceptions import NotFound
+
+from .proxies import current_pages_service as current_pages_service
+from .records.models import PageModel as Page
 
 blueprint: _Blueprint
 

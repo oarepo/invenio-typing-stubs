@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8834607e2d516864
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fe4972bd204d5727
 from typing import Any
 
+from invenio_records_rest.utils import marshmallow_major_version as marshmallow_major_version
 from marshmallow.utils import _Missing
 
-from .marshmallow_contrib import Function, Method
+from .marshmallow_contrib import Function as Function, Method as Method
 
 class GeneratedValue(object): ...
 

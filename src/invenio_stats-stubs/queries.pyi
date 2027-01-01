@@ -1,22 +1,29 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3169e92fd7a42c81
+# Written by rpte-stubs. Put changes into stubs.toml, not here. de46f7b9850b1f7e
 from collections.abc import Callable
 from datetime import datetime
-from typing import Any, Never
+from typing import Any
 
+from _typeshed import Incomplete
+from invenio_search import current_search_client as current_search_client
+from invenio_search.engine import dsl as dsl
+from invenio_search.utils import build_alias_name as build_alias_name
 from opensearch_dsl.search import Search
 from opensearchpy.client import OpenSearch
 from werkzeug.local import LocalProxy
 
+from .errors import InvalidRequestInputError as InvalidRequestInputError
+from .utils import format_datetime_iso as format_datetime_iso
+
 class Query(object):
     name: str
     index: str
-    client: LocalProxy
+    client: Incomplete
 
     def __init__(
         self, name: str, index: str, client: OpenSearch | LocalProxy | None = None, *args: Any, **kwargs: Any
     ) -> None: ...
     def extract_date(self, date: datetime) -> datetime: ...
-    def run(self, *args: Any, **kwargs: Any) -> Never: ...
+    def run(self, *args: Any, **kwargs: Any) -> Any: ...
 
 class DateHistogramQuery(Query):
     allowed_intervals: list[str]

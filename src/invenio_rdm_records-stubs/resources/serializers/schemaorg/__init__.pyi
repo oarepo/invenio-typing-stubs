@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 29e64b6b40ef7ab8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 35a04fbd0565d247
 from collections.abc import Callable
 
 from _typeshed import Incomplete
-from flask_resources import MarshmallowSerializer
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import JSONSerializer as JSONSerializer
 
 from ....contrib.journal.processors import JournalSchemaorgDumper as JournalSchemaorgDumper
 from .schema import SchemaorgSchema as SchemaorgSchema

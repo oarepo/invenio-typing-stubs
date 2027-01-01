@@ -9,17 +9,24 @@
 # Updates .venv and uv.lock. In src/, only stubs that differ are written, and those of modules that are gone removed.
 # A stub that was edited by hand stops the build: move the change to data/overrides and delete the file.
 #
+# The generator is cloned from GitHub. To use one that is not pushed yet, with its uncommitted changes:
+#
+#     RPTE_REPO=~/Projects/rpte ./build.sh
+#
 # Nothing is sent to the language model; its earlier answers in data/guesses.jsonl are used. Options are passed to
 # rpte-stubs.
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")"
 
-# Both can be set as environment variables
+# Both can be set as environment variables. A directory is used as it is, without the branch
 RPTE_REPO=${RPTE_REPO:-git@github.com:oarepo/rust-python-types-extractor.git}
 RPTE_BRANCH=${RPTE_BRANCH:-main}
 
+rpte=.temp/rpte
+if [[ -d $RPTE_REPO ]]; then rpte=$(cd "$RPTE_REPO" && pwd); fi # before the next cd, as it can be relative
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
 rpte_stubs() {
-    .temp/rpte/gen_stubs.sh --offline "$@"
+    "$rpte/gen_stubs.sh" --offline "$@"
 }
 
 check_sources() {
@@ -52,7 +59,9 @@ env -u VIRTUAL_ENV uv sync --quiet --extra dev --extra tests
 
 rm -rf .temp
 mkdir .temp
-git clone --quiet --depth 1 --branch "$RPTE_BRANCH" "$RPTE_REPO" .temp/rpte
+if [[ $rpte == .temp/rpte ]]; then
+    git clone --quiet --depth 1 --branch "$RPTE_BRANCH" "$RPTE_REPO" "$rpte"
+fi
 
 rpte_stubs "$@"
 rpte_stubs --explain '*' >.temp/explanations.txt 2>/dev/null # the first run has shown the messages

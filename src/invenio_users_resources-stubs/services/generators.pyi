@@ -1,16 +1,32 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2970a17ed5a04e25
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9758f83118437a9e
 from abc import abstractmethod
-from collections.abc import Collection
+from collections.abc import Collection, Iterable
 from typing import Any
 
 from flask_principal import Identity, Need
-from invenio_records_permissions.generators import ConditionalGenerator, Generator, SameAs
-from invenio_users_resources.records.api import GroupAggregate, UserAggregate
+from invenio_access import (
+    ActionRoles as ActionRoles,
+    ActionUsers as ActionUsers,
+    Permission as Permission,
+    any_user as any_user,
+    superuser_access as superuser_access,
+)
+from invenio_access.models import Role as Role
+from invenio_access.permissions import system_process as system_process
+from invenio_access.utils import get_identity as get_identity
+from invenio_db import db as db
+from invenio_records.dictutils import dict_lookup as dict_lookup
+from invenio_records_permissions.generators import (
+    ConditionalGenerator as ConditionalGenerator,
+    Generator as Generator,
+    UserNeed as UserNeed,
+)
+from invenio_search.engine import dsl as dsl
+from invenio_users_resources.records.api import BaseAggregate, GroupAggregate, UserAggregate
 from opensearch_dsl.query import Query
 
-type _Branch = _Permission | tuple[Generator, ...]
-type _Needs = Collection[tuple[Any, ...]]
-type _Permission = list[Generator] | SameAs
+type _Branch = Iterable[Generator]
+type _Needs = Collection[Any]
 
 class IfPublic(ConditionalGenerator):
     _field_name: str
@@ -26,13 +42,11 @@ class IfPublicUser(IfPublic):
     def __init__(self, then_: _Branch, else_: _Branch) -> None: ...
 
 class Self(Generator):
-    def needs(self, record: UserAggregate | None = None, **kwargs: Any) -> _Needs: ...
+    def needs(self, record: Any | None = None, **kwargs: Any) -> _Needs: ...
     def query_filter(self, identity: Identity | None = None, **kwargs: Any) -> Query | None: ...
 
 class PreventSelf(Generator):
-    def excludes(
-        self, record: UserAggregate | None = None, actor_id: int | str | None = None, **kwargs: Any
-    ) -> _Needs: ...
+    def excludes(self, record: Any | None = None, actor_id: int | str | None = None, **kwargs: Any) -> _Needs: ...
 
 class IfGroupNotManaged(ConditionalGenerator):
     _field_name: str
@@ -52,16 +66,14 @@ class DenyAll(Generator):
 
 class ProtectedGroupIdentifiers(Generator):
     def _is_protected(self, record: dict[str, str] | GroupAggregate, **kwargs: Any) -> bool: ...
-    def excludes(
-        self, record: dict[str, str] | GroupAggregate | None = None, identity: Identity | None = None, **kwargs: Any
-    ) -> _Needs: ...
+    def excludes(self, record: Any | None = None, identity: Identity | None = None, **kwargs: Any) -> _Needs: ...
 
 class AdministrationAction(Generator):
     action: Need
 
     def __init__(self, action: Need) -> None: ...
     @abstractmethod
-    def _records_to_exclude(self) -> list[int] | list[str]: ...
+    def _records_to_exclude(self) -> Any: ...
     def needs(self, **kwargs: Any) -> _Needs: ...
     def query_filter(self, identity: Identity | None = None, **kwargs: Any) -> Query | None: ...
 
@@ -74,8 +86,8 @@ class AdministrationGroupAction(AdministrationAction):
 class IfSuperAdmin(ConditionalGenerator):
     def _is_user_superadmin(self, identity: Identity) -> bool: ...
     def _is_role_superadmin(self, record: GroupAggregate) -> bool: ...
-    def _is_record_superadmin(self, record: GroupAggregate | UserAggregate) -> bool: ...
+    def _is_record_superadmin(self, record: BaseAggregate) -> bool: ...
     def _condition(
-        self, record: GroupAggregate | UserAggregate | None = None, identity: Identity | None = None, **kwargs: Any
+        self, record: BaseAggregate | None = None, identity: Identity | None = None, **kwargs: Any
     ) -> bool: ...
     def query_filter(self, identity: Identity | None = None, **kwargs: Any) -> Query | None: ...

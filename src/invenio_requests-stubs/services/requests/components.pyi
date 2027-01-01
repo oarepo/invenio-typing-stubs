@@ -1,10 +1,23 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 039409df1025a264
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 47e4c829db584e33
 from typing import Any
 
 from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
-from invenio_records_resources.services.records.components import DataComponent, ServiceComponent
-from invenio_requests.records.api import Request, RequestEvent
+from invenio_i18n import _ as _
+from invenio_records_resources.services.errors import ValidationErrorGroup as ValidationErrorGroup
+from invenio_records_resources.services.records.components import (
+    DataComponent as DataComponent,
+    ServiceComponent as ServiceComponent,
+)
+from invenio_requests.customizations.event_types import (
+    LogEventType as LogEventType,
+    ReviewersUpdatedType as ReviewersUpdatedType,
+)
+from invenio_requests.proxies import (
+    current_events_service as current_events_service,
+    current_request_files_service as current_request_files_service,
+)
+from invenio_requests.records.api import Request, RequestEvent, RequestFile as RequestFile
 from invenio_requests.services.events.service import RequestEventsService
 from invenio_requests.services.requests.results import RequestItem
 from invenio_requests.services.requests.service import RequestsService

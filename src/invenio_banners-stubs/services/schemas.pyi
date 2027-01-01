@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 38f152740ce10872
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7bf287f2f65e3e9d
 from typing import Any
 
-from invenio_records_resources.services.records.schema import BaseRecordSchema
+from invenio_records_resources.services.records.schema import BaseRecordSchema as BaseRecordSchema
 from marshmallow import pre_load
 from marshmallow.fields import Boolean, DateTime, String
 from marshmallow_utils.fields.sanitizedhtml import SanitizedHTML as _SanitizedHTML

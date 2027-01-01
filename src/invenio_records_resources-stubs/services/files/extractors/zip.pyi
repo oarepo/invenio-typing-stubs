@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c762fd8611c7bb96
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 29287bc10ac43b36
 from builtins import list as _list
-from collections.abc import Generator
+from collections.abc import Iterator
 from io import RawIOBase
 from types import TracebackType
 from typing import Any, Self
@@ -8,8 +8,14 @@ from zipfile import ZipExtFile, ZipFile, ZipInfo
 
 from invenio_records_resources.records.api import FileRecord
 
-from .base import FileExtractor
-from .reply_stream import ReplyStream
+from ...errors import (
+    FileKeyNotFoundError as FileKeyNotFoundError,
+    InvalidFileContentError as InvalidFileContentError,
+    InvalidZipException as InvalidZipException,
+)
+from ..processors.zip import open_zip_checked as open_zip_checked
+from .base import FileExtractor as FileExtractor
+from .reply_stream import ReplyStream as ReplyStream
 
 def _get_mimetype(filename: str) -> str: ...
 
@@ -49,16 +55,16 @@ class ZipProxy:
     ) -> None: ...
 
 class GeneratorReader(RawIOBase):
-    gen: Generator[bytes, None, None]
+    gen: Iterator[bytes]
     name: str
 
-    def __init__(self, gen: Generator[bytes, None, None], name: str) -> None: ...
+    def __init__(self, gen: Iterator[bytes], name: str) -> None: ...
     def readable(self) -> bool: ...
     def read(self, size: int = -1) -> bytes: ...
     @property
-    def iterable(self) -> Generator[bytes, None, None]: ...
+    def iterable(self) -> Iterator[bytes]: ...
 
-def make_generator(zip_ref: ZipProxy, path: str) -> Generator[bytes, None, None]: ...
+def make_generator(zip_ref: ZipProxy, path: str) -> Iterator[bytes]: ...
 
 class ZipExtractor(FileExtractor):
     def _require_zip_correct(self, file_record: FileRecord) -> None: ...

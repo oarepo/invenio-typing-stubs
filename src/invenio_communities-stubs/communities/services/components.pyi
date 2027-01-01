@@ -1,11 +1,25 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1af31dfb283d24e5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5b9a39ab68b42b96
 from typing import Any
 
 from flask_principal import Identity
+from invenio_access.permissions import system_identity as system_identity, system_process as system_process
 from invenio_communities.communities.records.api import Community
 from invenio_communities.communities.services.service import CommunityService
-from invenio_oaiserver.models import OAISet
-from invenio_records_resources.services.records.components import ServiceComponent
+from invenio_db import db as db
+from invenio_i18n import lazy_gettext as _
+from invenio_oaiserver.models import OAISet as OAISet
+from invenio_pidstore.errors import PIDDeletedError as PIDDeletedError, PIDDoesNotExistError as PIDDoesNotExistError
+from invenio_records_resources.services.records.components import (
+    MetadataComponent as MetadataComponent,
+    RelationsComponent as RelationsComponent,
+    ServiceComponent as ServiceComponent,
+)
+
+from ...generators import CommunityRoleNeed as CommunityRoleNeed
+from ...proxies import current_roles as current_roles
+from ...utils import on_user_membership_change as on_user_membership_change
+from ..records.systemfields.access import VisibilityEnum as VisibilityEnum
+from ..records.systemfields.deletion_status import CommunityDeletionStatusEnum as CommunityDeletionStatusEnum
 
 type _JSON = dict[str, Any]
 

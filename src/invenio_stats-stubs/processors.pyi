@@ -1,11 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1c965991ddf8f577
-from collections.abc import Callable, Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5a1f5e63471d9a7a
+from collections.abc import Callable, Iterator
 from functools import partial
 from typing import Any
 
+from _typeshed import Incomplete
+from invenio_accounts.geolocation import ip2country as ip2country
+from invenio_base.utils import obj_or_import_string as obj_or_import_string
 from invenio_queues.queue import Queue
+from invenio_search import current_search_client as current_search_client
+from invenio_search.engine import search as search
+from invenio_search.utils import prefix_index as prefix_index
 from opensearchpy.client import OpenSearch
-from werkzeug.local import LocalProxy
+
+from .utils import get_anonymization_salt as get_anonymization_salt
 
 def anonymize_user(doc: dict[str, bool | int | str | None]) -> dict[str, bool | int | str | None]: ...
 def flag_robots(
@@ -28,7 +35,7 @@ class EventsIndexer(object):
         | Callable[[dict[str, bool | int | str | None]], dict[str, bool | int | str | None]]
     ]
     queue: Queue
-    client: LocalProxy
+    client: Incomplete
     index: str
     suffix: str
     preprocessors: list[
@@ -52,5 +59,5 @@ class EventsIndexer(object):
         | None = None,
         double_click_window: int = 10,
     ) -> None: ...
-    def actionsiter(self) -> Generator[dict[str, Any], None, None]: ...
+    def actionsiter(self) -> Iterator[dict[str, Any]]: ...
     def run(self) -> tuple[int, int]: ...

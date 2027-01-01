@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 03e9ce1488fd9cd3
-from collections.abc import Callable, Generator, Iterable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a49804f3b7957b34
+from collections.abc import Callable, Iterable, Iterator
 from io import IOBase
 from pathlib import Path
 from tarfile import ExFileObject, TarFile
@@ -7,13 +7,15 @@ from typing import Any
 from zipfile import ZipFile
 
 from flask.app import Flask
-from invenio_vocabularies.contrib.names.s3client import S3OrcidClient
+from invenio_access.permissions import system_identity as system_identity
+from invenio_vocabularies.contrib.names.s3client import S3OrcidClient as S3OrcidClient
 from invenio_vocabularies.datastreams.datastreams import StreamEntry
 from werkzeug.utils import cached_property
 
-from ...datastreams.readers import BaseReader, SimpleHTTPReader
-from ...datastreams.transformers import BaseTransformer
-from ...datastreams.writers import ServiceWriter
+from ...datastreams.errors import TransformerError as TransformerError
+from ...datastreams.readers import BaseReader as BaseReader, SimpleHTTPReader as SimpleHTTPReader
+from ...datastreams.transformers import BaseTransformer as BaseTransformer
+from ...datastreams.writers import ServiceWriter as ServiceWriter
 
 class OrcidDataSyncReader(BaseReader):
     s3_client: S3OrcidClient
@@ -23,12 +25,12 @@ class OrcidDataSyncReader(BaseReader):
         self, origin: str | None = None, mode: str = "r", since: str | None = None, *args: Any, **kwargs: Any
     ) -> None: ...
     def _fetch_orcid_data(self, app: Flask, orcid_to_sync: str, bucket: str) -> bytes | None: ...
-    def _process_lambda_file(self, fileobj: ExFileObject) -> Generator[str, None, None]: ...
-    def _iter(self, orcids: Iterable[str]) -> Generator[bytes, None, None]: ...
+    def _process_lambda_file(self, fileobj: ExFileObject) -> Iterator[str]: ...
+    def _iter(self, orcids: Iterable[str]) -> Iterator[bytes]: ...
     def read(
         self, item: bytes | str | IOBase | TarFile | ZipFile | None = None, *args: Any, **kwargs: Any
-    ) -> Generator[bytes, None, None]: ...
-    def _chunked_iter(self, iterable: Iterable[str], batch_size: int) -> Generator[list[str], None, None]: ...
+    ) -> Iterator[bytes]: ...
+    def _chunked_iter(self, iterable: Iterable[str], batch_size: int) -> Iterator[list[str]]: ...
 
 class OrcidHTTPReader(SimpleHTTPReader):
     def __init__(self, *args: Any, test_mode: bool = True, **kwargs: Any) -> None: ...

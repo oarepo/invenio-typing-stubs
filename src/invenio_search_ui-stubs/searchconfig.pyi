@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 124137a060ccef35
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 121af8b53282fa19
+from collections.abc import Iterator
 from typing import Any
 
 from flask_babel.speaklater import LazyString
@@ -9,7 +9,7 @@ class SearchOptionsSelector:
     selected_options: list[str]
 
     def __init__(self, available_options: dict[str, dict[str, Any]] | None, selected_options: list[str]) -> None: ...
-    def __iter__(self) -> Generator[dict[str, Any], None, None]: ...
+    def __iter__(self) -> Iterator[dict[str, Any]]: ...
     def map_option(self, key: str, option: dict[str, Any]) -> tuple[str, dict[str, Any]]: ...
 
 class SortConfig(SearchOptionsSelector):

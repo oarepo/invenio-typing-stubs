@@ -1,12 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1943f6898e308394
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b55a9af88453a00c
 from collections.abc import Callable
 from typing import Any
 
 from flask_principal import Identity
+from invenio_access.permissions import system_identity as system_identity
 from invenio_communities.communities.records.api import Community
 from invenio_communities.communities.services.service import CommunityService
 from invenio_db.uow import UnitOfWork
-from invenio_records_resources.services.records.components import ServiceComponent
+from invenio_records_resources.services.records.components import ServiceComponent as ServiceComponent
+from invenio_records_resources.services.uow import TaskOp as TaskOp
+from invenio_requests.tasks import request_moderation as request_moderation
 
 class BaseHandler:
     def create(

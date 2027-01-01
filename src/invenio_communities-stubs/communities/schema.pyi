@@ -1,8 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2b1571dc357d669f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ad3bbc341976f228
 from typing import Any
 
-from invenio_records_resources.services.records.schema import BaseGhostSchema, BaseRecordSchema
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.services.custom_fields import CustomFieldsSchema as CustomFieldsSchema
+from invenio_records_resources.services.records.schema import (
+    BaseGhostSchema as BaseGhostSchema,
+    BaseRecordSchema as BaseRecordSchema,
+)
 from invenio_vocabularies.contrib.affiliations.schema import AffiliationRelationSchema as BaseAffiliationRelationSchema
+from invenio_vocabularies.contrib.awards.schema import FundingRelationSchema as FundingRelationSchema
 from invenio_vocabularies.services.schema import VocabularyRelationSchema as VocabularySchema
 from marshmallow import Schema, post_load, pre_load
 from marshmallow.fields import Boolean, Constant, DateTime, Dict, Integer, List, Nested, String

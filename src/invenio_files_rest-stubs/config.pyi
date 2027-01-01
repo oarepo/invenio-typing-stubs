@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8da7155c0f21089a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9d643c376250cb52
 from datetime import timedelta
 
-from invenio_files_rest.helpers import create_file_streaming_redirect_response
+from invenio_files_rest.helpers import (
+    create_file_streaming_redirect_response as create_file_streaming_redirect_response,
+)
 
 MAX_CONTENT_LENGTH: int
 FILES_REST_STORAGE_CLASS_LIST: dict[str, str]

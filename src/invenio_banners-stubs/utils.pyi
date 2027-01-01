@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cf0346f9bc782bf6
-from .records.models import BannerModel
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3781877e8434d980
+from .records.models import BannerModel as BannerModel
 
 def get_active_banners_for_request() -> list[BannerModel]: ...
 def style_category(category: str) -> str: ...

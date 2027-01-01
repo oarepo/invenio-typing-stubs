@@ -1,5 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f4d8a04840ac745f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 770340d386f3843c
 from _typeshed import Incomplete
+from invenio_i18n import _ as _
 from invenio_rdm_records.services.github.release import RDMGithubRelease
 
 class RDMReleaseMetadata(object):

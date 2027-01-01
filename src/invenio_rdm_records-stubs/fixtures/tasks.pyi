@@ -1,11 +1,36 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 990e91d03f7167fe
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2e92ccff58132b70
 from typing import Any
 
 from celery import shared_task
-from flask_principal import Identity
+from flask_principal import Identity as Identity, UserNeed as UserNeed
+from invenio_access.permissions import (
+    any_user as any_user,
+    authenticated_user as authenticated_user,
+    system_identity as system_identity,
+    system_user_id as system_user_id,
+)
+from invenio_communities.generators import CommunityRoleNeed as CommunityRoleNeed
+from invenio_communities.members.errors import AlreadyMemberError as AlreadyMemberError
+from invenio_communities.proxies import current_communities as current_communities
+from invenio_pidstore.errors import PersistentIdentifierError as PersistentIdentifierError
+from invenio_records_resources.proxies import current_service_registry as current_service_registry
 from invenio_records_resources.services.files.results import FileItem
 from invenio_records_resources.services.files.service import FileService
+from invenio_requests import (
+    current_events_service as current_events_service,
+    current_requests_service as current_requests_service,
+)
+from invenio_requests.customizations import CommentEventType as CommentEventType
 from invenio_requests.services.requests.results import RequestItem
+from invenio_vocabularies.records.api import Vocabulary as Vocabulary
+
+from ..proxies import (
+    current_oaipmh_server_service as current_oaipmh_server_service,
+    current_rdm_records_service as current_rdm_records_service,
+)
+from ..requests import CommunitySubmission as CommunitySubmission
+from ..services.errors import ReviewNotFoundError as ReviewNotFoundError
+from .demo import create_fake_comment as create_fake_comment
 
 def get_authenticated_identity(user_id: int) -> Identity: ...
 @shared_task

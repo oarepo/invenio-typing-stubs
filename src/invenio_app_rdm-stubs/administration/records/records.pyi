@@ -1,12 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9a827d8d105d473b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d0e13e18e6b7db46
 from collections.abc import Mapping
 from functools import partial
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_administration.views.base import AdminResourceListView
+from invenio_administration.views.base import AdminResourceListView as AdminResourceListView
+from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.services.schemas.record import RDMRecordSchema
 from invenio_rdm_records.services.schemas.tombstone import TombstoneSchema
+from invenio_search_ui.searchconfig import search_app_config as search_app_config
 
 class RecordAdminListView(AdminResourceListView):
     api_endpoint: str

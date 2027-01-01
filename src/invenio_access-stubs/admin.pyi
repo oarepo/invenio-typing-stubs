@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dc2941a7b1897b60
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a5f851052e9e403d
 from typing import Any
 
 from flask_admin.contrib.sqla import ModelView
@@ -6,7 +6,8 @@ from invenio_accounts.datastore import SessionAwareSQLAlchemyUserDatastore
 from werkzeug.local import LocalProxy
 from wtforms.fields.choices import SelectField as _SelectField
 
-from .models import ActionRoles, ActionSystemRoles, ActionUsers
+from .models import ActionRoles as ActionRoles, ActionSystemRoles as ActionSystemRoles, ActionUsers as ActionUsers
+from .proxies import current_access as current_access
 
 type _JSON = dict[str, Any]
 

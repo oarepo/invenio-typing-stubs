@@ -1,11 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e82195086aa15396
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8f2bca54121e4429
 from collections.abc import Callable
 
 from flask.blueprints import Blueprint as _Blueprint
 from flask.wrappers import Response
 from flask_login import login_required
+from invenio_db import db as db
 
-from ..models import Client, Token
+from ..forms import ClientForm as ClientForm, TokenForm as TokenForm
+from ..models import Client as Client, Token as Token
+from ..proxies import current_oauth2server as current_oauth2server
 
 blueprint: _Blueprint
 

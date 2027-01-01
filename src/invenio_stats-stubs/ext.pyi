@@ -1,15 +1,23 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 12f3b963fa6788c3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1bdad7452221626b
 from collections import namedtuple
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Iterator
 from typing import Any
 
 from flask.app import Flask
 from flask_principal import Permission
+from invenio_base.utils import (
+    load_or_import_from_config as load_or_import_from_config,
+    obj_or_import_string as obj_or_import_string,
+)
+from invenio_queues.proxies import current_queues as current_queues
 from invenio_stats.queries import Query
 from invenio_stats.receivers import EventEmitter
 from kombu.entity import Exchange
 from kombu.message import Message
 from werkzeug.utils import cached_property
+
+from . import config as config
+from .receivers import build_event_emitter as build_event_emitter, register_receivers as register_receivers
 
 _Event = namedtuple("Event", ["name", "queue", "templates", "cls", "params"])
 _Aggregation = namedtuple("Aggregation", ["name", "templates", "cls", "params"])
@@ -41,7 +49,7 @@ class _InvenioStatsState(object):
     def publish(self, event_type: str, events: list[dict[str, bool | int | str | None]]) -> None: ...
     def consume(
         self, event_type: str, no_ack: bool = True, payload: bool = True
-    ) -> Generator[dict[str, bool | int | str | None] | Message, None, None]: ...
+    ) -> Iterator[dict[str, bool | int | str | None] | Message]: ...
 
 class InvenioStats(object):
     _state: _InvenioStatsState

@@ -1,8 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2e8255878973222b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bcadd0d3817aa55c
 from collections import namedtuple
 from functools import partial
+from typing import Any
 
-from flask_principal import Identity as Identity, Need, Permission as _Permission
+from flask_principal import ActionNeed as ActionNeed, Identity as Identity, Need as Need, Permission as _Permission
+
+from .models import (
+    ActionRoles as ActionRoles,
+    ActionSystemRoles as ActionSystemRoles,
+    ActionUsers as ActionUsers,
+    get_action_cache_key as get_action_cache_key,
+)
+from .proxies import current_access as current_access
 
 _Need = namedtuple("Need", ["method", "value", "argument"])
 
@@ -24,7 +33,7 @@ class Permission(_Permission):
     explicit_needs: set[Need | tuple]
     explicit_excludes: set[Need]
 
-    def __init__(self, *needs: Need) -> None: ...
+    def __init__(self, *needs: Any) -> None: ...
     @staticmethod
     def _cache_key(action_need: Need) -> str: ...
     @staticmethod

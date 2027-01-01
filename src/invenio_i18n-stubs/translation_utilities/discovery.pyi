@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 04a7d62e38d2f567
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9c87a3e293c2d2e1
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Optional
+
+from invenio_base.utils import entry_points as entry_points
 
 def package_name_to_module_name(package_name: str) -> str: ...
 def find_package_path(package_name: str) -> Optional[Path]: ...

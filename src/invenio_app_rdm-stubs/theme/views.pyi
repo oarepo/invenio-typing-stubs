@@ -1,8 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d615078677b8e4f2
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5a75e09f09b448f7
 from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask.wrappers import Response as _Response
-from invenio_users_resources.forms import NotificationsForm
+from invenio_app_rdm.views import create_url_rule as create_url_rule
+from invenio_db import db as db
+from invenio_i18n import get_locale as get_locale, lazy_gettext as _
+from invenio_pages.views import create_page_view as create_page_view
+from invenio_sitemap import iterate_urls_of_sitemap_indices as iterate_urls_of_sitemap_indices
+from invenio_users_resources.forms import NotificationsForm as NotificationsForm
 
 def create_blueprint(app: Flask) -> _Blueprint: ...
 def index() -> str: ...

@@ -1,12 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 92b0575d6cc5a9d9
-from uuid import UUID
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0ebea1ea3d968886
+from typing import Any
 
-from _typeshed import Incomplete
-
-def invenio_url_for(
-    endpoint: str,
-    *,
-    _method: str | None = None,
-    _anchor: str | None = None,
-    **values: bool | dict[Incomplete, Incomplete] | int | list[str] | str | UUID,
-) -> str: ...
+def invenio_url_for(endpoint: str, *, _method: str | None = None, _anchor: str | None = None, **values: Any) -> str: ...

@@ -1,10 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b5f7d5f79cad5d0d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1ca355fe69e900b2
 from collections.abc import Mapping
 from functools import partial
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_administration.views.base import AdminResourceDetailView, AdminResourceListView
+from invenio_administration.views.base import (
+    AdminResourceDetailView as AdminResourceDetailView,
+    AdminResourceListView as AdminResourceListView,
+)
+from invenio_communities.communities.schema import CommunityFeaturedSchema as CommunityFeaturedSchema
+from invenio_i18n import lazy_gettext as _
+from invenio_search_ui.searchconfig import search_app_config as search_app_config
 
 class CommunityListView(AdminResourceListView):
     api_endpoint: str

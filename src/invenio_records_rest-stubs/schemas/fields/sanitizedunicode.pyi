@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6c5c74d862c5025e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 69ed8453a72bbd50
 from typing import Any
 
-from .trimmedstring import TrimmedString
+from .trimmedstring import TrimmedString as TrimmedString
 
 class SanitizedUnicode(TrimmedString):
     UNWANTED_CHARACTERS: set[str]

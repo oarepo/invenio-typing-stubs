@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 131ed8e454a82536
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c882ec910a771385
 from typing import Any
 
 from invenio_records.api import Record
 
-from .search import SearchDumperExt
+from .search import SearchDumperExt as SearchDumperExt
 
 type _JSON = dict[str, Any]
 

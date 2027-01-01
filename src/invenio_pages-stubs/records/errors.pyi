@@ -1,4 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e2932d07e60db8f8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6f9fb15ca13bce3d
+from invenio_i18n import gettext as _
+
 class PageNotFoundError(Exception):
     def __init__(self, identifier: int | str) -> None: ...
 

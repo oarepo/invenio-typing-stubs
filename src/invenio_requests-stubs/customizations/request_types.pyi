@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b29144948b50062c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5c34d4cb10f4b8de
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -7,17 +7,34 @@ from flask_principal import Need
 from invenio_notifications.services.builders import NotificationBuilder
 from invenio_records_resources.references.entity_resolvers.base import EntityProxy, _NeedsKeys
 from invenio_records_resources.services.base.links import ConditionalLink, EndpointLink, ExternalLink
+from invenio_records_resources.services.references import (
+    EntityReferenceBaseSchema as EntityReferenceBaseSchema,
+    MultipleEntityReferenceBaseSchema as MultipleEntityReferenceBaseSchema,
+)
 from invenio_requests.customizations.actions import RequestAction
 from invenio_requests.records.api import Request
 from invenio_requests.services.schemas import RequestSchema
 from marshmallow.fields import Field
 from marshmallow.schema import Schema
 
-from ..notifications.builders import CommentRequestEventReplyNotificationBuilder
-from .states import RequestState
+from ..notifications.builders import (
+    CommentRequestEventCreateNotificationBuilder as CommentRequestEventCreateNotificationBuilder,
+    CommentRequestEventReplyNotificationBuilder as CommentRequestEventReplyNotificationBuilder,
+)
+from ..proxies import current_requests as current_requests
+from .actions import (
+    AcceptAction as AcceptAction,
+    CancelAction as CancelAction,
+    CreateAction as CreateAction,
+    DeclineAction as DeclineAction,
+    DeleteAction as DeleteAction,
+    ExpireAction as ExpireAction,
+    SubmitAction as SubmitAction,
+)
+from .states import RequestState as RequestState
 
 type _Fields = Mapping[str, Field]
-type _Link = ExternalLink | EndpointLink | ConditionalLink
+type _Link = ExternalLink | EndpointLink | ConditionalLink | Any
 type _Links = Mapping[str, _Link]
 type _NeedsContext = _NeedsKeys | dict[str, Any]
 
@@ -57,7 +74,7 @@ class RequestType:
     @classmethod
     def _create_payload_cls(cls) -> None: ...
     @classmethod
-    def _create_marshmallow_schema(cls) -> type[RequestSchema]: ...
+    def _create_marshmallow_schema(cls) -> type[Schema]: ...
     @classmethod
     def marshmallow_schema(cls) -> type[RequestSchema]: ...
     def generate_request_number(self, request: Request, **kwargs: Any) -> str: ...

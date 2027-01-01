@@ -1,14 +1,26 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 95e4fa67da2e60f6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 88475f0fba983d40
 from collections.abc import Callable, Mapping
+from typing import Any
 
+from flask_resources import HTTPJSONException as HTTPJSONException, create_error_handler as create_error_handler
 from flask_resources.responses import ResponseHandler
-from invenio_records_resources.resources import RecordResourceConfig, SearchRequestArgsSchema
-from invenio_records_resources.services.base.config import ConfiguratorMixin, FromConfig
+from invenio_records_resources.resources import (
+    RecordResourceConfig as RecordResourceConfig,
+    SearchRequestArgsSchema as SearchRequestArgsSchema,
+)
+from invenio_records_resources.services.base.config import (
+    ConfiguratorMixin as ConfiguratorMixin,
+    FromConfig as FromConfig,
+)
 from marshmallow.fields import Boolean, Field
 from werkzeug.wrappers.response import Response
 
-from ...errors import CannotExecuteActionError, NoSuchActionError, RequestLockedError
-from .fields import ReferenceString
+from ...errors import (
+    CannotExecuteActionError as CannotExecuteActionError,
+    NoSuchActionError as NoSuchActionError,
+    RequestLockedError as RequestLockedError,
+)
+from .fields import ReferenceString as ReferenceString
 
 class RequestSearchRequestArgsSchema(SearchRequestArgsSchema):
     created_by: ReferenceString
@@ -23,10 +35,10 @@ request_error_handlers: dict[
 ]
 
 class RequestsResourceConfig(RecordResourceConfig, ConfiguratorMixin):
-    blueprint_name: str
-    url_prefix: str
-    routes: dict[str, str]
+    blueprint_name: str | None
+    url_prefix: str | None
+    routes: Mapping[str, str]
     request_view_args: Mapping[str, Field]
     request_search_args: type[RequestSearchRequestArgsSchema]
-    error_handlers: FromConfig
-    response_handlers: dict[str, ResponseHandler]
+    error_handlers: dict[type[Exception], Callable[..., Any]]
+    response_handlers: Mapping[str, ResponseHandler]

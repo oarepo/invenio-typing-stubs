@@ -1,15 +1,23 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0a8198fb1b038125
-from typing import Any, Never
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 12bacbefbdcb6474
+from typing import Any
 
 from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
-from invenio_drafts_resources.services.records import RecordService
+from invenio_drafts_resources.services.records import RecordService as RecordService
+from invenio_pidstore.errors import PIDDoesNotExistError as PIDDoesNotExistError
+from invenio_pidstore.models import PersistentIdentifier as PersistentIdentifier
 from invenio_rdm_records.services.config import RDMRecordServiceConfig
 from invenio_rdm_records.services.pids.manager import PIDManager
 from invenio_rdm_records.services.results import RDMDraftItem, RDMRecordItem
-from invenio_requests.services.results import EntityResolverExpandableField
+from invenio_records_resources.services.errors import (
+    PermissionDeniedError as PermissionDeniedError,
+    RecordPermissionDeniedError as RecordPermissionDeniedError,
+)
+from invenio_records_resources.services.uow import RecordCommitOp as RecordCommitOp, unit_of_work as unit_of_work
+from invenio_requests.services.results import EntityResolverExpandableField as EntityResolverExpandableField
 
-from ..results import ParentCommunitiesExpandableField
+from ...utils import ChainObject as ChainObject
+from ..results import ParentCommunitiesExpandableField as ParentCommunitiesExpandableField
 
 class PIDsService(RecordService):
     manager_cls: type[PIDManager]
@@ -58,4 +66,4 @@ class PIDsService(RecordService):
         uow: UnitOfWork | None = None,
         expand: bool = False,
     ) -> RDMDraftItem: ...
-    def invalidate(self, *args: Any, **kwargs: Any) -> Never: ...
+    def invalidate(self, *args: Any, **kwargs: Any) -> Any: ...

@@ -1,13 +1,31 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 12545c209f549667
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2183c038417fcb05
 from collections.abc import Sequence
 
-from invenio_notifications.models import Notification
-from invenio_notifications.services.builders import NotificationBuilder
-from invenio_notifications.services.filters import RecipientFilter
+from invenio_notifications.models import Notification as Notification
+from invenio_notifications.registry import EntityResolverRegistry as EntityResolverRegistry
+from invenio_notifications.services.builders import NotificationBuilder as NotificationBuilder
+from invenio_notifications.services.filters import KeyRecipientFilter as KeyRecipientFilter, RecipientFilter
+from invenio_notifications.services.generators import (
+    EntityResolve as EntityResolve,
+    UserEmailBackend as UserEmailBackend,
+)
 from invenio_notifications.services.generators.backends import RecipientBackendGenerator
 from invenio_notifications.services.generators.context import ContextGenerator
 from invenio_notifications.services.generators.recipients import RecipientGenerator
+from invenio_requests.notifications.filters import UserRecipientFilter as UserRecipientFilter
 from invenio_requests.records.api import Request, RequestEvent
+from invenio_users_resources.notifications.filters import (
+    UserPreferencesRecipientFilter as UserPreferencesRecipientFilter,
+)
+from invenio_users_resources.notifications.generators import (
+    EmailRecipient as EmailRecipient,
+    IfEmailRecipient as IfEmailRecipient,
+)
+
+from .generators import (
+    CommentRepliesParticipantsRecipient as CommentRepliesParticipantsRecipient,
+    RequestParticipantsRecipient as RequestParticipantsRecipient,
+)
 
 class CommentRequestEventCreateNotificationBuilder(NotificationBuilder):
     type: str

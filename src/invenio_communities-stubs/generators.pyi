@@ -1,11 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a3b37528234d0194
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ad30a96d09028b75
 from collections import namedtuple
-from collections.abc import Callable, Collection
+from collections.abc import Callable, Collection, Iterable
 from functools import partial
 from typing import Any
 from uuid import UUID
 
-from flask_principal import Identity
+from flask_principal import Identity, UserNeed as UserNeed
+from invenio_access.permissions import (
+    any_user as any_user,
+    authenticated_user as authenticated_user,
+    system_process as system_process,
+)
 from invenio_communities.communities.records.api import Community
 from invenio_communities.communities.records.systemfields.access import (
     MembersVisibilityEnum,
@@ -13,20 +18,22 @@ from invenio_communities.communities.records.systemfields.access import (
     VisibilityEnum,
 )
 from invenio_communities.members.records.api import Member
+from invenio_records.dictutils import dict_lookup as dict_lookup
 from invenio_records_permissions.generators import (
     AnyUser,
     AuthenticatedUser,
-    ConditionalGenerator,
+    ConditionalGenerator as ConditionalGenerator,
     Disable,
-    Generator,
-    SameAs,
+    Generator as Generator,
 )
-from invenio_records_resources.records.api import Record
+from invenio_search.engine import dsl as dsl
 from opensearch_dsl.query import Query
 
-type _Branch = _Permission | tuple[Generator, ...]
-type _Needs = Collection[tuple[Any, ...]]
-type _Permission = list[Generator] | SameAs
+from .communities.records.systemfields.deletion_status import CommunityDeletionStatusEnum as CommunityDeletionStatusEnum
+from .proxies import current_roles as current_roles
+
+type _Branch = Iterable[Generator]
+type _Needs = Collection[Any]
 
 _Need = namedtuple("Need", ["method", "value", "role"])
 
@@ -57,8 +64,8 @@ class IfRestrictedBase(Generator):
     def generators(
         self, record: dict[str, Any] | Community | None
     ) -> list[CommunityMembers | IfRestricted | AnyUser | AuthenticatedUser]: ...
-    def needs(self, record: dict[str, Any] | Community | None = None, **kwargs: Any) -> _Needs: ...
-    def excludes(self, record: dict[str, Any] | Community | None = None, **kwargs: Any) -> _Needs: ...
+    def needs(self, record: Any | None = None, **kwargs: Any) -> _Needs: ...
+    def excludes(self, record: Any | None = None, **kwargs: Any) -> _Needs: ...
     def make_query(self, generators: _Branch, **kwargs: Any) -> Query | None: ...
     def query_filter(self, **kwargs: Any) -> Query | None: ...
 
@@ -73,9 +80,9 @@ class ReviewPolicy(Generator):
     def __init__(
         self, closed_: list[Disable], open_: list[CommunityCurators], members_: list[CommunityMembers]
     ) -> None: ...
-    def _generators(self, record: dict[str, Any] | Community, **kwargs: Any) -> _Branch: ...
-    def needs(self, record: dict[str, Any] | Community | None = None, **kwargs: Any) -> _Needs: ...
-    def excludes(self, record: dict[str, Any] | Community | None = None, **kwargs: Any) -> _Needs: ...
+    def _generators(self, record: Any, **kwargs: Any) -> _Branch: ...
+    def needs(self, record: Any | None = None, **kwargs: Any) -> _Needs: ...
+    def excludes(self, record: Any | None = None, **kwargs: Any) -> _Needs: ...
 
 class IfRecordSubmissionPolicyClosed(IfRestrictedBase):
     def __init__(self, then_: _Branch, else_: _Branch) -> None: ...
@@ -86,8 +93,8 @@ class IfCommunityDeleted(Generator):
 
     def __init__(self, then_: _Branch, else_: _Branch) -> None: ...
     def generators(self, record: Community | None) -> _Branch: ...
-    def needs(self, record: Community | None = None, **kwargs: Any) -> _Needs: ...
-    def excludes(self, record: Community | None = None, **kwargs: Any) -> _Needs: ...
+    def needs(self, record: Any | None = None, **kwargs: Any) -> _Needs: ...
+    def excludes(self, record: Any | None = None, **kwargs: Any) -> _Needs: ...
     def make_query(self, generators: _Branch, **kwargs: Any) -> Query | None: ...
     def query_filter(self, **kwargs: Any) -> Query | None: ...
 
@@ -95,15 +102,15 @@ class IfCommunityAllowsMembershipRequests(ConditionalGenerator):
     def _condition(self, record: Community | None = None, **kwargs: Any) -> bool: ...
 
 class AuthenticatedUserButNotCommunityMember(Generator):
-    def needs(self, record: Community | None = None, **kwargs: Any) -> _Needs: ...
-    def excludes(self, record: Community | None = None, **kwargs: Any) -> _Needs: ...
+    def needs(self, record: Any | None = None, **kwargs: Any) -> _Needs: ...
+    def excludes(self, record: Any | None = None, **kwargs: Any) -> _Needs: ...
 
 class CommunityRoles(Generator):
-    def roles(self, **kwargs: Any) -> list[str] | set[str]: ...
+    def roles(self, **kwargs: Any) -> Any: ...
     def communities(self, identity: Identity) -> list[str]: ...
     def needs(
         self,
-        record: dict[str, Any] | Record | None = None,
+        record: Any | None = None,
         community_id: str | UUID | None = None,
         namespace_id: str | None = None,
         **kwargs: Any,

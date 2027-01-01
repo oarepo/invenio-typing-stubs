@@ -1,4 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dd1914e5c7eff0c5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b465eca568e6a350
 from invenio_records.models import RecordMetadataBase
+
+from .affiliations import record_type as record_type
 
 AffiliationsMetadata: type[RecordMetadataBase]

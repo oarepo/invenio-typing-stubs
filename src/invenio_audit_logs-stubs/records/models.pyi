@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 013c2fc57e1c514f
-from invenio_db import db
-from invenio_records.models import RecordMetadataBase
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 47fce74e0760342a
+from invenio_db import db as db
+from invenio_records.models import RecordMetadataBase as RecordMetadataBase
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 
 class AuditLog(db.Model, RecordMetadataBase):

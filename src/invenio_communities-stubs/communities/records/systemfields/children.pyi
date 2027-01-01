@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 30131c2799f87e91
-from typing import Self, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f2a6017997bf2c0
+from typing import Any, Self, overload
 
 from invenio_communities.communities.records.api import Community
-from invenio_records.systemfields import SystemField
+from invenio_records.systemfields import SystemField as SystemField
 
 class Children:
     dirty: bool
@@ -29,4 +29,4 @@ class ChildrenField(SystemField):
     @overload
     def __get__(self, record: Community, owner: type[Community] | None = ...) -> Children: ...
     def __set__(self, record: Community, obj: Children) -> None: ...
-    def pre_commit(self, record: Community) -> None: ...
+    def pre_commit(self, record: Any) -> None: ...

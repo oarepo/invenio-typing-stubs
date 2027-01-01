@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 00d4a432a202b95a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 06de4a5c18050e66
 from typing import Any
 
 from invenio_rdm_records.records.api import RDMRecord
+from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow.utils import _Missing
 
 class CommonFieldsMixin:

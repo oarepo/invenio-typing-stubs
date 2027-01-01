@@ -1,14 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b469606a8bd4d777
+# Written by rpte-stubs. Put changes into stubs.toml, not here. aba66486d9b0f7f9
 from typing import Any
 
+from _typeshed import Incomplete
 from flask_principal import Identity
 from invenio_rdm_records.services.services import RDMRecordService
-from werkzeug.local import LocalProxy
+from invenio_stats import current_stats as current_stats
+
+from ...proxies import current_rdm_records_service as records_service
 
 type _JSON = dict[str, Any]
 
 class StatsPermissionTranslator:
-    service: LocalProxy
+    service: Incomplete
     action_name: str
     params: dict[str, str]
 

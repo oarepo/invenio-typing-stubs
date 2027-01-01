@@ -1,10 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0f5cdb85bd224121
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 74875e0ae79c0004
 from collections.abc import Callable, Collection
 
 from _typeshed import Incomplete
 from flask_resources.config import ConfigAttrValue
 from flask_resources.responses import ResponseHandler
 from werkzeug.datastructures.accept import MIMEAccept as _MIMEAccept
+
+from .config import resolve_from_conf as resolve_from_conf
+from .context import resource_requestctx as resource_requestctx
+from .errors import MIMETypeNotAccepted as MIMETypeNotAccepted
 
 class ContentNegotiator(object):
     @classmethod

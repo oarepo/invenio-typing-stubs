@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b3f3ffe108c916d9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 28cf116db180ce08
 from typing import Any, Self
 from uuid import UUID
 
-from ..models import PersistentIdentifier, PIDStatus
+from ..models import PersistentIdentifier as PersistentIdentifier, PIDStatus as PIDStatus
 
 class BaseProvider:
     pid_type: str | None
@@ -16,7 +16,7 @@ class BaseProvider:
         pid_type: str | None = None,
         pid_value: str | None = None,
         object_type: str | None = None,
-        object_uuid: UUID | None = None,
+        object_uuid: str | UUID | None = None,
         status: PIDStatus | None = None,
         **kwargs: Any,
     ) -> Self: ...

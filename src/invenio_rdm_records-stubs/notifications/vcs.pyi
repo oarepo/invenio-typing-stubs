@@ -1,15 +1,23 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 23935cb2ec6e915c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e1004df897aa1de1
 from collections.abc import Sequence
 
 from invenio_communities.communities.records.api import Community
-from invenio_notifications.models import Notification
-from invenio_notifications.services.builders import NotificationBuilder
+from invenio_notifications.models import Notification as Notification
+from invenio_notifications.registry import EntityResolverRegistry as EntityResolverRegistry
+from invenio_notifications.services.builders import NotificationBuilder as NotificationBuilder
 from invenio_notifications.services.filters import RecipientFilter
+from invenio_notifications.services.generators import (
+    EntityResolve as EntityResolve,
+    UserEmailBackend as UserEmailBackend,
+)
 from invenio_notifications.services.generators.backends import RecipientBackendGenerator
 from invenio_notifications.services.generators.context import ContextGenerator
 from invenio_notifications.services.generators.recipients import RecipientGenerator
 from invenio_rdm_records.services.results import RDMDraftItem, RDMRecordItem
 from invenio_requests.records.api import Request
+from invenio_users_resources.notifications.filters import (
+    UserPreferencesRecipientFilter as UserPreferencesRecipientFilter,
+)
 from invenio_vcs.generic_models import GenericRelease, GenericRepository
 
 class RepositoryReleaseNotificationBuilder(NotificationBuilder):

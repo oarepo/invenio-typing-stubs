@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5678f315a3b85dc3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 22ae9b6a3597947f
 from typing import Any
 
 from flask_principal import PermissionDenied as PermissionDenied
+from invenio_i18n import gettext as _
 from invenio_pidstore.models import PersistentIdentifier
 from invenio_records_resources.records.api import FileRecord, PersistentIdentifierWrapper, Record
 from marshmallow import ValidationError

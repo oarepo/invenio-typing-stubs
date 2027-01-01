@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1bb02363ef7ac9cb
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 51e99cae8e8b821d
 from collections.abc import Callable
 from tempfile import SpooledTemporaryFile
 
@@ -10,6 +10,14 @@ from invenio_files_rest.models import Bucket, MultipartObject, ObjectVersion
 from invenio_files_rest.storage.base import FileStorage
 from werkzeug.utils import cached_property
 from werkzeug.wsgi import LimitedStream
+
+from . import config as config
+from .cli import files as files_cmd
+from .errors import MultipartNoPart as MultipartNoPart, RESTUnprocessableEntity as RESTUnprocessableEntity
+from .utils import (
+    load_or_import_from_config as load_or_import_from_config,
+    obj_or_import_string as obj_or_import_string,
+)
 
 class _FilesRESTState(object):
     app: _Flask

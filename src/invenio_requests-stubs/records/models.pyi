@@ -1,12 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1b66464624528106
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 87ff9bf569461518
 from builtins import type as _type
 from datetime import datetime
 from uuid import UUID
 
-from invenio_db import db
-from invenio_files_rest.models import Bucket
-from invenio_records.models import RecordMetadataBase
-from invenio_records_resources.records import FileRecordModelMixin
+from invenio_db import db as db
+from invenio_files_rest.models import Bucket as Bucket
+from invenio_records.models import RecordMetadataBase as RecordMetadataBase
+from invenio_records_resources.records import FileRecordModelMixin as FileRecordModelMixin
 from sqlalchemy.ext.declarative import declared_attr
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.schema import Column

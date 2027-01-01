@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5a1511a095c255e8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. affb91a527be020c
 from typing import Any
 
 from _typeshed import Incomplete
@@ -9,7 +9,7 @@ from jinja2.runtime import Context
 from markupsafe import Markup
 from sqlalchemy.orm.util import AliasedClass
 
-from .models import PersistentIdentifier
+from .models import PersistentIdentifier as PersistentIdentifier, PIDStatus as PIDStatus
 
 type _JSON = dict[str, Any]
 

@@ -1,7 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fa0c41a9078f6e3b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fbe4a8c14d28ec42
 from typing import Any
 
-from invenio_records_resources.services.records.results import RecordList
+from invenio_records_resources.proxies import current_service_registry as current_service_registry
+from invenio_records_resources.services import RecordServiceConfig as RecordServiceConfig
+from invenio_records_resources.services.records.results import RecordList as RecordList
+from invenio_search import current_search_client as current_search_client
+
+from ..proxies import current_service as current_service
 
 type _JSON = dict[str, Any]
 

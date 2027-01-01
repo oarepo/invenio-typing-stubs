@@ -1,13 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f351b5b8196840d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 00c8f3555a1ce104
 from typing import Any, Self, overload
 
 from invenio_rdm_records.records.api import RDMParent
-from invenio_records.systemfields import SystemField
+from invenio_records.systemfields import SystemField as SystemField
 
-from ..access_settings import AccessSettings
-from ..grants import Grants
-from ..links import Links
-from ..owners import Owner
+from ..access_settings import AccessSettings as AccessSettings
+from ..grants import Grants as Grants
+from ..links import Links as Links
+from ..owners import Owner as Owner
 
 class ParentRecordAccess:
     grant_cls: type[Grants]
@@ -67,4 +67,4 @@ class ParentRecordAccessField(SystemField):
     @overload
     def __get__(self, record: RDMParent, owner: type[RDMParent] | None = ...) -> ParentRecordAccess: ...
     def __set__(self, record: RDMParent, obj: dict[str, Any] | ParentRecordAccess) -> None: ...
-    def pre_commit(self, record: RDMParent) -> None: ...
+    def pre_commit(self, record: Any) -> None: ...

@@ -1,5 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 05abe9e85a902ce2
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 803d48d834696037
 from flask.app import Flask
+
+from . import config as config
 
 class InvenioRecordsPermissions(object):
     def __init__(self, app: Flask | None = None) -> None: ...

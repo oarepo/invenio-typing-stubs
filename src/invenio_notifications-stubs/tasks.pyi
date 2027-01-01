@@ -1,7 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0a56d56e7a865eb5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8a21dc843362809c
 from typing import Any
 
 from celery import shared_task
+
+from .models import Notification as Notification, Recipient as Recipient
+from .proxies import current_notifications_manager as current_notifications_manager
 
 @shared_task
 def broadcast_notification(notification: dict[str, Any]) -> None: ...

@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 39ec2edb846b5165
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d550b4e1fc883327
 from _io import StringIO, TextIOWrapper
 from _thread import RLock
 
 from flask.app import Flask
 from flask_mail import Message
+
+from . import config as config
 
 def print_email(message: Message, app: Flask) -> None: ...
 

@@ -1,18 +1,24 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 45938cc556c61daf
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 63795d615614f404
 from collections.abc import Mapping
+from typing import Any
 
-from invenio_audit_logs.services import AuditLogAction
+from invenio_audit_logs.services import AuditLogAction as AuditLogAction
 from marshmallow.fields import Field
 
-from .context import ParentContext, RecordContext, RequestContext, UserContext
+from .context import (
+    ParentContext as ParentContext,
+    RecordContext as RecordContext,
+    RequestContext as RequestContext,
+    UserContext as UserContext,
+)
 
 class BaseAuditLog(AuditLogAction):
-    context: list[RequestContext | UserContext]
+    context: list[Any]
     metadata_schema: Mapping[str, Field]
 
 class RecordBaseAuditLog(BaseAuditLog):
     resource_type: str
-    context: list[ParentContext | RequestContext | UserContext]
+    context: list[Any]
     metadata_schema: Mapping[str, Field]
 
 class DraftCreateAuditLog(RecordBaseAuditLog):
@@ -26,7 +32,7 @@ class DraftEditAuditLog(RecordBaseAuditLog):
 class RecordPublishAuditLog(RecordBaseAuditLog):
     id: str
     message_template: str
-    context: list[ParentContext | RecordContext | RequestContext | UserContext]
+    context: list[Any]
     metadata_schema: Mapping[str, Field]
 
 class DraftDeleteAuditLog(RecordBaseAuditLog):

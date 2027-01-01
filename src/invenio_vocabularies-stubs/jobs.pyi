@@ -1,13 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 49e7d41a2c97a8b4
-from collections.abc import Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bb43638540aefbab
 from datetime import datetime
 from typing import Any
 
 from celery.app.task import Task
 from flask_babel.speaklater import LazyString
-from invenio_jobs.jobs import JobType
+from invenio_i18n import lazy_gettext as _
+from invenio_jobs.jobs import JobType as JobType
 from invenio_jobs.models import Job
-from invenio_vocabularies.datastreams.datastreams import StreamEntry
+from invenio_vocabularies.services.tasks import process_datastream as process_datastream
+
+from .contrib.affiliations.datastreams import DATASTREAM_CONFIG_EDMO as EDMO_AFFILIATIONS_DATASTREAM_CONFIG
+from .contrib.names.datastreams import ORCID_PRESET_DATASTREAM_CONFIG as ORCID_PRESET_DATASTREAM_CONFIG
+from .contrib.subjects.euroscivoc.datastreams import DATASTREAM_CONFIG as EUROSCIVOC_DATASTREAM_CONFIG
+
+type _JSON = dict[str, Any]
 
 class ProcessDataStreamJob(JobType):
     task: Task
@@ -18,11 +24,7 @@ class ProcessRORAffiliationsJob(ProcessDataStreamJob):
     id: str
 
     @classmethod
-    def build_task_arguments(
-        cls, job_obj: Job, since: datetime | None = None, **kwargs: Any
-    ) -> dict[
-        str, dict[str, list[dict[str, dict[str, datetime | None | dict[str, dict[str, bool] | str] | str] | str]]]
-    ]: ...
+    def build_task_arguments(cls, job_obj: Job, since: datetime | None = None, **kwargs: Any) -> _JSON: ...
 
 class ProcessRORFundersJob(ProcessDataStreamJob):
     description: LazyString
@@ -30,11 +32,7 @@ class ProcessRORFundersJob(ProcessDataStreamJob):
     id: str
 
     @classmethod
-    def build_task_arguments(
-        cls, job_obj: Job, since: datetime | None = None, **kwargs: Any
-    ) -> dict[
-        str, dict[str, list[dict[str, dict[str, datetime | None | dict[str, dict[str, bool] | str] | str] | str]]]
-    ]: ...
+    def build_task_arguments(cls, job_obj: Job, since: datetime | None = None, **kwargs: Any) -> _JSON: ...
 
 class ImportAwardsOpenAIREJob(ProcessDataStreamJob):
     description: LazyString
@@ -42,17 +40,7 @@ class ImportAwardsOpenAIREJob(ProcessDataStreamJob):
     id: str
 
     @classmethod
-    def build_task_arguments(
-        cls, job_obj: Job, since: datetime | None = None, **kwargs: Any
-    ) -> dict[
-        str,
-        dict[
-            str,
-            list[dict[str, str | dict[str, str | list[str] | dict[str, str]]]]
-            | list[str | Callable[[StreamEntry], bool]]
-            | None,
-        ],
-    ]: ...
+    def build_task_arguments(cls, job_obj: Job, since: datetime | None = None, **kwargs: Any) -> _JSON: ...
 
 class UpdateAwardsCordisJob(ProcessDataStreamJob):
     description: LazyString
@@ -60,9 +48,7 @@ class UpdateAwardsCordisJob(ProcessDataStreamJob):
     id: str
 
     @classmethod
-    def build_task_arguments(
-        cls, job_obj: Job, since: datetime | None = None, **kwargs: Any
-    ) -> dict[str, dict[str, list[dict[str, dict[str, dict[str, dict[str, bool] | str] | str] | str]]]]: ...
+    def build_task_arguments(cls, job_obj: Job, since: datetime | None = None, **kwargs: Any) -> _JSON: ...
 
 class ImportORCIDJob(ProcessDataStreamJob):
     description: LazyString
@@ -70,9 +56,7 @@ class ImportORCIDJob(ProcessDataStreamJob):
     id: str
 
     @classmethod
-    def build_task_arguments(
-        cls, job_obj: Job, since: datetime | None = None, **kwargs: Any
-    ) -> dict[str, dict[str, Any]]: ...
+    def build_task_arguments(cls, job_obj: Job, since: datetime | None = None, **kwargs: Any) -> _JSON: ...
     @classmethod
     def _build_task_arguments(
         cls, job_obj: Job, since: datetime | None = None, custom_args: dict[str, Any] | None = None, **kwargs: Any
@@ -84,9 +68,7 @@ class ImportEuroSciVocSubjectsJob(ProcessDataStreamJob):
     id: str
 
     @classmethod
-    def build_task_arguments(
-        cls, job_obj: Job, since: datetime | None = None, **kwargs: Any
-    ) -> dict[str, dict[str, list[dict[str, Any]]]]: ...
+    def build_task_arguments(cls, job_obj: Job, since: datetime | None = None, **kwargs: Any) -> _JSON: ...
 
 class ImportEDMOAffiliationsJob(ProcessDataStreamJob):
     description: LazyString
@@ -94,6 +76,4 @@ class ImportEDMOAffiliationsJob(ProcessDataStreamJob):
     id: str
 
     @classmethod
-    def build_task_arguments(
-        cls, job_obj: Job, since: datetime | None = None, **kwargs: Any
-    ) -> dict[str, dict[str, list[dict[str, Any]]]]: ...
+    def build_task_arguments(cls, job_obj: Job, since: datetime | None = None, **kwargs: Any) -> _JSON: ...

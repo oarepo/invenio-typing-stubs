@@ -1,13 +1,33 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e4ee239fa9e0a481
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 23fdab5570e6b7df
+from collections.abc import Iterator
 
 from flask.app import Flask
 from flask_babel.speaklater import LazyString
+from invenio_base.utils import entry_points as entry_points
 from invenio_jobs.jobs import JobType
 
-from .registry import JobsRegistry
-from .resources import JobLogResource, JobsResource, RunsResource, TasksResource
-from .services import JobLogService, JobsService, RunsService, TasksService
+from . import config as config
+from .registry import JobsRegistry as JobsRegistry
+from .resources import (
+    JobLogResource as JobLogResource,
+    JobLogResourceConfig as JobLogResourceConfig,
+    JobsResource as JobsResource,
+    JobsResourceConfig as JobsResourceConfig,
+    RunsResource as RunsResource,
+    RunsResourceConfig as RunsResourceConfig,
+    TasksResource as TasksResource,
+    TasksResourceConfig as TasksResourceConfig,
+)
+from .services import (
+    JobLogService as JobLogService,
+    JobLogServiceConfig as JobLogServiceConfig,
+    JobsService as JobsService,
+    JobsServiceConfig as JobsServiceConfig,
+    RunsService as RunsService,
+    RunsServiceConfig as RunsServiceConfig,
+    TasksService as TasksService,
+    TasksServiceConfig as TasksServiceConfig,
+)
 
 class InvenioJobs:
     entry_point_group: str
@@ -26,7 +46,7 @@ class InvenioJobs:
     def init_config(self, app: Flask) -> None: ...
     def init_services(self, app: Flask) -> None: ...
     def init_resource(self, app: Flask) -> None: ...
-    def load_entry_point_group(self) -> Generator[type[JobType], None, None]: ...
+    def load_entry_point_group(self) -> Iterator[type[JobType]]: ...
     @property
     def queues(self) -> dict[str, dict[str, LazyString | str]]: ...
     @property

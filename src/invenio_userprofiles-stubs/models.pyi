@@ -1,6 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ae29f3a929c5ceb1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6761659668c54c16
 from typing import Any, Self
 
+from invenio_accounts.models import User
 from werkzeug.local import LocalProxy
 
 class AnonymousUserProfile:
@@ -13,7 +14,7 @@ class UserProfileProxy:
     _read_only_attrs: list[str]
     _aliases: dict[str, str]
 
-    def __init__(self, user: LocalProxy) -> None: ...
+    def __init__(self, user: User | LocalProxy) -> None: ...
     def __getattr__(self, attr: str) -> Any: ...
     def __setattr__(self, attr: str, value: str) -> None: ...
     def __hasattr__(self, attr: str) -> bool | None: ...

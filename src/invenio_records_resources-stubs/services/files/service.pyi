@@ -1,9 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cdb54fc4fbefec03
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a2c0c6e2bc01266d
+from io import IOBase
 from typing import Any
 from uuid import UUID
 
 from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
+from invenio_i18n import gettext as _
+from invenio_records_resources.proxies import current_transfer_registry as current_transfer_registry
 from invenio_records_resources.records.api import FileRecord, Record
 from invenio_records_resources.services.files.config import FileServiceConfig
 from invenio_records_resources.services.files.extractors.zip import ZipFileProxy
@@ -13,12 +16,21 @@ from invenio_records_resources.services.files.results import (
     FileItem,
     FileList,
 )
-from urllib3.response import HTTPResponse
+from invenio_records_resources.services.files.transfer import TransferStatus as TransferStatus
 from werkzeug.wsgi import LimitedStream
 
-from ..base import LinksTemplate, Service
-from ..records.schema import ServiceSchemaWrapper
-from .upload import FileUpload
+from ..base import LinksTemplate as LinksTemplate, Service as Service
+from ..errors import (
+    ArchiveDownloadTooLargeException as ArchiveDownloadTooLargeException,
+    ContainerNotAllowedError as ContainerNotAllowedError,
+    FailedFileUploadException as FailedFileUploadException,
+    FileKeyNotFoundError as FileKeyNotFoundError,
+    NoExtractorFoundError as NoExtractorFoundError,
+)
+from ..records.schema import ServiceSchemaWrapper as ServiceSchemaWrapper
+from ..uow import RecordCommitOp as RecordCommitOp, unit_of_work as unit_of_work
+from .schema import InitFileSchemaMixin as InitFileSchemaMixin
+from .upload import FileUpload as FileUpload
 
 type _JSON = dict[str, Any]
 
@@ -73,7 +85,7 @@ class FileService(Service):
         identity: Identity,
         id_: str,
         file_key: str,
-        stream: HTTPResponse | LimitedStream,
+        stream: IOBase,
         content_length: int | None = None,
         uow: UnitOfWork | None = None,
         expected_file_record_id: UUID | None = None,

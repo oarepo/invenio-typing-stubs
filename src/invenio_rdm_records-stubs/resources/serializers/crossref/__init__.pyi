@@ -1,11 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6de37939ff8eba2c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0e5a076fb13365cf
 from collections.abc import Callable
 from types import SimpleNamespace
 from typing import Any
 
 from _typeshed import Incomplete
 from commonmeta.metadata import Metadata as _Metadata
-from flask_resources import MarshmallowSerializer
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import SimpleSerializer as SimpleSerializer
+from invenio_access.permissions import system_identity as system_identity
 from invenio_rdm_records.records.api import RDMRecord
 from invenio_rdm_records.utils import ChainObject
 

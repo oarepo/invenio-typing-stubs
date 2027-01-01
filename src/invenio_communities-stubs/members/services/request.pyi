@@ -1,20 +1,40 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3602b300a459beb0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 82543c3756aa4a06
 from collections.abc import Mapping, Sequence
+from typing import Any
 
 from flask_babel.speaklater import LazyString
 from flask_principal import Identity
+from invenio_access.permissions import system_identity as system_identity
 from invenio_communities.members.services.service import MemberService
+from invenio_communities.notifications.builders import (
+    CommunityInvitationAcceptNotificationBuilder as CommunityInvitationAcceptNotificationBuilder,
+    CommunityInvitationCancelNotificationBuilder as CommunityInvitationCancelNotificationBuilder,
+    CommunityInvitationDeclineNotificationBuilder as CommunityInvitationDeclineNotificationBuilder,
+    CommunityInvitationExpireNotificationBuilder as CommunityInvitationExpireNotificationBuilder,
+    CommunityMembershipRequestAcceptedNotificationBuilder as CommunityMembershipRequestAcceptedNotificationBuilder,
+    CommunityMembershipRequestCancelledNotificationBuilder as CommunityMembershipRequestCancelledNotificationBuilder,
+    CommunityMembershipRequestDeclinedNotificationBuilder as CommunityMembershipRequestDeclinedNotificationBuilder,
+    CommunityMembershipRequestExpiredNotificationBuilder as CommunityMembershipRequestExpiredNotificationBuilder,
+)
 from invenio_db.uow import UnitOfWork
-from invenio_records_resources.services import ConditionalLink, EndpointLink
-from invenio_records_resources.services.base.links import ExternalLink
-from invenio_requests.customizations import RequestType, actions
+from invenio_i18n import lazy_gettext as _
+from invenio_notifications.services.uow import NotificationOp as NotificationOp
+from invenio_records_resources.records.api import Record
+from invenio_records_resources.references.entity_resolvers.base import _NeedsKeys
+from invenio_records_resources.services import ConditionalLink as ConditionalLink, EndpointLink as EndpointLink
+from invenio_requests.customizations import RequestType as RequestType, actions as actions
 from invenio_requests.customizations.actions import RequestAction
 from invenio_requests.records.api import Request, RequestEvent
 from invenio_requests.services.permissions import PermissionPolicy
 
+from ...communities.services.service import get_cached_community_slug as get_cached_community_slug
+from ...proxies import current_communities as current_communities
+
+type _NeedsContext = _NeedsKeys | dict[str, Any]
+
 def service() -> MemberService: ...
 def is_request_created_by_current_user(
-    obj: Request | RequestEvent,
+    obj: Record,
     vars: dict[
         str,
         Identity
@@ -28,13 +48,13 @@ def is_request_created_by_current_user(
     ],
 ) -> bool: ...
 def update_vars_for_user_dashboard_request_view(
-    obj: Request | RequestEvent,
+    obj: Record,
     vars: dict[
         str, Identity | MembershipRequestRequestType | Request | RequestEvent | str | type[PermissionPolicy] | None
     ],
 ) -> None: ...
 def update_vars_for_community_dashboard_request_view(
-    obj: Request | RequestEvent,
+    obj: Record,
     vars: dict[
         str,
         Identity
@@ -70,8 +90,8 @@ class CommunityInvitation(RequestType):
     allowed_creator_ref_types: Sequence[str]
     allowed_receiver_ref_types: Sequence[str]
     allowed_topic_ref_types: Sequence[str]
-    needs_context: dict[str, list[str]]
-    links_item: Mapping[str, ConditionalLink | EndpointLink | ExternalLink]
+    needs_context: _NeedsContext | None
+    links_item: Mapping[str, Any]
 
 class AcceptMembershipRequestAction(actions.AcceptAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...
@@ -95,5 +115,5 @@ class MembershipRequestRequestType(RequestType):
     allowed_creator_ref_types: Sequence[str]
     allowed_receiver_ref_types: Sequence[str]
     allowed_topic_ref_types: Sequence[str]
-    needs_context: dict[str, list[str]]
-    links_item: Mapping[str, ConditionalLink | EndpointLink | ExternalLink]
+    needs_context: _NeedsContext | None
+    links_item: Mapping[str, Any]

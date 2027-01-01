@@ -1,5 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 09d0d87782b453c7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9b7932c36718e395
 from flask.app import Flask
+
+from . import config as config
 
 class InvenioSitemap:
     def __init__(self, app: Flask | None = None) -> None: ...

@@ -1,12 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4d5f494eed2125a3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 05dcf2debc293c63
 from enum import Enum
 from logging import Logger
 from uuid import UUID
 
 from flask_babel.speaklater import LazyString
-from invenio_db import db
+from invenio_db import db as db
+from invenio_i18n import lazy_gettext as _
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.schema import Index
+
+from .errors import (
+    PIDAlreadyExists as PIDAlreadyExists,
+    PIDDoesNotExistError as PIDDoesNotExistError,
+    PIDInvalidAction as PIDInvalidAction,
+    PIDObjectAlreadyAssigned as PIDObjectAlreadyAssigned,
+)
 
 logger: Logger
 PID_STATUS_TITLES: dict[str, LazyString]
@@ -32,7 +40,7 @@ class PersistentIdentifier(db.Model, db.Timestamp):
     pid_type: InstrumentedAttribute[str]
     pid_value: InstrumentedAttribute[str]
     pid_provider: InstrumentedAttribute[str | None]
-    status: InstrumentedAttribute[PIDStatus | str]
+    status: InstrumentedAttribute[PIDStatus]
     object_type: InstrumentedAttribute[str]
     object_uuid: InstrumentedAttribute[UUID]
 
@@ -44,15 +52,15 @@ class PersistentIdentifier(db.Model, db.Timestamp):
         pid_provider: str | None = None,
         status: PIDStatus = ...,
         object_type: str | None = None,
-        object_uuid: UUID | None = None,
+        object_uuid: str | UUID | None = None,
     ) -> PersistentIdentifier: ...
     @classmethod
     def get(cls, pid_type: str, pid_value: str | None, pid_provider: str | None = None) -> PersistentIdentifier: ...
     @classmethod
-    def get_by_object(cls, pid_type: str, object_type: str, object_uuid: UUID) -> PersistentIdentifier: ...
+    def get_by_object(cls, pid_type: str, object_type: str, object_uuid: str | UUID | None) -> PersistentIdentifier: ...
     def has_object(self) -> bool: ...
     def get_assigned_object(self, object_type: str | None = None) -> UUID: ...
-    def assign(self, object_type: str, object_uuid: str | UUID, overwrite: bool = False) -> bool: ...
+    def assign(self, object_type: str, object_uuid: str | UUID | None, overwrite: bool = False) -> bool: ...
     def unassign(self) -> bool: ...
     def get_redirect(self) -> PersistentIdentifier: ...
     def redirect(self, pid: PersistentIdentifier) -> bool: ...

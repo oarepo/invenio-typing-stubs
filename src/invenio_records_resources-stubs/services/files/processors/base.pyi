@@ -1,12 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9c3430f85fbc2a2c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b1f03273cbf33a03
+from collections.abc import Sequence
+
 from invenio_records_resources.records.api import FileRecord
-from invenio_records_resources.services.files.processors.image import ImageMetadataExtractor
-from invenio_records_resources.services.files.processors.zip import ZipProcessor
 
 class ProcessorRunner:
-    _processors: list[ImageMetadataExtractor | ZipProcessor]
+    _processors: Sequence[FileProcessor]
 
-    def __init__(self, processors: list[ImageMetadataExtractor | ZipProcessor]) -> None: ...
+    def __init__(self, processors: Sequence[FileProcessor]) -> None: ...
     def run(self, file_record: FileRecord) -> None: ...
 
 class FileProcessor:

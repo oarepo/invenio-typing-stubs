@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5d5f37b2e450eac3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8d796dc5dca88a00
 from flask.app import Flask
 from flask.templating import DispatchingJinjaLoader
-from invenio_app.helpers import ThemeJinjaLoader
+from invenio_app.helpers import ThemeJinjaLoader as ThemeJinjaLoader
 from invenio_files_rest.app import Flask as _Flask
 from jinja2 import ChoiceLoader
 from werkzeug.utils import cached_property

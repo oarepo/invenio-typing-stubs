@@ -1,9 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. bd07cf80b4211dc5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0d35a688f06d2e07
 from typing import Any, Self
 from uuid import UUID
 
 from celery.beat import ScheduleEntry, Scheduler
-from invenio_jobs.models import Job, Run
+from invenio_access.permissions import system_user_id as system_user_id
+from invenio_db import db as db
+from invenio_jobs.models import Job as Job, Run as Run
+from invenio_jobs.tasks import execute_run as execute_run
+from invenio_jobs.utils import job_arg_json_dumper as job_arg_json_dumper
 from kombu.messaging import Producer
 
 class JobEntry(ScheduleEntry):

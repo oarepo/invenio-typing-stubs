@@ -1,28 +1,139 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d63a75dda3a88e82
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cbbe4a7c32251494
 from collections.abc import Callable, Iterable
 from typing import Any
 
+import invenio_communities.notifications.builders as community_notifications
 from _typeshed import Incomplete
-from flask_principal import Denial
-from invenio_files_rest.models import Bucket, ObjectVersion
-from invenio_notifications.backends import EmailNotificationBackend
+from flask_principal import Denial as Denial
+from flask_resources import HTTPJSONException as HTTPJSONException, create_error_handler as create_error_handler
+from flask_sqlalchemy.model import Model
+from invenio_access.permissions import any_user as any_user
+from invenio_administration.permissions import administration_permission as administration_permission
+from invenio_app_rdm import __version__ as __version__
+from invenio_communities.communities.resources.config import community_error_handlers as community_error_handlers
+from invenio_communities.notifications.builders import (
+    CommunityInvitationAcceptNotificationBuilder as CommunityInvitationAcceptNotificationBuilder,
+    CommunityInvitationCancelNotificationBuilder as CommunityInvitationCancelNotificationBuilder,
+    CommunityInvitationDeclineNotificationBuilder as CommunityInvitationDeclineNotificationBuilder,
+    CommunityInvitationExpireNotificationBuilder as CommunityInvitationExpireNotificationBuilder,
+    CommunityInvitationSubmittedNotificationBuilder as CommunityInvitationSubmittedNotificationBuilder,
+    CommunityMembershipRequestAcceptedNotificationBuilder as CommunityMembershipRequestAcceptedNotificationBuilder,
+    CommunityMembershipRequestCancelledNotificationBuilder as CommunityMembershipRequestCancelledNotificationBuilder,
+    CommunityMembershipRequestDeclinedNotificationBuilder as CommunityMembershipRequestDeclinedNotificationBuilder,
+    CommunityMembershipRequestExpiredNotificationBuilder as CommunityMembershipRequestExpiredNotificationBuilder,
+    CommunityMembershipRequestSubmittedNotificationBuilder as CommunityMembershipRequestSubmittedNotificationBuilder,
+)
+from invenio_notifications.backends import EmailNotificationBackend as EmailNotificationBackend
 from invenio_notifications.services.builders import NotificationBuilder
-from invenio_rdm_records.requests.entity_resolvers import EmailResolver
-from invenio_rdm_records.requests.subcommunities import RDMSubCommunityInvitationRequest, RDMSubCommunityRequest
-from invenio_rdm_records.services.errors import InvalidAccessRestrictions
-from invenio_rdm_records.services.permissions import RDMRequestsPermissionPolicy
-from invenio_rdm_records.services.stats import permissions_policy_lookup_factory
-from invenio_records_resources.references.entity_resolvers import ServiceResultResolver
+from invenio_rdm_records.config import RDM_FILES_DEFAULT_QUOTA_SIZE as RDM_FILES_DEFAULT_QUOTA_SIZE
+from invenio_rdm_records.notifications.builders import (
+    CommunityInclusionAcceptNotificationBuilder as CommunityInclusionAcceptNotificationBuilder,
+    CommunityInclusionCancelNotificationBuilder as CommunityInclusionCancelNotificationBuilder,
+    CommunityInclusionDeclineNotificationBuilder as CommunityInclusionDeclineNotificationBuilder,
+    CommunityInclusionExpireNotificationBuilder as CommunityInclusionExpireNotificationBuilder,
+    CommunityInclusionSubmittedNotificationBuilder as CommunityInclusionSubmittedNotificationBuilder,
+    GrantUserAccessNotificationBuilder as GrantUserAccessNotificationBuilder,
+    GuestAccessRequestAcceptNotificationBuilder as GuestAccessRequestAcceptNotificationBuilder,
+    GuestAccessRequestCancelNotificationBuilder as GuestAccessRequestCancelNotificationBuilder,
+    GuestAccessRequestDeclineNotificationBuilder as GuestAccessRequestDeclineNotificationBuilder,
+    GuestAccessRequestSubmitNotificationBuilder as GuestAccessRequestSubmitNotificationBuilder,
+    GuestAccessRequestSubmittedNotificationBuilder as GuestAccessRequestSubmittedNotificationBuilder,
+    GuestAccessRequestTokenCreateNotificationBuilder as GuestAccessRequestTokenCreateNotificationBuilder,
+    RecordDeletionAcceptNotificationBuilder as RecordDeletionAcceptNotificationBuilder,
+    RecordDeletionDeclineNotificationBuilder as RecordDeletionDeclineNotificationBuilder,
+    UserAccessRequestAcceptNotificationBuilder as UserAccessRequestAcceptNotificationBuilder,
+    UserAccessRequestCancelNotificationBuilder as UserAccessRequestCancelNotificationBuilder,
+    UserAccessRequestDeclineNotificationBuilder as UserAccessRequestDeclineNotificationBuilder,
+    UserAccessRequestSubmitNotificationBuilder as UserAccessRequestSubmitNotificationBuilder,
+)
+from invenio_rdm_records.proxies import current_rdm_records_service as current_rdm_records_service
+from invenio_rdm_records.requests.entity_resolvers import (
+    EmailResolver as EmailResolver,
+    RDMRecordServiceResultResolver as RDMRecordServiceResultResolver,
+)
+from invenio_rdm_records.requests.subcommunities import (
+    RDMSubCommunityInvitationRequest as RDMSubCommunityInvitationRequest,
+    RDMSubCommunityRequest as RDMSubCommunityRequest,
+)
+from invenio_rdm_records.resources.stats.event_builders import build_record_unique_id as build_record_unique_id
+from invenio_rdm_records.services.communities.components import CommunityServiceComponents as CommunityServiceComponents
+from invenio_rdm_records.services.errors import (
+    InvalidAccessRestrictions as InvalidAccessRestrictions,
+    InvalidCommunityVisibility as InvalidCommunityVisibility,
+)
+from invenio_rdm_records.services.permissions import RDMRequestsPermissionPolicy as RDMRequestsPermissionPolicy
+from invenio_rdm_records.services.stats import permissions_policy_lookup_factory as permissions_policy_lookup_factory
+from invenio_rdm_records.services.tasks import StatsRDMReindexTask as StatsRDMReindexTask
+from invenio_records_resources.references.entity_resolvers import ServiceResultResolver as ServiceResultResolver
 from invenio_records_resources.services.records.components.base import ServiceComponent
 from invenio_records_resources.services.records.results import RecordItem
 from invenio_requests.errors import CannotExecuteActionError, NoSuchActionError, RequestLockedError
+from invenio_requests.notifications.builders import (
+    CommentRequestEventCreateNotificationBuilder as CommentRequestEventCreateNotificationBuilder,
+    CommentRequestEventReplyNotificationBuilder as CommentRequestEventReplyNotificationBuilder,
+)
+from invenio_requests.resources.requests.config import request_error_handlers as request_error_handlers
+from invenio_requests.services.requests import facets as facets
+from invenio_stats.aggregations import StatAggregator as StatAggregator
+from invenio_stats.contrib.event_builders import build_file_unique_id as build_file_unique_id
+from invenio_stats.processors import (
+    EventsIndexer as EventsIndexer,
+    anonymize_user as anonymize_user,
+    filter_robots as filter_robots,
+    flag_machines as flag_machines,
+)
+from invenio_stats.queries import TermsQuery as TermsQuery
+from invenio_stats.tasks import StatsAggregationTask as StatsAggregationTask, StatsEventTask as StatsEventTask
+from invenio_vocabularies.config import (
+    VOCABULARIES_DATASTREAM_READERS as VOCABULARIES_DATASTREAM_READERS,
+    VOCABULARIES_DATASTREAM_TRANSFORMERS as VOCABULARIES_DATASTREAM_TRANSFORMERS,
+    VOCABULARIES_DATASTREAM_WRITERS as VOCABULARIES_DATASTREAM_WRITERS,
+)
+from invenio_vocabularies.contrib.affiliations.datastreams import (
+    VOCABULARIES_DATASTREAM_READERS as AFFILIATIONS_READERS,
+    VOCABULARIES_DATASTREAM_TRANSFORMERS as AFFILIATIONS_TRANSFORMERS,
+    VOCABULARIES_DATASTREAM_WRITERS as AFFILIATIONS_WRITERS,
+)
+from invenio_vocabularies.contrib.awards.datastreams import (
+    VOCABULARIES_DATASTREAM_READERS as AWARDS_READERS,
+    VOCABULARIES_DATASTREAM_TRANSFORMERS as AWARDS_TRANSFORMERS,
+    VOCABULARIES_DATASTREAM_WRITERS as AWARDS_WRITERS,
+)
+from invenio_vocabularies.contrib.common.openaire.datastreams import (
+    VOCABULARIES_DATASTREAM_READERS as COMMON_OPENAIRE_READERS,
+    VOCABULARIES_DATASTREAM_TRANSFORMERS as COMMON_OPENAIRE_TRANSFORMERS,
+    VOCABULARIES_DATASTREAM_WRITERS as COMMON_OPENAIRE_WRITERS,
+)
+from invenio_vocabularies.contrib.common.ror.datastreams import (
+    VOCABULARIES_DATASTREAM_READERS as COMMON_ROR_READERS,
+    VOCABULARIES_DATASTREAM_TRANSFORMERS as COMMON_ROR_TRANSFORMERS,
+    VOCABULARIES_DATASTREAM_WRITERS as COMMON_ROR_WRITERS,
+)
+from invenio_vocabularies.contrib.funders.datastreams import (
+    VOCABULARIES_DATASTREAM_READERS as FUNDERS_READERS,
+    VOCABULARIES_DATASTREAM_TRANSFORMERS as FUNDERS_TRANSFORMERS,
+    VOCABULARIES_DATASTREAM_WRITERS as FUNDERS_WRITERS,
+)
+from invenio_vocabularies.contrib.names.datastreams import (
+    VOCABULARIES_DATASTREAM_READERS as NAMES_READERS,
+    VOCABULARIES_DATASTREAM_TRANSFORMERS as NAMES_TRANSFORMERS,
+    VOCABULARIES_DATASTREAM_WRITERS as NAMES_WRITERS,
+)
+from invenio_vocabularies.contrib.subjects.datastreams import (
+    VOCABULARIES_DATASTREAM_READERS as SUBJECTS_READERS,
+    VOCABULARIES_DATASTREAM_TRANSFORMERS as SUBJECTS_TRANSFORMERS,
+    VOCABULARIES_DATASTREAM_WRITERS as SUBJECTS_WRITERS,
+)
 from werkzeug.local import LocalProxy
 from werkzeug.wrappers.response import Response
 
-from .communities_ui.sitemap import SitemapSectionOfCommunities
-from .records_ui.sitemap import SitemapSectionOfRDMRecords
-from .theme.views import notification_settings
-from .users.schemas import NotificationsUserSchema, UserPreferencesNotificationsSchema
+from .communities_ui.sitemap import SitemapSectionOfCommunities as SitemapSectionOfCommunities
+from .records_ui.sitemap import SitemapSectionOfRDMRecords as SitemapSectionOfRDMRecords
+from .theme.views import notification_settings as notification_settings
+from .users.schemas import (
+    NotificationsUserSchema as NotificationsUserSchema,
+    UserPreferencesNotificationsSchema as UserPreferencesNotificationsSchema,
+)
 
 RECORDS_REST_ENDPOINTS: dict[str, dict[str, Any]]
 RECORDS_UI_ENDPOINTS: dict[str, dict[str, str]]
@@ -60,7 +171,7 @@ THEME_TWITTERHANDLE: str
 THEME_SHOW_FRONTPAGE_INTRO_SECTION: bool
 THEME_JAVASCRIPT_TEMPLATE: str
 
-def files_rest_permission_factory(obj: Bucket | ObjectVersion, action: str) -> Denial: ...
+def files_rest_permission_factory(obj: Model, action: str) -> Denial: ...
 
 FILES_REST_PERMISSION_FACTORY = files_rest_permission_factory
 

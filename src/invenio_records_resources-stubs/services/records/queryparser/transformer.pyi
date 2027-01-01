@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. bddc3a258f226477
-from collections.abc import Callable, Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 52d4d51290331b24
+from collections.abc import Callable, Iterator
 from typing import Any
 
 from flask_principal import AnonymousIdentity, Identity
 from invenio_access.permissions import Permission
+from invenio_i18n import gettext as _
+from invenio_records_resources.services.errors import QuerystringValidationError as QuerystringValidationError
 from luqum.tree import Phrase, SearchField, Word
 from luqum.visitor import TreeTransformer
 from typing_extensions import NotRequired, TypedDict
@@ -60,6 +62,6 @@ class SearchFieldTransformer(TreeTransformer):
         *args: Any,
         **kwargs: Any,
     ) -> None: ...
-    def visit_search_field(self, node: SearchField, context: _SearchContext) -> Generator[SearchField, None, None]: ...
-    def visit_word(self, node: Word, context: _SearchContext) -> Generator[Word, None, None]: ...
-    def visit_phrase(self, node: Phrase, context: _SearchContext) -> Generator[Phrase, None, None]: ...
+    def visit_search_field(self, node: SearchField, context: _SearchContext) -> Iterator[SearchField]: ...
+    def visit_word(self, node: Word, context: _SearchContext) -> Iterator[Word]: ...
+    def visit_phrase(self, node: Phrase, context: _SearchContext) -> Iterator[Phrase]: ...

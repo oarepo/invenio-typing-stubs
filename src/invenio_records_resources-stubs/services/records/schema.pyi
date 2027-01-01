@@ -1,13 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b7d8bda2aa564bcc
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e4d1d1bb72999a62
 from collections.abc import Callable
 from typing import Any
 
 from _typeshed import Incomplete
 from flask_principal import AnonymousIdentity, Identity
 from flask_sqlalchemy.model import Model
+from invenio_access.permissions import system_identity as system_identity
 from invenio_pidstore.models import PersistentIdentifier
 from invenio_records_permissions.policies.base import BasePermissionPolicy
-from invenio_records_resources.records.api import FileRecord, PersistentIdentifierWrapper, Record
+from invenio_records_resources.errors import validation_error_to_list_errors as validation_error_to_list_errors
+from invenio_records_resources.records.api import PersistentIdentifierWrapper, Record
 from invenio_records_resources.services.base.service import Service
 from invenio_records_resources.services.files.service import FileService
 from marshmallow import Schema, pre_load
@@ -16,7 +18,6 @@ from marshmallow.schema import Schema as _Schema
 from marshmallow_utils.fields.links import Links as _Links2
 from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
 from marshmallow_utils.links import LinksFactory
-from opensearch_dsl.response.hit import Hit
 from opensearch_dsl.utils import HitMeta
 from typing_extensions import TypedDict
 
@@ -78,14 +79,11 @@ class ServiceSchemaWrapper:
     ]: ...
     def load(
         self,
-        data: dict[str, Any] | list[dict[str, Any]],
+        data: Any,
         schema_args: _JSON | None = None,
         context: _SchemaContext | None = None,
         raise_errors: bool = True,
     ) -> tuple[dict[str, Any] | list[dict[str, Any]], list[dict[str, Any]]]: ...
     def dump(
-        self,
-        data: dict | dict[str, Any] | Model | FileRecord | Record | Hit,
-        schema_args: _JSON | None = None,
-        context: _SchemaContext | None = None,
+        self, data: Any, schema_args: _JSON | None = None, context: _SchemaContext | None = None
     ) -> dict[str, Any]: ...

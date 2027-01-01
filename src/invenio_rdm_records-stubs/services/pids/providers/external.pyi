@@ -1,12 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. da05e81048b24ee1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 70209dfab77eb8dd
 from typing import Any
 
 from flask.app import Flask
 from flask_babel.speaklater import LazyString
+from invenio_db import db as db
+from invenio_drafts_resources.records.api import Draft, Record
+from invenio_i18n import lazy_gettext as _
 from invenio_pidstore.models import PersistentIdentifier
-from invenio_rdm_records.records.api import RDMDraft, RDMRecord
 
-from .base import PIDProvider
+from .base import PIDProvider as PIDProvider
 
 class BlockedPrefixes:
     _config_names: list[str]
@@ -16,7 +18,7 @@ class BlockedPrefixes:
     @property
     def prefixes(self) -> list[str]: ...
     def __call__(
-        self, record: RDMDraft | RDMRecord | None, identifier: str, provider: str, errors: list[LazyString]
+        self, record: Draft | Record | None, identifier: str, provider: str, errors: list[LazyString]
     ) -> None: ...
 
 class ExternalPIDProvider(PIDProvider):
@@ -29,7 +31,7 @@ class ExternalPIDProvider(PIDProvider):
     def is_enabled(cls, app: Flask) -> type[NotImplementedError]: ...
     def validate(
         self,
-        record: RDMDraft | RDMRecord,
+        record: Draft | Record,
         identifier: str | None = None,
         provider: str | None = None,
         client: str | None = None,

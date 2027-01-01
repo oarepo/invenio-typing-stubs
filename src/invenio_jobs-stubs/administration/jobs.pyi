@@ -1,11 +1,18 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fb2f5dc416245d1f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 813e6d5d9bcbf390
 from collections.abc import Callable, Mapping
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_administration.views.base import AdminResourceCreateView, AdminResourceEditView, AdminResourceListView
-from invenio_jobs.services.schema import RunSchema
-from invenio_jobs.services.ui_schema import ScheduleUISchema
+from invenio_administration.views.base import (
+    AdminResourceCreateView as AdminResourceCreateView,
+    AdminResourceEditView as AdminResourceEditView,
+    AdminResourceListView as AdminResourceListView,
+)
+from invenio_i18n import lazy_gettext as _
+from invenio_jobs.config import JOBS_QUEUES as JOBS_QUEUES
+from invenio_jobs.models import RunStatusEnum as RunStatusEnum, Task as Task
+from invenio_jobs.services.schema import JobEditSchema as JobEditSchema, JobSchema as JobSchema, RunSchema as RunSchema
+from invenio_jobs.services.ui_schema import ScheduleUISchema as ScheduleUISchema
 
 class JobsAdminMixin:
     api_endpoint: str

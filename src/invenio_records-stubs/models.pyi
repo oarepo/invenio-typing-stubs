@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7585567860da2fb0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d046c098f4f7f602
 from typing import Any
 from uuid import UUID
 
 from _typeshed import Incomplete
-from invenio_db import db
+from invenio_db import db as db
 from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm.attributes import InstrumentedAttribute
 from sqlalchemy.sql.elements import BinaryExpression

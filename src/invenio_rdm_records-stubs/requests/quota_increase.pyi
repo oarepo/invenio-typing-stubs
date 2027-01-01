@@ -1,15 +1,21 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9bf293d703a39a07
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 05ccd9dfa8195137
 from collections.abc import Mapping, Sequence
 from typing import Any
 
 from flask.app import Flask
 from flask_babel.speaklater import LazyString
 from flask_principal import Identity
+from invenio_access.permissions import system_identity as system_identity
 from invenio_db.uow import UnitOfWork
-from invenio_rdm_records.requests.base import BaseRequest
-from invenio_requests.customizations import actions
+from invenio_i18n import gettext as gettext, lazy_gettext as _
+from invenio_rdm_records.proxies import current_rdm_records_service as records_service
+from invenio_rdm_records.requests.base import BaseRequest as BaseRequest
+from invenio_records_resources.references.entity_resolvers.base import _NeedsKeys
+from invenio_requests.customizations import actions as actions
 from invenio_requests.customizations.actions import RequestAction
 from marshmallow.fields import Field
+
+type _NeedsContext = _NeedsKeys | dict[str, Any]
 
 class CreateAction(actions.CreateAction):
     def execute(self, identity: Identity, uow: UnitOfWork) -> None: ...
@@ -26,7 +32,7 @@ class QuotaIncrease(BaseRequest):
     allowed_creator_ref_types: Sequence[str]
     allowed_receiver_ref_types: Sequence[str]
     allowed_topic_ref_types: Sequence[str]
-    needs_context: dict[str, str]
+    needs_context: _NeedsContext | None
     resolve_topic_needs: bool
     available_actions: Mapping[str, type[RequestAction]]
     payload_schema: Mapping[str, Field]

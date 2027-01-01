@@ -1,7 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ae52b34e4d754736
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 96ee057dbd00ff20
 from typing import Any
 
 from flask_babel.speaklater import LazyString
+from invenio_i18n import lazy_gettext as _
 from marshmallow import fields
 
 class ReferenceString(fields.Field):

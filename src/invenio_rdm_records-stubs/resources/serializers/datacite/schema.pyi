@@ -1,11 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2efe90b73b978ba7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e00c3b9a1220a810
 from typing import Any
 
-from flask_resources.serializers import BaseSerializerSchema
+from flask_resources.serializers import BaseSerializerSchema as BaseSerializerSchema
+from idutils import is_ror as is_ror
+from invenio_access.permissions import system_identity as system_identity
+from invenio_base import invenio_url_for as invenio_url_for
+from invenio_i18n import get_locale as get_locale, lazy_gettext as _
+from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow import Schema, post_dump
 from marshmallow.fields import Constant, List, Method, String
 from marshmallow.utils import _Missing
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+
+from ....proxies import current_rdm_records_service as current_rdm_records_service
+from ...serializers.ui.schema import current_default_locale as current_default_locale
+from ..utils import get_preferred_identifier as get_preferred_identifier, get_vocabulary_props as get_vocabulary_props
 
 type _JSON = dict[str, Any]
 

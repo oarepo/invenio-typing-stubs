@@ -1,9 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. bd1ac6c11aad07ba
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b07d2645e3beb058
 from typing import Any
 
 from invenio_vocabularies.datastreams.datastreams import StreamEntry
 from invenio_vocabularies.datastreams.readers import BaseReader
-from invenio_vocabularies.datastreams.transformers import BaseTransformer
+from invenio_vocabularies.datastreams.transformers import (
+    BaseTransformer as BaseTransformer,
+    TransformerError as TransformerError,
+)
 from invenio_vocabularies.datastreams.writers import BaseWriter
 
 class MeshSubjectsTransformer(BaseTransformer):

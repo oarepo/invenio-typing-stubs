@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cebf3e1e4d7e7f22
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 562facfbc616b620
 from typing import Any
 
-from .sanitizedunicode import SanitizedUnicode
+from .sanitizedunicode import SanitizedUnicode as SanitizedUnicode
 
 class SanitizedHTML(SanitizedUnicode):
     tags: list[str] | None

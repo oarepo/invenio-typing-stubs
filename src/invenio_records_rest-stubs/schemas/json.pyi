@@ -1,12 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4e2e897e36725fe2
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 31b6839c9684d6f1
 from typing import Any, Mapping
 
 from _typeshed import Incomplete
-from invenio_records_rest.schemas.fields import PersistentIdentifier
+from invenio_records_rest.schemas.fields import PersistentIdentifier as PersistentIdentifier
 from invenio_rest.serializer import BaseSchema as Schema
 from marshmallow import fields, post_load, validates_schema
 from marshmallow.fields import Raw, String
 from marshmallow.utils import _Missing
+
+from ..utils import marshmallow_major_version as marshmallow_major_version
 
 class StrictKeysMixin(Schema):
     @validates_schema(pass_original=True)

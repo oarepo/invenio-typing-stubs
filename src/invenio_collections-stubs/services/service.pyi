@@ -1,16 +1,40 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8fc61d314b187251
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a8e94776489a9245
 from typing import Any
 
 from flask_principal import Identity
 from invenio_collections.services.config import CollectionServiceConfig
-from invenio_db.uow import UnitOfWork
-from invenio_records_resources.services import LinksTemplate, ServiceSchemaWrapper
-from invenio_records_resources.services.base import Service
+from invenio_db import db as db
+from invenio_db.uow import ModelDeleteOp as ModelDeleteOp, UnitOfWork
+from invenio_records_resources.services import (
+    LinksTemplate as LinksTemplate,
+    ServiceSchemaWrapper as ServiceSchemaWrapper,
+)
+from invenio_records_resources.services.base import Service as Service
 from invenio_records_resources.services.records.results import RecordList
 from invenio_records_resources.services.records.service import RecordService
+from invenio_records_resources.services.uow import ModelCommitOp as ModelCommitOp, unit_of_work as unit_of_work
+from invenio_search.engine import dsl as dsl
 
-from ..api import Collection, CollectionTree
-from .results import CollectionItem, CollectionList, CollectionSearchPreview, CollectionTreeItem, CollectionTreeList
+from ..api import Collection as Collection, CollectionTree as CollectionTree
+from ..errors import (
+    CollectionHasChildren as CollectionHasChildren,
+    CollectionNotFound as CollectionNotFound,
+    CollectionTreeHasCollections as CollectionTreeHasCollections,
+    CollectionTreeNotFound as CollectionTreeNotFound,
+    DuplicateSlugError as DuplicateSlugError,
+    LogoNotFoundError as LogoNotFoundError,
+    MaxCollectionsExceeded as MaxCollectionsExceeded,
+    MaxDepthExceeded as MaxDepthExceeded,
+    MaxTreesExceeded as MaxTreesExceeded,
+)
+from .results import (
+    CollectionItem as CollectionItem,
+    CollectionList as CollectionList,
+    CollectionSearchPreview as CollectionSearchPreview,
+    CollectionTreeItem as CollectionTreeItem,
+    CollectionTreeList as CollectionTreeList,
+)
+from .schema import BatchReorderSchema as BatchReorderSchema, validate_search_query as validate_search_query
 
 type _JSON = dict[str, Any]
 

@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9cb2a6c6141834b4
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. dc708db935f7f705
+from collections.abc import Iterator
 from typing import Any
 
 from flask_principal import Identity
@@ -7,7 +7,7 @@ from flask_sqlalchemy.pagination import QueryPagination
 from invenio_banners.records.models import BannerModel
 from invenio_banners.services.service import BannerService
 from invenio_records_resources.services.base.links import LinksTemplate
-from invenio_records_resources.services.records.results import RecordItem, RecordList
+from invenio_records_resources.services.records.results import RecordItem as RecordItem, RecordList as RecordList
 from invenio_records_resources.services.records.schema import ServiceSchemaWrapper
 
 type _JSON = dict[str, Any]
@@ -42,7 +42,7 @@ class BannerList(RecordList):
         schema: ServiceSchemaWrapper | None = None,
     ) -> None: ...
     @property
-    def hits(self) -> Generator[_JSON, None, None]: ...
+    def hits(self) -> Iterator[_JSON]: ...
     def to_dict(self) -> _JSON: ...
     @property
     def total(self) -> int: ...

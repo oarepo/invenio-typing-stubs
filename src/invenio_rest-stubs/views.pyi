@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6f034e1b7a490f99
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ea76ed8135b7f40c
 from collections.abc import Callable
 from datetime import datetime
 from functools import partial
@@ -8,6 +8,8 @@ from flask.views import MethodView
 from flask.wrappers import Response as _Response
 from werkzeug.exceptions import HTTPException
 from werkzeug.wrappers import Response as _Response2
+
+from .errors import RESTException as RESTException, SameContentException as SameContentException
 
 def create_api_errorhandler(**kwargs: Any) -> Callable[[HTTPException], _Response | _Response2]: ...
 

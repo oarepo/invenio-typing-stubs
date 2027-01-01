@@ -1,14 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5d3a40e4b675ed82
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ba74a363e92d2c32
 import functools
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from invenio_checks.base import Check
-from invenio_checks.models import CheckConfig, CheckRun
-from invenio_checks.utils import classproperty
+from invenio_checks.base import Check as Check
+from invenio_checks.models import CheckConfig as CheckConfig, CheckRun
+from invenio_checks.utils import classproperty as classproperty, translate_field as translate_field
 from invenio_drafts_resources.records.api import Draft, Record
+from invenio_i18n import lazy_gettext as _l
 
 type _JSON = dict[str, Any]
 
@@ -31,8 +32,8 @@ class FileFormatDatabase(dict):
 @dataclass
 class CheckResult:
     id: str
-    title: str
-    description: str
+    title: str | LazyString
+    description: str | LazyString
     errors: list[dict] = field(default_factory=list)
     success: bool = ...
 
@@ -40,8 +41,8 @@ class CheckResult:
 
 class FileFormatsCheck(Check):
     id: str
-    title: LazyString
-    description: LazyString
+    title: str | LazyString
+    description: str | LazyString
     sort_order: int
     sync: bool
     target_type: str

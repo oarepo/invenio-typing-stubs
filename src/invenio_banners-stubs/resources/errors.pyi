@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c95c0819a902b75c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 27bcde4b8845d4f9
 from collections.abc import Callable
 from typing import Any
 
 from flask_babel.speaklater import LazyString
-from flask_resources import HTTPJSONException
+from flask_resources import HTTPJSONException as HTTPJSONException, create_error_handler as create_error_handler
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.errors import validation_error_to_list_errors as validation_error_to_list_errors
 from marshmallow.exceptions import ValidationError
 
 class BannerNotExistsError(Exception):

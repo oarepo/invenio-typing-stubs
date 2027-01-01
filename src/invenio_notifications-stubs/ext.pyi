@@ -1,8 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c8ce0b9ce765283a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ff54b52a765189b4
 from flask.app import Flask
+from invenio_base.utils import entry_points as entry_points
+from invenio_i18n import LazyString as LazyString, lazy_gettext as _
 from invenio_records_resources.references.entity_resolvers.base import EntityResolver
+from invenio_theme.proxies import current_theme_icons as current_theme_icons
 
-from .manager import NotificationManager
+from . import config as config
+from .manager import NotificationManager as NotificationManager
 
 class InvenioNotifications(object):
     manager: NotificationManager

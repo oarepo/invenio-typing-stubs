@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b4e08da1a4ef8860
+# Written by rpte-stubs. Put changes into stubs.toml, not here. afe3b0cd6aa9d1df
 from datetime import datetime
 from typing import Any
 
@@ -6,8 +6,13 @@ from flask_principal import Identity
 from invenio_db.uow import UnitOfWork
 from invenio_pages.services.config import PageServiceConfig
 from invenio_pages.services.results import PageItem, PageList
-from invenio_records_resources.services import RecordService
+from invenio_records_resources.services import RecordService as RecordService
+from invenio_records_resources.services.base import LinksTemplate as LinksTemplate
+from invenio_records_resources.services.base.utils import map_search_params as map_search_params
+from invenio_records_resources.services.uow import unit_of_work as unit_of_work
 from sqlalchemy.sql.elements import BooleanClauseList
+
+from ..records.models import PageModel as Page
 
 type _JSON = dict[str, Any]
 

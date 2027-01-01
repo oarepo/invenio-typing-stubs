@@ -1,6 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. aaeadc80f681af09
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 11e25555a9041225
 import click
 from flask.cli import with_appcontext
+from invenio_access.permissions import system_identity as system_identity
+from invenio_records_resources.services.custom_fields.errors import CustomFieldsException as CustomFieldsException
+from invenio_records_resources.services.custom_fields.mappings import Mapping as Mapping
+from invenio_records_resources.services.custom_fields.validate import validate_custom_fields as validate_custom_fields
+from invenio_search import current_search_client as current_search_client
+from invenio_search.engine import dsl as dsl, search as search_engine
+from invenio_search.utils import build_alias_name as build_alias_name
+
+from .fixtures.demo import create_fake_community as create_fake_community
+from .fixtures.tasks import create_demo_community as create_demo_community
+from .proxies import current_communities as current_communities, current_identities_cache as current_identities_cache
 
 @click.group()
 def communities() -> None: ...

@@ -1,5 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0952d6a34bca1943
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3374f3f53b9a7a6f
 from flask_oauthlib.client import OAuthRemoteApp
+from invenio_i18n import gettext as _
+
+from ...errors import OAuthError as OAuthError, OAuthKeycloakUserInfoError as OAuthKeycloakUserInfoError
 
 AZ_09_DASHES_UNDERSCORES: str
 

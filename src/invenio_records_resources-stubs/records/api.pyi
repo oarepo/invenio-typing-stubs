@@ -1,24 +1,28 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a15b2b7d07fafa61
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 418bf787f87f1020
 from _io import BufferedReader
-from collections.abc import Generator
+from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from typing import Any, Self, overload
 from uuid import UUID
 
-from flask_sqlalchemy.model import Model
-from invenio_files_rest.models import FileInstance, ObjectVersion
+from invenio_db import db as db
+from invenio_files_rest.errors import FileInstanceUnreadableError as FileInstanceUnreadableError
+from invenio_files_rest.models import FileInstance as FileInstance, ObjectVersion as ObjectVersion
 from invenio_records.api import Record as RecordBase
-from invenio_records.dumpers import SearchDumper
-from invenio_records.models import RecordMetadataBase
-from invenio_records.systemfields import DictField, SystemField, SystemFieldsMixin
-from invenio_records.systemfields.model import ModelField
+from invenio_records.dumpers import SearchDumper as SearchDumper
+from invenio_records.systemfields import (
+    DictField as DictField,
+    SystemField as SystemField,
+    SystemFieldsMixin as SystemFieldsMixin,
+)
+from invenio_records.systemfields.model import ModelField as ModelField
 
-from .transfer import TransferField
+from .transfer import TransferField as TransferField
 
 class Record(RecordBase, SystemFieldsMixin):
     send_signals: bool
     enable_jsonref: bool
-    model_cls: type[Model] | None
+    model_cls: type[Any]
     dumper: SearchDumper
     metadata: DictField
 
@@ -52,7 +56,7 @@ class FileRecord(RecordBase, SystemFieldsMixin):
     @classmethod
     def get_by_key(cls, record_id: UUID, key: str) -> Self | None: ...
     @classmethod
-    def list_by_record(cls, record_id: UUID, with_deleted: bool = False) -> Generator[FileRecord, None, None]: ...
+    def list_by_record(cls, record_id: UUID, with_deleted: bool = False) -> Iterator[FileRecord]: ...
     @property
     def file(self) -> File | None: ...
     @property
@@ -69,7 +73,7 @@ class FileRecord(RecordBase, SystemFieldsMixin):
 
     send_signals: bool
     enable_jsonref: bool
-    model_cls: type[RecordMetadataBase] | None
+    model_cls: type[Any]
     record_cls: type[Record] | None
     dumper: SearchDumper
     metadata: DictField

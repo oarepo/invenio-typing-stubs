@@ -1,6 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f0fe89dacac19982
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 879b1daa01b31cbe
 from typing import Any
 
+from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.records.systemfields.access.field.record import RecordAccess
 from marshmallow import Schema, validates, validates_schema
 from marshmallow.fields import Boolean

@@ -1,13 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 3ca73958865e3732
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f256f4c260161c97
 from collections.abc import Callable
 from datetime import datetime
 from functools import lru_cache
 from typing import Any
 from uuid import UUID
 
+from invenio_base.utils import obj_or_import_string as obj_or_import_string
 from invenio_pidstore.fetchers import FetchedPID
 from invenio_pidstore.models import PersistentIdentifier
 from lxml.etree import _Element
+
+from .proxies import current_oaiserver as current_oaiserver
 
 ns: dict[str | None, str]
 NS_EPRINTS: dict[None, str]

@@ -1,13 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4fee55c1e668992c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 714eb4e7542b3139
 from collections.abc import Mapping
 
 from flask_principal import Identity
-from invenio_db.uow import UnitOfWork
+from invenio_checks.api import ChecksAPI as ChecksAPI
+from invenio_checks.models import CheckRun as CheckRun
+from invenio_db.uow import ModelDeleteOp as ModelDeleteOp, UnitOfWork
 from invenio_rdm_records.requests.community_inclusion import SubmitAction
 from invenio_rdm_records.requests.community_submission import CancelAction
 from invenio_requests.customizations.actions import CancelAction as _CancelAction, CreateAction, RequestAction
 
-from ..requests import community_inclusion, community_submission
+from ..requests import community_inclusion as community_inclusion, community_submission as community_submission
 
 BaseCommunitySubmissionCreateAction: type[CreateAction]
 BaseCommunitySubmissionCancelAction: type[CancelAction]

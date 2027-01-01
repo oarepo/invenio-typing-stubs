@@ -1,21 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 75193de4776a633d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 19d75037f9cd7875
 from typing import Any
 
 from flask_principal import Identity
 from invenio_communities.members.records.api import Member
-from invenio_communities.members.services.request import (
-    AcceptMembershipRequestAction,
-    CancelAction,
-    DeclineMembershipRequestAction,
+from invenio_records_resources.services.base.links import EndpointLink as EndpointLink, _LinkKeys
+from invenio_requests.customizations.actions import RequestAction
+from invenio_requests.proxies import current_request_type_registry as current_request_type_registry
+
+from .request import (
+    CommunityInvitation as CommunityInvitation,
+    MembershipRequestRequestType as MembershipRequestRequestType,
 )
-from invenio_records_resources.services.base.links import EndpointLink, _LinkKeys
 
 type _LinkContext = _LinkKeys | dict[str, Any]
 
-def _can_execute(
-    request_action: type[AcceptMembershipRequestAction | CancelAction | DeclineMembershipRequestAction],
-    request_status: str,
-) -> bool: ...
+def _can_execute(request_action: type[RequestAction], request_status: str) -> bool: ...
 def _is_context_action_possible(member: Member, context: _LinkContext) -> bool: ...
 
 class MemberRequestActionEndpointLink(EndpointLink):

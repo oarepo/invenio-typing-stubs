@@ -1,13 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e7792daa5f50d715
-from _io import BytesIO
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6357d21ebfd033e9
+from _io import _IOBase
 from collections.abc import Callable, Iterator, MutableMapping
+from io import IOBase
 from typing import Any
 from uuid import UUID
 
+from invenio_db import db as db
+from invenio_files_rest.errors import (
+    BucketLockedError as BucketLockedError,
+    InvalidKeyError as InvalidKeyError,
+    InvalidOperationError as InvalidOperationError,
+)
 from invenio_files_rest.limiters import FileSizeLimit
-from invenio_files_rest.models import Bucket, ObjectVersion
+from invenio_files_rest.models import Bucket as Bucket, FileInstance as FileInstance, ObjectVersion as ObjectVersion
 from invenio_records_resources.records.api import FileRecord, Record
-from urllib3.response import HTTPResponse
 from werkzeug.wsgi import LimitedStream
 
 def ensure_enabled(
@@ -52,13 +58,13 @@ class FilesManager(MutableMapping):
         **kwargs: Any,
     ) -> FileRecord: ...
     def create_obj(
-        self, key: str, stream: HTTPResponse | LimitedStream, data: dict[str, Any] | None = None, **kwargs: Any
+        self, key: str, stream: IOBase, data: dict[str, Any] | None = None, **kwargs: Any
     ) -> ObjectVersion: ...
     def update(
         self,
         key: str,
         obj: ObjectVersion | None = None,
-        stream: BytesIO | LimitedStream | None = None,
+        stream: _IOBase | None = None,
         data: dict[str, dict[str, bool | int | str]] | None = None,
         **kwargs: Any,
     ) -> FileRecord: ...

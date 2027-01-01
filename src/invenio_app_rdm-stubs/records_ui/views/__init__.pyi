@@ -1,7 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6224352ba2aa7f5d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cb8b5a8b9f1c3414
 from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from invenio_app_rdm.views import create_url_rule as create_url_rule
+from invenio_drafts_resources.resources.records.errors import DraftNotCreatedError as DraftNotCreatedError
+from invenio_pidstore.errors import (
+    PIDDeletedError as PIDDeletedError,
+    PIDDoesNotExistError as PIDDoesNotExistError,
+    PIDUnregistered as PIDUnregistered,
+)
+from invenio_rdm_records.services.errors import RecordDeletedException as RecordDeletedException
+from invenio_records_resources.services.errors import (
+    FileKeyNotFoundError as FileKeyNotFoundError,
+    PermissionDeniedError as PermissionDeniedError,
+    RecordPermissionDeniedError as RecordPermissionDeniedError,
+)
 
 from ..searchapp import search_app_context as search_app_context
 from .deposits import (

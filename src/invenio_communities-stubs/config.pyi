@@ -1,10 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 56f6a53458537c53
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b7947711320dd4c4
 from datetime import timedelta
 from typing import Any
 
-from invenio_communities.communities.records.systemfields.access import RecordSubmissionPolicyEnum
-from invenio_communities.permissions import CommunityPermissionPolicy
+from invenio_communities.communities.records.systemfields.access import (
+    RecordSubmissionPolicyEnum as RecordSubmissionPolicyEnum,
+)
+from invenio_communities.communities.services import facets as facets
+from invenio_communities.permissions import CommunityPermissionPolicy as CommunityPermissionPolicy
+from invenio_i18n import lazy_gettext as _
 from invenio_records_resources.services.custom_fields.base import BaseCF
+from invenio_requests.services.requests import facets as facets_for_requests
 
 COLLECTIONS_PERMISSION_POLICY = CommunityPermissionPolicy
 

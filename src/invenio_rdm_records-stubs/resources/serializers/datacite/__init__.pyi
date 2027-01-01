@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8ae905314b9b0fd8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d56e7cb0304cf511
 from collections.abc import Callable
 from typing import Any
 
-from flask_resources import MarshmallowSerializer
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import JSONSerializer as JSONSerializer, SimpleSerializer as SimpleSerializer
 
 from ....contrib.journal.processors import JournalDataciteDumper as JournalDataciteDumper
 from .schema import DataCite43Schema as DataCite43Schema, DataCite45Schema as DataCite45Schema

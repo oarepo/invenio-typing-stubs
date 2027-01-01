@@ -1,11 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0a779f87e0174aab
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 952ad2325ba936d4
 from collections.abc import Callable
 from datetime import datetime
 
 import click
+from _typeshed import Incomplete
 from click.core import Argument, Context, Option
 from flask.cli import with_appcontext
 from werkzeug.local import LocalProxy
+
+from .proxies import current_stats as current_stats
+from .tasks import aggregate_events as aggregate_events, process_events as process_events
 
 def lazy_result(
     f: Callable[[Context, Argument, tuple[str, ...]], tuple[str, ...]],
@@ -24,7 +28,7 @@ def events() -> None: ...
 @click.argument("event-types", nargs=-1, callback=_validate_event_type)
 @click.option("--eager", "-e", is_flag=True)
 @with_appcontext
-def _events_process(event_types: LocalProxy | None = None, eager: bool = False) -> None: ...
+def _events_process(event_types: Incomplete | None = None, eager: bool = False) -> None: ...
 @stats.group()
 def aggregations() -> None: ...
 @aggregations.command("process")
@@ -34,7 +38,7 @@ def aggregations() -> None: ...
 @click.option("--eager", "-e", is_flag=True)
 @with_appcontext
 def _aggregations_process(
-    aggregation_types: LocalProxy | None = None,
+    aggregation_types: Incomplete | None = None,
     start_date: datetime | None = None,
     end_date: datetime | None = None,
     update_bookmark: bool = False,
@@ -46,7 +50,7 @@ def _aggregations_process(
 @click.confirmation_option(prompt="Are you sure you want to delete aggregations?")
 @with_appcontext
 def _aggregations_delete(
-    aggregation_types: LocalProxy | None = None, start_date: datetime | None = None, end_date: datetime | None = None
+    aggregation_types: Incomplete | None = None, start_date: datetime | None = None, end_date: datetime | None = None
 ) -> None: ...
 @aggregations.command("list-bookmarks")
 @click.option("--start-date", callback=_parse_date)
@@ -54,7 +58,7 @@ def _aggregations_delete(
 @click.option("--limit", "-n", default=5)
 @with_appcontext
 def _aggregations_list_bookmarks(
-    aggregation_types: LocalProxy | None = None,
+    aggregation_types: Incomplete | None = None,
     start_date: datetime | None = None,
     end_date: datetime | None = None,
     limit: int | None = None,

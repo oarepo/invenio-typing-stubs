@@ -1,4 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 01440af77b18f3bb
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9b1d608b9ef3fc15
+from invenio_i18n import lazy_gettext as _
 from marshmallow import Schema
 from marshmallow.fields import Boolean, DateTime, Integer, String, Url
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode

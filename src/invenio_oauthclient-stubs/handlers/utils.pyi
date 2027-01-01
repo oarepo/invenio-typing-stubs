@@ -1,10 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 918e6854798261b0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8aff81db7f3a0d4e
 from collections.abc import Callable
 from typing import Any
 
 from flask.wrappers import Response
 from flask_oauthlib.client import OAuthRemoteApp
-from invenio_accounts.models import Role
+from invenio_accounts.models import Role as Role
+from invenio_accounts.proxies import current_datastore as current_datastore
+from invenio_db import db as db
+from invenio_i18n import gettext as _
+
+from ..models import RemoteAccount as RemoteAccount
 
 def make_handler(
     f: Callable[..., Any] | str, remote: OAuthRemoteApp, with_response: bool = True

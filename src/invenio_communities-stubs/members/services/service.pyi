@@ -1,27 +1,63 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c9538eff1e063e31
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8780c48de348cd72
 from collections.abc import Callable
 from datetime import datetime
-from typing import Any, NoReturn
+from typing import Any
 from uuid import UUID
 
 from flask_principal import Identity
+from invenio_access.permissions import system_identity as system_identity
 from invenio_communities.communities.records.api import Community
 from invenio_communities.members.records.api import Member
-from invenio_communities.members.services.config import (
-    InvitationsSearchOptions,
-    MemberServiceConfig,
-    PublicSearchOptions,
-)
+from invenio_communities.members.services.config import MemberServiceConfig
 from invenio_communities.roles import Role
 from invenio_db.uow import UnitOfWork
+from invenio_i18n import gettext as _
 from invenio_indexer.api import RecordIndexer
-from invenio_records_resources.services import LinksTemplate
-from invenio_records_resources.services.records import RecordService, ServiceSchemaWrapper
+from invenio_notifications.services.uow import NotificationOp as NotificationOp
+from invenio_records_resources.services import LinksTemplate as LinksTemplate
+from invenio_records_resources.services.records import (
+    RecordService as RecordService,
+    ServiceSchemaWrapper as ServiceSchemaWrapper,
+)
+from invenio_records_resources.services.records.config import SearchOptions
 from invenio_records_resources.services.records.results import RecordList
+from invenio_records_resources.services.uow import (
+    IndexRefreshOp as IndexRefreshOp,
+    RecordCommitOp as RecordCommitOp,
+    RecordDeleteOp as RecordDeleteOp,
+    unit_of_work as unit_of_work,
+)
+from invenio_requests import (
+    current_events_service as current_events_service,
+    current_requests_service as current_requests_service,
+)
+from invenio_requests.customizations.event_types import CommentEventType as CommentEventType
 from invenio_requests.services.requests.results import RequestItem
-from opensearch_dsl.query import Bool, Query, Term, Terms
+from invenio_search.engine import dsl as dsl
+from opensearch_dsl.query import Query, Terms
 
-from ..records.api import ArchivedMemberRequest
+from ...notifications.builders import (
+    CommunityInvitationSubmittedNotificationBuilder as CommunityInvitationSubmittedNotificationBuilder,
+    CommunityMembershipRequestSubmittedNotificationBuilder as CommunityMembershipRequestSubmittedNotificationBuilder,
+)
+from ...proxies import current_roles as current_roles
+from ..errors import AlreadyMemberError as AlreadyMemberError, InvalidMemberError as InvalidMemberError
+from ..records.api import ArchivedMemberRequest as ArchivedMemberRequest, MemberMixin as MemberMixin
+from .request import (
+    CommunityInvitation as CommunityInvitation,
+    MembershipRequestRequestType as MembershipRequestRequestType,
+)
+from .schemas import (
+    AddBulkSchema as AddBulkSchema,
+    DeleteBulkSchema as DeleteBulkSchema,
+    InvitationDumpSchema as InvitationDumpSchema,
+    InviteBulkSchema as InviteBulkSchema,
+    MemberDumpSchema as MemberDumpSchema,
+    MembershipRequestDumpSchema as MembershipRequestDumpSchema,
+    PublicDumpSchema as PublicDumpSchema,
+    RequestMembershipSchema as RequestMembershipSchema,
+    UpdateBulkSchema as UpdateBulkSchema,
+)
 
 type _JSON = dict[str, Any]
 
@@ -80,8 +116,8 @@ class MemberService(RecordService):
         community_id: str | UUID,
         permission_action: str,
         schema: ServiceSchemaWrapper,
-        search_opts: type[InvitationsSearchOptions | PublicSearchOptions],
-        extra_filter: Bool | Term | None = None,
+        search_opts: type[SearchOptions],
+        extra_filter: Query | None = None,
         params: _JSON | None = None,
         search_preference: str | None = None,
         links_tpl: LinksTemplate | None = None,
@@ -137,10 +173,10 @@ class MemberService(RecordService):
     def delete(
         self, identity: Identity, community_id: str | UUID, data: _JSON, uow: UnitOfWork | None = None
     ) -> bool: ...
-    def read_many(self, *args: Any, **kwargs: Any) -> NoReturn: ...
-    def read_all(self, *args: Any, **kwargs: Any) -> NoReturn: ...
-    def read(self, *args: Any, **kwargs: Any) -> NoReturn: ...
-    def create(self, *args: Any, **kwargs: Any) -> NoReturn: ...
+    def read_many(self, *args: Any, **kwargs: Any) -> Any: ...
+    def read_all(self, *args: Any, **kwargs: Any) -> Any: ...
+    def read(self, *args: Any, **kwargs: Any) -> Any: ...
+    def create(self, *args: Any, **kwargs: Any) -> Any: ...
     def rebuild_index(self, identity: Identity, uow: UnitOfWork | None = None) -> bool: ...
     def accept_member_request(
         self, identity: Identity, request_id: str | UUID, uow: UnitOfWork | None = None

@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f3da9a73f30e37fe
-from .views import SearchAppInvenioRestConfigHelper, search
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6d58bf230f8100f4
+from .views import SearchAppInvenioRestConfigHelper as SearchAppInvenioRestConfigHelper, search as search
 
 SEARCH_UI_SEARCH_VIEW = search
 

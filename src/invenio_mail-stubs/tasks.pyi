@@ -1,10 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f84e88d21915c821
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a207e2a6ca5f8ace
 from typing import Any
 
 from celery import shared_task
 from celery.app.task import Task
 from celery.result import EagerResult
 from flask_mail import Message
+
+from .errors import AttachmentOversizeException as AttachmentOversizeException
 
 def send_email_with_attachments(
     data: dict[str, Any], attachments: list[dict[str, str]] | None = None

@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f27406ad1efcd969
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2a1782f0725a5403
 from typing import Any
 from uuid import UUID
 
 from flask_babel.speaklater import LazyString
-from flask_principal import PermissionDenied
+from flask_principal import PermissionDenied as PermissionDenied
+from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.records.api import RDMRecord
 from invenio_rdm_records.records.systemfields.deletion_status import RecordDeletionStatusEnum
 from invenio_records_resources.services.records.results import RecordItem

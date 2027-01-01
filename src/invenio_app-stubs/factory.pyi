@@ -1,7 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 018849bc981aeae0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 438b093afb2478d9
 from collections.abc import Callable
 
 from flask.app import Flask
+from invenio_base.app import create_app_factory as create_app_factory
+from invenio_base.urls import create_invenio_apps_urls_builder_factory as create_invenio_apps_urls_builder_factory
+from invenio_base.wsgi import create_wsgi_factory as create_wsgi_factory, wsgi_proxyfix as wsgi_proxyfix
+from invenio_cache import BytecodeCache as BytecodeCache
+from invenio_config import create_config_loader as create_config_loader
 
 env_prefix: str
 invenio_config_loader: Callable[..., None]

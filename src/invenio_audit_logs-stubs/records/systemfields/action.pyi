@@ -1,11 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0682e56999e74be2
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bc274fe606cd57e6
 from typing import Any, Self, overload
 
 from invenio_audit_logs.records.api import AuditLog as _AuditLog
 from invenio_audit_logs.records.models import AuditLog
-from invenio_records.systemfields import ModelField
+from invenio_records.systemfields import ModelField as ModelField
 
-from ...services.action import AuditLogAction
+from ...proxies import current_audit_logs_actions_registry as current_audit_logs_actions_registry
+from ...services.action import AuditLogAction as AuditLogAction
 
 class ActionField(ModelField):
     @staticmethod
@@ -18,4 +19,4 @@ class ActionField(ModelField):
     def __get__(self, record: None, owner: type | None = None) -> Self: ...
     @overload
     def __get__(self, record: object, owner: type | None = None) -> str: ...
-    def pre_init(self, record: _AuditLog, data: Any, model: AuditLog | None = None, **kwargs: Any) -> None: ...
+    def pre_init(self, record: Any, data: Any, model: AuditLog | None = None, **kwargs: Any) -> None: ...

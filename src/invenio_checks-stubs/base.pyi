@@ -1,12 +1,15 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f7301ab5012e9d1a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 49c1c4eb038ffdd4
 from dataclasses import dataclass, field
 from typing import Any, Dict, List
 from uuid import UUID
 
 from flask.app import Flask
+from flask_babel.speaklater import LazyString
 from flask_principal import Identity
+from invenio_base.utils import entry_points as entry_points
 from invenio_checks.models import CheckConfig, CheckRun
 from invenio_communities.communities.records.api import Community
+from invenio_communities.proxies import current_communities as current_communities
 from invenio_drafts_resources.records.api import Draft, Record
 from invenio_records_resources.records.api import Record as _Record
 
@@ -15,8 +18,8 @@ type _JSON = dict[str, Any]
 @dataclass
 class CheckResult:
     id: str
-    title: str
-    description: str
+    title: str | LazyString
+    description: str | LazyString
     success: bool = ...
     errors: List[Dict] = field(default_factory=list)
 
@@ -25,15 +28,15 @@ class CheckResult:
 
 class Check:
     id: str
-    title: str
-    description: str
+    title: str | LazyString
+    description: str | LazyString
     sync: bool
     allow_rerun: bool = ...
     target_type: str
     hide_parent_checks: bool = ...
 
     def validate_config(self, config: dict[str, Any]) -> bool: ...
-    def run(self, record: Draft | Record, config: CheckConfig, **kwargs: Any) -> tuple[CheckResult, dict[str, Any]]: ...
+    def run(self, record: Any, config: CheckConfig, **kwargs: Any) -> tuple[CheckResult, dict[str, Any]]: ...
     def pending_result(self, params: _JSON) -> dict[str, str]: ...
     @classmethod
     def can_rerun(cls, identity: Identity, record_id: UUID) -> bool | None: ...

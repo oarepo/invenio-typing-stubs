@@ -1,21 +1,49 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 74351ceb89315903
-from typing import Any, Never
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a546704983e0ffe5
+from io import IOBase
+from typing import Any, BinaryIO, Never
 from uuid import UUID
 
 from flask_principal import Identity
-from invenio_communities.communities.records.models import CommunityFeatured
+from invenio_cache.decorators import cached_with_expiration as cached_with_expiration
+from invenio_communities.communities.records.models import CommunityFeatured as CommunityFeatured
 from invenio_communities.communities.services.config import CommunityServiceConfig
-from invenio_communities.communities.services.links import CommunityLinksTemplate
+from invenio_communities.communities.services.links import CommunityLinksTemplate as CommunityLinksTemplate
 from invenio_communities.communities.services.results import CommunityFeaturedList, CommunityItem, CommunityListResult
+from invenio_communities.communities.services.uow import (
+    CommunityFeaturedCommitOp as CommunityFeaturedCommitOp,
+    CommunityFeaturedDeleteOp as CommunityFeaturedDeleteOp,
+)
+from invenio_communities.errors import (
+    CommunityFeaturedEntryDoesNotExistError as CommunityFeaturedEntryDoesNotExistError,
+    LogoNotFoundError as LogoNotFoundError,
+    LogoSizeLimitError as LogoSizeLimitError,
+    OpenRequestsForCommunityDeletionError as OpenRequestsForCommunityDeletionError,
+)
+from invenio_communities.generators import CommunityMembers as CommunityMembers
 from invenio_communities.members.services.service import MemberService
 from invenio_db.uow import UnitOfWork
+from invenio_i18n import lazy_gettext as _
+from invenio_records_resources.proxies import current_service_registry as current_service_registry
+from invenio_records_resources.services.base import LinksTemplate as LinksTemplate
 from invenio_records_resources.services.files.results import FileItem
 from invenio_records_resources.services.files.service import FileService
-from invenio_records_resources.services.records import RecordService, ServiceSchemaWrapper
+from invenio_records_resources.services.records import (
+    RecordService as RecordService,
+    ServiceSchemaWrapper as ServiceSchemaWrapper,
+)
+from invenio_records_resources.services.uow import (
+    RecordCommitOp as RecordCommitOp,
+    RecordIndexOp as RecordIndexOp,
+    unit_of_work as unit_of_work,
+)
+from invenio_requests import current_requests_service as current_requests_service
 from invenio_requests.services.requests.results import RequestList
-from invenio_requests.services.results import EntityResolverExpandableField
-from opensearch_dsl.query import Bool, Terms
-from werkzeug.wsgi import LimitedStream
+from invenio_requests.services.results import EntityResolverExpandableField as EntityResolverExpandableField
+from invenio_search.engine import dsl as dsl
+from opensearch_dsl.query import Bool, Query
+
+from ...errors import CommunityDeletedError as CommunityDeletedError, DeletionStatusError as DeletionStatusError
+from ..records.systemfields.deletion_status import CommunityDeletionStatusEnum as CommunityDeletionStatusEnum
 
 type _JSON = dict[str, Any]
 
@@ -77,7 +105,7 @@ class CommunityService(RecordService):
         self,
         identity: Identity,
         id_: str,
-        stream: LimitedStream,
+        stream: IOBase | BinaryIO,
         content_length: int | None = None,
         uow: UnitOfWork | None = None,
     ) -> FileItem: ...
@@ -149,7 +177,7 @@ class CommunityService(RecordService):
         params: _JSON | None = None,
         search_preference: str | None = None,
         expand: bool = False,
-        extra_filter: Bool | Terms | None = None,
+        extra_filter: Query | None = None,
         **kwargs: Any,
     ) -> CommunityListResult: ...
     def read(

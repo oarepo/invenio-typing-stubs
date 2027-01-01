@@ -1,10 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7989898f6bef3945
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 55168e72af2a2685
 from typing import Any
 from uuid import UUID
 
 from flask_sqlalchemy.query import Query
-from invenio_files_rest.models import FileInstance
-from invenio_rdm_records.records.models import RDMDraftMetadata, RDMRecordMetadata
+from invenio_files_rest.models import FileInstance as FileInstance
+from invenio_rdm_records.records.models import (
+    RDMDraftMetadata as RDMDraftMetadata,
+    RDMRecordMetadata as RDMRecordMetadata,
+)
 
 def checksum_verification_files_query() -> Query: ...
 def render_email_from_context(template: str | None, context: dict[str, list[dict[str, Any]]]) -> str: ...

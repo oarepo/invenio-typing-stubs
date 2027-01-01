@@ -1,6 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 00c2556df67aaf80
-from _io import BufferedReader
-from io import RawIOBase
+# Written by rpte-stubs. Put changes into stubs.toml, not here. dd0bf9c381510376
+from _io import _IOBase
 
-def detect_encoding(fp: BufferedReader | RawIOBase, default: str | None = None) -> str: ...
+def detect_encoding(fp: _IOBase, default: str | None = None) -> str: ...
 def dotted_exts(file_extensions: list[str]) -> list[str]: ...

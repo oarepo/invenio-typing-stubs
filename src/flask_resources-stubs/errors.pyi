@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9e9a97222e2ec76f
-from collections.abc import Callable, KeysView
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6f45a9644a5bec3c
+from collections.abc import Callable, Iterable, KeysView
 from typing import Any
 
 from _typeshed import Incomplete
 from werkzeug.exceptions import HTTPException
+
+from .serializers.json import JSONEncoder as JSONEncoder
 
 def create_error_handler(
     map_func_or_exception: Callable[..., Incomplete] | HTTPJSONException,
@@ -34,7 +36,7 @@ class MIMETypeException(HTTPJSONException):
     allowed_mimetypes: KeysView[Incomplete]
     description: str
 
-    def __init__(self, allowed_mimetypes: KeysView[Incomplete] | None = None, **kwargs: Incomplete) -> None: ...
+    def __init__(self, allowed_mimetypes: Iterable[str] | None = None, **kwargs: Incomplete) -> None: ...
 
 class MIMETypeNotAccepted(MIMETypeException):
     code: int

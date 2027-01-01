@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5fa9efbf78028092
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 65da981307c06419
 from typing import Any
 
-from flask_resources.serializers import DumperMixin
+from flask_resources.serializers import DumperMixin as DumperMixin
 
 class MeetingDublinCoreDumper(DumperMixin):
     def post_dump(

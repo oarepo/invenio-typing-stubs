@@ -1,6 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5aee9c8b66a5f198
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c2565cebeed3eda9
 from typing import Any
 
+from invenio_base.utils import load_or_import_from_config as load_or_import_from_config
 from marshmallow.schema import Schema
 
 class ValidatedDict(dict):

@@ -1,11 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 663e61bb6ce80296
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9bd2967cad8362be
 from collections.abc import Callable
 
 from flask.app import Flask
 from invenio_records.api import Record
 from werkzeug.utils import cached_property
 
-from .registry import IndexerRegistry
+from . import config as config
+from .cli import run as run
+from .registry import IndexerRegistry as IndexerRegistry
+from .signals import before_record_index as before_record_index
 
 class InvenioIndexer(object):
     registry: IndexerRegistry

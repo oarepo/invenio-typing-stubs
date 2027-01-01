@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2619901135657fec
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 707bffd1e50a0a04
 from typing import Self, overload
 
-from invenio_records_resources.records.systemfields.calculated import CalculatedField
+from invenio_records_resources.records.systemfields.calculated import CalculatedField as CalculatedField
 from invenio_requests.records.api import Request
 
 class ExpiredStateCalculatedField(CalculatedField):

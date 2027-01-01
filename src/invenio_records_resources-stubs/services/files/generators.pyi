@@ -1,10 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b87e60b26fefd5ed
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b3a16f0a70c115c2
+from collections.abc import Iterable
 from typing import Any
 
-from invenio_records_permissions.generators import ConditionalGenerator, Generator, SameAs
+from invenio_records_permissions.generators import ConditionalGenerator as ConditionalGenerator, Generator
 
-type _Branch = _Permission | tuple[Generator, ...]
-type _Permission = list[Generator] | SameAs
+type _Branch = Iterable[Generator]
 
 class IfTransferType(ConditionalGenerator):
     _transfer_type: str

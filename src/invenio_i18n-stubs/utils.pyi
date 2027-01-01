@@ -1,11 +1,20 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e0f8b9e6fc7e7067
-from collections.abc import Generator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e217d751a1e62e3b
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from invenio_base.utils import entry_points as entry_points
 from polib import POFile
 from rich_click.rich_context import RichContext
 from rich_click.rich_parameter import RichOption
+
+from .translation_utilities.convert import po_to_i18next_json as po_to_i18next_json
+from .translation_utilities.discovery import (
+    find_all_bundles as find_all_bundles,
+    find_js_po_files as find_js_po_files,
+    find_package_path as find_package_path,
+    package_name_to_module_name as package_name_to_module_name,
+)
 
 TRANSIFEX_CONFIG_TEMPLATE: str
 
@@ -22,7 +31,7 @@ def convert_to_list(_: RichContext, __: RichOption, value: tuple[str]) -> list[s
 def ensure_parent_directory(_: RichContext, __: RichOption, value: Path) -> Path: ...
 def source_translation_files(
     input_directory: Path,
-) -> Generator[tuple[str, dict[str, dict[str, str] | dict[str, str | dict[str, list[str]]]]], None, None]: ...
+) -> Iterator[tuple[str, dict[str, dict[str, str] | dict[str, str | dict[str, list[str]]]]]]: ...
 def calculate_target_packages(
     exceptional_package_names: dict[str, str], entrypoint_group: str, language: str
 ) -> dict[str, Path]: ...

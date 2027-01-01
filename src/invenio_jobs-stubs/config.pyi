@@ -1,13 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e47481365f5b7eb1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c3b666f7b270082a
 from typing import Any
 
 from flask_babel.speaklater import LazyString
+from invenio_i18n import lazy_gettext as _
 
 from .services.permissions import (
-    JobLogsPermissionPolicy,
-    JobPermissionPolicy,
-    RunPermissionPolicy,
-    TasksPermissionPolicy,
+    JobLogsPermissionPolicy as JobLogsPermissionPolicy,
+    JobPermissionPolicy as JobPermissionPolicy,
+    RunPermissionPolicy as RunPermissionPolicy,
+    TasksPermissionPolicy as TasksPermissionPolicy,
 )
 
 JOBS_TASKS_PERMISSION_POLICY = TasksPermissionPolicy

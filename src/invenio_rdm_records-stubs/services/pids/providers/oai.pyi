@@ -1,11 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c35415f65b23874c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cb7df8d37eee8de0
 from typing import Any
 
 from flask.app import Flask
-from invenio_pidstore.models import PersistentIdentifier
+from invenio_pidstore.models import PersistentIdentifier, PIDStatus as PIDStatus
 from invenio_rdm_records.records.api import RDMDraft, RDMRecord
 
-from .base import PIDProvider
+from .base import PIDProvider as PIDProvider
 
 class OAIPIDProvider(PIDProvider):
     name: str

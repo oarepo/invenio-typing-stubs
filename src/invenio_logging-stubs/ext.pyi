@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f44f70b4bf725aa
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5f9c678ac515ac86
 from logging import StreamHandler
 
 from flask.app import Flask
+
+from .utils import add_request_id_filter as add_request_id_filter
 
 class InvenioLoggingBase(object):
     def __init__(self, app: Flask | None = None) -> None: ...

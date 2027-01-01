@@ -1,7 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. db9773c0841aa9ec
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2974238d31540828
 from typing import Any
 
-from flask_resources import MarshmallowSerializer
+from flask_resources import BaseListSchema as BaseListSchema, MarshmallowSerializer as MarshmallowSerializer
+from flask_resources.serializers import SimpleSerializer as SimpleSerializer
+from idutils import detect_identifier_schemes as detect_identifier_schemes, to_url as to_url
 from lxml.etree import XSLT, _Element
 from werkzeug.utils import cached_property
 

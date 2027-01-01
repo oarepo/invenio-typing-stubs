@@ -1,9 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d19e273fc5e98064
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 256a269a0a6a5a4c
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
 from polib import POFile
+
+from .discovery import (
+    find_package_path as find_package_path,
+    find_po_files as find_po_files,
+    package_name_to_module_name as package_name_to_module_name,
+)
+from .io import write_json_file as write_json_file
 
 @dataclass
 class Issues:

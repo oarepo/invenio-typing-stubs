@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8f526fa267797734
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2ab9ab226a68f25e
 from datetime import datetime
 from typing import Any
 
@@ -6,7 +6,15 @@ import click
 from celery.schedules import crontab
 from click.core import Context, Option
 from flask.cli import with_appcontext
-from invenio_jobs.models import Job, Run
+from invenio_access.permissions import system_identity as system_identity
+from invenio_db import db as db
+from invenio_jobs.models import Job as Job, Run as Run, RunStatusEnum as RunStatusEnum
+from invenio_jobs.proxies import (
+    current_jobs as current_jobs,
+    current_jobs_logs_service as current_jobs_logs_service,
+    current_jobs_service as current_jobs_service,
+    current_runs_service as current_runs_service,
+)
 
 LOG_LEVEL_STYLE: dict[str, str]
 

@@ -1,9 +1,12 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. fcbf3585cb4a69bc
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e8a3e78764623202
 from uuid import UUID
 
 from invenio_communities.communities.records.api import Community
 from invenio_communities.communities.records.systemfields.deletion_status import CommunityDeletionStatusEnum
 from invenio_communities.communities.services.results import CommunityItem
+from invenio_i18n import gettext as _
+
+from .utils import humanize_byte_size as humanize_byte_size
 
 class CommunityError(Exception): ...
 
@@ -29,10 +32,10 @@ class CommunityDeletedError(CommunityError):
     def __init__(self, community: Community, result_item: CommunityItem | None = None) -> None: ...
 
 class DeletionStatusError(CommunityError):
-    community: CommunityDeletionStatusEnum
-    expected_status: Community
+    community: Community
+    expected_status: CommunityDeletionStatusEnum
 
-    def __init__(self, community: CommunityDeletionStatusEnum, expected_status: Community) -> None: ...
+    def __init__(self, community: Community, expected_status: CommunityDeletionStatusEnum) -> None: ...
 
 class SetDefaultCommunityError(CommunityError):
     def __init__(self) -> None: ...

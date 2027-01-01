@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f01ddb7b4bea3959
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5f0915f7df3d51dc
 from typing import Self, overload
 
-from invenio_records.systemfields import SystemField
+from invenio_records.systemfields import SystemField as SystemField
 from invenio_requests.records.api import Request
 
-from ...customizations import RequestType
+from ...customizations import RequestType as RequestType
+from ...proxies import current_request_type_registry as current_request_type_registry
 
 class RequestTypeField(SystemField):
     def __init__(self, key: str = "type") -> None: ...

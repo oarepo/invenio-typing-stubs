@@ -1,13 +1,19 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4eaab7396204ef73
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e8bccd002efc31a0
 from _io import BytesIO
 from collections import OrderedDict
 from collections.abc import Callable, Iterator, KeysView
 from typing import Any, Self
 from uuid import UUID
 
-from invenio_files_rest.models import Bucket, FileInstance, ObjectVersion
+from invenio_db import db as db
+from invenio_files_rest.errors import InvalidOperationError as InvalidOperationError
+from invenio_files_rest.models import Bucket as Bucket, FileInstance, ObjectVersion as ObjectVersion
 from invenio_records.api import Record as _Record
+from invenio_records.errors import MissingModelError as MissingModelError
 from invenio_records.models import RecordMetadata
+
+from .models import RecordsBuckets as RecordsBuckets
+from .utils import sorted_files_from_bucket as sorted_files_from_bucket
 
 class FileObject(object):
     obj: ObjectVersion

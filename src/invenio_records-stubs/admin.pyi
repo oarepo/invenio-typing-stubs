@@ -1,11 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 009198902179a60c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 60d1b88533e89c43
 from typing import Any
 
 from _typeshed import Incomplete
 from flask_admin.contrib.sqla import ModelView
 from flask_babel.speaklater import LazyString
+from invenio_db import db as db
+from invenio_i18n import lazy_gettext as _
 
-from .models import RecordMetadata
+from .api import Record as Record
+from .models import RecordMetadata as RecordMetadata
 
 type _JSON = dict[str, Any]
 

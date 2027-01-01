@@ -1,9 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d906070bd445571a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5a4b2c14f5241f4f
 from flask_principal import Identity
+from invenio_pidstore.errors import PIDDoesNotExistError as PIDDoesNotExistError
 from invenio_records_resources.services.records.config import RecordServiceConfig
 from invenio_records_resources.services.records.results import RecordItem
+from invenio_search.engine import dsl as dsl
 
-from .names import record_type
+from .names import record_type as record_type
 
 NamesServiceConfig: type[RecordServiceConfig]
 

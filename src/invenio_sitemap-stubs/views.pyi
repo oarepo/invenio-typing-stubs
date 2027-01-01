@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8842db57ee5a4e18
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c91e608d458fe508
 from flask.blueprints import Blueprint as _Blueprint
 from flask.wrappers import Response
+from invenio_cache import current_cache as current_cache
 
-from .cache import SitemapIndexCache
+from .cache import SitemapCache as SitemapCache, SitemapIndexCache as SitemapIndexCache
 
 blueprint: _Blueprint
 

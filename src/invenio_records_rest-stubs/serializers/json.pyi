@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d627bef5dcf0bde0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ad96effe07b63a87
 from collections.abc import Callable
 from typing import Any
 
@@ -6,8 +6,8 @@ from invenio_pidstore.fetchers import FetchedPID
 from invenio_pidstore.models import PersistentIdentifier
 from invenio_records.api import Record
 
-from .base import PreprocessorMixin, SerializerMixinInterface
-from .marshmallow import MarshmallowMixin
+from .base import PreprocessorMixin as PreprocessorMixin, SerializerMixinInterface as SerializerMixinInterface
+from .marshmallow import MarshmallowMixin as MarshmallowMixin
 
 class JSONSerializerMixin(SerializerMixinInterface):
     @staticmethod
