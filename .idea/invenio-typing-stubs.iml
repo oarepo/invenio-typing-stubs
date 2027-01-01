@@ -7,7 +7,7 @@
   <component name="TemplatesService">
     <option name="TEMPLATE_FOLDERS">
       <list>
-        <option value="$MODULE_DIR$/invenio_rdm_records-stubs/records/stats/templates" />
+        <option value="$MODULE_DIR$/src/invenio_rdm_records-stubs/records/stats/templates" />
       </list>
     </option>
   </component>
