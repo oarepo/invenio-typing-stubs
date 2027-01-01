@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f0710f898e0108da
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6db078e6a17c0133
 from collections.abc import Mapping
 from typing import Any
 
@@ -8,6 +8,7 @@ from flask_security.forms import ConfirmRegisterForm
 from invenio_accounts.datastore import SessionAwareSQLAlchemyUserDatastore
 from invenio_accounts.models import User as User
 from invenio_accounts.utils import register_user as register_user
+from werkzeug.local import LocalProxy
 
 from .models import RemoteAccount as RemoteAccount, RemoteToken as RemoteToken, UserIdentity as UserIdentity
 from .utils import (
@@ -18,6 +19,8 @@ from .utils import (
     remove_none_values as remove_none_values,
 )
 
+type _CurrentUser = User | LocalProxy[Any]
+
 _security: _SecurityState
 _datastore: SessionAwareSQLAlchemyUserDatastore
 
@@ -27,7 +30,7 @@ def oauth_get_user(
     client_id: str, account_info: dict[str, Any] | None = None, access_token: str | None = None
 ) -> User | None: ...
 def oauth_authenticate(
-    client_id: str, user: User, require_existing_link: bool = False, require_user_confirmation: bool = False
+    client_id: str, user: _CurrentUser, require_existing_link: bool = False, require_user_confirmation: bool = False
 ) -> bool: ...
 def oauth_register(
     form: ConfirmRegisterForm,
@@ -35,5 +38,5 @@ def oauth_register(
     precedence_mask: dict[str, Any] | None = None,
     signup_options: dict[str, bool] = ...,
 ) -> User | None: ...
-def oauth_link_external_id(user: User, external_id: Mapping[str, Any] | None = None) -> None: ...
+def oauth_link_external_id(user: _CurrentUser, external_id: Mapping[str, Any] | None = None) -> None: ...
 def oauth_unlink_external_id(external_id: dict[str, str]) -> None: ...

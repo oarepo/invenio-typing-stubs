@@ -1,0 +1,27 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call: # before a release
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install the project with InvenioRDM, which the stubs are checked against
+        run: uv sync --python=3.14 --extra dev --extra tests
+
+      - name: Check the stubs and the code that uses them
+        run: uv run --no-sync pytest

@@ -1,12 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e217d751a1e62e3b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 184bdb7bdba1daba
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from click import Context, Parameter
 from invenio_base.utils import entry_points as entry_points
 from polib import POFile
-from rich_click.rich_context import RichContext
-from rich_click.rich_parameter import RichOption
 
 from .translation_utilities.convert import po_to_i18next_json as po_to_i18next_json
 from .translation_utilities.discovery import (
@@ -27,8 +26,8 @@ PackageSources = Dict[str, Dict[str, SourceList]]
 TranslationSources = Dict[str, PackageSources]
 
 def _echo(message: str, echo: Echo, **kwargs: Any) -> None: ...
-def convert_to_list(_: RichContext, __: RichOption, value: tuple[str]) -> list[str]: ...
-def ensure_parent_directory(_: RichContext, __: RichOption, value: Path) -> Path: ...
+def convert_to_list(_: Context, __: Parameter, value: tuple[str]) -> list[str]: ...
+def ensure_parent_directory(_: Context, __: Parameter, value: Path) -> Path: ...
 def source_translation_files(
     input_directory: Path,
 ) -> Iterator[tuple[str, dict[str, dict[str, str] | dict[str, str | dict[str, list[str]]]]]]: ...

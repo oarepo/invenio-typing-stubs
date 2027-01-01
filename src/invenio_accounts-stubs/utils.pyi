@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2963308af3cb3cad
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6919c32a4cf921ce
 import enum
 from collections.abc import Callable
 from typing import Any
@@ -8,11 +8,14 @@ from flask.wrappers import Response
 from invenio_accounts.models import User
 from invenio_db import db as db
 from invenio_i18n import gettext as _
+from werkzeug.local import LocalProxy
 from wtforms.fields.core import Field
 from wtforms.form import BaseForm
 
 from .errors import JWTDecodeError as JWTDecodeError, JWTExpiredToken as JWTExpiredToken
 from .proxies import current_datastore as current_datastore, current_security as current_security
+
+type _CurrentUser = User | LocalProxy[Any]
 
 class DomainStatus(enum.Enum):
     new = 1
@@ -25,8 +28,8 @@ def jwt_decode_token(token: str) -> dict[str, Any]: ...
 def set_session_info(app: Flask, response: Response, **extra: Any) -> None: ...
 def obj_or_import_string(value: Any, default: Any | None = None) -> Any: ...
 def _generate_token_url(endpoint: str, token: str) -> str: ...
-def default_reset_password_link_func(user: User) -> tuple[str, str]: ...
-def default_confirmation_link_func(user: User) -> tuple[str, str]: ...
+def default_reset_password_link_func(user: _CurrentUser) -> tuple[str, str]: ...
+def default_confirmation_link_func(user: _CurrentUser) -> tuple[str, str]: ...
 def register_user(
     _confirmation_link_func: Callable[[User], tuple[str, str]] | None = None,
     send_register_msg: bool = True,

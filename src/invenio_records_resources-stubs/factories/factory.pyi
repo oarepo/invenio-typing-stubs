@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. dda839f57e7bdc2d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 59e01d175df5d11d
 from collections.abc import Sequence
 from typing import Any
 
@@ -45,10 +45,10 @@ class _RecordWithPID(Record):
 class RecordTypeFactory(object):
     model_cls: type[Any]
     record_cls: type[Any]
-    resource_cls: type[RecordResource]
-    resource_config_cls: type[RecordResourceConfig]
-    service_config_cls: type[RecordServiceConfig]
-    service_cls: type[RecordService]
+    resource_cls: Any
+    resource_config_cls: Any
+    service_config_cls: Any
+    service_cls: Any
     _schema_path_template: str
     _index_name_template: str
     record_type_name: str
