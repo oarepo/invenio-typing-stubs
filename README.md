@@ -2,7 +2,7 @@
 
 Type stubs for [InvenioRDM](https://inveniordm.docs.cern.ch/) and the Invenio packages it is made of. With them, type checkers and editors know what Invenio's functions take and return, although Invenio itself has nearly no type annotations.
 
-They cover about 50 `invenio_*` packages, and `flask_resources`, `flask_principal` and `idutils`. They are meant as a temporary solution until Invenio has types of its own.
+They cover about 50 `invenio_*` packages, and `flask_resources`, `flask_principal`, `idutils`, `marshmallow_utils` and `opensearch_dsl`. They are meant as a temporary solution until Invenio has types of its own.
 
 ## Installation
 

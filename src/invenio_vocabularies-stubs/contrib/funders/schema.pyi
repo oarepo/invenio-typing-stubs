@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d5bfb60a006fc7b9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 38e852f96f08107b
 from invenio_i18n import lazy_gettext as _
 from marshmallow.fields import List
-from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import IdentifierSet as IdentifierSet, SanitizedUnicode as SanitizedUnicode
+from marshmallow_utils.schemas import IdentifierSchema as IdentifierSchema
 
 from ...services.schema import (
     BaseVocabularySchema as BaseVocabularySchema,
@@ -14,16 +14,16 @@ from .config import funder_schemes as funder_schemes
 class FunderRelationSchema(ContribVocabularyRelationSchema):
     ftf_name: str
     parent_field_name: str
-    name: _SanitizedUnicode
+    name: SanitizedUnicode
 
 class FunderSchema(BaseVocabularySchema, ModePIDFieldVocabularyMixin):
-    name: _SanitizedUnicode
-    country: _SanitizedUnicode
-    country_name: _SanitizedUnicode
-    location_name: _SanitizedUnicode
-    identifiers: _IdentifierSet
-    id: _SanitizedUnicode
-    acronym: _SanitizedUnicode
+    name: SanitizedUnicode
+    country: SanitizedUnicode
+    country_name: SanitizedUnicode
+    location_name: SanitizedUnicode
+    identifiers: IdentifierSet
+    id: SanitizedUnicode
+    acronym: SanitizedUnicode
     aliases: List
-    status: _SanitizedUnicode
+    status: SanitizedUnicode
     types: List

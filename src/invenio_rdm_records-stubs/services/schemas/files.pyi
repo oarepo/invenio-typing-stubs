@@ -1,4 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ae5dfa47b78edc87
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6fc86c37b4c0c8eb
+from collections.abc import Mapping
 from typing import Any
 
 from invenio_rdm_records.records.api import RDMFileDraft, RDMFileRecord
@@ -7,8 +8,8 @@ from invenio_vocabularies.services.schema import VocabularyRelationSchema as Voc
 from marshmallow import Schema, pre_load
 from marshmallow.fields import Boolean, Dict, Integer, List, Nested, String
 from marshmallow.utils import _Missing
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.permissions import FieldPermissionsMixin
+from marshmallow_utils.fields import NestedAttribute as NestedAttribute, SanitizedUnicode as SanitizedUnicode
+from marshmallow_utils.permissions import FieldPermissionsMixin as FieldPermissionsMixin
 
 class MetadataSchema(Schema):
     page: Integer
@@ -36,15 +37,15 @@ class FileSchema(Schema):
     size: Integer
     mimetype: String
     storage_class: String
-    key: _SanitizedUnicode
+    key: SanitizedUnicode
     metadata: Nested
     access: Nested
     processor: Nested
 
 class FilesSchema(Schema, FieldPermissionsMixin):
-    field_dump_permissions: dict[str, str]
+    field_dump_permissions: Mapping[str, str]
     enabled: Boolean
-    default_preview: _SanitizedUnicode
+    default_preview: SanitizedUnicode
     order: List
     count: Integer
     total_bytes: Integer

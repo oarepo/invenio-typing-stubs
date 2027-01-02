@@ -1,0 +1,53 @@
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8270de4155ba1794
+from collections.abc import Callable
+from datetime import tzinfo as _tzinfo2
+from typing import Any
+
+from babel import Locale
+from marshmallow import fields
+
+type _LocaleOrFunction = Callable[[], Locale | str | None] | Locale | str | None
+
+class BabelFormatField(fields.String):
+    _format: str
+    _locale: Any
+
+    def __init__(
+        self, format: str = "medium", locale: _LocaleOrFunction = ..., parse: bool = True, **kwargs: Any
+    ) -> None: ...
+    @property
+    def locale(self) -> Locale | str: ...
+    def parse(self, value: Any, as_time: bool = False, as_date: bool = False, as_datetime: bool = False) -> Any: ...
+    def format_value(self, value: Any) -> str: ...
+    def _serialize(self, value: Any, attr: str | None, data: Any, **kwargs: Any) -> str: ...
+
+class FormatDate(BabelFormatField):
+    def format_value(self, value: Any) -> str: ...
+
+class FormatDatetime(BabelFormatField):
+    def __init__(
+        self, tzinfo: Callable[[], _tzinfo2 | str | None] | _tzinfo2 | str | None = None, **kwargs: Any
+    ) -> None: ...
+    @property
+    def tzinfo(self) -> _tzinfo2 | str | None: ...
+    def format_value(self, value: Any) -> str: ...
+
+class FormatTime(FormatDatetime):
+    def format_value(self, value: Any) -> str: ...
+
+class FormatEDTF(BabelFormatField):
+    def format_value(self, value: Any) -> str: ...
+
+class BabelGettextDictField(fields.String):
+    default_error_messages: dict[str, str]
+    _locale: Any
+    _default_locale: Any
+
+    def __init__(self, locale: _LocaleOrFunction, default_locale: _LocaleOrFunction, **kwargs: Any) -> None: ...
+    @property
+    def locale(self) -> Locale | str: ...
+    @property
+    def default_locale(self) -> Locale | str: ...
+    def _serialize(self, value: Any, attr: str | None, obj: Any, **kwargs: Any) -> str | None: ...
+
+def gettext_from_dict(catalog: dict[str, str], locale: Locale | str, default_locale: Locale | str) -> str: ...

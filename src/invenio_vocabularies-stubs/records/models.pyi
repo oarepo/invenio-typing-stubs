@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 48f973df28e270eb
+# Written by rpte-stubs. Put changes into stubs.toml, not here. edb8f992d2f4de54
 from invenio_db import db as db
 from invenio_i18n import gettext as _
 from invenio_records.models import RecordMetadataBase as RecordMetadataBase
@@ -9,7 +9,7 @@ from sqlalchemy.orm.attributes import InstrumentedAttribute
 class VocabularyType(db.Model):
     __tablename__: str
     id: InstrumentedAttribute[str]
-    pid_type: InstrumentedAttribute[str]
+    pid_type: InstrumentedAttribute[str | None]
 
     @classmethod
     def create(cls, **data: str) -> VocabularyType: ...

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d4d36aee2c65167a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c3c33262d6ac7682
 from typing import Any
 
 from flask.wrappers import Response
@@ -24,7 +24,8 @@ from invenio_records_resources.services.records.results import RecordItem
 from invenio_search.engine import dsl as dsl
 from invenio_vocabularies.proxies import current_service as vocabulary_service
 from invenio_vocabularies.records.models import VocabularyScheme as VocabularyScheme
-from opensearch_dsl.query import Term
+from marshmallow_utils.fields.babel import gettext_from_dict as gettext_from_dict
+from opensearch_dsl.query import Query
 
 from ..utils import (
     evaluate_file_modification as evaluate_file_modification,
@@ -59,20 +60,14 @@ def get_form_pids_config(
 def get_record_permissions(actions: list[str], record: RDMRecord | RDMDraft | None = None) -> dict[str, bool]: ...
 
 class VocabulariesOptions:
-    _vocabularies: dict[
-        str,
-        list[dict[str, str]]
-        | dict[str, list[dict[str, str]]]
-        | dict[str, list[dict[str, LazyString | str]]]
-        | dict[str, list[dict[str, str]] | list[dict[str, LazyString | str]]],
-    ]
+    _vocabularies: dict[str, Any]
 
     def __init__(self) -> None: ...
     def _get_label(self, hit: dict[str, Any]) -> str: ...
     def _get_type_subtype_label(self, hit: dict[str, Any], type_labels: dict[str, str]) -> tuple[str, str]: ...
-    def _resource_types(self, extra_filter: Term) -> list[dict[str, str]]: ...
+    def _resource_types(self, extra_filter: Query | None) -> list[dict[str, str]]: ...
     def _dump_vocabulary_w_basic_fields(
-        self, vocabulary_type: str, extra_filter: Term | None = None
+        self, vocabulary_type: str, extra_filter: Query | None = None
     ) -> list[dict[str, str]]: ...
     def depositable_resource_types(self) -> list[dict[str, str]]: ...
     def subjects(self) -> dict[str, list[dict[str, LazyString | str]]]: ...

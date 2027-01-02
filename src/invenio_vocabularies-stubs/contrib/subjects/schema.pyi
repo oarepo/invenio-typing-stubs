@@ -1,11 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. bb7ce64215d81427
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 543af94e272326ad
 from typing import Any
 
 from invenio_i18n import get_locale as get_locale
 from marshmallow import fields, pre_load
 from marshmallow.fields import Dict, List
-from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import URL as URL, IdentifierSet as IdentifierSet, SanitizedUnicode as SanitizedUnicode
+from marshmallow_utils.schemas import IdentifierSchema as IdentifierSchema
 
 from ...services.schema import (
     BaseVocabularySchema as BaseVocabularySchema,
@@ -18,12 +18,12 @@ class StringOrListOfStrings(fields.Raw):
     def _deserialize(self, value: Any, attr: str | None, data: Any, **kwargs: Any) -> str: ...
 
 class SubjectSchema(BaseVocabularySchema):
-    id: _SanitizedUnicode
-    scheme: _SanitizedUnicode
-    subject: _SanitizedUnicode
+    id: SanitizedUnicode
+    scheme: SanitizedUnicode
+    subject: SanitizedUnicode
     title: Dict
     props: Dict
-    identifiers: _IdentifierSet
+    identifiers: IdentifierSet
     synonyms: List
 
     @pre_load
@@ -35,9 +35,9 @@ class SubjectRelationSchema(ContribVocabularyRelationSchema):
 
     ftf_name: str
     parent_field_name: str
-    subject: _SanitizedUnicode
-    scheme: _SanitizedUnicode
+    subject: SanitizedUnicode
+    scheme: SanitizedUnicode
     title: Dict
     props: Dict
-    identifiers: _IdentifierSet
+    identifiers: IdentifierSet
     synonyms: List

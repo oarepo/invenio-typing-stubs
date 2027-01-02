@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 56a0ac9d21f4f067
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6585f74f26fea8c2
 from typing import Any
 
 from flask_principal import Identity
@@ -12,7 +12,7 @@ from invenio_records_resources.services.uow import unit_of_work as unit_of_work
 from invenio_search.engine import dsl as dsl
 from invenio_vocabularies.services.config import VocabulariesServiceConfig, VocabularyTypesServiceConfig
 from invenio_vocabularies.services.results import VocabularyTypeList
-from opensearch_dsl.query import Term
+from opensearch_dsl.query import Query
 
 from ..records.models import VocabularyType as VocabularyType
 from .tasks import process_datastream as process_datastream
@@ -47,7 +47,7 @@ class VocabulariesService(RecordService):
         fields: list[str],
         type: str,
         cache: bool = True,
-        extra_filter: Term | str | None = "",
+        extra_filter: Query | str | None = "",
         **kwargs: Any,
     ) -> RecordList: ...
     def read_many(

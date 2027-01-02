@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. aa0e1f5db0c68260
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d04a3d1b7233bcb9
 from collections.abc import Callable, Iterable
 from typing import Any, Self
 from uuid import UUID
 
 from opensearch_dsl.faceted_search import Facet, FacetedSearch
 from opensearch_dsl.query import Query, Terms
+from opensearch_dsl.search import ProxyDescriptor
 from werkzeug.local import LocalProxy
 
 from .engine import dsl as dsl
@@ -34,7 +35,7 @@ class BaseRecordsSearch(dsl.Search):
         facets: dict[str, Facet]
         default_filter: DefaultFilter | Query | list[Query] | None
 
-    query: Any
+    query: ProxyDescriptor
 
     def __init__(self, **kwargs: Any) -> None: ...
     def get_record(self, id_: str | UUID) -> Self: ...
@@ -59,7 +60,7 @@ class PrefixedSearchMixin:
     def _clone(self) -> Self: ...
 
 class BaseRecordsSearchV2(dsl.Search):
-    query: Any
+    query: ProxyDescriptor
 
     def __init__(self, fields: tuple[str] = ..., default_filter: Query | None = None, **kwargs: Any) -> None: ...
     def get_record(self, id_: str | UUID) -> Self: ...

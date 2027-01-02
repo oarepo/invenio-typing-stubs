@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. cf27c8785a8dfa1a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b956360db70e0c90
 from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
-from _typeshed import Incomplete
+from flask import Request
 from invenio_i18n import gettext as _
 from invenio_rest.serializer import BaseSchema as BaseSchema
 from marshmallow import validates_schema
@@ -59,4 +59,4 @@ class ResumptionVerbs(Verbs):
     class ListSets(OAISchema, ResumptionTokenSchema): ...
 
 def check_extra_params_in_request(verb: OAISchema) -> None: ...
-def make_request_validator(request: Incomplete) -> OAISchema: ...
+def make_request_validator(request: Request) -> OAISchema: ...

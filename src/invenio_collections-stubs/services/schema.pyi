@@ -1,10 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. baa1660b94557dc3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 44c833a887d74b9a
 from typing import Any
 
 from marshmallow import Schema
 from marshmallow.fields import Integer, List, String
-from marshmallow_utils.fields import SanitizedUnicode
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode
 
 def validate_search_query(query: str) -> None: ...
 
@@ -13,14 +12,14 @@ class SlugField(SanitizedUnicode):
 
 class CollectionTreeSchema(Schema):
     slug: SlugField
-    title: _SanitizedUnicode
+    title: SanitizedUnicode
     order: Integer
     id: Integer
     namespace_id: String
 
 class CollectionSchema(Schema):
     slug: SlugField
-    title: _SanitizedUnicode
+    title: SanitizedUnicode
     depth: Integer
     order: Integer
     id: Integer

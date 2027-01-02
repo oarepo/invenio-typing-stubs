@@ -1,4 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ad48c7f4adde53cc
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4f50533f70371db2
+from collections.abc import Mapping
 from typing import Any
 
 from invenio_drafts_resources.services.records.schema import RecordSchema as RecordSchema
@@ -7,10 +8,12 @@ from invenio_records_resources.services.custom_fields import CustomFieldsSchema 
 from invenio_requests.services.schemas import GenericRequestSchema as GenericRequestSchema
 from marshmallow import Schema
 from marshmallow.fields import Boolean, Dict, Integer, List, Nested, String
-from marshmallow_utils.fields.edtfdatestring import EDTFDateTimeString as _EDTFDateTimeString
-from marshmallow_utils.fields.nestedattr import NestedAttribute as _NestedAttribute
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.permissions import FieldPermissionsMixin
+from marshmallow_utils.fields import (
+    EDTFDateTimeString as EDTFDateTimeString,
+    NestedAttribute as NestedAttribute,
+    SanitizedUnicode as SanitizedUnicode,
+)
+from marshmallow_utils.permissions import FieldPermissionsMixin as FieldPermissionsMixin
 
 from .access import AccessSchema as AccessSchema
 from .fields import SanitizedHTML as SanitizedHTML
@@ -27,8 +30,8 @@ from .versions import VersionsSchema as VersionsSchema
 def validate_scheme(scheme: str) -> None: ...
 
 class InternalNoteSchema(Schema):
-    id: _SanitizedUnicode
-    timestamp: _EDTFDateTimeString
+    id: SanitizedUnicode
+    timestamp: EDTFDateTimeString
     added_by: Nested
     note: SanitizedHTML
 
@@ -40,23 +43,23 @@ class RDMRecordSchema(RecordSchema, FieldPermissionsMixin, CleanReviewMixin):
         unknown: str
 
     pids: Dict
-    metadata: _NestedAttribute
-    custom_fields: _NestedAttribute
-    access: _NestedAttribute
-    files: _NestedAttribute
-    media_files: _NestedAttribute
+    metadata: NestedAttribute
+    custom_fields: NestedAttribute
+    access: NestedAttribute
+    files: NestedAttribute
+    media_files: NestedAttribute
     revision: Integer
-    versions: _NestedAttribute
-    parent: _NestedAttribute
+    versions: NestedAttribute
+    parent: NestedAttribute
     is_published: Boolean
     status: String
     tombstone: Nested
     deletion_status: Nested
     internal_notes: List
-    stats: _NestedAttribute
+    stats: NestedAttribute
     review: Nested
-    field_dump_permissions: dict[str, str]
-    field_load_permissions: dict[str, str]
+    field_dump_permissions: Mapping[str, str]
+    field_load_permissions: Mapping[str, str]
 
     def default_nested(self, data: dict[str, Any]) -> dict[str, Any]: ...
     def hide_tombstone(self, data: dict[str, Any]) -> dict[str, Any]: ...

@@ -1,8 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 14704ca2f4b8f296
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a68bb230dfa315f7
 from collections.abc import Callable
 from typing import Any, NoReturn
 
-from _typeshed import Incomplete
 from flask.app import Flask
 from flask.blueprints import Blueprint as _Blueprint
 from flask.views import MethodView
@@ -66,7 +65,7 @@ class LoginView(MethodView, UserViewMixin):
 class UserInfoView(MethodView):
     decorators: list[Callable[[Callable[..., Response]], Callable[..., Response]]]
 
-    def success_response(self, user: Incomplete) -> Response: ...
+    def success_response(self, user: User | LocalProxy) -> Response: ...
     def get(self) -> Response: ...
 
 class LogoutView(MethodView):

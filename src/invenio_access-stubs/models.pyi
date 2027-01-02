@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9403290420ccb49b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1630bacd3baa910c
 from typing import Any, Self
 
 from flask_principal import Need, RoleNeed as RoleNeed, UserNeed as UserNeed
@@ -16,7 +16,7 @@ from .proxies import current_access as current_access
 
 class ActionNeedMixin:
     id: InstrumentedAttribute[int]
-    action: InstrumentedAttribute[str]
+    action: InstrumentedAttribute[str | None]
     exclude: InstrumentedAttribute[bool]
     argument: InstrumentedAttribute[str | None]
 

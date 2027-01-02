@@ -1,4 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ac5ea87069f3f402
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 40101d0f03c88d18
+from collections.abc import Mapping
 from typing import Any
 
 from invenio_access.permissions import system_user_id as system_user_id
@@ -17,10 +18,9 @@ from invenio_records_resources.services.records.schema import (
 from invenio_users_resources.records.api import UserAggregate
 from marshmallow import Schema, post_load, pre_load, validates_schema
 from marshmallow.fields import Boolean, Constant, Dict, Email, Integer, List, Method, Nested, String
-from marshmallow_utils.fields.links import Links as _Links2
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
-from marshmallow_utils.permissions import FieldPermissionsMixin
+from marshmallow_utils.context import context_schema as context_schema
+from marshmallow_utils.fields import Links as Links, SanitizedUnicode as SanitizedUnicode, TZDateTime as TZDateTime
+from marshmallow_utils.permissions import FieldPermissionsMixin as FieldPermissionsMixin
 
 class DomainInfoSchema(Schema):
     status: String
@@ -44,7 +44,7 @@ class UserProfileSchema(Schema):
 def validate_username(value: str) -> None: ...
 
 class UserSchema(BaseRecordSchema, FieldPermissionsMixin):
-    field_dump_permissions: dict[str, str]
+    field_dump_permissions: Mapping[str, str]
     id: String
     active: Boolean
     confirmed: Boolean
@@ -60,16 +60,16 @@ class UserSchema(BaseRecordSchema, FieldPermissionsMixin):
     username: String
     profile: Dict
     preferences: Nested
-    blocked_at: _TZDateTime
-    verified_at: _TZDateTime
-    confirmed_at: _TZDateTime
-    current_login_at: _TZDateTime
+    blocked_at: TZDateTime
+    verified_at: TZDateTime
+    confirmed_at: TZDateTime
+    current_login_at: TZDateTime
     current_login_ip: String
-    last_login_at: _TZDateTime
+    last_login_at: TZDateTime
     last_login_ip: String
     login_count: Integer
-    created: _TZDateTime
-    updated: _TZDateTime
+    created: TZDateTime
+    updated: TZDateTime
 
     def is_self(self, obj: UserAggregate) -> bool: ...
 
@@ -77,17 +77,17 @@ class GroupSchema(BaseRecordSchema):
     id: String
     name: String
     title: String
-    description: _SanitizedUnicode
+    description: SanitizedUnicode
     provider: String
     is_managed: Boolean
 
 class UserGhostSchema(BaseGhostSchema):
-    id: _SanitizedUnicode
+    id: SanitizedUnicode
     profile: Constant
     username: Constant
 
 class AnonymousSchema(Schema):
-    id: _SanitizedUnicode
+    id: SanitizedUnicode
     is_anonymous: Constant
     profile: Constant
     username: Constant
@@ -131,9 +131,9 @@ class DomainSchema(Schema):
     num_confirmed: Integer
     num_verified: Integer
     num_blocked: Integer
-    created: _TZDateTime
-    updated: _TZDateTime
-    links: _Links2
+    created: TZDateTime
+    updated: TZDateTime
+    links: Links
 
     class Meta:
         unknown: str

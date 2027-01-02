@@ -1,7 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0ed8714b18f223cb
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e310505b692b34a8
 from typing import Any
 
-from _typeshed import Incomplete
 from flask_babel.speaklater import LazyString
 from invenio_drafts_resources.records.api import Draft, Record
 from invenio_i18n import lazy_gettext as _
@@ -25,7 +24,7 @@ class PIDProvider:
         default_status: PIDStatus = ...,
         managed: bool = True,
         label: LazyString | None = None,
-        *kwargs: Incomplete,
+        *kwargs: Any,
     ) -> None: ...
     def generate_id(self, record: Any, **kwargs: Any) -> str: ...
     @classmethod

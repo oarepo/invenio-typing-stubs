@@ -1,11 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. aa80931fba450ab9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3515e8f3ae40b0a7
 from typing import Any
 
 from invenio_i18n import lazy_gettext as _
 from marshmallow import post_dump, post_load, validates_schema
 from marshmallow.fields import Dict, List, String
-from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import IdentifierSet as IdentifierSet, SanitizedUnicode as SanitizedUnicode
+from marshmallow_utils.schemas import IdentifierSchema as IdentifierSchema
 
 from ...services.schema import (
     BaseVocabularySchema as BaseVocabularySchema,
@@ -15,17 +15,17 @@ from ..affiliations.schema import AffiliationRelationSchema as BaseAffiliationRe
 from .config import names_schemes as names_schemes
 
 class AffiliationRelationSchema(BaseAffiliationRelationSchema):
-    acronym: _SanitizedUnicode
+    acronym: SanitizedUnicode
 
     class Meta:
         unknown: str
 
 class NameSchema(BaseVocabularySchema, ModePIDFieldVocabularyMixin):
     internal_id: String
-    name: _SanitizedUnicode
-    given_name: _SanitizedUnicode
-    family_name: _SanitizedUnicode
-    identifiers: _IdentifierSet
+    name: SanitizedUnicode
+    given_name: SanitizedUnicode
+    family_name: SanitizedUnicode
+    identifiers: IdentifierSet
     affiliations: List
     props: Dict
 

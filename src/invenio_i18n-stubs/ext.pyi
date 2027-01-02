@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 48a1c05856d39b3f
-from collections.abc import Iterator
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 25454ba455e718d4
+from collections.abc import Callable, Iterator, MutableMapping
+from datetime import tzinfo
 from json.encoder import JSONEncoder
 from zoneinfo import ZoneInfo
 
-from _typeshed import Incomplete
 from babel.core import Locale as _Locale
 from flask.app import Flask
 from flask_babel import Babel
@@ -33,14 +33,17 @@ class InvenioI18N(object):
     def __init__(
         self,
         app: Flask | None = None,
-        date_formats: Incomplete | None = None,
-        localeselector: Incomplete | None = None,
-        timezoneselector: Incomplete | None = None,
+        date_formats: MutableMapping[str, str | None] | None = None,
+        localeselector: Callable[[], str | _Locale | None] | None = None,
+        timezoneselector: Callable[[], str | tzinfo | None] | None = None,
         entry_point_group: str = "invenio_i18n.translations",
         translation_bundle_entry_point: str = "invenio_i18n.translations_bundle",
     ) -> None: ...
     def init_app(
-        self, app: Flask, localeselector: Incomplete | None = None, timezoneselector: Incomplete | None = None
+        self,
+        app: Flask,
+        localeselector: Callable[[], str | _Locale | None] | None = None,
+        timezoneselector: Callable[[], str | tzinfo | None] | None = None,
     ) -> None: ...
     def init_config(self, app: Flask) -> None: ...
     def get_translation_directories(self, app: Flask) -> list[str]: ...

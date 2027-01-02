@@ -1,9 +1,10 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8bac5914019c284b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b68ceec8ba5d920c
 from collections.abc import Callable
 from typing import Any
 
 from marshmallow.fields import Boolean, Dict, Field, Float, Integer, List, Method, Nested, String
 from marshmallow.schema import Schema as _Schema
+from marshmallow_utils.fields import NestedAttribute as NestedAttribute
 from marshmallow_utils.fields.isodate import ISODateString
 from marshmallow_utils.fields.links import Links
 from marshmallow_utils.fields.tzdatetime import TZDateTime

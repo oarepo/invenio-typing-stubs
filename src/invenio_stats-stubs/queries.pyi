@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. de46f7b9850b1f7e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 193539e96df2e4cd
 from collections.abc import Callable
 from datetime import datetime
 from typing import Any
@@ -78,10 +78,10 @@ class TermsQuery(Query):
     def build_query(self, start_date: datetime | None, end_date: datetime | None, **kwargs: Any) -> Search: ...
     def process_query_result(
         self, query_result: dict[str, Any], start_date: datetime | None, end_date: datetime | None
-    ) -> dict[str, float | None]: ...
+    ) -> dict[str, float | str | None]: ...
     def run(
         self, start_date: datetime | None = None, end_date: datetime | None = None, **kwargs: Any
-    ) -> dict[str, float | None]: ...
+    ) -> dict[str, float | str | None]: ...
 
 ESQuery = Query
 ESDateHistogramQuery = DateHistogramQuery

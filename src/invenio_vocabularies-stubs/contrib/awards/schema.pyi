@@ -1,13 +1,16 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f15a04b523cd2891
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 28ce7391f977f2ff
 from typing import Any
 
 from invenio_i18n import lazy_gettext as _
 from marshmallow import Schema, validates_schema
 from marshmallow.fields import Dict, List, Nested
-from marshmallow_utils.fields.identifier import IdentifierSet as _IdentifierSet
-from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.fields.url import URL as _URL
+from marshmallow_utils.fields import (
+    URL as URL,
+    IdentifierSet as IdentifierSet,
+    ISODateString as ISODateString,
+    SanitizedUnicode as SanitizedUnicode,
+)
+from marshmallow_utils.schemas import IdentifierSchema as IdentifierSchema
 
 from ...services.schema import (
     BaseVocabularySchema as BaseVocabularySchema,
@@ -26,35 +29,35 @@ class AwardOrganizationRelationSchema(ContribVocabularyRelationSchema):
 
     ftf_name: str
     parent_field_name: str
-    name: _SanitizedUnicode
-    organization: _SanitizedUnicode
-    scheme: _SanitizedUnicode
-    identifiers: _IdentifierSet
+    name: SanitizedUnicode
+    organization: SanitizedUnicode
+    scheme: SanitizedUnicode
+    identifiers: IdentifierSet
 
     @validates_schema
     def validate_relation_schema(self, data: dict[str, str], **kwargs: Any) -> None: ...
 
 class AwardSchema(BaseVocabularySchema, ModePIDFieldVocabularyMixin):
-    identifiers: _IdentifierSet
-    number: _SanitizedUnicode
+    identifiers: IdentifierSet
+    number: SanitizedUnicode
     funder: Nested
-    acronym: _SanitizedUnicode
-    program: _SanitizedUnicode
-    website: _URL
+    acronym: SanitizedUnicode
+    program: SanitizedUnicode
+    website: URL
     short_description: Dict
     subjects: List
     organizations: List
-    start_date: _ISODateString
-    end_date: _ISODateString
-    id: _SanitizedUnicode
+    start_date: ISODateString
+    end_date: ISODateString
+    id: SanitizedUnicode
 
 class AwardRelationSchema(Schema):
-    id: _SanitizedUnicode
-    number: _SanitizedUnicode
+    id: SanitizedUnicode
+    number: SanitizedUnicode
     title: Dict
-    identifiers: _IdentifierSet
-    acronym: _SanitizedUnicode
-    program: _SanitizedUnicode
+    identifiers: IdentifierSet
+    acronym: SanitizedUnicode
+    program: SanitizedUnicode
 
     @validates_schema
     def validate_data(self, data: dict[str, Any], **kwargs: Any) -> None: ...

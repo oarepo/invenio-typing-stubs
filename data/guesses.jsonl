@@ -2765,3 +2765,107 @@
 {"slot": "invenio_app_rdm.config:RDM_DETAIL_SIDE_BAR_MANAGE_ATTRIBUTES_EXTENSION_TEMPLATE", "type": "str | None", "model": "deepseek-thinking", "source": "148e41c9cf94e96e"}
 {"slot": "invenio_app_rdm.config:MULTIPROFILER_PERMISSION", "type": "collections.abc.Callable[[], bool]", "model": "deepseek-thinking", "source": "31a215f575ef4135"}
 {"slot": "invenio_app_rdm.config:IIIF_API_DECORATOR_HANDLER", "type": null, "model": "deepseek-thinking", "source": "e55570d16c705485", "seen": "d6049d4232aa15ea"}
+{"slot": "invenio_s3.cli:s3()", "type": "None", "model": "deepseek-thinking", "source": "c6b265262c9acd84"}
+{"slot": "invenio_s3.cli:create_bucket(bucket)", "type": "str", "model": "deepseek-thinking", "source": "d78a1d213cb5ea6b"}
+{"slot": "invenio_s3.config:S3_ENDPOINT_URL", "type": "str | None", "model": "deepseek-thinking", "source": "37b596838ac73bf7"}
+{"slot": "invenio_s3.config:S3_REGION_NAME", "type": "str | None", "model": "deepseek-thinking", "source": "ac19bc3e93b1e582"}
+{"slot": "invenio_s3.config:S3_CA_BUNDLE", "type": "str | None", "model": "deepseek-thinking", "source": "768855d4b4f958d5"}
+{"slot": "invenio_s3.config:S3_ACCESS_KEY_ID", "type": "str | None", "model": "deepseek-thinking", "source": "299d1e1c20a4dee7"}
+{"slot": "invenio_s3.config:S3_SECRET_ACCESS_KEY", "type": "str | None", "model": "deepseek-thinking", "source": "aaf1db7a975987cf"}
+{"slot": "invenio_s3.config:S3_CONFIG_EXTRA", "type": "dict[str, Incomplete]", "model": "deepseek-thinking", "source": "c5a74c99ca0afb1a"}
+{"slot": "invenio_s3.multipart_client:MultipartS3File.version_id", "type": "str | None", "model": "deepseek-thinking", "source": "788042edf484b391"}
+{"slot": "invenio_s3.multipart_client:MultipartS3File.upload_part(part_number)", "type": "int", "model": "deepseek-thinking", "source": "ca39b75a32b967d4"}
+{"slot": "invenio_s3.multipart_client:MultipartS3File.upload_part(data)", "type": "bytes", "model": "deepseek-thinking", "source": "ca39b75a32b967d4"}
+{"slot": "invenio_s3.multipart_client:MultipartS3File.upload_part()", "type": "dict[str, typing.Any]", "model": "deepseek-thinking", "source": "ca39b75a32b967d4"}
+{"slot": "invenio_s3.multipart_client:MultipartS3File.abort_multipart_upload()", "type": "dict[str, typing.Any]", "model": "deepseek-thinking", "source": "412c60cbfb95901c"}
+{"slot": "invenio_sitemap.cache:BaseSitemapCache._cache", "type": "flask_caching.Cache", "model": "deepseek-thinking", "source": "6fe55206bc5ec25f"}
+{"slot": "invenio_sitemap.cache:BaseSitemapCache.__init__(cache)", "type": "flask_caching.Cache", "model": "deepseek-thinking", "source": "a0755c01395987ac"}
+{"slot": "invenio_rdm_records.services.stats.permissions:StatsPermissionTranslator.service", "type": "invenio_rdm_records.services.services.RDMRecordService", "model": "deepseek-thinking", "source": "0e9a00fd9131a426"}
+{"slot": "invenio_users_resources.models:NotificationPreferencesProxy.__init__(user)", "type": "invenio_accounts.models.User | werkzeug.local.LocalProxy", "model": "deepseek-thinking", "source": "0bd67fb8c20686d0"}
+{"slot": "invenio_i18n.ext:InvenioI18N.__init__(date_formats)", "type": "collections.abc.MutableMapping[str, str | None] | None", "model": "deepseek-thinking", "source": "a34c9bbebbc23c2b"}
+{"slot": "invenio_i18n.ext:InvenioI18N.__init__(localeselector)", "type": "collections.abc.Callable[[], str | babel.core.Locale | None] | None", "model": "deepseek-thinking", "source": "a34c9bbebbc23c2b"}
+{"slot": "invenio_i18n.ext:InvenioI18N.__init__(timezoneselector)", "type": "collections.abc.Callable[[], str | datetime.tzinfo | None] | None", "model": "deepseek-thinking", "source": "a34c9bbebbc23c2b"}
+{"slot": "invenio_i18n.ext:InvenioI18N.init_app(localeselector)", "type": "collections.abc.Callable[[], str | babel.core.Locale | None] | None", "model": "deepseek-thinking", "source": "5f6fd735b9613642"}
+{"slot": "invenio_i18n.ext:InvenioI18N.init_app(timezoneselector)", "type": "collections.abc.Callable[[], str | datetime.tzinfo | None] | None", "model": "deepseek-thinking", "source": "5f6fd735b9613642"}
+{"slot": "invenio_cache.lock:CachedMutex._cache", "type": "flask_caching.Cache", "model": "deepseek-thinking", "source": "4a23e77fd317e6f4"}
+{"slot": "invenio_cache.lock:CachedMutex.acquire(timeout)", "type": "int", "model": "deepseek-thinking", "source": "19d58dcacf262494"}
+{"slot": "invenio_cache.lock:CachedMutex.acquire_or_renew(timeout)", "type": "int", "model": "deepseek-thinking", "source": "e5c2b52e5bfa7bfa"}
+{"slot": "invenio_vocabularies.datastreams.readers:BaseReader._iter(fp)", "type": "bytes | str | io.IOBase | tarfile.TarFile | zipfile.ZipFile", "model": "deepseek-thinking", "source": "476de9b5107cb0b3"}
+{"slot": "invenio_vocabularies.datastreams.readers:OAIPMHReader._iter(scythe)", "type": null, "model": "deepseek-thinking", "source": "a8d3a24f6eebb7e8", "seen": "c9636abcf4adaf68"}
+{"slot": "invenio_vocabularies.datastreams.readers:OAIPMHReader.read()", "type": null, "model": "deepseek-thinking", "source": "5e23bb7dfa3f46b7", "seen": "c9636abcf4adaf68"}
+{"slot": "invenio_users_resources.services.users.lock:ModerationMutex.acquire(timeout)", "type": "int | None", "model": "deepseek-thinking", "source": "9945e265290e0608"}
+{"slot": "invenio_stats.cli:_events_process(event_types)", "type": "werkzeug.local.LocalProxy[tuple[str, ...]] | None", "model": "deepseek-thinking", "source": "0f8e65b427401566"}
+{"slot": "invenio_stats.cli:_aggregations_process(aggregation_types)", "type": "werkzeug.local.LocalProxy[tuple[str, ...]] | None", "model": "deepseek-thinking", "source": "cc0776cb83505a25"}
+{"slot": "invenio_stats.cli:_aggregations_delete(aggregation_types)", "type": "werkzeug.local.LocalProxy[tuple[str, ...]] | None", "model": "deepseek-thinking", "source": "2fe3db0dfd4cf0d5"}
+{"slot": "invenio_stats.cli:_aggregations_list_bookmarks(aggregation_types)", "type": "werkzeug.local.LocalProxy[tuple[str, ...]] | None", "model": "deepseek-thinking", "source": "93e7e0c7763bcbcd"}
+{"slot": "invenio_oaiserver.verbs:make_request_validator(request)", "type": "flask.Request", "model": "deepseek-thinking", "source": "0a334027dd33c31d"}
+{"slot": "invenio_users_resources.forms:NotificationsForm.process(obj)", "type": "invenio_accounts.models.User | werkzeug.local.LocalProxy | None", "model": "deepseek-thinking", "source": "9df10bb5034542f0"}
+{"slot": "invenio_s3.helpers:redirect_stream(s3_url_builder)", "type": "functools.partial[str]", "model": "deepseek-thinking", "source": "198a86e937820bee"}
+{"slot": "invenio_files_rest.admin:FileInstanceModelView.filter_converter", "type": null, "model": "deepseek-thinking", "source": "466cb9eca0dd6106", "seen": "3a9091e4f3ca8321"}
+{"slot": "invenio_userprofiles.forms:ProfileForm.process(obj)", "type": "invenio_accounts.models.User | werkzeug.local.LocalProxy | None", "model": "deepseek-thinking", "source": "9df10bb5034542f0"}
+{"slot": "invenio_userprofiles.forms:ProfileForm.populate_obj(user)", "type": "invenio_accounts.models.User | werkzeug.local.LocalProxy", "model": "deepseek-thinking", "source": "4a0413637c5977ac"}
+{"slot": "invenio_records.admin:RecordMetadataModelView.filter_converter", "type": null, "model": "deepseek-thinking", "source": "466cb9eca0dd6106", "seen": "661d3a8dd1c6d112"}
+{"slot": "invenio_userprofiles.forms:PreferencesForm.process(obj)", "type": "invenio_accounts.models.User | werkzeug.local.LocalProxy | None", "model": "deepseek-thinking", "source": "9df10bb5034542f0"}
+{"slot": "invenio_communities.members.services.fields:RoleField.roles", "type": "invenio_communities.roles.RoleRegistry", "model": "deepseek-thinking", "source": "7a365c85dca04fb5"}
+{"slot": "invenio_pidstore.admin:PersistentIdentifierModelView.column_filters", "type": null, "model": "deepseek-thinking", "source": "3f8e6b7d17152e86", "seen": "0e274ebe09c4f0f9"}
+{"slot": "invenio_files_rest.admin:FileInstanceModelView.filter_converter", "type": null, "model": "deepseek-thinking", "source": "466cb9eca0dd6106", "seen": "75fef6775d289ba7"}
+{"slot": "invenio_rdm_records.services.pids.providers.base:PIDProvider.__init__(*kwargs)", "type": "typing.Any", "model": "deepseek-thinking", "source": "150634e227d29d78"}
+{"slot": "invenio_checks.models:CheckRun.state", "type": "sqlalchemy.orm.attributes.InstrumentedAttribute[dict[str, typing.Any]]", "model": "deepseek-thinking", "source": "48b065482ef151ec"}
+{"slot": "invenio_accounts.sessions:add_session(session)", "type": "flask_kvsession.KVSession | None", "model": "deepseek-thinking", "source": "2e35239008bd28a9"}
+{"slot": "invenio_records_ui.views:current_permission_factory", "type": null, "model": "deepseek-thinking", "source": "a12385efe126fd9d", "seen": "c537ac4d7d2e5f08"}
+{"slot": "invenio_records_ui.views:record_view(permission_factory)", "type": null, "model": "deepseek-thinking", "source": "a8837a3a9dc9ecf2", "seen": "c537ac4d7d2e5f08"}
+{"slot": "invenio_s3.storage:set_blocksize(f)", "type": "collections.abc.Callable[..., tuple[str, int, None] | tuple[int, str] | tuple[str, None, None] | tuple[str, int, str]]", "model": "deepseek-thinking", "source": "56b7e2e61f5e0893"}
+{"slot": "invenio_s3.storage:set_blocksize()", "type": "collections.abc.Callable[..., tuple[str, int, None] | tuple[int, str] | tuple[str, None, None] | tuple[str, int, str]]", "model": "deepseek-thinking", "source": "56b7e2e61f5e0893"}
+{"slot": "invenio_oauth2server.models:OAuthUserProxy._user", "type": "invenio_accounts.models.User | flask_login.mixins.AnonymousUserMixin | werkzeug.local.LocalProxy[flask_login.mixins.UserMixin] | None", "model": "deepseek-thinking", "source": "19b618a28a5e3c91"}
+{"slot": "invenio_oauth2server.models:OAuthUserProxy.__init__(user)", "type": "invenio_accounts.models.User | flask_login.mixins.AnonymousUserMixin | werkzeug.local.LocalProxy[flask_login.mixins.UserMixin] | None", "model": "deepseek-thinking", "source": "7952451b18b7c773"}
+{"slot": "invenio_access.cli:allow_action_for_user(user)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.User]", "model": "deepseek-thinking", "source": "ee87b531a747efa8"}
+{"slot": "invenio_access.cli:allow_action_for_user(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "ee87b531a747efa8"}
+{"slot": "invenio_access.cli:allow_action_for_role(role)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.Role]", "model": "deepseek-thinking", "source": "ba9aeba8e731c715"}
+{"slot": "invenio_access.cli:allow_action_for_role(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "ba9aeba8e731c715"}
+{"slot": "invenio_access.cli:deny_action_for_user(user)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.User]", "model": "deepseek-thinking", "source": "a83088a324fa0826"}
+{"slot": "invenio_access.cli:deny_action_for_user(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "a83088a324fa0826"}
+{"slot": "invenio_access.cli:deny_action_for_role(role)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.Role]", "model": "deepseek-thinking", "source": "ec280787c3e2a46b"}
+{"slot": "invenio_access.cli:deny_action_for_role(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "ec280787c3e2a46b"}
+{"slot": "invenio_access.cli:remove_action_global(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "c1f342f77759f8b1"}
+{"slot": "invenio_access.cli:remove_action_from_user(user)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.User]", "model": "deepseek-thinking", "source": "ffd7131a07e54c25"}
+{"slot": "invenio_access.cli:remove_action_from_user(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "ffd7131a07e54c25"}
+{"slot": "invenio_access.cli:remove_action_from_role(role)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.Role]", "model": "deepseek-thinking", "source": "a5acdeb25b54decb"}
+{"slot": "invenio_access.cli:remove_action_from_role(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "a5acdeb25b54decb"}
+{"slot": "invenio_access.cli:allow_action(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "4ce480c7f005f5b3"}
+{"slot": "invenio_access.cli:allow_user(user)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.User]", "model": "deepseek-thinking", "source": "1aa910cd5e3e1893"}
+{"slot": "invenio_access.cli:allow_role(role)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.Role]", "model": "deepseek-thinking", "source": "1ba0db81e9c023a9"}
+{"slot": "invenio_access.cli:process_allow_action(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "489f201944888d01"}
+{"slot": "invenio_access.cli:deny_action(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "69ed601f10805f6c"}
+{"slot": "invenio_access.cli:deny_user(user)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.User]", "model": "deepseek-thinking", "source": "6457abec49973c79"}
+{"slot": "invenio_access.cli:deny_role(role)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.Role]", "model": "deepseek-thinking", "source": "18470f8137210640"}
+{"slot": "invenio_access.cli:process_deny_action(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "ed7eeae40f472da4"}
+{"slot": "invenio_access.cli:remove_action(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "0f08dc07b4ca67f6"}
+{"slot": "invenio_access.cli:remove_user(user)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.User]", "model": "deepseek-thinking", "source": "29e2967881e5d776"}
+{"slot": "invenio_access.cli:remove_role(role)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.Role]", "model": "deepseek-thinking", "source": "7e714b65a81e4e83"}
+{"slot": "invenio_access.cli:process_remove_action(action)", "type": "werkzeug.local.LocalProxy[flask_principal.Need | invenio_access.permissions._Need]", "model": "deepseek-thinking", "source": "302442b2d1a7520b"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.initialize()", "type": "tuple[str, int, None]", "model": "deepseek-thinking", "source": "afb5217f644e0550"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.update(incoming_stream)", "type": "werkzeug.wsgi.LimitedStream", "model": "deepseek-thinking", "source": "f18ed10dca8a501d"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.update(size)", "type": "int | None", "model": "deepseek-thinking", "source": "f18ed10dca8a501d"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.update(chunk_size)", "type": "int | None", "model": "deepseek-thinking", "source": "f18ed10dca8a501d"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.update(progress_callback)", "type": "collections.abc.Callable[[int, int], object] | None", "model": "deepseek-thinking", "source": "f18ed10dca8a501d"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.update()", "type": "tuple[int, str]", "model": "deepseek-thinking", "source": "f18ed10dca8a501d"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.send_file(chunk_size)", "type": "int | None", "model": "deepseek-thinking", "source": "a99ef4c44ca5a981"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.copy(src)", "type": "invenio_files_rest.storage.pyfs.PyFSFileStorage", "model": "deepseek-thinking", "source": "f2ab1502eb630c45"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.copy()", "type": "tuple[str, int, str] | tuple[str, None, None]", "model": "deepseek-thinking", "source": "f2ab1502eb630c45"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.save()", "type": "tuple[str, int, str]", "model": "deepseek-thinking", "source": "6fb600fb8ed7651f"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.multipart_set_content(part)", "type": "int", "model": "deepseek-thinking", "source": "082a469df5f82e39"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.multipart_set_content(stream)", "type": "werkzeug.wsgi.LimitedStream", "model": "deepseek-thinking", "source": "082a469df5f82e39"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.multipart_set_content(content_length)", "type": "int", "model": "deepseek-thinking", "source": "082a469df5f82e39"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.multipart_set_content(**multipart_metadata)", "type": "int | str", "model": "deepseek-thinking", "source": "082a469df5f82e39"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.multipart_set_content()", "type": "typing.NoReturn", "model": "deepseek-thinking", "source": "082a469df5f82e39"}
+{"slot": "invenio_s3.storage:S3FSFileStorage.multipart_abort_upload(**multipart_metadata)", "type": "int | str", "model": "deepseek-thinking", "source": "98730f869600c140"}
+{"slot": "invenio_accounts.admin:RoleView.filter_converter", "type": null, "model": "deepseek-thinking", "source": "466cb9eca0dd6106", "seen": "2ef7d5d6e91f9aba"}
+{"slot": "invenio_accounts.admin:RoleView.user_loader", "type": null, "model": "deepseek-thinking", "source": "c9fd6ca65d76bd53", "seen": "2ef7d5d6e91f9aba"}
+{"slot": "invenio_accounts.admin:RoleView.form_ajax_refs", "type": null, "model": "deepseek-thinking", "source": "bd1b7b1b88fbd29c", "seen": "2ef7d5d6e91f9aba"}
+{"slot": "invenio_accounts.admin:UserView.filter_converter", "type": null, "model": "deepseek-thinking", "source": "466cb9eca0dd6106", "seen": "d056f2333802cd84"}
+{"slot": "invenio_accounts.views.rest:UserInfoView.success_response(user)", "type": "invenio_accounts.models.User | werkzeug.local.LocalProxy", "model": "deepseek-thinking", "source": "ed40917bbb2265f9"}
+{"slot": "invenio_oauth2server.cli:tokens_create(user)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.User | None]", "model": "deepseek-thinking", "source": "15a7d8cb570c6301"}
+{"slot": "invenio_oauth2server.cli:tokens_create(scopes)", "type": "werkzeug.local.LocalProxy[tuple[str]]", "model": "deepseek-thinking", "source": "15a7d8cb570c6301"}
+{"slot": "invenio_oauth2server.cli:tokens_delete(user)", "type": "werkzeug.local.LocalProxy[invenio_accounts.models.User | None] | None", "model": "deepseek-thinking", "source": "b83e1813192f1df3"}
+{"slot": "invenio_accounts.admin:SessionActivityView.filter_converter", "type": null, "model": "deepseek-thinking", "source": "466cb9eca0dd6106", "seen": "fb543ac862cd9ab1"}
+{"slot": "invenio_records_resources.services.records.results:FieldsResolver._collect_values()", "type": "dict[invenio_records_resources.services.base.service.Service | invenio_records_resources.services.records.service.RecordService, set[str]]", "model": "deepseek-thinking", "source": "8f08de0a442cc213"}

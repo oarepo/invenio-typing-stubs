@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f6f56138c99b1108
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4b68c376b76582db
 import sys
 from _io import BytesIO, _IOBase
 from collections.abc import Callable
@@ -183,14 +183,14 @@ class BucketTag(db.Model):
 class FileInstance(db.Model, db.Timestamp):
     __tablename__: str
     id: InstrumentedAttribute[str | UUID]
-    uri: InstrumentedAttribute[str]
-    storage_class: InstrumentedAttribute[str]
-    size: InstrumentedAttribute[int]
+    uri: InstrumentedAttribute[str | None]
+    storage_class: InstrumentedAttribute[str | None]
+    size: InstrumentedAttribute[int | None]
     checksum: InstrumentedAttribute[str | None]
     readable: InstrumentedAttribute[bool]
     writable: InstrumentedAttribute[bool]
     last_check_at: InstrumentedAttribute[datetime | None]
-    last_check: InstrumentedAttribute[bool]
+    last_check: InstrumentedAttribute[bool | None]
 
     @validates("uri")
     def validate_uri(self, key: str, uri: str) -> str: ...
@@ -271,11 +271,11 @@ class ObjectVersion(db.Model, db.Timestamp):
     version_id: InstrumentedAttribute[str | UUID]
     key: InstrumentedAttribute[str]
     bucket_id: InstrumentedAttribute[UUID | None]
-    file_id: InstrumentedAttribute[str | UUID]
+    file_id: InstrumentedAttribute[str | UUID | None]
     _mimetype: InstrumentedAttribute[str | None]
     is_head: InstrumentedAttribute[bool]
     bucket: InstrumentedAttribute[Bucket]
-    file: InstrumentedAttribute[FileInstance]
+    file: InstrumentedAttribute[FileInstance | None]
     __table_args__: tuple[UniqueConstraint]
 
     @validates("key")

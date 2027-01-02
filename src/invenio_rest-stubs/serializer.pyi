@@ -1,8 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 36c38c4f296320cf
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 06615e4b2e5ffbde
 from collections.abc import Callable
 from typing import Any, Self
 
 from marshmallow import Schema
+from marshmallow_utils.context import context_schema as context_schema
 from webargs.multidictproxy import MultiDictProxy
 
 class MarshmalDict(dict):

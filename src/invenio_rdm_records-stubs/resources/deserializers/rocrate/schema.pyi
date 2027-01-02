@@ -1,11 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 72cb6bee0f90f7df
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6debc1943f8c6cba
 from typing import Any
 
 from flask_babel.speaklater import LazyString
 from invenio_i18n import lazy_gettext as _
 from marshmallow import Schema, pre_load
 from marshmallow.fields import Constant, Method
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode
 
 from ....services.schemas.fields import SanitizedHTML as SanitizedHTML
 
@@ -22,7 +22,7 @@ class ROCrateSchema(Schema):
     def list_to_value(self, data: dict[str, Any], **kwargs: Any) -> dict[str, Any]: ...
 
     resource_type: Constant
-    title: _SanitizedUnicode
+    title: SanitizedUnicode
     description: SanitizedHTML
     publication_date: Method
 

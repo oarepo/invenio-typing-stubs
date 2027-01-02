@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 05dcf2debc293c63
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8257120b203ac5d5
 from enum import Enum
 from logging import Logger
 from uuid import UUID
@@ -41,8 +41,8 @@ class PersistentIdentifier(db.Model, db.Timestamp):
     pid_value: InstrumentedAttribute[str]
     pid_provider: InstrumentedAttribute[str | None]
     status: InstrumentedAttribute[PIDStatus]
-    object_type: InstrumentedAttribute[str]
-    object_uuid: InstrumentedAttribute[UUID]
+    object_type: InstrumentedAttribute[str | None]
+    object_uuid: InstrumentedAttribute[UUID | None]
 
     @classmethod
     def create(

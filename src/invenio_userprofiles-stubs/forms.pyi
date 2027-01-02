@@ -1,17 +1,17 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e7cdb54a35e00ec7
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5ea6cdfba6046446
 from types import EllipsisType
 from typing import Any, Callable
 
-from _typeshed import Incomplete
 from flask_security.forms import ConfirmRegisterForm, RegisterForm
 from flask_wtf import FlaskForm
+from invenio_accounts.models import User
 from invenio_accounts.utils import validate_username as validate_username
 from invenio_i18n import lazy_gettext as _
 from werkzeug.datastructures.structures import ImmutableMultiDict
 from werkzeug.local import LocalProxy
-from wtforms.fields.choices import SelectField as _SelectField
+from wtforms.fields.choices import RadioField as _RadioField, SelectField as _SelectField
 from wtforms.fields.core import UnboundField
-from wtforms.fields.simple import StringField as _StringField
+from wtforms.fields.simple import StringField as _StringField, SubmitField as _SubmitField
 
 from .models import UserProfileProxy as UserProfileProxy
 
@@ -29,32 +29,32 @@ class ProfileForm(FlaskForm):
     def process(
         self,
         formdata: ImmutableMultiDict | None = None,
-        obj: Incomplete | None = None,
+        obj: User | LocalProxy | None = None,
         data: dict[str, Any] | None = None,
         extra_filters: dict[str, list[Callable[[Any], Any]]] | None = None,
         **kwargs: Any,
     ) -> None: ...
-    def populate_obj(self, user: Incomplete) -> None: ...
+    def populate_obj(self, user: User | LocalProxy) -> None: ...
 
 class EmailProfileForm(ProfileForm):
     email: UnboundField | _StringField
     email_repeat: UnboundField | _StringField
 
 class VerificationForm(FlaskForm):
-    send_verification_email: UnboundField
+    send_verification_email: UnboundField | _SubmitField
 
 def register_form_factory(Form: type[RegisterForm]) -> type[RegisterForm]: ...
 
 class PreferencesForm(FlaskForm):
     profile_proxy_cls: type[UserProfileProxy]
-    visibility: UnboundField
-    email_visibility: UnboundField
+    visibility: _RadioField | UnboundField
+    email_visibility: _RadioField | UnboundField
     locale: LocalProxy | _SelectField
 
     def process(
         self,
         formdata: ImmutableMultiDict | None = None,
-        obj: Incomplete | None = None,
+        obj: User | LocalProxy | None = None,
         data: dict[str, Any] | None = None,
         extra_filters: dict[str, list[Callable[[Any], Any]]] | None = None,
         **kwargs: Any,

@@ -47,6 +47,7 @@ from invenio_records_resources.services.uow import RecordCommitOp, UnitOfWork, u
 from invenio_requests.customizations import RequestType, actions
 from invenio_requests.proxies import current_requests_service
 from invenio_search import current_search, current_search_client
+from invenio_search.api import RecordsSearchV2
 from invenio_search.engine import dsl
 from invenio_vocabularies.contrib.names.api import Name
 from invenio_vocabularies.proxies import current_service as vocabulary_service
@@ -221,11 +222,15 @@ def cli() -> None:
     print(pid.object_uuid, pid.is_registered())
     vocabulary_service.read(identity, ("languages", "eng")).to_dict()
     Vocabulary.index.refresh()
+    search = RecordsSearchV2(index="x").query("match", title="x").filter(dsl.Q("term", a=1) & ~dsl.Q("match_all"))[:10]
+    search.aggs.bucket("types", "terms", field="type").metric("newest", "max", field="created")
+    print(search.with_preference_param().execute().hits.total, [hit.meta.id for hit in search])
     Name.index.refresh()
     current_search_client.indices.refresh(index="x")
     list(current_search.create())
     for rid in db.session.query(RDMRecord.model_cls.id).filter(RDMRecord.model_cls.is_deleted.is_(False)):
         rdm_service.indexer.index_by_id(rid[0])
+    assert pid.object_uuid  # None for a PID that is only reserved
     record = RDMRecord.get_record(pid.object_uuid)
     record.metadata["title"] = "x"
     record.commit()

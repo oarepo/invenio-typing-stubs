@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 41214ad500b4a6ae
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d2c4915b27f62bdd
 from typing import Any
 
 from invenio_files_rest.serializer import (
@@ -8,6 +8,7 @@ from invenio_files_rest.serializer import (
     ObjectVersionSchema as ObjectVersionSchema,
 )
 from marshmallow import post_dump
+from marshmallow_utils.context import context_schema as context_schema
 
 class RecordObjectVersionSchema(ObjectVersionSchema):
     def dump_links(self, o: ObjectVersion) -> dict[str, str]: ...

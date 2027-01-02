@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8495034dcdbe888b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 5e180e130e26e73f
 from _io import BytesIO, TextIOWrapper
 from abc import ABC, abstractmethod
 from collections.abc import Iterable, Iterator
@@ -23,7 +23,7 @@ class BaseReader(ABC):
 
     def __init__(self, origin: str | None = None, mode: str = "r", *args: Any, **kwargs: Any) -> None: ...
     @abstractmethod
-    def _iter(self, fp: Incomplete, *args: Any, **kwargs: Any) -> Iterator[Any]: ...
+    def _iter(self, fp: Any, *args: Any, **kwargs: Any) -> Iterator[Any]: ...
     def read(
         self, item: bytes | str | IOBase | TarFile | ZipFile | None = None, *args: Any, **kwargs: Any
     ) -> Iterator[dict[str, Any]]: ...

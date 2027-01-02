@@ -12,11 +12,11 @@ It is only needed to generate the stubs again. Type checkers do not use it.
 
 Types written by hand win over all of these. They are not here, but [in `rpte`](https://github.com/oarepo/rust-python-types-extractor/tree/main/generator/src/rpte_stubs/configs/invenio).
 
-The recordings are from December 30 and 31, 2026, made with Python 3.14. The language model finished on January 1, 2027. The main packages in `rpte-types` were `invenio-app-rdm` 15.0.0b10, `invenio-rdm-records` 38.2.0, `invenio-records-resources` 11.3.0 and `flask-resources` 1.3.2. The tests ran on the main branches of that time.
+The recordings are from December 30, 2026 to January 2, 2027, made with Python 3.14. The language model finished on January 1, 2027. The main packages in `rpte-types` were `invenio-app-rdm` 15.0.0b10, `invenio-rdm-records` 38.2.0, `invenio-records-resources` 11.3.0 and `flask-resources` 1.3.2. The tests ran on the main branches of that time.
 
 ## The recordings: `rpte-types` and `test-types`
 
-The recorder of `rpte` wrote one file for each Python process, named `<process id>-<time>.jsonl`. They cover `invenio_*`, `flask_resources`, `idutils` and `flask_principal`. Single files mean nothing: always use all of them together.
+The recorder of `rpte` wrote one file for each Python process, named `<process id>-<time>.jsonl`. They cover `invenio_*`, `flask_resources`, `idutils` and `flask_principal`, and `rpte-types` also `marshmallow_utils` and `opensearch_dsl`. Single files mean nothing: always use all of them together.
 
 - **`rpte-types`** comes from using a real instance: the web application, its workers, the `invenio` commands and the end-to-end tests in the browser.
 - **`test-types`** comes from the test suites, which reach more code. But tests also pass things that a real program never would, so they are kept apart.
@@ -66,7 +66,7 @@ You need [uv](https://docs.astral.sh/uv/), a clone of `rpte`, and a virtualenv w
 
 ```toml
 venv = "/path/to/instance/.venv"
-packages = ["invenio_*", "flask_resources", "idutils", "flask_principal"]
+packages = ["invenio_*", "flask_resources", "idutils", "flask_principal", "marshmallow_utils", "opensearch_dsl"]
 exclude = ["*.alembic", "*.alembic.*"]
 recorded = ["/path/to/invenio-typing-stubs/data/rpte-types"]
 tested = ["/path/to/invenio-typing-stubs/data/test-types"]

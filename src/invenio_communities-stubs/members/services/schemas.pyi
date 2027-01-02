@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 482f723b1f24f243
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 40591a2c8d515141
 from typing import Any
 
 from _typeshed import Incomplete
@@ -10,8 +10,8 @@ from invenio_users_resources.proxies import (
 )
 from marshmallow import Schema, validates_schema
 from marshmallow.fields import Boolean, Integer, List, Method, Nested, String
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
+from marshmallow_utils.context import context_schema as context_schema
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode, TZDateTime as TZDateTime
 
 from .fields import RoleField as RoleField
 
@@ -40,7 +40,7 @@ class AddBulkSchema(MembersSchema, Schema):
     group_notification_enabled: Boolean
 
 class InviteBulkSchema(AddBulkSchema):
-    message: _SanitizedUnicode
+    message: SanitizedUnicode
 
 class UpdateBulkSchema(MembersSchema, Schema):
     role: RoleField
@@ -53,7 +53,7 @@ class UpdateBulkSchema(MembersSchema, Schema):
 class DeleteBulkSchema(MembersSchema): ...
 
 class RequestMembershipSchema(Schema):
-    message: _SanitizedUnicode
+    message: SanitizedUnicode
 
 class PublicDumpSchema(Schema):
     id: String
@@ -69,8 +69,8 @@ class MemberDumpSchema(PublicDumpSchema):
     group_notification_enabled: Boolean
     is_current_user: Method
     permissions: Method
-    created: _TZDateTime
-    updated: _TZDateTime
+    created: TZDateTime
+    updated: TZDateTime
     revision_id: Integer
 
     def is_self(self, obj: Member) -> bool: ...

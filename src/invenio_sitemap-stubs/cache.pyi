@@ -1,14 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f03297f7de8c137c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 50ce151a9a4982d0
 from collections.abc import Iterator
 
-from _typeshed import Incomplete
+from flask_caching import Cache
 
 NAMESPACE: str
 
 class BaseSitemapCache:
-    _cache: Incomplete
+    _cache: Cache
 
-    def __init__(self, cache: Incomplete) -> None: ...
+    def __init__(self, cache: Cache) -> None: ...
     def get(self, key: int) -> tuple[dict[str, str]]: ...
     def has(self, key: int) -> bool: ...
     def set(self, key: int, value: tuple[dict[str, str], ...]) -> None: ...

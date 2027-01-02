@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 87ff9bf569461518
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 588e00f90d6aff96
 from builtins import type as _type
 from datetime import datetime
 from uuid import UUID
@@ -14,7 +14,7 @@ from sqlalchemy.sql.schema import Column
 class RequestMetadata(db.Model, RecordMetadataBase):
     __tablename__: str
     id: InstrumentedAttribute[UUID]
-    number: InstrumentedAttribute[str]
+    number: InstrumentedAttribute[str | None]
     expires_at: InstrumentedAttribute[datetime | None]
     bucket_id: InstrumentedAttribute[UUID | None]
     bucket: InstrumentedAttribute[Bucket | None]
@@ -26,8 +26,8 @@ class RequestFileMetadata(db.Model, RecordMetadataBase, FileRecordModelMixin):
 class RequestEventModel(db.Model, RecordMetadataBase):
     __tablename__: str
     type: InstrumentedAttribute[str]
-    request_id: InstrumentedAttribute[UUID]
-    request: InstrumentedAttribute[RequestMetadata]
+    request_id: InstrumentedAttribute[UUID | None]
+    request: InstrumentedAttribute[RequestMetadata | None]
 
 class SequenceMixin:
     @declared_attr

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0c3eb0ac054e0310
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8b086cb87ea0c5dc
 from typing import Any
 
 from flask.wrappers import Response
@@ -37,6 +37,7 @@ from invenio_requests.services.requests.results import RequestItem
 from invenio_requests.views.decorators import pass_request as pass_request
 from invenio_users_resources.proxies import current_user_resources as current_user_resources
 from invenio_vocabularies.proxies import current_service as vocabulary_service
+from marshmallow_utils.fields.babel import gettext_from_dict as gettext_from_dict
 
 from ...records_ui.utils import get_external_resources as get_external_resources
 from ...records_ui.views.decorators import (

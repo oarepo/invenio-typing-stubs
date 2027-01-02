@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 879b1daa01b31cbe
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1c565ac5bc58b770
 from typing import Any
 
 from invenio_i18n import lazy_gettext as _
@@ -6,23 +6,22 @@ from invenio_rdm_records.records.systemfields.access.field.record import RecordA
 from marshmallow import Schema, validates, validates_schema
 from marshmallow.fields import Boolean
 from marshmallow.utils import _Missing
-from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
-from marshmallow_utils.fields.nestedattr import NestedAttribute
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import ISODateString as ISODateString, SanitizedUnicode as SanitizedUnicode
+from marshmallow_utils.fields.nestedattr import NestedAttribute as NestedAttribute
 
 class EmbargoSchema(Schema):
     active: Boolean
-    until: _ISODateString
-    reason: _SanitizedUnicode
+    until: ISODateString
+    reason: SanitizedUnicode
 
     @validates_schema
     def validate_embargo(self, data: dict[str, bool | str | None], **kwargs: Any) -> None: ...
 
 class AccessSchema(Schema):
-    record: _SanitizedUnicode
-    files: _SanitizedUnicode
+    record: SanitizedUnicode
+    files: SanitizedUnicode
     embargo: NestedAttribute
-    status: _SanitizedUnicode
+    status: SanitizedUnicode
 
     def validate_protection_value(self, value: str, field_name: str) -> None: ...
     def get_attribute(self, obj: RecordAccess, key: str, default: _Missing) -> str: ...

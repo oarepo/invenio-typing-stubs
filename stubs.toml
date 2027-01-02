@@ -1,6 +1,8 @@
 # Settings of the stub generator. Used by build.sh, which creates .temp
 venv = ".venv"
-packages = ["invenio_*", "flask_resources", "idutils", "flask_principal"]
+packages = [
+    "invenio_*", "flask_resources", "idutils", "flask_principal", "marshmallow_utils", "opensearch_dsl",
+]
 exclude = ["*.alembic", "*.alembic.*"]
 recorded = ["data/rpte-types"]
 tested = ["data/test-types"]

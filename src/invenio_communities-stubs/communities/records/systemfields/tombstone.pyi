@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7dcac94f497d1751
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c88a537fee06246d
 from datetime import datetime
 from typing import Any, Self, overload
 
@@ -8,7 +8,7 @@ from invenio_requests.resolvers.registry import ResolverRegistry as ResolverRegi
 from invenio_users_resources.entity_resolvers import UserProxy
 
 class Tombstone:
-    _removal_reason: dict[str, str] | None
+    _removal_reason: dict[str, Any] | None
     _note: str
     _removed_by: dict[str, str] | None
     _removal_date: str

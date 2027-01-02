@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e2ac1db5b72c77e4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8baa44e8852f6a2b
 from abc import ABC
 from datetime import datetime
 from typing import Any
@@ -10,11 +10,11 @@ from invenio_jobs.models import Job
 from marshmallow import Schema
 from marshmallow.fields import String
 from marshmallow.schema import Schema as _Schema
-from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
+from marshmallow_utils.fields import TZDateTime as TZDateTime
 
 class PredefinedArgsSchema(Schema):
     job_arg_schema: String
-    since: _TZDateTime
+    since: TZDateTime
 
 class JobType(ABC):
     id: str | None

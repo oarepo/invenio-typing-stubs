@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8780c48de348cd72
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bf358aedcb2dc933
 from collections.abc import Callable
 from datetime import datetime
 from typing import Any
@@ -34,7 +34,7 @@ from invenio_requests import (
 from invenio_requests.customizations.event_types import CommentEventType as CommentEventType
 from invenio_requests.services.requests.results import RequestItem
 from invenio_search.engine import dsl as dsl
-from opensearch_dsl.query import Query, Terms
+from opensearch_dsl.query import Query
 
 from ...notifications.builders import (
     CommunityInvitationSubmittedNotificationBuilder as CommunityInvitationSubmittedNotificationBuilder,
@@ -140,7 +140,7 @@ class MemberService(RecordService):
         community_id: str | UUID,
         params: _JSON | None = None,
         search_preference: str | None = None,
-        extra_filter: Terms | None = None,
+        extra_filter: Query | None = None,
         **kwargs: Any,
     ) -> RecordList: ...
     def search_public(

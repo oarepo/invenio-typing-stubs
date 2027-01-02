@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e4d1d1bb72999a62
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 97b5c96b1f1d6e0e
 from collections.abc import Callable
 from typing import Any
 
@@ -9,15 +9,16 @@ from invenio_access.permissions import system_identity as system_identity
 from invenio_pidstore.models import PersistentIdentifier
 from invenio_records_permissions.policies.base import BasePermissionPolicy
 from invenio_records_resources.errors import validation_error_to_list_errors as validation_error_to_list_errors
-from invenio_records_resources.records.api import PersistentIdentifierWrapper, Record
+from invenio_records_resources.records.api import FileRecord, PersistentIdentifierWrapper, Record
 from invenio_records_resources.services.base.service import Service
 from invenio_records_resources.services.files.service import FileService
 from marshmallow import Schema, pre_load
 from marshmallow.fields import Constant, Integer, String
 from marshmallow.schema import Schema as _Schema
-from marshmallow_utils.fields.links import Links as _Links2
-from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
+from marshmallow_utils.context import context_schema as context_schema
+from marshmallow_utils.fields import Links as Links, TZDateTime as TZDateTime
 from marshmallow_utils.links import LinksFactory
+from opensearch_dsl.response.hit import Hit
 from opensearch_dsl.utils import HitMeta
 from typing_extensions import TypedDict
 
@@ -30,9 +31,9 @@ class _SchemaKeys(TypedDict, total=False, extra_items=Any):
 
 class BaseRecordSchema(Schema):
     id: String
-    created: _TZDateTime
-    updated: _TZDateTime
-    links: _Links2
+    created: TZDateTime
+    updated: TZDateTime
+    links: Links
     revision_id: Integer
 
     @pre_load
@@ -51,31 +52,39 @@ class ServiceSchemaWrapper:
         self,
         base_context: dict[
             str,
-            Callable[..., Incomplete]
+            Incomplete
+            | Callable[..., Incomplete]
             | Identity
             | Model
             | int
             | PersistentIdentifier
+            | FileRecord
             | PersistentIdentifierWrapper
             | Record
             | FileService
             | LinksFactory
+            | Hit
             | HitMeta
-            | str,
+            | str
+            | tuple,
         ],
     ) -> dict[
         str,
-        Callable[..., bool]
+        Incomplete
+        | Callable[..., Incomplete]
         | Identity
         | Model
         | int
         | PersistentIdentifier
+        | FileRecord
         | PersistentIdentifierWrapper
         | Record
         | FileService
         | LinksFactory
+        | Hit
         | HitMeta
-        | str,
+        | str
+        | tuple,
     ]: ...
     def load(
         self,

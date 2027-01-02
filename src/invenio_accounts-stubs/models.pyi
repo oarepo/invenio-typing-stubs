@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e0c8ec816b4f675c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f8bdf0fa237aa46
 from datetime import datetime
 from ipaddress import IPv4Address
 from typing import Any
@@ -37,7 +37,7 @@ class CaseInsensitiveComparator(Comparator):
 class Role(db.Model, db.Timestamp, RoleMixin):
     __tablename__: str
     _id: InstrumentedAttribute[str]
-    _name: InstrumentedAttribute[str]
+    _name: InstrumentedAttribute[str | None]
     description: InstrumentedAttribute[str | None]
     is_managed: InstrumentedAttribute[bool]
     version_id: InstrumentedAttribute[int]
@@ -59,12 +59,12 @@ class User(db.Model, db.Timestamp, UserMixin):
     id: InstrumentedAttribute[int]
     _username: InstrumentedAttribute[str | None]
     _displayname: InstrumentedAttribute[str | None]
-    _email: InstrumentedAttribute[str]
-    domain: InstrumentedAttribute[str]
-    password: InstrumentedAttribute[str]
-    active: InstrumentedAttribute[bool]
-    confirmed_at: InstrumentedAttribute[datetime]
-    roles: InstrumentedAttribute[InstrumentedList]
+    _email: InstrumentedAttribute[str | None]
+    domain: InstrumentedAttribute[str | None]
+    password: InstrumentedAttribute[str | None]
+    active: InstrumentedAttribute[bool | None]
+    confirmed_at: InstrumentedAttribute[datetime | None]
+    roles: InstrumentedAttribute[InstrumentedList[Role]]
     version_id: InstrumentedAttribute[int]
     _user_profile: InstrumentedAttribute[dict[str, str] | UserProfileDict]
     _preferences: InstrumentedAttribute[dict[str, Any] | UserPreferenceDict]
@@ -119,11 +119,11 @@ class LoginInformation(db.Model):
     __tablename__: str
     user_id: InstrumentedAttribute[int]
     user: InstrumentedAttribute[User]
-    last_login_at: InstrumentedAttribute[datetime]
-    current_login_at: InstrumentedAttribute[datetime]
-    last_login_ip: InstrumentedAttribute[IPv4Address]
-    current_login_ip: InstrumentedAttribute[IPv4Address]
-    login_count: InstrumentedAttribute[int]
+    last_login_at: InstrumentedAttribute[datetime | None]
+    current_login_at: InstrumentedAttribute[datetime | None]
+    last_login_ip: InstrumentedAttribute[IPv4Address | None]
+    current_login_ip: InstrumentedAttribute[IPv4Address | str | None]
+    login_count: InstrumentedAttribute[int | None]
 
     @validates("last_login_ip", "current_login_ip")
     def validate_ip(self, key: str, value: IPv4Address | str) -> IPv4Address | str: ...

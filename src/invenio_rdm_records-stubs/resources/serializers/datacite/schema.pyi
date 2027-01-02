@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e00c3b9a1220a810
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 20afae6f5a5db122
 from typing import Any
 
 from flask_resources.serializers import BaseSerializerSchema as BaseSerializerSchema
@@ -10,7 +10,9 @@ from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow import Schema, post_dump
 from marshmallow.fields import Constant, List, Method, String
 from marshmallow.utils import _Missing
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode
+from marshmallow_utils.fields.babel import gettext_from_dict as gettext_from_dict
+from marshmallow_utils.html import strip_html as strip_html
 
 from ....proxies import current_rdm_records_service as current_rdm_records_service
 from ...serializers.ui.schema import current_default_locale as current_default_locale
@@ -62,7 +64,7 @@ class DataCite43Schema(BaseSerializerSchema):
     relatedIdentifiers: Method
     sizes: List
     formats: List
-    version: _SanitizedUnicode
+    version: SanitizedUnicode
     rightsList: Method
     descriptions: Method
     geoLocations: Method
@@ -102,7 +104,7 @@ class DataCite45Schema(BaseSerializerSchema):
     relatedIdentifiers: Method
     sizes: List
     formats: List
-    version: _SanitizedUnicode
+    version: SanitizedUnicode
     rightsList: Method
     descriptions: Method
     geoLocations: Method

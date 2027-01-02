@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1f2e9445ef1a1dad
+# Written by rpte-stubs. Put changes into stubs.toml, not here. eeead017d5b8b727
 from typing import Any
 from uuid import UUID
 
@@ -54,9 +54,9 @@ class RDMRecordMetadata(db.Model, RecordMetadataBase, ParentRecordMixin):
     __tablename__: str
     __parent_record_model__: type[RDMParentMetadata]
     __versioned__: dict[str, Any]
-    bucket_id: InstrumentedAttribute[UUID]
+    bucket_id: InstrumentedAttribute[UUID | None]
     bucket: InstrumentedAttribute[Bucket | None]
-    media_bucket_id: InstrumentedAttribute[UUID]
+    media_bucket_id: InstrumentedAttribute[UUID | None]
     media_bucket: InstrumentedAttribute[Bucket | None]
     deletion_status: InstrumentedAttribute[RecordDeletionStatusEnum | str]
 

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c146d03315173d47
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7a0b0b5dc7e53167
 from builtins import type as _type
 from inspect import Parameter
 from typing import Any
@@ -27,9 +27,9 @@ from marshmallow.fields import (
 from marshmallow.schema import Schema as _Schema
 from marshmallow.validate import Length
 from marshmallow_oneofschema import OneOfSchema
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
-from marshmallow_utils.permissions import FieldPermissionsMixin
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode, TZDateTime as TZDateTime
+from marshmallow_utils.permissions import FieldPermissionsMixin as FieldPermissionsMixin
+from marshmallow_utils.validators import LazyOneOf as LazyOneOf
 from opensearch_dsl.response.hit import Hit
 
 from ..models import RunStatusEnum as RunStatusEnum, Task as Task
@@ -38,15 +38,15 @@ from ..proxies import current_jobs as current_jobs
 def _not_blank(**kwargs: Any) -> Length: ...
 
 class TaskParameterSchema(Schema):
-    name: _SanitizedUnicode
+    name: SanitizedUnicode
     default: Method
     kind: String
 
     def dump_default(self, obj: Parameter) -> bool | int | float | str | None: ...
 
 class TaskSchema(Schema, FieldPermissionsMixin):
-    name: _SanitizedUnicode
-    description: _SanitizedUnicode
+    name: SanitizedUnicode
+    description: SanitizedUnicode
     parameters: Dict
 
 class IntervalScheduleSchema(Schema):
@@ -90,10 +90,10 @@ class JobSchema(Schema, FieldPermissionsMixin):
         unknown: str
 
     id: UUID
-    created: _TZDateTime
-    updated: _TZDateTime
-    title: _SanitizedUnicode
-    description: _SanitizedUnicode
+    created: TZDateTime
+    updated: TZDateTime
+    title: SanitizedUnicode
+    description: SanitizedUnicode
     active: Boolean
     task: String
     default_queue: String
@@ -135,14 +135,14 @@ class RunSchema(Schema, FieldPermissionsMixin):
 
     id: UUID
     job_id: UUID
-    created: _TZDateTime
-    updated: _TZDateTime
+    created: TZDateTime
+    updated: TZDateTime
     started_by_id: Integer
     started_by: Nested
-    started_at: _TZDateTime
-    finished_at: _TZDateTime
+    started_at: TZDateTime
+    finished_at: TZDateTime
     status: Enum
-    message: _SanitizedUnicode
+    message: SanitizedUnicode
     task_id: UUID
     parent_run_id: UUID
     subtasks: List
@@ -151,7 +151,7 @@ class RunSchema(Schema, FieldPermissionsMixin):
     failed_subtasks: Integer
     errored_entries: Integer
     total_entries: Integer
-    title: _SanitizedUnicode
+    title: SanitizedUnicode
     args: Nested
     custom_args: Raw
     queue: String
