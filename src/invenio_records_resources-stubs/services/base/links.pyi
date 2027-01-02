@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 00ee9af64a5ecc78
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 72010a31e8ccdae2
 from collections.abc import Callable, Iterator, Mapping
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, NotRequired, type_check_only
 
 from _typeshed import Incomplete
 from flask_principal import AnonymousIdentity, Identity
@@ -12,7 +12,7 @@ from invenio_records_permissions.policies.base import BasePermissionPolicy
 from invenio_records_resources.pagination import Pagination
 from invenio_records_resources.records.api import FileRecord, Record
 from opensearch_dsl.response.hit import Hit
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 from uritemplate.template import URITemplate as _URITemplate
 from werkzeug.local import LocalProxy
 
@@ -20,6 +20,7 @@ type _Link = ExternalLink | EndpointLink | ConditionalLink | Any
 type _LinkContext = _LinkKeys | dict[str, Any]
 type _Links = Mapping[str, _Link]
 
+@type_check_only
 class _LinkKeys(TypedDict, extra_items=Any):
     identity: Identity | AnonymousIdentity
     ui: NotRequired[str]

@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. bb68205b7160d443
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b9509415141c49f4
 from collections.abc import Iterator, Mapping
-from typing import Any, Generic, Self, TypeVar
+from typing import Any, Generic, Self, TypeVar, type_check_only
 
 from _typeshed import Incomplete
 from opensearch_dsl.query import Query
@@ -19,6 +19,7 @@ type _QueryLike = Mapping[str, Any] | Query | QueryProxy | str
 
 _Search = TypeVar("_Search", bound=Search)
 
+@type_check_only
 class _QueryOf(QueryProxy, Generic[_Search]):
     def __call__(self, name_or_query: _QueryLike = ..., **params: Any) -> _Search: ...
 

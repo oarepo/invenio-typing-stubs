@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 97b5c96b1f1d6e0e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1affe1d80de7b7a3
 from collections.abc import Callable
-from typing import Any
+from typing import Any, type_check_only
 
 from _typeshed import Incomplete
 from flask_principal import AnonymousIdentity, Identity
@@ -25,6 +25,7 @@ from typing_extensions import TypedDict
 type _JSON = dict[str, Any]
 type _SchemaContext = _SchemaKeys | dict[str, Any]
 
+@type_check_only
 class _SchemaKeys(TypedDict, total=False, extra_items=Any):
     identity: Identity | AnonymousIdentity
     field_permission_check: Callable[..., bool]

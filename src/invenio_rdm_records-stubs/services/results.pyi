@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 2e9c50a08715d032
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 457af38396e7b71c
 from collections.abc import Iterator
-from typing import Any
+from typing import Any, type_check_only
 
 from flask_principal import Identity
 from flask_sqlalchemy.model import Model
@@ -25,12 +25,14 @@ from .dummy import DummyExpandingService as DummyExpandingService
 
 type _JSON = dict[str, Any]
 
+@type_check_only
 class RDMRecordItem(RecordItem):
     _record: RDMRecord
 
     @property
     def _obj(self) -> RDMRecord: ...
 
+@type_check_only
 class RDMDraftItem(RecordItem):
     _record: RDMDraft
 

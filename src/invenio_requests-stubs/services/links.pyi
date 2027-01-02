@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0609a0d7ecd31392
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ab14ab0d89ce9bb2
 from collections.abc import Callable
-from typing import Any
+from typing import Any, NotRequired, type_check_only
 
 from flask_principal import Identity
 from invenio_records_resources.records.api import Record
@@ -9,11 +9,11 @@ from invenio_records_resources.services.base.links import ConditionalLink, _Link
 from invenio_requests.customizations.request_types import RequestType
 from invenio_requests.records.api import Request, RequestEvent
 from invenio_requests.services.permissions import PermissionPolicy
-from typing_extensions import NotRequired
 
 type _LinkContext = _LinkKeys | dict[str, Any]
 type _RequestLinkContext = _RequestLinkKeys | dict[str, Any]
 
+@type_check_only
 class _RequestLinkKeys(_LinkKeys, extra_items=Any):
     request: NotRequired[Request]
     request_type: NotRequired[RequestType | None]

@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 89323ff53fce2c17
-from typing import Self, overload
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 25706405a94162d5
+from typing import Self, overload, type_check_only
 
 from invenio_access.permissions import system_user_id as system_user_id
 from invenio_communities.records.records.systemfields import CommunitiesField as CommunitiesField
@@ -75,6 +75,7 @@ from .systemfields import (
 from .systemfields.access.protection import Visibility as Visibility
 from .systemfields.draft_status import DraftStatus as DraftStatus
 
+@type_check_only
 class _RDMParentField(ParentField):
     @overload
     def __get__(self, record: None, owner: type | None = None) -> RelatedModelFieldContext: ...
