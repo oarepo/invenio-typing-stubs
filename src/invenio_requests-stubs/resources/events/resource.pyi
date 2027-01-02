@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 619889c24c2e5983
+# Written by rpte-stubs. Put changes into stubs.toml, not here. dab114bd6b5a8055
 from collections.abc import Callable
 from typing import Any
 
@@ -29,7 +29,7 @@ class RequestCommentsResource(RecordResource):
     item_view_args_parser: Callable[[Callable[..., Incomplete]], Callable[..., Incomplete]]
     search_args_parser: Callable[[Callable[..., Incomplete]], Callable[..., Incomplete]]
     data_parser: Callable[[Callable[..., Incomplete]], Callable[..., Incomplete]]
-    config: type[RequestCommentsResourceConfig]  # type: ignore
+    config: RequestCommentsResourceConfig | type[RequestCommentsResourceConfig]  # type: ignore
     service: RequestEventsService  # type: ignore
 
     def create_url_rules(self) -> list[_JSON]: ...

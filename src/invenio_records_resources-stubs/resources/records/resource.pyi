@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b4d1ed2cc0341329
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 22a88dae90a0712f
 from collections.abc import Callable
 from typing import Any
 
@@ -32,7 +32,7 @@ request_extra_args: Callable[[Callable[..., Incomplete]], Callable[..., Incomple
 
 class RecordResource(ErrorHandlersMixin, Resource):
     service: RecordService
-    config: type[RecordResourceConfig]  # type: ignore
+    config: RecordResourceConfig | type[RecordResourceConfig]  # type: ignore
 
     def __init__(self, config: RecordResourceConfig | type[ResourceConfig], service: Service) -> None: ...
     def create_url_rules(self) -> list[_JSON]: ...

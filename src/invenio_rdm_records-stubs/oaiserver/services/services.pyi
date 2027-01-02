@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d814bbf65e964348
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c6fcba4c35330e76
 from typing import Any
 
 from _typeshed import Incomplete
@@ -34,10 +34,12 @@ class OAIPMHServerService(Service):
     extra_reserved_prefixes: dict[str, Incomplete]
     _schema: ServiceSchemaWrapper
     _metadata_format_schema: ServiceSchemaWrapper
-    config: type[OAIPMHServerServiceConfig]  # type: ignore
+    config: OAIPMHServerServiceConfig | type[OAIPMHServerServiceConfig]  # type: ignore
 
     def __init__(
-        self, config: type[OAIPMHServerServiceConfig], extra_reserved_prefixes: set[str] | None = None
+        self,
+        config: OAIPMHServerServiceConfig | type[OAIPMHServerServiceConfig],
+        extra_reserved_prefixes: set[str] | None = None,
     ) -> None: ...
     @property
     def schema(self) -> ServiceSchemaWrapper: ...

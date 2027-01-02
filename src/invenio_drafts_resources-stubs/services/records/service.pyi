@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 85eceb9d9d8ffd10
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ff7fd4eeb88984e7
 from datetime import timedelta
 from typing import Any
 from uuid import UUID
@@ -45,7 +45,7 @@ type _JSON = dict[str, Any]
 class RecordService(RecordServiceBase):
     _files: FileService | None
     _draft_files: FileService | None
-    config: type[RecordServiceConfig]  # type: ignore
+    config: RecordServiceConfig | type[RecordServiceConfig]  # type: ignore
 
     def __init__(
         self,

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. afe3b0cd6aa9d1df
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0b036708b0f6b544
 from datetime import datetime
 from typing import Any
 
@@ -17,7 +17,7 @@ from ..records.models import PageModel as Page
 type _JSON = dict[str, Any]
 
 class PageService(RecordService):
-    config: type[PageServiceConfig]  # type: ignore
+    config: PageServiceConfig | type[PageServiceConfig]  # type: ignore
 
     def create(self, identity: Identity, data: _JSON, uow: UnitOfWork | None = None) -> PageItem: ...
     def read_by_url(self, identity: Identity, url: str, lang: str) -> PageItem: ...

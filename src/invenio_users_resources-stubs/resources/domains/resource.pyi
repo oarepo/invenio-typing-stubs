@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0e3f468f725911e8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7dd40d804125edd6
 from collections.abc import Callable
 from typing import Any
 
@@ -10,5 +10,5 @@ from invenio_users_resources.services.domains.service import DomainsService
 
 class DomainsResource(RecordResource):
     error_handlers: dict[type[Exception], Callable[..., Any]]
-    config: type[DomainsResourceConfig]  # type: ignore
+    config: DomainsResourceConfig | type[DomainsResourceConfig]  # type: ignore
     service: DomainsService  # type: ignore

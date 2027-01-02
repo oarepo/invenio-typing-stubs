@@ -52,6 +52,8 @@ from invenio_search.engine import dsl
 from invenio_vocabularies.contrib.names.api import Name
 from invenio_vocabularies.proxies import current_service as vocabulary_service
 from invenio_vocabularies.records.api import Vocabulary
+from invenio_vocabularies.services.config import VocabularyTypesServiceConfig
+from invenio_vocabularies.services.service import VocabularyTypeService
 from marshmallow import fields
 
 
@@ -133,6 +135,8 @@ def use(app: Flask) -> None:
     RDMDraft.create({})
     db.session.query(MyModel).filter_by(id=1).first()
     svc = MyService(MyServiceConfig)
+    VocabularyTypeService(VocabularyTypesServiceConfig()).config = VocabularyTypesServiceConfig()
+    IndexField(dsl.Index("my"), search_alias="mine")
     svc.publish(system_identity, "x")
     RecordResource(MyResourceConfig, svc)
     current_rdm_records.records_service.edit(system_identity, "a")

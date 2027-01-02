@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 953d18102878d3ff
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d8c520ef1ce1c971
 from typing import Any
 
 from flask_resources import (
@@ -22,9 +22,9 @@ type _JSON = dict[str, Any]
 
 class BannerResource(ErrorHandlersMixin, Resource):
     service: BannerService
-    config: type[BannerResourceConfig]  # type: ignore
+    config: BannerResourceConfig | type[BannerResourceConfig]  # type: ignore
 
-    def __init__(self, config: type[BannerResourceConfig], service: BannerService) -> None: ...
+    def __init__(self, config: BannerResourceConfig | type[BannerResourceConfig], service: BannerService) -> None: ...
     def create_url_rules(self) -> list[_JSON]: ...
     def update(self) -> tuple[_JSON, int]: ...
     def read(self) -> tuple[_JSON, int]: ...

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. deaac6e3ee8e9ae4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7655729050ebca2a
 from typing import Any
 
 from flask.wrappers import Response
@@ -20,7 +20,7 @@ from invenio_users_resources.services.groups.service import GroupsService
 type _JSON = dict[str, Any]
 
 class GroupsResource(RecordResource):
-    config: type[GroupsResourceConfig]  # type: ignore
+    config: GroupsResourceConfig | type[GroupsResourceConfig]  # type: ignore
     service: GroupsService  # type: ignore
 
     def create_url_rules(self) -> list[_JSON]: ...

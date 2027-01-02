@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6585f74f26fea8c2
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e17e512b626b2ef5
 from typing import Any
 
 from flask_principal import Identity
@@ -20,13 +20,13 @@ from .tasks import process_datastream as process_datastream
 type _JSON = dict[str, Any]
 
 class VocabularyTypeService(RecordService):
-    config: type[VocabularyTypesServiceConfig]  # type: ignore
+    config: VocabularyTypesServiceConfig | type[VocabularyTypesServiceConfig]  # type: ignore
 
     def rebuild_index(self, identity: Identity, uow: UnitOfWork | None = None) -> Any: ...
     def search(self, identity: Identity, params: _JSON | None = None) -> VocabularyTypeList: ...
 
 class VocabulariesService(RecordService):
-    config: type[VocabulariesServiceConfig]  # type: ignore
+    config: VocabulariesServiceConfig | type[VocabulariesServiceConfig]  # type: ignore
 
     @property
     def task_schema(self) -> ServiceSchemaWrapper: ...

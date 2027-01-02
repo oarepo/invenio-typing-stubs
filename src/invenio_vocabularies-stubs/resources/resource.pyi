@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7d785f12a76fb7aa
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ca20cfef8242be33
 from typing import Any
 
 from flask_resources import resource_requestctx as resource_requestctx, response_handler as response_handler
@@ -17,7 +17,7 @@ from invenio_vocabularies.services.service import VocabulariesService, Vocabular
 type _JSON = dict[str, Any]
 
 class VocabulariesResource(RecordResource):
-    config: type[VocabulariesResourceConfig]  # type: ignore
+    config: VocabulariesResourceConfig | type[VocabulariesResourceConfig]  # type: ignore
     service: VocabulariesService  # type: ignore
 
     def create_url_rules(self) -> list[_JSON]: ...
@@ -29,7 +29,7 @@ class VocabulariesResource(RecordResource):
     def launch(self) -> tuple[str, int]: ...
 
 class VocabulariesAdminResource(RecordResource):
-    config: type[VocabularyTypeResourceConfig]  # type: ignore
+    config: VocabularyTypeResourceConfig | type[VocabularyTypeResourceConfig]  # type: ignore
     service: VocabularyTypeService  # type: ignore
 
     def create_url_rules(self) -> list[_JSON]: ...

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a5b433809488bfc4
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 54e2a3099d10341c
 from typing import Any, NoReturn
 
 from flask.blueprints import Blueprint
@@ -32,7 +32,7 @@ from .errors import RedirectException as RedirectException
 type _JSON = dict[str, Any]
 
 class RecordResource(RecordResourceBase):
-    config: type[RecordResourceConfig]  # type: ignore
+    config: RecordResourceConfig | type[RecordResourceConfig]  # type: ignore
     service: RecordService  # type: ignore
 
     def create_blueprint(self, **options: str) -> Blueprint: ...
