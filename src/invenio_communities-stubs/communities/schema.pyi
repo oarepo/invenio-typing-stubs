@@ -1,4 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ad3bbc341976f228
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 778e569fe580a0bb
+from collections.abc import Mapping
 from typing import Any
 
 from invenio_i18n import lazy_gettext as _
@@ -13,12 +14,14 @@ from invenio_vocabularies.services.schema import VocabularyRelationSchema as Voc
 from marshmallow import Schema, post_load, pre_load
 from marshmallow.fields import Boolean, Constant, DateTime, Dict, Integer, List, Nested, String
 from marshmallow.validate import Length
-from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
-from marshmallow_utils.fields.nestedattr import NestedAttribute as _NestedAttribute
-from marshmallow_utils.fields.sanitizedhtml import SanitizedHTML as _SanitizedHTML
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.fields.url import URL as _URL
-from marshmallow_utils.permissions import FieldPermissionsMixin
+from marshmallow_utils.fields import (
+    URL as URL,
+    ISODateString as ISODateString,
+    NestedAttribute as NestedAttribute,
+    SanitizedHTML as SanitizedHTML,
+    SanitizedUnicode as SanitizedUnicode,
+)
+from marshmallow_utils.permissions import FieldPermissionsMixin as FieldPermissionsMixin
 
 def _not_blank(**kwargs: Any) -> Length: ...
 def no_longer_than(max: int, **kwargs: Any) -> Length: ...
@@ -37,12 +40,12 @@ class AffiliationRelationSchema(BaseAffiliationRelationSchema):
         unknown: str
 
 class CommunityMetadataSchema(Schema):
-    title: _SanitizedUnicode
-    description: _SanitizedUnicode
-    curation_policy: _SanitizedHTML
-    page: _SanitizedHTML
+    title: SanitizedUnicode
+    description: SanitizedUnicode
+    curation_policy: SanitizedHTML
+    page: SanitizedHTML
     type: Nested
-    website: _URL
+    website: URL
     funding: List
     organizations: List
 
@@ -54,10 +57,10 @@ class RemovalReasonSchema(VocabularySchema):
 
 class TombstoneSchema(Schema):
     removal_reason: Nested
-    note: _SanitizedUnicode
+    note: SanitizedUnicode
     removed_by: Nested
-    removal_date: _ISODateString
-    citation_text: _SanitizedUnicode
+    removal_date: ISODateString
+    citation_text: SanitizedUnicode
     is_visible: Boolean
 
 class DeletionStatusSchema(Schema):
@@ -86,24 +89,24 @@ class BaseCommunitySchema(BaseRecordSchema, FieldPermissionsMixin):
     class Meta:
         unknown: str
 
-    field_dump_permissions: dict[str, str]
+    field_dump_permissions: Mapping[str, str]
     id: String
-    slug: _SanitizedUnicode
-    metadata: _NestedAttribute
-    access: _NestedAttribute
-    custom_fields: _NestedAttribute
+    slug: SanitizedUnicode
+    metadata: NestedAttribute
+    access: NestedAttribute
+    custom_fields: NestedAttribute
     is_verified: Boolean
     theme: Nested
     tombstone: Nested
     deletion_status: Nested
-    children: _NestedAttribute
+    children: NestedAttribute
 
     def post_dump(self, data: dict[str, Any], many: bool, **kwargs: Any) -> dict[str, Any]: ...
 
 class CommunityParentSchema(BaseCommunitySchema): ...
 
 class CommunitySchema(BaseCommunitySchema):
-    parent: _NestedAttribute
+    parent: NestedAttribute
 
     def post_dump(self, data: dict[str, Any], many: bool, **kwargs: Any) -> dict[str, Any]: ...
     @post_load(pass_original=True)
@@ -120,5 +123,5 @@ class CommunityFeaturedSchema(Schema):
     start_date: DateTime
 
 class CommunityGhostSchema(BaseGhostSchema):
-    id: _SanitizedUnicode
+    id: SanitizedUnicode
     metadata: Constant

@@ -1,12 +1,13 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8f52e68cc24083b8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 1a95dde894ae0812
 from typing import Any, Callable
 
-from _typeshed import Incomplete
+from invenio_accounts.models import User
+from werkzeug.local import LocalProxy
 
 class NotificationPreferencesProxy:
     _notification_preferences: Callable[[NotificationPreferencesProxy], dict[str, bool]]
 
-    def __init__(self, user: Incomplete) -> None: ...
+    def __init__(self, user: User | LocalProxy) -> None: ...
     def __getattr__(self, attr: str) -> Any: ...
     def __setattr__(self, attr: str, value: bool) -> None: ...
     def __hasattr__(self, attr: str) -> bool: ...

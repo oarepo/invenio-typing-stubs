@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b9c928201c793527
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 91763489ae5d083b
 from typing import Any
 
 from flask_babel.speaklater import LazyString
@@ -14,7 +14,7 @@ from invenio_vocabularies.contrib.funders.serializer import FunderL10NItemSchema
 from invenio_vocabularies.resources import VocabularyL10Schema as VocabularyL10Schema
 from marshmallow import Schema
 from marshmallow.fields import Boolean, Function, List, Method, Nested, String
-from marshmallow_utils.fields.babel import FormatEDTF as _FormatEDTF
+from marshmallow_utils.fields import FormatEDTF as FormatEDTF
 
 def _community_permission_check(action: str, community: dict[str, Any], identity: Identity) -> bool: ...
 def mask_removed_by(obj: dict[str, Any]) -> LazyString: ...
@@ -23,8 +23,8 @@ class TombstoneSchema(Schema):
     removal_reason: Nested
     note: String
     removed_by: Function
-    removal_date_l10n_medium: _FormatEDTF
-    removal_date_l10n_long: _FormatEDTF
+    removal_date_l10n_medium: FormatEDTF
+    removal_date_l10n_long: FormatEDTF
     citation_text: String
     is_visible: Boolean
 

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4380094a84bffa7f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 180bbe6300602e67
 from collections.abc import Mapping
 from functools import partial
 from typing import Any
@@ -17,6 +17,7 @@ from invenio_search_ui.searchconfig import search_app_config as search_app_confi
 from invenio_users_resources.proxies import current_user_resources as current_user_resources
 from invenio_vocabularies.proxies import current_service as vocabulary_service
 from marshmallow.schema import Schema
+from marshmallow_utils.fields.babel import gettext_from_dict as gettext_from_dict
 
 class ModerationRequestListView(AdminResourceListView):
     api_endpoint: str

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a546704983e0ffe5
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0824321569539a6c
 from io import IOBase
 from typing import Any, BinaryIO, Never
 from uuid import UUID
@@ -40,7 +40,7 @@ from invenio_requests import current_requests_service as current_requests_servic
 from invenio_requests.services.requests.results import RequestList
 from invenio_requests.services.results import EntityResolverExpandableField as EntityResolverExpandableField
 from invenio_search.engine import dsl as dsl
-from opensearch_dsl.query import Bool, Query
+from opensearch_dsl.query import Query
 
 from ...errors import CommunityDeletedError as CommunityDeletedError, DeletionStatusError as DeletionStatusError
 from ..records.systemfields.deletion_status import CommunityDeletionStatusEnum as CommunityDeletionStatusEnum
@@ -79,7 +79,7 @@ class CommunityService(RecordService):
         identity: Identity,
         params: _JSON | None = None,
         search_preference: str | None = None,
-        extra_filter: Bool | None = None,
+        extra_filter: Query | None = None,
         **kwargs: Any,
     ) -> CommunityListResult: ...
     def search_community_requests(

@@ -1,14 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 691409f355bfdc01
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ffcf2f5f6cf5319b
 from typing import Any
 
 from marshmallow.fields import String
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode
 
 from .base import BaseListCF as BaseListCF
 from .mappings import KeywordMapping as KeywordMapping, TextMapping as TextMapping
 
 class KeywordCF(BaseListCF):
-    def __init__(self, name: str, field_cls: type[_SanitizedUnicode] = ..., **kwargs: Any) -> None: ...
+    def __init__(self, name: str, field_cls: type[SanitizedUnicode] = ..., **kwargs: Any) -> None: ...
     @property
     def mapping(self) -> dict[str, str]: ...
 

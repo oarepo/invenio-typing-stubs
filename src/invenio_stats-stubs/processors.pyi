@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 5a1f5e63471d9a7a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c8d25e5ebafa12a4
 from collections.abc import Callable, Iterator
 from functools import partial
 from typing import Any
@@ -16,7 +16,7 @@ from .utils import get_anonymization_salt as get_anonymization_salt
 
 def anonymize_user(doc: dict[str, bool | int | str | None]) -> dict[str, bool | int | str | None]: ...
 def flag_robots(
-    doc: dict[str, bool | str | None], exclude: bool = False
+    doc: dict[str, bool | int | str | None], exclude: bool = False
 ) -> dict[str, bool | int | str | None] | None: ...
 
 filter_robots: partial[dict[str, bool | int | str | None] | None]

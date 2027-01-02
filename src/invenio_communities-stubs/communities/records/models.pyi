@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c84d26e5f4bac7d1
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 74db43f86e6165b1
 from datetime import datetime
 from uuid import UUID
 
@@ -12,8 +12,8 @@ from .systemfields.deletion_status import CommunityDeletionStatusEnum as Communi
 
 class CommunityMetadata(db.Model, RecordMetadataBase):
     __tablename__: str
-    slug: InstrumentedAttribute[str]
-    bucket_id: InstrumentedAttribute[UUID]
+    slug: InstrumentedAttribute[str | None]
+    bucket_id: InstrumentedAttribute[UUID | None]
     bucket: InstrumentedAttribute[Bucket | None]
     deletion_status: InstrumentedAttribute[CommunityDeletionStatusEnum | str]
 

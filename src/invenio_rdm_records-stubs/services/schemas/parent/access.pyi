@@ -1,10 +1,14 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d3899c0d652ebf22
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d22c7ced6392ddf3
+from collections.abc import Mapping
+
 from marshmallow import Schema
 from marshmallow.fields import Boolean, Constant, Email, Integer, List, Nested, String
-from marshmallow_utils.fields.isodate import ISODateString as _ISODateString
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
-from marshmallow_utils.permissions import FieldPermissionsMixin
+from marshmallow_utils.fields import (
+    ISODateString as ISODateString,
+    SanitizedUnicode as SanitizedUnicode,
+    TZDateTime as TZDateTime,
+)
+from marshmallow_utils.permissions import FieldPermissionsMixin as FieldPermissionsMixin
 
 from ..fields import SanitizedHTML as SanitizedHTML
 
@@ -16,7 +20,7 @@ class Grant(Schema):
     permission: String
     subject: Nested
     origin: String
-    message: _SanitizedUnicode
+    message: SanitizedUnicode
     notify: Boolean
 
 class Grants(Schema):
@@ -24,12 +28,12 @@ class Grants(Schema):
 
 class SecretLink(Schema):
     id: String
-    created_at: _TZDateTime
-    expires_at: _ISODateString
+    created_at: TZDateTime
+    expires_at: ISODateString
     permission: String
-    description: _SanitizedUnicode
+    description: SanitizedUnicode
     origin: String
-    token: _SanitizedUnicode
+    token: SanitizedUnicode
 
 class Agent(Schema):
     user: String
@@ -41,7 +45,7 @@ class AccessSettingsSchema(Schema):
     secret_link_expiration: Integer
 
 class ParentAccessSchema(Schema, FieldPermissionsMixin):
-    field_dump_permissions: dict[str, str]
+    field_dump_permissions: Mapping[str, str]
     grants: List
     owned_by: Nested
     links: List
@@ -50,6 +54,6 @@ class ParentAccessSchema(Schema, FieldPermissionsMixin):
 class RequestAccessSchema(Schema):
     permission: Constant
     email: Email
-    full_name: _SanitizedUnicode
-    message: _SanitizedUnicode
+    full_name: SanitizedUnicode
+    message: SanitizedUnicode
     consent_to_share_personal_data: String

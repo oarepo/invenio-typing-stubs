@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 67641f8cf4c8c7a3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a115ec28e726d3c3
 from datetime import datetime
 from typing import Any, Self
 
-from _typeshed import Incomplete
 from flask_babel.speaklater import LazyString
+from flask_login.mixins import AnonymousUserMixin, UserMixin
 from invenio_accounts.models import User as User
 from invenio_db import db as db
 from invenio_i18n import lazy_gettext as _
@@ -23,9 +23,9 @@ class NoneAesEngine(AesEngine):
     def decrypt(self, value: str) -> str: ...
 
 class OAuthUserProxy(object):
-    _user: Incomplete
+    _user: User | AnonymousUserMixin | LocalProxy[UserMixin] | None
 
-    def __init__(self, user: Incomplete) -> None: ...
+    def __init__(self, user: User | AnonymousUserMixin | LocalProxy[UserMixin] | None) -> None: ...
     def __getattr__(self, name: str) -> Any: ...
     def __getstate__(self) -> str: ...
     def __setstate__(self, state: str) -> None: ...
@@ -47,7 +47,7 @@ class Client(db.Model):
     __tablename__: str
     name: InstrumentedAttribute[str | None]
     description: InstrumentedAttribute[str | None]
-    website: InstrumentedAttribute[str]
+    website: InstrumentedAttribute[Any]
     user_id: InstrumentedAttribute[int | None]
     client_id: InstrumentedAttribute[str]
     client_secret: InstrumentedAttribute[str]

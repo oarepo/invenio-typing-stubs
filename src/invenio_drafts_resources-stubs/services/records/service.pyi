@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f965eeedb406b561
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 85eceb9d9d8ffd10
 from datetime import timedelta
 from typing import Any
 from uuid import UUID
@@ -35,7 +35,7 @@ from invenio_records_resources.services.uow import (
     unit_of_work as unit_of_work,
 )
 from invenio_search.engine import dsl as dsl
-from opensearch_dsl.query import Bool, Term
+from opensearch_dsl.query import Query
 
 from ...resources.records.errors import DraftNotCreatedError as DraftNotCreatedError
 from .uow import ParentRecordCommitOp as ParentRecordCommitOp
@@ -70,7 +70,7 @@ class RecordService(RecordServiceBase):
         params: _JSON | None = None,
         search_preference: str | None = None,
         expand: bool = False,
-        extra_filter: Bool | None = None,
+        extra_filter: Query | None = None,
         **kwargs: Any,
     ) -> RecordList: ...
     def search_versions(
@@ -128,6 +128,6 @@ class RecordService(RecordServiceBase):
         self,
         identity: Identity,
         search_preference: str | None = None,
-        extra_filter: Term | None = None,
+        extra_filter: Query | None = None,
         uow: UnitOfWork | None = None,
     ) -> bool: ...

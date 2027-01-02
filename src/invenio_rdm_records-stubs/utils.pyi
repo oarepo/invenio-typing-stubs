@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. e462b7a7d2909163
+# Written by rpte-stubs. Put changes into stubs.toml, not here. ee141f2495ae50c8
 from typing import Any, Literal, overload
 
 from flask_principal import Identity
@@ -40,7 +40,7 @@ class ChainObject:
 
 def verify_token(identity: Identity) -> None: ...
 def simple_deepcopy(
-    data: bool | dict[str, Any] | float | int | list[dict[str, Any] | str] | str | None,
+    data: bool | dict[str, Any] | float | int | list[dict[str, Any] | float | str] | str | None,
 ) -> bool | dict[str, Any] | float | int | list[dict[str, Any] | float | str] | str | None: ...
 def very_simple_deepcopy(
     data: bool | dict[str, Any] | float | int | list[dict[str, Any] | str] | str | None,

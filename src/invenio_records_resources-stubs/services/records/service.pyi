@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 372d8bfa97691ca9
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e07901b05004a47c
 from collections.abc import Iterator
 from typing import Any
 
@@ -27,7 +27,7 @@ from invenio_records_resources.services.records.results import (
 from invenio_search import current_search_client as current_search_client
 from invenio_search.api import RecordsSearchV2
 from invenio_search.engine import dsl as dsl
-from opensearch_dsl.query import Query, Terms
+from opensearch_dsl.query import Query
 from opensearch_dsl.response import Response
 
 from ..base import LinksTemplate as LinksTemplate, Service as Service
@@ -119,7 +119,7 @@ class RecordService(Service, RecordIndexerMixin):
         params: _JSON | None = None,
         search_preference: str | None = None,
         search_query: Query | None = None,
-        extra_filter: Terms | None = None,
+        extra_filter: Query | None = None,
         **kwargs: Any,
     ) -> bool: ...
     def create(

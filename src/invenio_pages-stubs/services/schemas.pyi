@@ -1,10 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 95292d92eddb47f8
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 037cf457bfcaa63f
 from typing import Any
 
 from marshmallow import Schema
 from marshmallow.fields import String
-from marshmallow_utils.fields import SanitizedHTML
-from marshmallow_utils.fields.tzdatetime import TZDateTime as _TZDateTime
+from marshmallow_utils.fields import SanitizedHTML as SanitizedHTML, TZDateTime as TZDateTime
 
 class DynamicSanitizedHTML(SanitizedHTML):
     tags: list[str] | None
@@ -21,5 +20,5 @@ class PageSchema(Schema):
     description: String
     lang: String
     template_name: String
-    created: _TZDateTime
-    updated: _TZDateTime
+    created: TZDateTime
+    updated: TZDateTime

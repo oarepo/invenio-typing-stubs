@@ -1,10 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. b60ff99c67102b41
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f8da7d1881b00f64
 from typing import Any
 
 from idutils import is_isbn as is_isbn
 from invenio_i18n import lazy_gettext as _
 from invenio_records_resources.services.custom_fields import BaseCF as BaseCF
 from marshmallow.fields import Nested
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode
 
 class ImprintCF(BaseCF):
     @property

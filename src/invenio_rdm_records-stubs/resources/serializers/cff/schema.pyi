@@ -1,11 +1,11 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 47757e5f95761c37
+# Written by rpte-stubs. Put changes into stubs.toml, not here. fa29f183735300ea
 from typing import Any
 
 from flask_resources.serializers import BaseSerializerSchema as BaseSerializerSchema
 from invenio_i18n import lazy_gettext as _
 from marshmallow.fields import Constant, Method
 from marshmallow.utils import _Missing
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode
 
 from ....services.schemas.fields import SanitizedHTML as SanitizedHTML
 
@@ -29,7 +29,7 @@ class CFFSchema(BaseSerializerSchema):
     license_url: Method
     message: Method
     repository_code: Method
-    title: _SanitizedUnicode
+    title: SanitizedUnicode
     version: SanitizedHTML
 
     def get_authors(self, obj: _JSON) -> list[dict[str, str]]: ...

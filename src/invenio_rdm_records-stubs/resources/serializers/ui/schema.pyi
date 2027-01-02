@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f1a062ec6996b929
+# Written by rpte-stubs. Put changes into stubs.toml, not here. d3e8acbc41c00f71
 from typing import Any
 
 from flask_resources import BaseObjectSchema as BaseObjectSchema
@@ -13,10 +13,15 @@ from invenio_vocabularies.resources import L10NString as L10NString, VocabularyL
 from marshmallow import Schema, post_dump, pre_dump
 from marshmallow.fields import Boolean, Dict, Function, List, Method, Nested, Raw, String
 from marshmallow.utils import _Missing
-from marshmallow_utils.fields import SanitizedHTML as SanitizedHTML
-from marshmallow_utils.fields.babel import BabelGettextDictField, FormatDate as _FormatDate, FormatEDTF as _FormatEDTF
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.fields.strippedhtml import StrippedHTML as _StrippedHTML
+from marshmallow_utils.fields import (
+    FormatDate as FormatDate,
+    FormatEDTF as FormatEDTF,
+    SanitizedHTML as SanitizedHTML,
+    SanitizedUnicode as SanitizedUnicode,
+    StrippedHTML as StrippedHTML,
+)
+from marshmallow_utils.fields.babel import BabelGettextDictField, gettext_from_dict as gettext_from_dict
+from marshmallow_utils.html import strip_html as strip_html
 
 from ....services.request_policies import RDMRecordDeletionPolicy as RDMRecordDeletionPolicy
 from ....services.schemas.fields import SanitizedHTML as SanitizedHTML
@@ -51,7 +56,7 @@ class AdditionalDescriptionsSchema(Schema):
 class DatesSchema(Schema):
     date: String
     type: Nested
-    description: _StrippedHTML
+    description: StrippedHTML
 
 class RightsSchema(VocabularyL10Schema):
     description: BabelGettextDictField
@@ -72,8 +77,8 @@ class IdentifierSchema(Schema):
     identifier: String
 
 class FeatureSchema(Schema):
-    place: _SanitizedUnicode
-    description: _SanitizedUnicode
+    place: SanitizedUnicode
+    description: SanitizedUnicode
     geometry: Nested
     identifiers: List
 
@@ -81,13 +86,13 @@ class LocationSchema(Schema):
     features: List
 
 class MeetingSchema(Schema):
-    acronym: _SanitizedUnicode
-    dates: _SanitizedUnicode
-    place: _SanitizedUnicode
-    session_part: _SanitizedUnicode
-    session: _SanitizedUnicode
-    title: _SanitizedUnicode
-    url: _SanitizedUnicode
+    acronym: SanitizedUnicode
+    dates: SanitizedUnicode
+    place: SanitizedUnicode
+    session_part: SanitizedUnicode
+    session: SanitizedUnicode
+    title: SanitizedUnicode
+    url: SanitizedUnicode
 
 def compute_publishing_information(obj: dict[str, Any]) -> _Missing: ...
 
@@ -95,8 +100,8 @@ class TombstoneSchema(Schema):
     removal_reason: Nested
     note: String
     removed_by: Raw
-    removal_date_l10n_medium: _FormatEDTF
-    removal_date_l10n_long: _FormatEDTF
+    removal_date_l10n_medium: FormatEDTF
+    removal_date_l10n_long: FormatEDTF
     citation_text: String
     is_visible: Boolean
     deletion_policy: Method
@@ -107,10 +112,10 @@ def set_community_ui_permissions(community: dict[str, Any]) -> None: ...
 
 class UIRecordSchema(BaseObjectSchema):
     object_key: str
-    publication_date_l10n_medium: _FormatEDTF
-    publication_date_l10n_long: _FormatEDTF
-    created_date_l10n_long: _FormatDate
-    updated_date_l10n_long: _FormatDate
+    publication_date_l10n_medium: FormatEDTF
+    publication_date_l10n_long: FormatEDTF
+    created_date_l10n_long: FormatDate
+    updated_date_l10n_long: FormatDate
     resource_type: Nested
     additional_titles: List
     custom_fields: Nested
@@ -120,7 +125,7 @@ class UIRecordSchema(BaseObjectSchema):
     creators: Function
     contributors: Function
     languages: List
-    description_stripped: _StrippedHTML
+    description_stripped: StrippedHTML
     version: Function
     related_identifiers: List
     additional_descriptions: List

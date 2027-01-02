@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 63e61964be469b40
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f50361fa582ec992
 from collections.abc import Callable
 
 from _typeshed import Incomplete
@@ -6,6 +6,9 @@ from opensearchpy.client import OpenSearch
 
 ES: str
 OS: str
+
+import opensearch_dsl as opensearch_dsl
+
 SearchEngine: Incomplete | type[OpenSearch]
 SEARCH_DISTRIBUTION: str
 

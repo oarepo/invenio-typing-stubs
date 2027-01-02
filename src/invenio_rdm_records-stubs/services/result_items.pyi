@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 31ee237626c7f052
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 961cab14af296a65
 from collections.abc import Iterator
 from typing import Any
 
@@ -14,6 +14,7 @@ from invenio_records_resources.services.base.results import (
 )
 from invenio_records_resources.services.records.results import FieldsResolver as FieldsResolver
 from marshmallow.schema import Schema
+from marshmallow_utils.links import LinksFactory as LinksFactory
 
 type _JSON = dict[str, Any]
 

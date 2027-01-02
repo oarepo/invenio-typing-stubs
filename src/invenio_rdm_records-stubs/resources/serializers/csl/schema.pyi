@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 18d35bca90728573
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f511e66d26c4838d
 from typing import Any
 
 from flask_resources.serializers import BaseSerializerSchema as BaseSerializerSchema
@@ -6,8 +6,7 @@ from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow import Schema, pre_dump
 from marshmallow.fields import List, Method, String
 from marshmallow.utils import _Missing
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.fields.strippedhtml import StrippedHTML as _StrippedHTML
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode, StrippedHTML as StrippedHTML
 
 from ..schemas import CommonFieldsMixin as CommonFieldsMixin
 from ..utils import get_vocabulary_props as get_vocabulary_props
@@ -24,18 +23,18 @@ class CSLCreatorSchema(Schema):
 def add_if_not_none(year: str, month: str | None, day: str | None) -> list[str]: ...
 
 class CSLJSONSchema(BaseSerializerSchema, CommonFieldsMixin):
-    id_: _SanitizedUnicode
+    id_: SanitizedUnicode
     type_: Method
-    title: _SanitizedUnicode
-    abstract: _StrippedHTML
+    title: SanitizedUnicode
+    abstract: StrippedHTML
     author: List
     issued: Method
     language: Method
-    version: _SanitizedUnicode
+    version: SanitizedUnicode
     doi: Method
     isbn: Method
     issn: Method
-    publisher: _SanitizedUnicode
+    publisher: SanitizedUnicode
 
     def get_type(self, obj: _JSON) -> str: ...
     def get_issued(self, obj: _JSON) -> dict[str, list[list[str]]]: ...

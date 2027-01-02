@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 89f201c5bfa23f9c
+# Written by rpte-stubs. Put changes into stubs.toml, not here. af1cfb3ca00d7334
 import enum
 from datetime import datetime, timedelta
 from typing import Any, Never, Self
@@ -31,8 +31,8 @@ class Job(db.Model, db.Timestamp):
     active: InstrumentedAttribute[bool]
     title: InstrumentedAttribute[str]
     description: InstrumentedAttribute[str | None]
-    task: InstrumentedAttribute[str]
-    default_queue: InstrumentedAttribute[str]
+    task: InstrumentedAttribute[str | None]
+    default_queue: InstrumentedAttribute[str | None]
     schedule: InstrumentedAttribute[Any | None]
     run_args: InstrumentedAttribute[Any | None]
     notifications: InstrumentedAttribute[Any | None]
@@ -62,8 +62,8 @@ class Run(db.Model, db.Timestamp):
     __tablename__: str
     __table_args__: tuple[Index]
     id: InstrumentedAttribute[str | UUID]
-    job_id: InstrumentedAttribute[UUID]
-    job: InstrumentedAttribute[Job]
+    job_id: InstrumentedAttribute[UUID | None]
+    job: InstrumentedAttribute[Job | None]
     started_by_id: InstrumentedAttribute[int | None]
     _started_by: InstrumentedAttribute[User | None]
 
@@ -72,10 +72,10 @@ class Run(db.Model, db.Timestamp):
 
     started_at: InstrumentedAttribute[datetime | None]
     finished_at: InstrumentedAttribute[datetime | None]
-    task_id: InstrumentedAttribute[str | UUID]
+    task_id: InstrumentedAttribute[str | UUID | None]
     status: InstrumentedAttribute[RunStatusEnum]
     message: InstrumentedAttribute[str | None]
-    title: InstrumentedAttribute[str]
+    title: InstrumentedAttribute[str | None]
     args: InstrumentedAttribute[dict[str, dict[str, list[dict[str, Any]]]]]
     queue: InstrumentedAttribute[str]
     parent_run_id: InstrumentedAttribute[UUID | None]

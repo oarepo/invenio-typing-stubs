@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 799fc903d56eb502
+# Written by rpte-stubs. Put changes into stubs.toml, not here. c28ebf12182b30bc
 from typing import Any
 
 from flask_resources.serializers import BaseSerializerSchema as BaseSerializerSchema
@@ -7,6 +7,8 @@ from invenio_i18n import get_locale as get_locale
 from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow.fields import Method
 from marshmallow.utils import _Missing
+from marshmallow_utils.fields.babel import gettext_from_dict as gettext_from_dict
+from marshmallow_utils.html import sanitize_unicode as sanitize_unicode
 
 from ..schemas import CommonFieldsMixin as CommonFieldsMixin
 from ..ui.schema import current_default_locale as current_default_locale

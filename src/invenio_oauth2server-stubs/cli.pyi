@@ -1,8 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 53f89ca3d37bba88
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 2e42e06012e402a2
 from collections.abc import Callable
 
 import click
-from _typeshed import Incomplete
 from click.core import Context, Option
 from flask.cli import with_appcontext
 from invenio_accounts.models import User as User
@@ -28,7 +27,7 @@ def tokens() -> None: ...
 @click.option("-s", "--scope", "scopes", multiple=True, callback=process_scopes)
 @click.option("-i", "--internal", is_flag=True)
 @with_appcontext
-def tokens_create(name: str, user: Incomplete, scopes: Incomplete, internal: bool) -> None: ...
+def tokens_create(name: str, user: LocalProxy[User | None], scopes: LocalProxy[tuple[str]], internal: bool) -> None: ...
 @tokens.command("delete")
 @click.option("-n", "--name")
 @click.option("-u", "--user", callback=process_user, help="User ID or email.")
@@ -36,5 +35,8 @@ def tokens_create(name: str, user: Incomplete, scopes: Incomplete, internal: boo
 @click.option("--force", is_flag=True)
 @with_appcontext
 def tokens_delete(
-    name: str | None = None, user: Incomplete | None = None, read_access_token: bool | None = None, force: bool = False
+    name: str | None = None,
+    user: LocalProxy[User | None] | None = None,
+    read_access_token: bool | None = None,
+    force: bool = False,
 ) -> None: ...

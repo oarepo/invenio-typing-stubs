@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 29b9366642fb95dc
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 3eed1280b2373c30
 from typing import Any
 
 from invenio_i18n import lazy_gettext as _
@@ -6,7 +6,8 @@ from invenio_records_resources.records.api import Record
 from invenio_records_resources.services.records.schema import BaseRecordSchema as BaseRecordSchema
 from marshmallow import Schema, post_load, pre_dump, pre_load, validates_schema
 from marshmallow.fields import Dict, List, String
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.context import context_schema as context_schema
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode
 
 i18n_strings: Dict
 
@@ -21,7 +22,7 @@ class VocabularyRelationSchema(BaseVocabularyRelationSchema):
     def clean(self, data: dict[str, Any] | str, **kwargs: Any) -> dict[str, str] | str: ...
 
 class ContribVocabularyRelationSchema(Schema):
-    id: _SanitizedUnicode
+    id: SanitizedUnicode
     ftf_name: str | None
     parent_field_name: str | None
     administration_schema_type: str

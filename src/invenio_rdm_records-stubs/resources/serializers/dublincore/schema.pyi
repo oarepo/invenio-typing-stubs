@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 36f145e27fabe612
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8d00ff13f87d5f97
 from typing import Any
 
 import idutils as idutils
@@ -8,6 +8,7 @@ from invenio_i18n import get_locale as get_locale
 from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow.fields import Constant, Method
 from marshmallow.utils import _Missing
+from marshmallow_utils.fields.babel import gettext_from_dict as gettext_from_dict
 
 from ..schemas import CommonFieldsMixin as CommonFieldsMixin
 from ..ui.schema import current_default_locale as current_default_locale

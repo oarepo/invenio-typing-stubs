@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. c03ed108f2a26aca
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 33d267d3c20ed4bd
 from typing import Any
 
 from invenio_records_resources.services.records.schema import BaseRecordSchema as BaseRecordSchema
@@ -6,7 +6,9 @@ from invenio_requests.proxies import current_requests as current_requests
 from invenio_requests.records.api import RequestEvent
 from marshmallow import Schema, fields
 from marshmallow.fields import UUID, Boolean, Dict, Integer, List, Method, Nested, String
-from marshmallow_utils.fields.links import Links as _Links2
+from marshmallow_utils import fields as utils_fields
+from marshmallow_utils.context import context_schema as context_schema
+from marshmallow_utils.fields import Links as Links
 from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode
 from marshmallow_utils.fields.tzdatetime import TZDateTime
 
@@ -31,7 +33,7 @@ class RequestFileSchema(Schema):
     mimetype: String
     size: Integer
     metadata: Dict
-    links: _Links2
+    links: Links
 
 class RequestSchema(BaseRecordSchema):
     type: String

@@ -1,9 +1,9 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9b95e98f7eb0499b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 020b1520d0976b5d
 from time import struct_time
 from typing import Any
 
 from invenio_records_resources.records.api import Record
-from marshmallow_utils.fields.edtfdatestring import EDTFDateTimeString as _EDTFDateTimeString
+from marshmallow_utils.fields import EDTFDateTimeString as EDTFDateTimeString, ISODateString as ISODateString
 
 from .base import BaseListCF as BaseListCF, ensure_no_field_cls as ensure_no_field_cls
 from .mappings import EDTFMapping as EDTFMapping, ISODateMapping as ISODateMapping
@@ -18,7 +18,7 @@ class EDTFDateStringCF(BaseListCF):
     @property
     def mapping(self) -> dict[str, Any]: ...
     @property
-    def field(self) -> _EDTFDateTimeString: ...
+    def field(self) -> EDTFDateTimeString: ...
     @classmethod
     def _format_date(cls, date: struct_time) -> str: ...
     @classmethod

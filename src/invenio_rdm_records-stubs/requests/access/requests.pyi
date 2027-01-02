@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 18f7876565a33aa0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cbaf4bae8699acf0
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -33,6 +33,7 @@ from invenio_requests.services.events.config import request_event_anchor as requ
 from marshmallow import validates
 from marshmallow.fields import Field
 from marshmallow.schema import Schema
+from marshmallow_utils.permissions import FieldPermissionsMixin as FieldPermissionsMixin
 
 from ...proxies import current_rdm_records_service as service
 

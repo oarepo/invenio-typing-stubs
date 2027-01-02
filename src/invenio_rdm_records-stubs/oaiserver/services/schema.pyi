@@ -1,8 +1,8 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 9b1d608b9ef3fc15
+# Written by rpte-stubs. Put changes into stubs.toml, not here. f2522eb898b4b512
 from invenio_i18n import lazy_gettext as _
 from marshmallow import Schema
 from marshmallow.fields import Boolean, DateTime, Integer, String, Url
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode
 
 class OAIPMHMetadataFormat(Schema):
     id: String
@@ -10,10 +10,10 @@ class OAIPMHMetadataFormat(Schema):
     namespace: Url
 
 class OAIPMHSetSchema(Schema):
-    description: _SanitizedUnicode
-    name: _SanitizedUnicode
-    search_pattern: _SanitizedUnicode
-    spec: _SanitizedUnicode
+    description: SanitizedUnicode
+    name: SanitizedUnicode
+    search_pattern: SanitizedUnicode
+    spec: SanitizedUnicode
     created: DateTime
     updated: DateTime
     system_created: Boolean

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 46b1c92644bb941f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7b01970d6622c525
 from collections.abc import Iterable, Iterator, Mapping
 from typing import Any
 
@@ -9,6 +9,7 @@ from invenio_rest.serializer import BaseSchema as InvenioRestBaseSchema
 from marshmallow import post_dump
 from marshmallow.fields import UUID, Boolean, DateTime, Integer, Method, String
 from marshmallow.utils import _Missing
+from marshmallow_utils.context import context_schema as context_schema
 from werkzeug.datastructures import Headers
 
 from .errors import FilesException as FilesException

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f5a7d906cab07053
+# Written by rpte-stubs. Put changes into stubs.toml, not here. b55ba0bb9a6ed652
 from typing import Any
 
 from flask_resources.serializers import BaseSerializerSchema as BaseSerializerSchema
@@ -8,7 +8,7 @@ from invenio_records.dictutils import dict_lookup as dict_lookup
 from marshmallow import Schema
 from marshmallow.fields import List, Method, String
 from marshmallow.utils import _Missing
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
+from marshmallow_utils.fields import SanitizedUnicode as SanitizedUnicode
 
 from ....services.schemas.fields import SanitizedHTML as SanitizedHTML
 from ..schemas import CommonFieldsMixin as CommonFieldsMixin
@@ -36,7 +36,7 @@ class SchemaorgSchema(BaseSerializerSchema, CommonFieldsMixin):
     id_: Method
     type_: Method
     identifier: Method
-    name: _SanitizedUnicode
+    name: SanitizedUnicode
     creator: List
     author: List
     editor: List
@@ -50,7 +50,7 @@ class SchemaorgSchema(BaseSerializerSchema, CommonFieldsMixin):
     contentSize: Method
     size: Method
     encodingFormat: Method
-    version: _SanitizedUnicode
+    version: SanitizedUnicode
     license: Method
     description: SanitizedHTML
     funding: Method

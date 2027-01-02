@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 839a0d9564b4ef8f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a1e9a38b895f577a
 from collections.abc import Callable
 from re import Match
 from typing import Any
@@ -13,16 +13,14 @@ from invenio_vocabularies.services.schema import VocabularyRelationSchema as Voc
 from marshmallow import Schema, post_load, validates, validates_schema
 from marshmallow.fields import Dict, Float, List, Nested, String
 from marshmallow.validate import URL, Length
-from marshmallow_utils.fields.edtfdatestring import (
-    EDTFDateString as _EDTFDateString,
-    EDTFDateTimeString as _EDTFDateTimeString,
+from marshmallow_utils.fields import (
+    EDTFDateString as EDTFDateString,
+    EDTFDateTimeString as EDTFDateTimeString,
+    IdentifierSet as IdentifierSet,
+    IdentifierValueSet as IdentifierValueSet,
+    SanitizedUnicode as SanitizedUnicode,
 )
-from marshmallow_utils.fields.identifier import (
-    IdentifierSet as _IdentifierSet,
-    IdentifierValueSet as _IdentifierValueSet,
-)
-from marshmallow_utils.fields.sanitizedunicode import SanitizedUnicode as _SanitizedUnicode
-from marshmallow_utils.schemas import IdentifierSchema
+from marshmallow_utils.schemas import GeometryObjectSchema as GeometryObjectSchema, IdentifierSchema as IdentifierSchema
 
 from .fields import SanitizedHTML as SanitizedHTML
 
@@ -37,11 +35,11 @@ def locale_validation(value: dict[str, str], field_name: str) -> None: ...
 
 class PersonOrOrganizationSchema(Schema):
     NAMES: list[str]
-    type: _SanitizedUnicode
-    name: _SanitizedUnicode
-    given_name: _SanitizedUnicode
-    family_name: _SanitizedUnicode
-    identifiers: _IdentifierSet
+    type: SanitizedUnicode
+    name: SanitizedUnicode
+    given_name: SanitizedUnicode
+    family_name: SanitizedUnicode
+    identifiers: IdentifierSet
 
     @validates_schema
     def validate_names(self, data: dict[str, Any], **kwargs: Any) -> None: ...
@@ -67,7 +65,7 @@ class ContributorSchema(Schema):
     def validate_affiliations(self, data: dict[str, Any], **kwargs: Any) -> None: ...
 
 class TitleSchema(Schema):
-    title: _SanitizedUnicode
+    title: SanitizedUnicode
     type: Nested
     lang: Nested
 
@@ -79,16 +77,16 @@ class DescriptionSchema(Schema):
 def _is_uri(uri: str) -> bool: ...
 
 class PropsSchema(Schema):
-    url: _SanitizedUnicode
-    scheme: _SanitizedUnicode
+    url: SanitizedUnicode
+    scheme: SanitizedUnicode
 
 class RightsSchema(Schema):
-    id: _SanitizedUnicode
+    id: SanitizedUnicode
     title: Dict
     description: Dict
     icon: String
     props: Nested
-    link: _SanitizedUnicode
+    link: SanitizedUnicode
 
     @validates("title")
     def validate_title(self, value: dict[str, str]) -> None: ...
@@ -98,9 +96,9 @@ class RightsSchema(Schema):
     def validate_rights(self, data: dict[str, str], **kwargs: Any) -> None: ...
 
 class DateSchema(Schema):
-    date: _EDTFDateTimeString
+    date: EDTFDateTimeString
     type: Nested
-    description: _SanitizedUnicode
+    description: SanitizedUnicode
 
 class RelatedIdentifierSchema(IdentifierSchema):
     def __init__(self, **kwargs: Any) -> None: ...
@@ -118,7 +116,7 @@ class FundingSchema(Schema):
 class ReferenceSchema(IdentifierSchema):
     def __init__(self, **kwargs: Any) -> None: ...
 
-    reference: _SanitizedUnicode
+    reference: SanitizedUnicode
 
 class PointSchema(Schema):
     lat: Float
@@ -126,9 +124,9 @@ class PointSchema(Schema):
 
 class LocationSchema(Schema):
     geometry: Nested
-    place: _SanitizedUnicode
+    place: SanitizedUnicode
     identifiers: List
-    description: _SanitizedUnicode
+    description: SanitizedUnicode
 
     @validates_schema
     def validate_data(self, data: dict[str, Any], **kwargs: Any) -> None: ...
@@ -139,19 +137,19 @@ class FeatureSchema(Schema):
 class MetadataSchema(Schema):
     resource_type: Nested
     creators: List
-    title: _SanitizedUnicode
+    title: SanitizedUnicode
     additional_titles: List
-    publisher: _SanitizedUnicode
-    publication_date: _EDTFDateString
+    publisher: SanitizedUnicode
+    publication_date: EDTFDateString
     subjects: List
     contributors: List
     dates: List
     languages: List
-    identifiers: _IdentifierValueSet
+    identifiers: IdentifierValueSet
     related_identifiers: List
     sizes: List
     formats: List
-    version: _SanitizedUnicode
+    version: SanitizedUnicode
     rights: List
     copyright: SanitizedHTML
     description: SanitizedHTML

@@ -14,9 +14,18 @@ classifiers = [
     "Typing :: Stubs Only",
 ]
 
+# Types of other libraries that the stubs or Invenio use and that have none of their own
 dependencies = [
     "celery-types",
-    "types-lxml",
+    "types-click-default-group",
+    "types-jsonschema",
+    "types-lxml>=2025.8.25",
+    "types-oauthlib",
+    "types-passlib",
+    "types-polib",
+    "types-python-dateutil",
+    "types-PyYAML",
+    "types-WTForms",
 ]
 
 [project.urls]
@@ -27,19 +36,16 @@ Issues = "https://github.com/oarepo/invenio-typing-stubs/issues"
 tests = [
     "pytest>=8.4.2",
     "ty",
-    "types-lxml>=2025.8.25",
 ]
 dev = [
     "invenio-app-rdm[opensearch2,postgresql,s3]>=15.0.0dev0",
     "ty",
-    "types-lxml>=2025.8.25",
 ]
 
 [dependency-groups]
 dev = [
     "invenio-app-rdm[opensearch2,postgresql,s3]>=15.0.0dev0",
     "ty",
-    "types-lxml>=2025.8.25",
 ]
 
 

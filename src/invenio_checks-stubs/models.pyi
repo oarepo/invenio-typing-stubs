@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. abd28ee1cd234129
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 03016923aac7de47
 import enum
 from datetime import datetime
 from typing import Any
@@ -29,7 +29,7 @@ class CheckConfig(db.Model, db.Timestamp):
     id: InstrumentedAttribute[UUID]
     community_id: InstrumentedAttribute[UUID | None]
     check_id: InstrumentedAttribute[str]
-    params: InstrumentedAttribute[Any]
+    params: InstrumentedAttribute[dict[str, list[dict[str, Any]]]]
     severity: InstrumentedAttribute[Severity]
     enabled: InstrumentedAttribute[bool]
     target_type: InstrumentedAttribute[str]
@@ -56,8 +56,8 @@ class CheckRun(db.Model, db.Timestamp):
     start_time: InstrumentedAttribute[datetime | None]
     end_time: InstrumentedAttribute[datetime | None]
     status: InstrumentedAttribute[CheckRunStatus]
-    state: InstrumentedAttribute[Any]
-    result: InstrumentedAttribute[Any]
+    state: InstrumentedAttribute[dict[str, Any]]
+    result: InstrumentedAttribute[dict[str, Any]]
     __table_args__: tuple[Index, UniqueConstraint]
 
     @property

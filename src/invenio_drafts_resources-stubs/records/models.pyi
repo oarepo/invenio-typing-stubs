@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 8bbebe8c6db8116b
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 6754d267942f1669
 from datetime import datetime
 
 from invenio_db import db as db
@@ -35,4 +35,4 @@ class ParentRecordStateMixin:
 
 class DraftMetadataBase(RecordMetadataBase):
     fork_version_id: InstrumentedAttribute[int | None]
-    expires_at: InstrumentedAttribute[datetime]
+    expires_at: InstrumentedAttribute[datetime | None]
