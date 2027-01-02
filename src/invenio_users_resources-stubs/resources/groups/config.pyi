@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. a1cbaa02b9aa7860
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 94fa6537fdb317ec
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -28,5 +28,5 @@ class GroupsResourceConfig(RecordResourceConfig):
     routes: Mapping[str, str]
     request_view_args: Mapping[str, Field]
     request_search_args: type[GroupSearchRequestArgsSchema]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
     response_handlers: Mapping[str, ResponseHandler]

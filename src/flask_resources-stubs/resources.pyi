@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. eb7b1d6ad485e864
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bdcfc00b3ea37a28
 from collections.abc import Callable, ItemsView, Mapping
 from typing import Any
 
@@ -28,7 +28,7 @@ def route(
 class ResourceConfig:
     blueprint_name: str | None
     url_prefix: str | None
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
     request_body_parsers: Mapping[str, RequestBodyParser]
     default_content_type: str
     response_handlers: Mapping[str, ResponseHandler]
@@ -36,7 +36,7 @@ class ResourceConfig:
 
 class Resource:
     decorators: list[Callable[..., Incomplete]]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
     config: ResourceConfig | type[ResourceConfig]
 
     def __init__(self, config: ResourceConfig | type[ResourceConfig]) -> None: ...

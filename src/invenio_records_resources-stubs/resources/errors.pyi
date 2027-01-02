@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 43ae2d7a526bc8ec
-from collections.abc import Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a37ec3f5f6d64132
+from collections.abc import Callable, Mapping
 from typing import Any
 
 from flask import Response
@@ -47,4 +47,4 @@ class HTTPJSONSearchRequestError(HTTPJSONException):
 def create_pid_redirected_error_handler() -> Callable[[PIDRedirectedError], Response]: ...
 
 class ErrorHandlersMixin:
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]

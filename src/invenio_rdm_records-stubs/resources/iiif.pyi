@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 118d95a29044dd7e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 21b1cbaf41e0db06
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Mapping
 from typing import Any, NoReturn
@@ -61,7 +61,7 @@ class IIIFResourceConfig(ResourceConfig, ConfiguratorMixin):
     response_handler: dict[str, ResponseHandler]
     supported_formats: Any
     proxy_cls: Any
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 def with_iiif_content_negotiation(
     serializer: type[MarshmallowSerializer],

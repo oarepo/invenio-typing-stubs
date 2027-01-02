@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4d138e8f8457909e
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 710eee2a67279d4f
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -41,6 +41,6 @@ class CommunityResourceConfig(RecordResourceConfig, ConfiguratorMixin):
     routes: Mapping[str, str]
     request_search_args: type[CommunitiesSearchRequestArgsSchema]
     request_view_args: Mapping[str, Field]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
     request_community_requests_search_args: type[RequestSearchRequestArgsSchema]
     response_handlers: Mapping[str, ResponseHandler]

@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 18de3ba18b2afd64
+# Written by rpte-stubs. Put changes into stubs.toml, not here. cdb5c71dd1a93135
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -35,5 +35,5 @@ class OAIPMHServerResourceConfig(ResourceConfig, ConfiguratorMixin):
     request_read_args: _Fields
     request_view_args: dict[str, Integer]
     request_search_args: type[OAIPMHServerSearchRequestArgsSchema]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
     response_handlers: Mapping[str, ResponseHandler]

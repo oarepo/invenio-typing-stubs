@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7e27bbbb82a86abb
-from collections.abc import Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 77b0096c0f451dd0
+from collections.abc import Callable, Mapping
 from typing import Any
 
 from flask.wrappers import Response
@@ -28,7 +28,7 @@ from .errors import UserNotFoundError as UserNotFoundError
 type _JSON = dict[str, Any]
 
 class UsersResource(RecordResource):
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
     config: UsersResourceConfig | type[UsersResourceConfig]  # type: ignore
     service: UsersService  # type: ignore
 

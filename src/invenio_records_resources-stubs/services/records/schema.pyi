@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 1affe1d80de7b7a3
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 73f84523b4bf4d6a
 from collections.abc import Callable
-from typing import Any, type_check_only
+from typing import Any, overload, type_check_only
 
 from _typeshed import Incomplete
 from flask_principal import AnonymousIdentity, Identity
@@ -87,13 +87,14 @@ class ServiceSchemaWrapper:
         | str
         | tuple,
     ]: ...
+    @overload
     def load(
-        self,
-        data: Any,
-        schema_args: _JSON | None = None,
-        context: _SchemaContext | None = None,
-        raise_errors: bool = True,
-    ) -> tuple[dict[str, Any] | list[dict[str, Any]], list[dict[str, Any]]]: ...
+        self, data: Any, schema_args: None = None, context: _SchemaContext | None = None, raise_errors: bool = True
+    ) -> tuple[_JSON, list[_JSON]]: ...
+    @overload
+    def load(
+        self, data: Any, schema_args: _JSON, context: _SchemaContext | None = None, raise_errors: bool = True
+    ) -> tuple[_JSON | list[_JSON], list[_JSON]]: ...
     def dump(
         self, data: Any, schema_args: _JSON | None = None, context: _SchemaContext | None = None
     ) -> dict[str, Any]: ...
