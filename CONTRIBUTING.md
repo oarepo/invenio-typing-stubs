@@ -101,7 +101,7 @@ To see where a type comes from, look for it in `.temp/explanations.txt` after a 
 
 - **New recordings** go into `data/rpte-types` or `data/test-types`. `./merge.sh` merges them, see [data/README.md](data/README.md).
 - **Types that are right for every Invenio** and need more than a few lines belong into the [generator](https://github.com/oarepo/rust-python-types-extractor/tree/main/generator/src/rpte_stubs/configs/invenio). To build with changes there that are not pushed yet: `RPTE_REPO=~/path/to/generator ./build.sh`.
-- **To release**, change `version` in `pyproject.toml`, and publish a release on GitHub. It is only uploaded to PyPI if the tests pass.
+- **To release**, publish a release on GitHub with the tag `v<version>`, targeting the branch. If the tests pass, the workflow sets `version` in `pyproject.toml`, commits it to that branch and uploads the package to PyPI.
 
 ## License
 
