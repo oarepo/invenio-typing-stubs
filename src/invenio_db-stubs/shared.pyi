@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. d103058fffccd85f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 4209d224fa2e23bf
 from datetime import datetime
-from typing import Any, final
+from typing import Any, final, type_check_only
 
 from flask_sqlalchemy import SQLAlchemy as FlaskSQLAlchemy
 from flask_sqlalchemy.model import Model as _Model
@@ -14,10 +14,12 @@ from sqlalchemy.sql.schema import MetaData as _MetaData
 from sqlalchemy.sql.sqltypes import DateTime as _DateTime
 from sqlalchemy.types import TypeDecorator
 
+@type_check_only
 @final
 class _Database(SQLAlchemy):
     class Timestamp(_Timestamp): ...
 
+@type_check_only
 class _Timestamp(Timestamp): ...
 
 NAMING_CONVENTION: dict

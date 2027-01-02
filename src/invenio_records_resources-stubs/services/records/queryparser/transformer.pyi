@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 52d4d51290331b24
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8e94b02b74e1f342
 from collections.abc import Callable, Iterator
-from typing import Any
+from typing import Any, NotRequired, type_check_only
 
 from flask_principal import AnonymousIdentity, Identity
 from invenio_access.permissions import Permission
@@ -8,10 +8,11 @@ from invenio_i18n import gettext as _
 from invenio_records_resources.services.errors import QuerystringValidationError as QuerystringValidationError
 from luqum.tree import Phrase, SearchField, Word
 from luqum.visitor import TreeTransformer
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 type _SearchContext = _SearchKeys | dict[str, Any]
 
+@type_check_only
 class _SearchKeys(TypedDict, extra_items=Any):
     identity: Identity | AnonymousIdentity
     field_value_mapper: NotRequired[Any]

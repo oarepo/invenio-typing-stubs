@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 59e01d175df5d11d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. bff7586534ccf697
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, type_check_only
 
 from flask_resources.responses import ResponseHandler
 from invenio_db import db as db
@@ -34,10 +34,12 @@ from invenio_records_resources.services.records.config import SearchOptions as S
 from invenio_records_resources.services.records.schema import BaseRecordSchema
 from sqlalchemy.sql.schema import Column
 
+@type_check_only
 class _RecordWithModelPID(Record):
     pid: ModelPIDField
     index: IndexField
 
+@type_check_only
 class _RecordWithPID(Record):
     pid: PIDField
     index: IndexField

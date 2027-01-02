@@ -57,6 +57,17 @@ Some things are `Any` on purpose, because they depend on your own configuration.
 record: RDMRecord = RDMRecord.pid.resolve(pid_value)
 ```
 
+A few classes exist only in the stubs and are marked with `@type_check_only`. `RDMRecordItem` and `RDMDraftItem` say which record is in a `RecordItem`. Import them only for the type checker, otherwise your program fails with an `ImportError`, which type checkers do not report:
+
+```python
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from invenio_rdm_records.services.results import RDMRecordItem
+```
+
 ## Upgrading from 0.1
 
 The stubs of version 0.1 were written by other means, and 1.0 replaces all of them. **Expect new messages**, as the types are more specific now. In our own libraries, there were about 200 in 24 packages at first. Typical ones:

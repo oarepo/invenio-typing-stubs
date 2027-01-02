@@ -1,6 +1,6 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 4a7d0d323981c53a
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 96601fa7e6cd6c36
 from collections.abc import Iterator
-from typing import Any, Protocol
+from typing import Any, Protocol, type_check_only
 
 from invenio_access import Permission as Permission
 from invenio_access.permissions import superuser_access as superuser_access
@@ -10,6 +10,7 @@ from opensearch_dsl.query import Query
 
 from ..generators import Disable as Disable
 
+@type_check_only
 class _Generators(Protocol):
     def __iter__(self) -> Iterator[Generator]: ...
     def __add__(self, other: Any, /) -> Any: ...

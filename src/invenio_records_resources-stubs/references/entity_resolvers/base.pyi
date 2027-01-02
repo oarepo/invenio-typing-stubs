@@ -1,7 +1,7 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 14d6f577f59f0e88
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 140cf60a4047468f
 from abc import ABC, abstractmethod
 from collections.abc import Collection
-from typing import Any
+from typing import Any, type_check_only
 
 from flask_principal import Identity
 from invenio_accounts.models import User
@@ -12,6 +12,7 @@ from typing_extensions import TypedDict
 
 type _NeedsContext = _NeedsKeys | dict[str, Any]
 
+@type_check_only
 class _NeedsKeys(TypedDict, total=False, extra_items=Any):
     record_permission: str
     community_roles: list[str]
