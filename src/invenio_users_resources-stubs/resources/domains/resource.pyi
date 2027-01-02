@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 7dd40d804125edd6
-from collections.abc import Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8a6d5b11d8758986
+from collections.abc import Callable, Mapping
 from typing import Any
 
 from flask_resources import HTTPJSONException as HTTPJSONException, create_error_handler as create_error_handler
@@ -9,6 +9,6 @@ from invenio_users_resources.resources.domains.config import DomainsResourceConf
 from invenio_users_resources.services.domains.service import DomainsService
 
 class DomainsResource(RecordResource):
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
     config: DomainsResourceConfig | type[DomainsResourceConfig]  # type: ignore
     service: DomainsService  # type: ignore

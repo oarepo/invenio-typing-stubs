@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 11629df2b1cb529d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. e1ae31d91f7bac3f
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -42,7 +42,7 @@ class JobsResourceConfig(ResourceConfig, ConfiguratorMixin):
     request_search_args: type[JobsSearchRequestArgsSchema]
     request_body_parsers: Mapping[str, RequestBodyParser]
     response_handlers: Mapping[str, ResponseHandler]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 class RunsSearchRequestArgsSchema(SearchRequestArgsSchema):
     status: Enum
@@ -60,7 +60,7 @@ class RunsResourceConfig(ResourceConfig, ConfiguratorMixin):
     request_search_args: type[RunsSearchRequestArgsSchema]
     request_body_parsers: Mapping[str, RequestBodyParser]
     response_handlers: Mapping[str, ResponseHandler]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 class JobLogsSearchRequestArgsSchema(SearchRequestArgsSchema):
     search_after: List
@@ -74,4 +74,4 @@ class JobLogResourceConfig(ResourceConfig, ConfiguratorMixin):
     request_search_args: type[JobLogsSearchRequestArgsSchema]
     request_body_parsers: Mapping[str, RequestBodyParser]
     response_handlers: Mapping[str, ResponseHandler]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]

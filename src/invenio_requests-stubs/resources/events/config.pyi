@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. f814669d9822e90d
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 100d5d2829bb5706
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -28,4 +28,4 @@ class RequestCommentsResourceConfig(RecordResourceConfig):
     request_item_view_args: dict[str, String]
     request_search_args: type[RequestCommentsSearchRequestArgsSchema]
     response_handlers: Mapping[str, ResponseHandler]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]

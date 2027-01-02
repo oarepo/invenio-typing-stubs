@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 0e64a36fadbe85d6
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0639024d8d381311
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -18,4 +18,4 @@ class FileResourceConfig(ResourceConfig):
     blueprint_name: str | None
     url_prefix: str | None
     routes: Mapping[str, str]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]

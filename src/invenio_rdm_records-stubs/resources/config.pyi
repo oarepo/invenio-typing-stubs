@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 722863a3de1797f0
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 9400bc25608c1ec4
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -88,12 +88,12 @@ class RDMRecordResourceConfig(RecordResourceConfig, ConfiguratorMixin):
     request_body_parsers: Mapping[str, RequestBodyParser]
     request_search_args: type[SearchRequestArgsSchema]
     response_handlers: Mapping[str, ResponseHandler]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 class RDMRecordFilesResourceConfig(FileResourceConfig, ConfiguratorMixin):
     blueprint_name: str | None
     url_prefix: str | None
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 class RDMDraftFilesResourceConfig(FileResourceConfig, ConfiguratorMixin):
     blueprint_name: str | None
@@ -104,7 +104,7 @@ class RDMRecordMediaFilesResourceConfig(FileResourceConfig, ConfiguratorMixin):
     blueprint_name: str | None
     url_prefix: str | None
     routes: Mapping[str, str]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
     response_handlers: Mapping[str, ResponseHandler]
 
 class RDMDraftMediaFilesResourceConfig(FileResourceConfig, ConfiguratorMixin):
@@ -125,7 +125,7 @@ class RDMParentRecordLinksResourceConfig(RecordResourceConfig, ConfiguratorMixin
     links_config: dict[str, Incomplete]
     request_view_args: Mapping[str, Field]
     response_handlers: Mapping[str, ResponseHandler]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 class RDMParentGrantsResourceConfig(RecordResourceConfig, ConfiguratorMixin):
     blueprint_name: str | None
@@ -135,7 +135,7 @@ class RDMParentGrantsResourceConfig(RecordResourceConfig, ConfiguratorMixin):
     request_view_args: Mapping[str, Field]
     request_extra_args: _Fields
     response_handlers: Mapping[str, ResponseHandler]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 class RDMGrantUserAccessResourceConfig(RecordResourceConfig, ConfiguratorMixin):
     blueprint_name: str | None
@@ -145,7 +145,7 @@ class RDMGrantUserAccessResourceConfig(RecordResourceConfig, ConfiguratorMixin):
     request_view_args: Mapping[str, Field]
     grant_subject_type: str
     response_handlers: Mapping[str, ResponseHandler]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 class RDMGrantGroupAccessResourceConfig(RecordResourceConfig, ConfiguratorMixin):
     blueprint_name: str | None
@@ -155,7 +155,7 @@ class RDMGrantGroupAccessResourceConfig(RecordResourceConfig, ConfiguratorMixin)
     request_view_args: Mapping[str, Field]
     grant_subject_type: str
     response_handlers: Mapping[str, ResponseHandler]
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 class RDMCommunityRecordsResourceConfig(RecordResourceConfig, ConfiguratorMixin):
     blueprint_name: str | None
@@ -169,7 +169,7 @@ class RDMRecordCommunitiesResourceConfig(CommunityResourceConfig, ConfiguratorMi
     url_prefix: str | None
     routes: Mapping[str, str]
     request_extra_args: _Fields
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]
 
 class RDMRecordRequestsResourceConfig(ResourceConfig, ConfiguratorMixin):
     blueprint_name: str | None

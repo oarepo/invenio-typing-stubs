@@ -1,5 +1,5 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 27bcde4b8845d4f9
-from collections.abc import Callable
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 0f6b50ef23522c4c
+from collections.abc import Callable, Mapping
 from typing import Any
 
 from flask_babel.speaklater import LazyString
@@ -21,4 +21,4 @@ class HTTPJSONValidationException(HTTPJSONException):
     def __init__(self, exception: ValidationError) -> None: ...
 
 class ErrorHandlersMixin:
-    error_handlers: dict[type[Exception], Callable[..., Any]]
+    error_handlers: Mapping[type[Exception], Callable[..., Any]]

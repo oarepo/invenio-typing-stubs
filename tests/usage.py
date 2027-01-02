@@ -4,10 +4,11 @@ test_ty.py expects no message here. A mistake that has to be found is marked wit
 such a comment is not needed.
 """
 
+from collections.abc import Callable, Mapping
 from typing import Any
 
 import click
-from flask import Blueprint, Flask, current_app, g, render_template
+from flask import Blueprint, Flask, Response, current_app, g, render_template
 from flask.cli import with_appcontext
 from flask_login import current_user, login_required
 from flask_principal import Identity, UserNeed
@@ -137,9 +138,14 @@ def use(app: Flask) -> None:
     svc = MyService(MyServiceConfig)
     VocabularyTypeService(VocabularyTypesServiceConfig()).config = VocabularyTypesServiceConfig()
     IndexField(dsl.Index("my"), search_alias="mine")
+    print(svc.schema.load({})[0].get("title"))  # a list only with schema_args={"many": True}
     svc.publish(system_identity, "x")
     RecordResource(MyResourceConfig, svc)
     current_rdm_records.records_service.edit(system_identity, "a")
+
+
+def set_handlers(handlers: Mapping[type[Exception], Callable[[Exception], Response]]) -> None:
+    MyResourceConfig.error_handlers = handlers
 
 
 def mistakes() -> None:
