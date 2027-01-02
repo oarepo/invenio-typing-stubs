@@ -1,6 +1,6 @@
 [project]
 name = "oarepo-invenio-typing-stubs"
-version = "1.0.0b6"
+version = "1.0.0b7"
 description = "Type stubs for InvenioRDM and the Invenio packages it is made of"
 readme = "README.md"
 license = "MIT"
