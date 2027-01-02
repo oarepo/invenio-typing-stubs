@@ -223,6 +223,7 @@ def cli() -> None:
     vocabulary_service.read(identity, ("languages", "eng")).to_dict()
     Vocabulary.index.refresh()
     search = RecordsSearchV2(index="x").query("match", title="x").filter(dsl.Q("term", a=1) & ~dsl.Q("match_all"))[:10]
+    search.index(rdm_service.config.record_cls.index.search_alias, MyRecord.index.search_alias)
     search.aggs.bucket("types", "terms", field="type").metric("newest", "max", field="created")
     print(search.with_preference_param().execute().hits.total, [hit.meta.id for hit in search])
     Name.index.refresh()
