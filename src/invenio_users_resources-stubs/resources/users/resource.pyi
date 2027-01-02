@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ff83c86bb02f4220
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7e27bbbb82a86abb
 from collections.abc import Callable
 from typing import Any
 
@@ -29,7 +29,7 @@ type _JSON = dict[str, Any]
 
 class UsersResource(RecordResource):
     error_handlers: dict[type[Exception], Callable[..., Any]]
-    config: type[UsersResourceConfig]  # type: ignore
+    config: UsersResourceConfig | type[UsersResourceConfig]  # type: ignore
     service: UsersService  # type: ignore
 
     def p(self, prefix: str, route: str) -> str: ...

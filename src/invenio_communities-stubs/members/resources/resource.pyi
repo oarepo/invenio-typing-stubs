@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. ba17b22057daf44f
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 8a19c75c240dbb0b
 from typing import Any
 
 from flask_resources import (
@@ -20,7 +20,7 @@ from invenio_records_resources.resources.records.utils import search_preference 
 type _JSON = dict[str, Any]
 
 class MemberResource(RecordResource):
-    config: type[MemberResourceConfig]  # type: ignore
+    config: MemberResourceConfig | type[MemberResourceConfig]  # type: ignore
     service: MemberService  # type: ignore
 
     def create_url_rules(self) -> list[_JSON]: ...

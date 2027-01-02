@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 6d1aa8d4f82d4d96
+# Written by rpte-stubs. Put changes into stubs.toml, not here. a1e21c1a31d65733
 from datetime import date
 from typing import Any
 
@@ -16,7 +16,7 @@ from ..utils import strtobool as strtobool
 type _JSON = dict[str, Any]
 
 class BannerService(RecordService):
-    config: type[BannerServiceConfig]  # type: ignore
+    config: BannerServiceConfig | type[BannerServiceConfig]  # type: ignore
 
     def read(self, identity: Identity, id: int) -> BannerItem: ...
     def search(self, identity: Identity, params: _JSON) -> BannerList: ...

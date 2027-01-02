@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 832c33dc3848dbff
+# Written by rpte-stubs. Put changes into stubs.toml, not here. 7f8e06ef9d93feb8
 from typing import Any
 
 from flask.wrappers import Response
@@ -20,7 +20,7 @@ from invenio_requests.services.files.service import RequestFilesService
 type _JSON = dict[str, Any]
 
 class RequestFilesResource(RecordResource):
-    config: type[RequestFilesResourceConfig]  # type: ignore
+    config: RequestFilesResourceConfig | type[RequestFilesResourceConfig]  # type: ignore
     service: RequestFilesService  # type: ignore
 
     def create_url_rules(self) -> list[_JSON]: ...

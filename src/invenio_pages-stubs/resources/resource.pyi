@@ -1,4 +1,4 @@
-# Written by rpte-stubs. Put changes into stubs.toml, not here. 566a66d0bc6dbe36
+# Written by rpte-stubs. Put changes into stubs.toml, not here. de1e55b731454f29
 from typing import Any
 
 from flask_resources import (
@@ -20,9 +20,9 @@ type _JSON = dict[str, Any]
 
 class PageResource(Resource):
     service: PageService
-    config: type[PageResourceConfig]  # type: ignore
+    config: PageResourceConfig | type[PageResourceConfig]  # type: ignore
 
-    def __init__(self, config: type[PageResourceConfig], service: PageService) -> None: ...
+    def __init__(self, config: PageResourceConfig | type[PageResourceConfig], service: PageService) -> None: ...
     def create_url_rules(self) -> list[_JSON]: ...
     def create(self) -> tuple[_JSON, int]: ...
     def read(self) -> tuple[_JSON, int]: ...
